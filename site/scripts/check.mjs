@@ -314,6 +314,39 @@ const pageText = ($, drop = '') => {
 }
 
 {
+  const c = check('12. Every indexable page: a Markdown twin, an Updated date, a citation line and JSON-LD');
+  const NOIDX = ['/privacy/', '/changes/', '/circle/'];
+  let twins = 0;
+  for (const [u, $] of docs.entries()) {
+    if (u === '/404.html' || NOIDX.includes(u)) continue;
+    const dir = path.join(dist, u === '/' ? '' : u);
+    const md = path.join(dir, 'index.md');
+    if (!fs.existsSync(md)) { c.fails.push(`${u}: no index.md`); continue; }
+    twins++;
+    const text = fs.readFileSync(md, 'utf8');
+    if (!/^---\ntitle: /.test(text) || !/\nurl: https:/.test(text) || !/\ncite: "/.test(text)) c.fails.push(`${u}: index.md lacks title, url or cite`);
+    if (text.length < 400) c.fails.push(`${u}: index.md looks empty`);
+    // No words run together: a lowercase letter or ")" followed by a capitalized
+    // word, where that joined token never appears in the page's own text
+    // (so LinkedIn, GitHub or FinOps pass). Links, URLs and code are ignored.
+    const prose = text.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ');
+    const pageText = $('main').text() + ' ' + $('main [alt]').map((_, e) => $(e).attr('alt')).get().join(' ');
+    for (const m of prose.matchAll(/\S*[a-z)\]][A-Z][a-z]\S*/g)) {
+      const tok = m[0].replace(/\\/g, '').replace(/^[^A-Za-z]+|[^A-Za-z)]+$/g, '');
+      if (/[._]\w/.test(tok)) continue; // file names
+      if (!tok || pageText.includes(tok)) continue;
+      c.fails.push(`${u}: words run together in index.md: "${tok.slice(0, 60)}"`);
+      break;
+    }
+    if ($('link[rel="alternate"][type="text/markdown"]').attr('href') !== `${u}index.md`) c.fails.push(`${u}: no rel=alternate to its index.md`);
+    if (!$('.page-meta time[datetime]').length) c.fails.push(`${u}: no Updated date`);
+    if ($('.cite-this').length !== 1) c.fails.push(`${u}: ${$('.cite-this').length} citation lines (want 1)`);
+    if (!$('script[type="application/ld+json"]').length) c.fails.push(`${u}: no JSON-LD`);
+  }
+  c.notes.push(`${twins} Markdown twins`);
+}
+
+{
   const c = check('Extras: robots, sitemap, llms.txt, _headers, 404');
   const read = (f) => (fs.existsSync(path.join(dist, f)) ? fs.readFileSync(path.join(dist, f), 'utf8') : null);
   const robots = read('robots.txt') ?? '';
@@ -327,7 +360,9 @@ const pageText = ($, drop = '') => {
   const meta = [...docs.entries()].filter(([u, $]) => !skip(u) && $('meta[name="robots"]').length).length;
   if (config.site.indexable) {
     if (!/Allow:\s*\/\s*$/m.test(robots) || /Disallow:\s*\/\s*$/m.test(robots)) c.fails.push('indexable, but robots.txt does not allow all');
-    if (/X-Robots-Tag/.test(hdr)) c.fails.push('indexable, but _headers still sends X-Robots-Tag');
+    // The one allowed X-Robots-Tag: noindex on the Markdown twins (R15), under /*.md only.
+    const hdrPages = hdr.replace(/\/\*\.md\n(?:[ \t]+.*\n?)*/g, '');
+    if (/X-Robots-Tag/.test(hdrPages)) c.fails.push('indexable, but _headers still sends X-Robots-Tag outside /*.md');
     if (meta) c.fails.push(`indexable, but ${meta} pages carry meta robots`);
   } else {
     if (!/Disallow:\s*\/\s*$/m.test(robots)) c.fails.push('not indexable, but robots.txt does not disallow all');

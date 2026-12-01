@@ -41,7 +41,7 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Infrastructure capacity planning', alternateName: 'Capacity planning (infrastructure)', description: DEFINITION, url, inDefinedTermSet: new URL('/glossary/', site.url).href + '#set' },
 ];
 ---
-<Base seoTitle="What is infrastructure capacity planning? A plain definition" title="What is capacity planning?" description="What infrastructure capacity planning is, in one sentence, with short answers on what planners do, lead times, demand forecasts and AI accelerator fleets." ld={ld} nav="bok">
+<Base cite={false} seoTitle="What is infrastructure capacity planning? A plain definition" title="What is capacity planning?" description="What infrastructure capacity planning is, in one sentence, with short answers on what planners do, lead times, demand forecasts and AI accelerator fleets." ld={ld} nav="bok">
   <div class="wrap wrap--reading">
     <div class="page-head reading">
       <p class="eyebrow">A plain answer</p>
@@ -70,6 +70,6 @@ const ld = [
         <li><a href="/join/">Ask in The Commons</a>: one rule, don’t break your NDA.</li>
       </ul>
     </section>
-    <Cite title="What is infrastructure capacity planning?" url={url} date="18 November 2026" />
+    <Cite title="What is infrastructure capacity planning?" url={url} />
   </div>
 </Base>

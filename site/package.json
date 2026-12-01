@@ -6,8 +6,8 @@
   "description": "The Capacity Planning Practice: the static site for the open body of knowledge, generated from the seed paper's web manifest and the repository's founding documents.",
   "scripts": {
     "sync": "node scripts/sync-paper.mjs && node scripts/sync-guide.mjs",
-    "build": "npm run sync && astro build && node scripts/headers.mjs && node scripts/check.mjs",
-    "build:only": "astro build && node scripts/headers.mjs",
+    "build": "npm run sync && astro build && node scripts/headers.mjs && node scripts/markdown.mjs && node scripts/check.mjs",
+    "build:only": "astro build && node scripts/headers.mjs && node scripts/markdown.mjs",
     "check": "node scripts/check.mjs",
     "dev": "npm run sync && astro dev",
     "preview": "node scripts/serve.mjs",
