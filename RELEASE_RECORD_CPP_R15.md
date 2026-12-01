@@ -6,7 +6,7 @@ Easy to cite. R15 makes every page easy for search engines and AI assistants to 
 |---|---|
 | Date | 1 December 2026 |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy) |
+| Live version | `4fe8dcdc-a672-47ec-86e6-bc2e7c8b8e0b`, deployed 2026-12-01 from merge commit `60af7aa` |
 | Previous version | R14, `b7273348-2961-4e69-be1f-67178036f868` |
 
 ## What changed
