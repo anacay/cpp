@@ -18,7 +18,7 @@ Every change, with its date, is on [What changed](https://cpp.anacay.org/changes
 
 ## Seed edition, v0.1 (October 2026)
 
-- Guillermo Martinez: wrote the seed paper, *The Coefficient Is an Agreement* (v7.9), and the founding documents.
+- Guillermo Martinez: wrote the seed paper, *The Coefficient Is an Agreement* (v7.9.1), and the founding documents.
 
 <!-- Add new contributors under the version their contribution lands in, with
 an optional sector, and only with their agreement on how they are named:
