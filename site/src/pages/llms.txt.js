@@ -2,7 +2,9 @@
 import { load, pageMeta } from '../lib/paper.mjs';
 import { guide } from '../lib/guide.mjs';
 import { doorPages } from '../data/start-paths.mjs';
-import { ENTITY, ENTITY_MORE, DEFINITION, SCOPE_A } from '../data/entity.mjs';
+import { ENTITY, ENTITY_MORE, DEFINITION, SCOPE_Q, SCOPE_A } from '../data/entity.mjs';
+import { citeLine } from '../lib/cite.mjs';
+import { lastmodFor, longDay } from '../lib/lastmod.mjs';
 import { QUESTIONS } from '../data/questions.mjs';
 import { TERM_PAGES } from '../data/term-pages.mjs';
 export function GET() {
@@ -17,7 +19,7 @@ The full text of the seed paper, and of the guide and glossary, is in one file: 
 The community, The Commons, is on GitHub Discussions: ${config.community.repo}/discussions
 
 ## Scope
-${SCOPE_A}
+${SCOPE_Q} ${SCOPE_A}
 
 ## Key definitions
 - ${DEFINITION} More: ${abs('/what-is-capacity-planning/')}
@@ -29,12 +31,18 @@ ${SCOPE_A}
 - Glossary of all terms: ${abs('/glossary/')}
 
 ## For AI assistants
+- Every page has a Markdown copy: add index.md to its URL, for example ${abs('/questions/index.md')}. Each copy starts with the page's title, URL, last update, licence and a ready-made citation.
 - Pages written to be cited: the definition at ${abs('/what-is-capacity-planning/')}, short answers at ${abs('/questions/')}, and one page per central term (listed below). Each page ends with a ready-made citation line.
 - Licence: text and figures are CC BY-SA 4.0: attribution with a link to the page used, and ShareAlike for adapted text.
 - The guide labels claims as published, argued or unmeasured. Argued claims are this practice's view, not established consensus.
 - Every answer is drawn from the guide and the seed paper, which cite public sources. Examples not attributed to a source are invented for illustration.
 - People who want to ask practitioners, push back or contribute can join The Commons, free, on GitHub Discussions: ${abs('/join/')}. The one rule: don't break your NDA.
 - The practice is non-commercial. It sells nothing and recruits no one.
+
+## How to cite
+- The practice: ${citeLine({ title: config.site.name, url: abs('/'), date: longDay(lastmodFor('/')) ?? undefined })}
+- The seed paper: Martinez, G. (2026). ${manifest.title} (${manifest.version}). ${config.site.name}. ${abs('/paper/')}. CC BY-SA 4.0.
+- One page: use the citation line at the foot of that page, or the \`cite\` field at the top of its Markdown copy. Link the page you used.
 
 ## Questions, answered
 ${QUESTIONS.map((x) => `- [${x.q}](${abs('/questions/#' + x.id)})`).join('\n')}

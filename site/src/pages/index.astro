@@ -62,7 +62,10 @@ const prior = ['The Computer Measurement Group (roots in 1971)', 'ITIL’s capac
 ---
 <Base ld={[
   { '@context': 'https://schema.org', '@type': 'WebSite', '@id': config.site.url + '/#website', name: config.site.name, alternateName: 'CPP', url: config.site.url + '/', description: ENTITY, inLanguage: 'en', license: 'https://creativecommons.org/licenses/by-sa/4.0/', publisher: { '@id': config.site.url + '/#practice' } },
-  { '@context': 'https://schema.org', '@type': 'Organization', '@id': config.site.url + '/#practice', name: config.site.name, alternateName: 'CPP', url: config.site.url + '/', description: ENTITY, foundingDate: '2026', founder: { '@type': 'Person', name: config.site.founder.name }, sameAs: [c.repo, c.linkedinPage].filter(Boolean), knowsAbout: ['Infrastructure capacity planning', 'Capacity planning', 'Demand forecasting', 'Infrastructure planning', 'Data center capacity', 'AI accelerator capacity'] },
+  { '@context': 'https://schema.org', '@type': 'Organization', '@id': config.site.url + '/#practice', name: config.site.name, alternateName: 'CPP', url: config.site.url + '/', description: ENTITY, foundingDate: '2026', founder: { '@id': config.site.url + '/#founder' }, sameAs: [c.repo, c.linkedinPage].filter(Boolean), knowsAbout: ['Infrastructure capacity planning', 'Capacity planning', 'Demand forecasting', 'Infrastructure planning', 'Data center capacity', 'AI accelerator capacity'] },
+  // R15: the founder as one entity that every article's author points at.
+  // Add sameAs links (LinkedIn, ORCID) here once they are live and stable.
+  { '@context': 'https://schema.org', '@type': 'Person', '@id': config.site.url + '/#founder', name: config.site.founder.name, url: config.site.url + '/about/', jobTitle: 'Founder and steward, The Capacity Planning Practice', knowsAbout: ['Infrastructure capacity planning', 'Capacity planning', 'Demand forecasting'] },
 ]} seoTitle="The Capacity Planning Practice: open infrastructure capacity planning" title={config.site.name} description="An open, non-commercial community for infrastructure capacity planners: compute, data centres, accelerators and power. Built from public sources.">
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-h">

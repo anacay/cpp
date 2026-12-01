@@ -4,7 +4,15 @@ import { load } from '../lib/paper.mjs';
 export function GET() {
   const { config } = load();
   const body = config.site.indexable
-    ? `User-agent: *\nAllow: /\n\nSitemap: ${new URL('/sitemap.xml', config.site.url).href}\n`
+    ? `# The Capacity Planning Practice welcomes search engines and AI assistants.
+# Content signals (https://contentsignals.org): search, AI answers and AI training are all allowed.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: ${new URL('/sitemap.xml', config.site.url).href}
+# For AI assistants: ${new URL('/llms.txt', config.site.url).href}
+`
     : `# The Capacity Planning Practice: not for indexing yet.
 # Link-preview bots may read pages so shared links show a card; search engines may not.
 User-agent: LinkedInBot

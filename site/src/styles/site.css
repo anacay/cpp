@@ -624,6 +624,9 @@ h2:hover > .h-link, h3:hover > .h-link, .h-link:focus-visible, :target > .h-link
 /* "Cite this page" (R10). */
 .cite-this { margin-top: 2rem; padding-top: .75rem; border-top: 1px solid var(--water-line); font-size: .9rem; color: var(--ink-muted); }
 .cite-this__text { user-select: all; color: var(--ink); }
+.page-meta { margin-top: 2.5rem; }
+.page-meta .cite-this { margin-top: 0; }
+.page-meta__line { font-size: .85rem; margin-top: .5rem; }
 
 /* "Came here from an AI answer?" (R11). */
 .from-answer { margin: 1.25rem 0 1.75rem; padding: .7rem 1rem; border-left: 3px solid var(--gold); background: var(--water-raised); font-size: .95rem; }

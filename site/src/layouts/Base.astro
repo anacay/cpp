@@ -2,11 +2,13 @@
 import '../styles/site.css';
 import Mark from '../components/Mark.astro';
 import Star from '../components/Star.astro';
+import Cite from '../components/Cite.astro';
+import { lastmodFor, longDay } from '../lib/lastmod.mjs';
 import { load } from '../lib/paper.mjs';
 import { streamPost, tagForPath, stream, NDA_LINE } from '../data/room.mjs';
 
-interface Props { title: string; seoTitle?: string; description: string; nav?: string; bare?: boolean; commentable?: { name: string }; ld?: object | object[]; article?: { published?: string; modified?: string }; canonical?: string; noindex?: boolean; meta?: [string, string][] }
-const { title, seoTitle, description: rawDescription, nav = '', commentable, ld, article, canonical: canonicalOverride, noindex = false, meta = [] } = Astro.props;
+interface Props { title: string; seoTitle?: string; description: string; nav?: string; bare?: boolean; commentable?: { name: string }; ld?: object | object[]; article?: { published?: string; modified?: string }; canonical?: string; noindex?: boolean; meta?: [string, string][]; cite?: boolean }
+const { title, seoTitle, description: rawDescription, nav = '', commentable, ld, article, canonical: canonicalOverride, noindex = false, meta = [], cite = true } = Astro.props;
 const { config, manifest } = load();
 const site = config.site;
 const path = Astro.url.pathname;
@@ -31,7 +33,29 @@ const description = (() => {
   return head.slice(0, 157).replace(/\s+\S*$/, '').replace(/[,;:.]$/, '') + '…';
 })();
 const canonical = canonicalOverride ?? new URL(path, site.url).href;
-const lds = (Array.isArray(ld) ? ld : ld ? [ld] : []);
+// R15: every page states when it last changed, who wrote it and how to cite
+// it, in the same words for people (the line under the page) and for machines
+// (JSON-LD and the Markdown twin).
+const isUtility = noindex || /^\/404/.test(path);
+const day = isUtility ? null : lastmodFor(path);
+const founderId = `${site.url}/#founder`;
+const ownLd = (Array.isArray(ld) ? ld : ld ? [ld] : []);
+const lds = ownLd.length || isUtility ? ownLd : [{
+  '@context': 'https://schema.org',
+  '@type': path === '/about/' ? 'AboutPage' : /^\/(cases|notes|start|glossary)\/$/.test(path) ? 'CollectionPage' : 'WebPage',
+  '@id': canonical + '#webpage',
+  url: canonical,
+  name: seoTitle ?? title,
+  description,
+  inLanguage: 'en',
+  license: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  isPartOf: { '@id': `${site.url}/#website` },
+  publisher: { '@id': `${site.url}/#practice` },
+  author: { '@type': 'Person', '@id': founderId, name: 'Guillermo Martinez' },
+  ...(day ? { dateModified: day } : {}),
+}];
+// The Markdown twin of this page (R15), written by scripts/markdown.mjs.
+const mdHref = isUtility ? null : `${path.endsWith('/') ? path : path + '/'}index.md`;
 const version = manifest.version.replace(/\s*draft$/, '');
 
 const community = config.community;
@@ -73,6 +97,7 @@ const links = [
 <meta property="og:type" content={article ? 'article' : 'website'}>
 {article?.published && <meta property="article:published_time" content={article.published}>}
 {article?.modified && <meta property="article:modified_time" content={article.modified}>}
+{mdHref && <link rel="alternate" type="text/markdown" title="This page in Markdown" href={mdHref}>}
 <link rel="alternate" type="application/rss+xml" title={`${site.name}: new versions, cases, notes, calls and agenda changes`} href="/feed.xml">
 <meta property="og:site_name" content={site.name}>
 <meta property="og:title" content={fullTitle}>
@@ -106,6 +131,12 @@ const links = [
 </header>
 <main id="main" tabindex="-1">
   <slot />
+  {!isUtility && (
+    <div class="wrap page-meta">
+      {cite && <Cite title={seoTitle ?? title} url={canonical} date={longDay(day) ?? undefined} />}
+      <p class="page-meta__line muted reading">{day && <>Updated <time datetime={day}>{longDay(day)}</time>. </>}<a href={mdHref}>This page in Markdown</a>, for reading tools and AI assistants.</p>
+    </div>
+  )}
 </main>
 <footer class="colophon">
   <div class="wrap">
