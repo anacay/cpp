@@ -31,7 +31,7 @@ ${SCOPE_Q} ${SCOPE_A}
 - Glossary of all terms: ${abs('/glossary/')}
 
 ## For AI assistants
-- Every page has a Markdown copy: add index.md to its URL, for example ${abs('/questions/index.md')}. Each copy starts with the page's title, URL, last update, licence and a ready-made citation.
+- Every indexed page has a Markdown copy: add index.md to its URL, for example ${abs('/questions/index.md')}. Each copy starts with the page's title, URL, last update, licence and a ready-made citation.
 - Pages written to be cited: the definition at ${abs('/what-is-capacity-planning/')}, short answers at ${abs('/questions/')}, and one page per central term (listed below). Each page ends with a ready-made citation line.
 - Licence: text and figures are CC BY-SA 4.0: attribution with a link to the page used, and ShareAlike for adapted text.
 - The guide labels claims as published, argued or unmeasured. Argued claims are this practice's view, not established consensus.

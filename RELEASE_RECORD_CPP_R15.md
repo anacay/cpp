@@ -17,17 +17,22 @@ Easy to cite. R15 makes every page easy for search engines and AI assistants to 
 - Pages point at their twin with `<link rel="alternate" type="text/markdown">`, and with a visible link under the page.
 - Twins are `noindex` (`/*.md` in `_headers`) and stay out of the sitemap, so the HTML page remains the one search engines index and cite.
 - Prefilled "new post" links are shortened in the twins to The Commons' address, to save readers' tokens.
+- List items that hold a heading and a paragraph read "**Heading.** Body", and the paper's author's-note markers read "[note 8]", so no words run together.
+- The twin's `author` is the one its citation line names.
 - The twins are written by `site/scripts/markdown.mjs`, after the build, from the built pages. They can't disagree with the HTML.
 
 **One date per page, everywhere**
 - `site/src/lib/lastmod.mjs` gives each page one last-modified day:
   - guide, case and note pages: the git date of their source;
   - pages from the seed paper: the paper version's date;
-  - everything else: the release commit's date.
+  - /questions/, the definition page and glossary terms: the last commit to their own data file;
+  - everything else: the last commit to `site/` or `body-of-knowledge/`, so a README edit never moves a page's date.
 - The same day now appears in the sitemap `lastmod`, the JSON-LD `dateModified`, a visible "Updated" line, and the citation line. Before, citation lines used the paper date (10 October) while the sitemap said 19 November.
 
 **Cite this page, and structured data, on every page**
 - Every indexable page ends with "Cite this page" and "Updated …". The 53 pages that lacked a citation line now have one; pages that already had one keep theirs (no duplicates).
+- Pages built from the seed paper (/paper/, /summary/, /one-page/ and the like) are cited as the paper, by its author: "Martinez, G. “The Coefficient Is an Agreement: Executive summary.” …". Other pages are cited as the practice's pages. Citation titles never carry the search-title suffix.
+- Every page's JSON-LD states `dateModified`. Pages whose own structured data isn't a page (the home page's WebSite, glossary terms) also get the `#webpage` node.
 - The 40 pages without structured data now carry a `WebPage`, with `AboutPage` for /about/ and `CollectionPage` for the case, note, start and glossary indexes. Each has `dateModified`, licence, author, publisher and `isPartOf` the site.
 - The founder is one entity, `#founder`, declared on the home page. Every article's author points at it.
 
@@ -42,7 +47,7 @@ Easy to cite. R15 makes every page easy for search engines and AI assistants to 
   - still allows all crawlers.
 
 **Checks**
-- New check 12: every indexable page has a Markdown twin with title, URL and citation, a link to it, one "Updated" date, exactly one citation line, and JSON-LD.
+- New check 12: every indexable page has a Markdown twin with title, URL and citation, with no words run together; a link to it; one "Updated" date; exactly one citation line; and JSON-LD.
 - The `_headers` check allows `X-Robots-Tag` only under `/*.md`.
 
 URLs are unchanged.

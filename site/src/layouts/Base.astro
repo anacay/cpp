@@ -3,7 +3,7 @@ import '../styles/site.css';
 import Mark from '../components/Mark.astro';
 import Star from '../components/Star.astro';
 import Cite from '../components/Cite.astro';
-import { lastmodFor, longDay } from '../lib/lastmod.mjs';
+import { lastmodFor, longDay, PAPER_ROUTES } from '../lib/lastmod.mjs';
 import { load } from '../lib/paper.mjs';
 import { streamPost, tagForPath, stream, NDA_LINE } from '../data/room.mjs';
 
@@ -40,7 +40,13 @@ const isUtility = noindex || /^\/404/.test(path);
 const day = isUtility ? null : lastmodFor(path);
 const founderId = `${site.url}/#founder`;
 const ownLd = (Array.isArray(ld) ? ld : ld ? [ld] : []);
-const lds = ownLd.length || isUtility ? ownLd : [{
+// A page's own JSON-LD keeps its types; a page-type item gets dateModified,
+// and pages whose items are not pages (home's WebSite, a DefinedTerm) also get
+// the #webpage node below, so every page states its last change to machines.
+const PAGE_TYPES = ['WebPage', 'FAQPage', 'CollectionPage', 'AboutPage', 'TechArticle', 'ScholarlyArticle'];
+const ownDated = ownLd.map((x) => (day && PAGE_TYPES.includes(x['@type']) && !x.dateModified ? { ...x, dateModified: day } : x));
+const hasPage = ownLd.some((x) => PAGE_TYPES.includes(x['@type']));
+const lds = isUtility || hasPage ? ownDated : [...ownDated, {
   '@context': 'https://schema.org',
   '@type': path === '/about/' ? 'AboutPage' : /^\/(cases|notes|start|glossary)\/$/.test(path) ? 'CollectionPage' : 'WebPage',
   '@id': canonical + '#webpage',
@@ -54,6 +60,12 @@ const lds = ownLd.length || isUtility ? ownLd : [{
   author: { '@type': 'Person', '@id': founderId, name: 'Guillermo Martinez' },
   ...(day ? { dateModified: day } : {}),
 }];
+// Citation title and author: pages built from the seed paper are cited as the
+// paper, by its author; every other page as the practice's page. Never the
+// SEO title, whose suffix doesn't belong in a reference.
+const isPaperPage = PAPER_ROUTES.includes(path);
+const citeTitle = isPaperPage ? (path === '/paper/' ? manifest.title : `${manifest.title}: ${title}`) : (title === site.name ? site.name : (seoTitle ?? title));
+const citeAuthor = isPaperPage ? 'Martinez, G.' : undefined;
 // The Markdown twin of this page (R15), written by scripts/markdown.mjs.
 const mdHref = isUtility ? null : `${path.endsWith('/') ? path : path + '/'}index.md`;
 const version = manifest.version.replace(/\s*draft$/, '');
@@ -132,8 +144,8 @@ const links = [
 <main id="main" tabindex="-1">
   <slot />
   {!isUtility && (
-    <div class="wrap page-meta">
-      {cite && <Cite title={seoTitle ?? title} url={canonical} date={longDay(day) ?? undefined} />}
+    <div class="wrap wrap--reading page-meta">
+      {cite && <Cite title={citeTitle} author={citeAuthor} url={canonical} date={longDay(day) ?? undefined} />}
       <p class="page-meta__line muted reading">{day && <>Updated <time datetime={day}>{longDay(day)}</time>. </>}<a href={mdHref}>This page in Markdown</a>, for reading tools and AI assistants.</p>
     </div>
   )}

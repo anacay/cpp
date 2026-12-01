@@ -26,6 +26,9 @@ const abs = (href) => {
   try { return new URL(href, SITE + '/').href; } catch { return href; }
 };
 const clean = (s) => s.replace(/[ \t\r\n]+/g, ' ');
+// Elements that break text into separate runs; in inline mode they get a space
+// on each side, so "<h3>A</h3><p>B</p>" can never read "AB".
+const BLOCKISH = new Set('address article aside blockquote dd details div dl dt figcaption figure footer h1 h2 h3 h4 h5 h6 header hr li nav ol p section summary table td th tr ul'.split(' '));
 const esc = (s) => s.replace(/([\\`*_\[\]])/g, '\\$1');
 
 function inline($, el) {
@@ -37,6 +40,9 @@ function inline($, el) {
     const inner = () => inline($, n).trim();
     if (['script', 'style', 'svg', 'button', 'noscript', 'template'].includes(t)) return;
     if (t === 'br') { out += '  \n'; return; }
+    // Author's-note markers in the paper ("8") read as "[note 8]".
+    if ($(n).is('a.anno-ref, [data-apparatus]')) { const x = $(n).text().trim(); if (x) out += ` [note ${x}] `; return; }
+    if (BLOCKISH.has(t)) { const x = inline($, n).trim(); if (x) out += ` ${x} `; return; }
     if (t === 'a') {
       const text = inner();
       const href = $(n).attr('href');
@@ -75,8 +81,15 @@ function block($, el, depth = 0) {
         const nested = $li.children('ul, ol');
         const own = $li.clone(); own.children('ul, ol').remove();
         const lead = t === 'ol' ? `${i + 1}. ` : '- ';
-        let txt = inline($, own).trim();
-        if (!txt) txt = block($, own, depth + 1).replace(/\n+/g, ' ').trim();
+        // Items holding blocks (a heading plus a paragraph, say) read as
+        // "**Heading.** Body", never as words run together.
+        own.find('h1, h2, h3, h4, h5, h6').each((__, hd) => {
+          const x = $(hd).text().trim();
+          $(hd).replaceWith(`<p><strong>${$('<i>').text(/[.?!:]$/.test(x) ? x : x + '.').html()}</strong></p>`);
+        });
+        const hasBlocks = own.find('p, div, aside, section, dl, blockquote').length > 0;
+        let txt = hasBlocks ? block($, own, depth + 1).replace(/\n+/g, ' ') : inline($, own);
+        txt = txt.replace(/[ \t]{2,}/g, ' ').trim();
         items.push('  '.repeat(depth) + lead + txt);
         nested.each((_, sub) => items.push(block($, $('<div>').append($(sub).clone()), depth + 1)));
       });
@@ -145,14 +158,18 @@ for (const file of walk(dist)) {
   const description = $('meta[name="description"]').attr('content') || '';
   const updated = main.find('.page-meta time').attr('datetime') || '';
   const cite = clean(main.find('.cite-this__text').first().text()).trim();
+  // The author as the citation line names it, so the two never disagree.
+  const citeAuthor = ((cite.match(/^(.*?)\. “/) ?? [])[1] ?? '').replace(/ ([A-Z])$/, ' $1.');
   main.find('.page-meta, .skip').remove();
-  const body = block($, main).replace(/\n{3,}/g, '\n\n').trim();
+  const body = block($, main)
+    .split('\n').map((l) => (l.startsWith('    ') ? l : l.replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/ +([,.;:!?)])/g, '$1'))).join('\n')
+    .replace(/\n{3,}/g, '\n\n').trim();
   const head = [
     '---',
     `title: ${yaml(title)}`,
     `url: ${canonical}`,
     `description: ${yaml(description)}`,
-    'author: Guillermo Martinez and contributors',
+    `author: ${yaml(citeAuthor || 'The Capacity Planning Practice contributors')}`,
     `publisher: ${yaml(cfg.site.name)}`,
     updated ? `updated: ${updated}` : null,
     'license: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)',
