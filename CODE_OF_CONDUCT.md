@@ -14,7 +14,7 @@ The Contributor Covenant is by Coraline Ada Ehmke and contributors, and is licen
 
 ## Two house rules
 
-These sit beside the Covenant and apply everywhere below.
+These sit beside the Covenant and apply everywhere below. They restate the room rules already in force on [The Commons](https://cpp.anacay.org/commons/#room-rules); they are not part of the staged proposal in `community/coc-proposal.md`.
 
 - **Don't break your NDA.** Don't share your company's prices, contract terms, demand forecasts, future plans or any other confidential information. Methods and public facts are fair game.
 - **No jobs, no recruiting, no selling.**

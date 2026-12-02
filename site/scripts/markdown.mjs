@@ -101,7 +101,7 @@ function block($, el, depth = 0) {
         let txt = hasBlocks ? block($, own, depth + 1).replace(/\n+/g, ' ') : inline($, own);
         txt = txt.replace(/[ \t]{2,}/g, ' ').trim();
         // Items that already carry their number ("1. Three prices") keep it once.
-        const ownNumber = /^\[?\d+\.\s/.test(txt);
+        const ownNumber = /^\[?\d+(?:\.\d+)*\.?\s/.test(txt);
         items.push('  '.repeat(depth) + (t === 'ol' && ownNumber ? '- ' : lead) + txt);
         nested.each((_, sub) => items.push(block($, $('<div>').append($(sub).clone()), depth + 1)));
       });
@@ -176,7 +176,7 @@ for (const file of walk(dist)) {
   const citeAuthor = ((cite.match(/^(.*?)\. “/) ?? [])[1] ?? '').replace(/ ([A-Z])$/, ' $1.');
   // Interface, not content: the comment help, the section stepper and its
   // label, and the page footer block (its citation is in the front matter).
-  main.find('.page-meta, .skip, aside.rfc, nav.progress, .progress__label').remove();
+  main.find('.page-meta, .skip, aside.rfc, nav.progress, .progress__label, nav[aria-label="Glossary sections"]').remove();
   const body = block($, main)
     .split('\n').map((l) => (l.startsWith('    ') ? l : l.replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/ +([,.;:!?)])/g, '$1'))).join('\n')
     .replace(/\n{3,}/g, '\n\n').trim();

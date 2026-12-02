@@ -384,7 +384,8 @@ const pageText = ($, drop = '') => {
 {
   const c = check('13. Signals agree, and nothing slips (R16)');
   const SITE = config.site.url;
-  const NOIDX = ['/privacy/', '/changes/', '/circle/'];
+  // Noindex pages are found from their meta robots tag, not a fixed list.
+  const NOIDX = [...docs.entries()].filter(([u, $]) => u !== '/404.html' && /noindex/.test($('meta[name="robots"]').attr('content') || '')).map(([u]) => u);
   const indexable = [...docs.keys()].filter((u) => u !== '/404.html' && !NOIDX.includes(u));
   const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
   const lastmods = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1].replace(SITE, ''), m[2].slice(0, 10)]));

@@ -26,7 +26,8 @@ preferred-citation:
     - family-names: Martinez
       given-names: Guillermo
   version: "7.9.1"
-  date-published: "2026-12-01"
+  date-published: "2026-10-08"
+  date-released: "2026-12-01"
   publisher:
     name: "The Capacity Planning Practice"
   url: "https://cpp.anacay.org/paper/"

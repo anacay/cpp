@@ -39,7 +39,7 @@ for capacity planning, at **cpp.anacay.org**. Stewarded by its founder; hosted b
 | `/charter/` … `/code-of-conduct/` | the repository's Markdown files |
 | `/license/` | CC BY-SA 4.0 and MIT, how to credit |
 
-Every body-of-knowledge page ends with **Help build this section**
+Every body-of-knowledge page ends with **Help build this page**
 (`src/components/HelpBuild.astro`): Talk about this page (a new post in The Commons
 category, title, link and NDA line prefilled), Suggest an edit (GitHub's
 editor on the page's file under `../body-of-knowledge/seed/`) and See the

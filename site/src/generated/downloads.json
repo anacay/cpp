@@ -6,8 +6,8 @@
   "detail": "Print layout, letter size",
   "name": "The_Coefficient_Is_an_Agreement_v7_9_1.pdf",
   "href": "/downloads/The_Coefficient_Is_an_Agreement_v7_9_1.pdf",
-  "bytes": 5179512,
-  "sha256": "5c9434aa8ad09a646ed46d89f113fe00e5b3147efe02bf59fa38fc32ab41ec5b"
+  "bytes": 5179601,
+  "sha256": "f9de12dccc8cee2111d1fce511df5dd69a2bca715fd7f9eb7b2cbff1f9de30c3"
  },
  {
   "key": "ipad",
@@ -16,8 +16,8 @@
   "detail": "Tablet layout, larger type",
   "name": "The_Coefficient_Is_an_Agreement_v7_9_1_iPad.pdf",
   "href": "/downloads/The_Coefficient_Is_an_Agreement_v7_9_1_iPad.pdf",
-  "bytes": 13832357,
-  "sha256": "28cc1253b17487e1e419407eff7e2c558c8af3fc930766ea725e8c9556bff159"
+  "bytes": 13832442,
+  "sha256": "bad8aba33f3308bbd1f32e26d450f304b18ea1ea5a8b07a13181fba0283d0b31"
  },
  {
   "key": "epub",
@@ -26,7 +26,7 @@
   "detail": "Reflowable, for e-readers",
   "name": "The_Coefficient_Is_an_Agreement_v7_9_1.epub",
   "href": "/downloads/The_Coefficient_Is_an_Agreement_v7_9_1.epub",
-  "bytes": 15280909,
-  "sha256": "3c7f37cbf38bdf2494f30915c114bc3cc212b2a00ecb82c7e032e1a92fc661c2"
+  "bytes": 15280941,
+  "sha256": "2d9604fc21c9de0034521679fd17631c88260ca3266051d1e6bab1d4eccdbc23"
  }
 ]

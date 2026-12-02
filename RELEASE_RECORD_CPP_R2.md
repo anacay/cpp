@@ -8,7 +8,7 @@ The community opens: the repository is public, Discussions are on, the Discuss a
 | Worker | `cpp-anacay` |
 | Live version | `4522d28f-3634-49f7-8d38-fe9ba738b62a`, deployed at 100% (v7.7 and the pre-review pass, 9 Oct; see the updates below) |
 | Previous versions | `d1ab21fd-1bf5-43f2-93f8-a80d54b73d26` (the phone fix to the Discuss bar); `3dd24dcc-b656-4e59-be21-8ce8e6b7993f` (the new request-for-comments box); `aa749940-ce70-44b4-992d-8b5035055599` (Reply links point to the threads); `4e921705-2668-4040-8eb1-f25624957826` (`community.open = true`, before the threads existed) |
-| Address | `cpp.anacay.org` only: `workers_dev` is false, and the workers.dev address returns Cloudflare's `error code: 1042` (404). Per-version preview URLs stay on (`preview_urls: true`) for review before each promote |
+| Address | `cpp.anacay.org` only: `workers_dev` is false, and the workers.dev address returns Cloudflare's `error code: 1042` (404). Per-version preview URLs stay on (`preview_urls: true`; R16 removed that setting, and preview URLs are now switched on and off in the dashboard) for review before each promote |
 | Indexable | No (`site.indexable = false`, unchanged) |
 | Repository | `anacay/cpp`, **public**, Discussions on |
 | `community.open` | true |
