@@ -11,7 +11,9 @@
     "html_handling": "auto-trailing-slash"
   },
   "workers_dev": false,
-  "preview_urls": true,
+  // Preview (version) URLs are left out on purpose (R16): wrangler then leaves
+  // the dashboard setting alone. Turn them on in the dashboard for a review,
+  // and off after the deploy, so old versions are never left reachable.
   // No request logs: the privacy page says so.
   "observability": { "enabled": false },
   // Custom domain, once the preview is approved:
