@@ -504,6 +504,21 @@ const pageText = ($, drop = '') => {
   for (const u of docs.keys()) if (!skip(u) && !locs.includes(u)) c.fails.push(`sitemap misses ${u}`);
   if (!read('llms.txt')) c.fails.push('no llms.txt');
   if (!read('llms-full.txt')) c.fails.push('no llms-full.txt');
+  if (!read('llms-cases.txt')) c.fails.push('no llms-cases.txt');
+  // R17: every "Source:" URL in the llms files is a page that exists, and its
+  // #anchor is an id on that page, so a model can cite a passage precisely.
+  let srcN = 0;
+  for (const f of ['llms-full.txt', 'llms-cases.txt']) {
+    for (const m of (read(f) ?? '').matchAll(/^Source: (\S+)$/gm)) {
+      const u = new URL(m[1]);
+      if (u.origin !== new URL(config.site.url).origin) continue;
+      srcN++;
+      const $ = docs.get(u.pathname);
+      if (!$) c.fails.push(`${f}: source ${u.pathname} is not a page`);
+      else if (u.hash && !$(`[id="${decodeURIComponent(u.hash.slice(1))}"]`).length) c.fails.push(`${f}: no anchor ${u.pathname}${u.hash}`);
+    }
+  }
+  c.notes.push(`llms files: ${srcN} source links, each to a page and anchor that exist`);
   if (!read('404.html')) c.fails.push('no 404.html');
   const h = read('_headers') ?? '';
   if (!/Content-Security-Policy: default-src 'self'; script-src 'self'/.test(h)) c.fails.push('_headers lacks the strict CSP');

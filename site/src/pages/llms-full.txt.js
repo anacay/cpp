@@ -2,6 +2,10 @@
 // then the guide (the practice's newer, practical pages) and the practice's
 // own glossary terms, so a model that reads this file sees the whole body of
 // knowledge, not only the seed.
+// R17: every paper heading carries the URL of the page it lives on, so a
+// passage can be cited to its section, not to this file. The long fictional
+// case studies moved to /llms-cases.txt, which keeps this file about half
+// the size.
 import { load } from '../lib/paper.mjs';
 import { guide } from '../lib/guide.mjs';
 import { PRACTICE_TERMS } from '../data/practice-glossary.mjs';
@@ -9,7 +13,8 @@ import { ENTITY, ENTITY_MORE, DEFINITION, SCOPE_Q, SCOPE_A } from '../data/entit
 import { stream, NDA_LINE, threadUrl } from '../data/room.mjs';
 import { QUESTIONS } from '../data/questions.mjs';
 export function GET() {
-  const { manifest, config } = load();
+  const ctx = load();
+  const { manifest, config } = ctx;
   const abs = (u) => new URL(u, config.site.url).href;
   // R14: the facts a reader most needs come first, because many readers stop
   // after the first 100,000 characters: scope, the short answers, how to join.
@@ -23,12 +28,16 @@ export function GET() {
   for (const x of QUESTIONS.filter((y) => y.q !== SCOPE_Q)) out.push(`## ${x.q}`, x.a, `More: ${x.more.map(([l, u]) => `${l} (${abs(u)})`).join('; ')}`);
   out.push('---', '# Part 1. The seed paper');
   for (const b of manifest.blocks) {
-    if (b.starts_heading) out.push(`${'#'.repeat(b.heading_level)} ${b.heading}`);
+    if (b.starts_heading) {
+      out.push(`${'#'.repeat(b.heading_level)} ${b.heading}`);
+      const p = ctx.pageOf.get(b.seq);
+      if (p && b.heading_level <= 3) out.push(`Source: ${abs(p.url)}${b.heading_level === 3 && b.anchor ? `#${b.anchor}` : ''}`);
+    }
     if (b.type === 'text') { if (b.markdown) out.push(b.markdown); }
     else out.push(`[${b.figure.label}${b.figure.page ? `, page ${b.figure.page}` : ''}. Image description: ${b.figure.alt}]\n\n${b.figure.caption}`);
   }
-  out.push('---', '# Part 2. The guide (draft for review)');
-  for (const p of guide().pages) {
+  out.push('---', '# Part 2. The guide (draft for review)', `The fictional case studies are in a separate file: ${abs('/llms-cases.txt')}.`);
+  for (const p of guide().pages.filter((x) => x.kind !== 'case')) {
     out.push(`## ${p.title}`, `Source: ${abs(p.url)}`);
     if (p.short) out.push(`*${p.short}*`);
     // Relative links and figures in the guide's Markdown point at repo files;
