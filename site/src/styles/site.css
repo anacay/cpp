@@ -597,9 +597,26 @@ h2:hover > .h-link, h3:hover > .h-link, .h-link:focus-visible, :target > .h-link
 
 /* Wide figures stay legible on phones: scroll sideways instead of shrinking */
 @media (max-width: 40em) {
-  .guide-body .plate__card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .guide-body .plate__card img { min-width: 720px; }
+  .plate__card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .plate__card img { min-width: 720px; }
+  /* R17: say so, since a clipped figure looks complete */
+  .plate__card + figcaption::before { content: "Swipe the figure sideways to see all of it. "; display: block; font-size: 0.8125rem; color: var(--ink-muted); margin-bottom: 0.25rem; }
 }
+/* R17: wide tables show that they scroll. Shadows sit at the edge that has
+   more to see, and vanish when there is nothing more (no script needed). */
+.table-wrap {
+  background:
+    linear-gradient(to right, rgb(6, 22, 32) 30%, rgba(6, 22, 32, 0)) left center / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, rgb(6, 22, 32) 30%, rgba(6, 22, 32, 0)) right center / 2.5rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(201, 162, 39, 0.45), rgba(0, 0, 0, 0)) left center / 0.75rem 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(201, 162, 39, 0.45), rgba(0, 0, 0, 0)) right center / 0.75rem 100% no-repeat scroll,
+    rgb(6, 22, 32);
+}
+.table-wrap tbody tr:nth-child(even) td { background: rgba(22, 57, 78, 0.28); }
+@media (max-width: 40em) { .table-wrap td, .table-wrap th { background-clip: padding-box; } }
+/* R17: room for the comment tip, so it never covers the footer */
+body.has-hl-tip { padding-bottom: 4.5rem; }
+@media (max-width: 34em) { body.has-hl-tip { padding-bottom: 5.5rem; } }
 
 /* R8 final review: the /join/ table fits on phones; a tighter mobile header;
    44px close buttons on touch; larger case-bar tabs. */

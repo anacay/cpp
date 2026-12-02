@@ -29,9 +29,14 @@
   tip.className = 'hl-tip';
   tip.setAttribute('aria-label', 'Tip');
   tip.innerHTML = '<span class="hl-tip__dot" aria-hidden="true"></span><span>Select any sentence to comment.</span> <a href="/join/#new">How it works</a><button type="button" class="hl-tip__x" aria-label="Hide this tip">×</button>';
-  document.body.appendChild(tip);
+  // R17: first in keyboard order (right after the skip link), and the page
+  // keeps room at the bottom so the tip never covers the footer's last line.
+  var skip = document.querySelector('.skip');
+  if (skip && skip.parentNode === document.body) document.body.insertBefore(tip, skip.nextSibling);
+  else document.body.insertBefore(tip, document.body.firstChild);
+  document.body.classList.add('has-hl-tip');
   var tipOff = false;
-  tip.querySelector('.hl-tip__x').addEventListener('click', function () { tipOff = true; tip.hidden = true; });
+  tip.querySelector('.hl-tip__x').addEventListener('click', function () { tipOff = true; tip.hidden = true; document.body.classList.remove('has-hl-tip'); });
 
   function words(s) { return s.replace(/\s+/g, ' ').trim().split(' '); }
   function fragment(s) {
