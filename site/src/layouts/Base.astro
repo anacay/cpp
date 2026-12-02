@@ -7,8 +7,8 @@ import { lastmodFor, longDay, PAPER_ROUTES } from '../lib/lastmod.mjs';
 import { load } from '../lib/paper.mjs';
 import { streamPost, tagForPath, stream, NDA_LINE } from '../data/room.mjs';
 
-interface Props { title: string; seoTitle?: string; description: string; nav?: string; bare?: boolean; commentable?: { name: string }; ld?: object | object[]; article?: { published?: string; modified?: string }; canonical?: string; noindex?: boolean; meta?: [string, string][]; cite?: boolean }
-const { title, seoTitle, description: rawDescription, nav = '', commentable, ld, article, canonical: canonicalOverride, noindex = false, meta = [], cite = true } = Astro.props;
+interface Props { title: string; seoTitle?: string; description: string; nav?: string; bare?: boolean; commentable?: { name: string }; ld?: object | object[]; article?: { published?: string; modified?: string }; canonical?: string; noindex?: boolean; meta?: [string, string][]; cite?: boolean; citeTitle?: string; citeAuthor?: string }
+const { title, seoTitle, description: rawDescription, nav = '', commentable, ld, article, canonical: canonicalOverride, noindex = false, meta = [], cite = true, citeTitle: citeTitleOverride, citeAuthor: citeAuthorOverride } = Astro.props;
 const { config, manifest } = load();
 const site = config.site;
 const path = Astro.url.pathname;
@@ -37,6 +37,13 @@ const canonical = canonicalOverride ?? new URL(path, site.url).href;
 // it, in the same words for people (the line under the page) and for machines
 // (JSON-LD and the Markdown twin).
 const isUtility = noindex || /^\/404/.test(path);
+const isPaperPageEarly = PAPER_ROUTES.includes(path);
+// One author per page, the same in the citation line, the meta tag and the
+// JSON-LD (R16): pages with a named author (the paper, guide, cases, notes) are
+// his; everything else is the practice's, written by its contributors.
+const named = isPaperPageEarly || path.startsWith('/paper/') || !!article || !!citeAuthorOverride;
+const citeAuthor = citeAuthorOverride ?? (named ? 'Martinez, G.' : undefined);
+const metaAuthor = named ? 'Guillermo Martinez' : `${site.name} contributors`;
 const day = isUtility ? null : lastmodFor(path);
 const founderId = `${site.url}/#founder`;
 const ownLd = (Array.isArray(ld) ? ld : ld ? [ld] : []);
@@ -57,7 +64,7 @@ const lds = isUtility || hasPage ? ownDated : [...ownDated, {
   license: 'https://creativecommons.org/licenses/by-sa/4.0/',
   isPartOf: { '@id': `${site.url}/#website` },
   publisher: { '@id': `${site.url}/#practice` },
-  author: { '@type': 'Person', '@id': founderId, name: 'Guillermo Martinez' },
+  author: named ? { '@type': 'Person', '@id': founderId, name: 'Guillermo Martinez' } : { '@id': `${site.url}/#practice` },
   ...(day ? { dateModified: day } : {}),
 }];
 // Citation title and author: pages built from the seed paper are cited as the
@@ -65,7 +72,8 @@ const lds = isUtility || hasPage ? ownDated : [...ownDated, {
 // SEO title, whose suffix doesn't belong in a reference.
 const isPaperPage = PAPER_ROUTES.includes(path);
 const citeTitle = isPaperPage ? (path === '/paper/' ? manifest.title : `${manifest.title}: ${title}`) : (title === site.name ? site.name : (seoTitle ?? title));
-const citeAuthor = isPaperPage ? 'Martinez, G.' : undefined;
+const citeTitleFinal = citeTitleOverride ?? citeTitle;
+
 // The Markdown twin of this page (R15), written by scripts/markdown.mjs.
 const mdHref = isUtility ? null : `${path.endsWith('/') ? path : path + '/'}index.md`;
 const version = manifest.version.replace(/\s*draft$/, '');
@@ -105,7 +113,7 @@ const links = [
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="author" content="Guillermo Martinez">
+<meta name="author" content={metaAuthor}>
 <meta property="og:type" content={article ? 'article' : 'website'}>
 {article?.published && <meta property="article:published_time" content={article.published}>}
 {article?.modified && <meta property="article:modified_time" content={article.modified}>}
@@ -145,7 +153,7 @@ const links = [
   <slot />
   {!isUtility && (
     <div class="wrap wrap--reading page-meta">
-      {cite && <Cite title={citeTitle} author={citeAuthor} url={canonical} date={longDay(day) ?? undefined} />}
+      {cite && <Cite title={citeTitleFinal} author={citeAuthor} url={canonical} date={longDay(day) ?? undefined} />}
       <p class="page-meta__line muted reading">{day && <>Updated <time datetime={day}>{longDay(day)}</time>. </>}<a href={mdHref}>This page in Markdown</a>, for reading tools and AI assistants.</p>
     </div>
   )}
