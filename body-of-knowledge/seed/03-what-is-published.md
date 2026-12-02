@@ -1,4 +1,4 @@
-<!-- Seed edition, v0.1, built from the working paper, version 7.9. Licensed CC BY-SA 4.0. Site page: https://cpp.anacay.org/paper/3-what-is-published/ -->
+<!-- Seed edition, v0.1, built from the working paper, version 7.9.1. Licensed CC BY-SA 4.0. Site page: https://cpp.anacay.org/paper/3-what-is-published/ -->
 
 # 3. What is published, and what it leaves open
 

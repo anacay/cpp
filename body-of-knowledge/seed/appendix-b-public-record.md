@@ -1,4 +1,4 @@
-<!-- Seed edition, v0.1, built from the working paper, version 7.9. Licensed CC BY-SA 4.0. Site page: https://cpp.anacay.org/public-record/ -->
+<!-- Seed edition, v0.1, built from the working paper, version 7.9.1. Licensed CC BY-SA 4.0. Site page: https://cpp.anacay.org/public-record/ -->
 
 # Appendix B. What the public record says about supply
 
@@ -123,7 +123,7 @@ Numbered as in the paper's reference list, so the two can be read side by side. 
 
 69\. Oracle Corporation. Annual Report on Form 10-K for the fiscal year ended 31 May 2026 (risk factors). U.S. Securities and Exchange Commission. https://www.sec.gov/Archives/edgar/data/0001341439/000119312526277521/orcl-20260531.htm (accessed 2026-10-06).
 
-72\. Microsoft Corp. FY26 First Quarter Earnings Conference Call, 29 October 2025 (speaker: S. Nadella, Chairman and CEO). https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1 (transcript: aka.ms/transcriptfy26q1).
+72\. Microsoft Corp. FY26 First Quarter Earnings Conference Call, 29 October 2025 (speakers: S. Nadella, Chairman and CEO; A. Hood, Executive Vice President and CFO). https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q1 (transcript: aka.ms/transcriptfy26q1).
 
 75\. Meta. "Meta Announces Joint Venture With Funds Managed by Blue Owl Capital to Develop Hyperion Data Center." Meta Newsroom, 21 October 2025. https://about.fb.com/news/2025/10/meta-blue-owl-capital-develop-hyperion-data-center/ (accessed 2026-10-06).
 

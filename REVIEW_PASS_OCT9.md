@@ -7,9 +7,9 @@ An unattended pass with three jobs: check the reference links (report only), che
 | | |
 |---|---|
 | This branch | `review-pass-oct9` on anacay/cpp, commit `ebc649a` (fixes), plus this file. `main` is unchanged at `229a000` |
-| cpp preview | https://61991d85-cpp-anacay.martinez-giol.workers.dev (version `61991d85-aa95-4476-8db9-107acc33f707`). Production stays on `4522d28f` |
+| cpp preview | the cpp-anacay preview of version `61991d85` (version `61991d85-aa95-4476-8db9-107acc33f707`). Production stays on `4522d28f` |
 | anacay.org branch | `share-card` on anacay/anacay-org, commit `a1a886c`. `main` is unchanged at `9a919e9` |
-| anacay.org preview | https://c90f26bc-anacay-org.martinez-giol.workers.dev (version `c90f26bc-085b-4731-94f4-d24e10db1bef`). Production stays on `634f296a` |
+| anacay.org preview | the anacay-org preview of version `c90f26bc` (version `c90f26bc-085b-4731-94f4-d24e10db1bef`). Production stays on `634f296a` |
 | Links | 136 unique URLs: 107 OK, 8 redirected, 2 broken (both maaw.info), 19 uncertain (bot-blocked, no 404 seen) |
 | Accessibility | All 12 page-and-size runs now pass axe with no violations (it was 9 of 12 before). Lighthouse accessibility is 100 everywhere when the request-for-comments animation is sampled at rest |
 | Performance | Lighthouse 100 on every page, mobile and desktop, both before and after, both locally and over the network |

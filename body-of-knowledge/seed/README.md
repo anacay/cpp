@@ -1,12 +1,12 @@
 # Seed edition, v0.1
 
-The seed edition of the body of knowledge, built from the working paper, version 7.9: *The Coefficient Is an Agreement*, by Guillermo Martinez. One file per page of the site, in reading order. Figures are in `figures/`.
+The seed edition of the body of knowledge, built from the working paper, version 7.9.1: *The Coefficient Is an Agreement*, by Guillermo Martinez. One file per page of the site, in reading order. Figures are in `figures/`.
 
 Licensed [CC BY-SA 4.0](../../LICENSE). Short quotations from cited works stay their owners'.
 
 ## How to change it
 
-- **Discuss** a page: every page on the site links to a new thread in the `sections` discussion category.
+- **Talk about** a page: every page on the site links to a new post in The Commons, the practice's GitHub Discussions category.
 - **Suggest an edit**: edit the file here on GitHub. It becomes a pull request.
 - Small fixes are merged by one editor. Anything that changes what the text claims stays open at least 14 days, and an editor calls rough consensus. See [HOW_IT_GROWS.md](../../HOW_IT_GROWS.md).
 

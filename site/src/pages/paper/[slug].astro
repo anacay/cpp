@@ -1,5 +1,4 @@
 ---
-import Cite from '../../components/Cite.astro';
 import Base from '../../layouts/Base.astro';
 import Pager from '../../components/Pager.astro';
 import HelpBuild from '../../components/HelpBuild.astro';
@@ -45,7 +44,7 @@ const ld = [
     { '@type': 'ListItem', position: 3, name: `Section ${page.number}`, item: url } ] },
 ];
 ---
-<Base cite={false} ld={ld} title={meta.title} description={meta.description} nav="paper" commentable={{ name: `Section ${page.number}, ${page.title}` }}>
+<Base citeTitle={`${ctx.manifest.title}, Section ${page.number}: ${page.title}`} citeAuthor="Martinez, G." ld={ld} title={meta.title} description={meta.description} nav="paper" commentable={{ name: `Section ${page.number}, ${page.title}` }}>
   <div class="wrap wrap--reading">
     <div class="page-head">
       <p class="crumbs"><a href="/body-of-knowledge/">Body of knowledge</a> <span aria-hidden="true">›</span> <a href="/paper/">Seed paper</a> <span aria-hidden="true">›</span> Section {page.number}</p>
@@ -61,7 +60,6 @@ const ld = [
     </div>
     <RfcHint page={page} />
     <article class="prose reading-wrap" set:html={html} />
-    <Cite author="Martinez, G." title={`${ctx.manifest.title}, Section ${page.number}: ${page.title}`} url={url} />
     {terms.length > 0 && (
       <aside class="chapter-terms" aria-labelledby="terms-h">
         <h2 id="terms-h">Terms in this section</h2>

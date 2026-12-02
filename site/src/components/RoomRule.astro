@@ -2,7 +2,9 @@
 // The room's one-line rule, said the same way everywhere it appears (home,
 // /join/, /commons/). Wrapped in data-rule: the hiring-words check (9)
 // skips text inside it, because this is where the rule itself is stated.
-interface Props { class?: string }
-const { class: cls = 'note' } = Astro.props;
+// With `nda`, the NDA rule follows, word for word (home, R16).
+import { NDA_LINE } from '../data/room.mjs';
+interface Props { class?: string; nda?: boolean }
+const { class: cls = 'note', nda = false } = Astro.props;
 ---
-<p class={cls} data-rule><strong>A place for the craft.</strong> No jobs, no recruiting, no selling.</p>
+<p class={cls} data-rule><strong>A place for the craft.</strong> No jobs, no recruiting, no selling.{nda && <> <strong>And one rule for every post:</strong> {NDA_LINE}</>}</p>

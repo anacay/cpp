@@ -1,4 +1,4 @@
-<!-- Seed edition, v0.1, built from the working paper, version 7.9. Licensed CC BY-SA 4.0. Site page: https://cpp.anacay.org/paper/6-approval-is-not-allocation/ -->
+<!-- Seed edition, v0.1, built from the working paper, version 7.9.1. Licensed CC BY-SA 4.0. Site page: https://cpp.anacay.org/paper/6-approval-is-not-allocation/ -->
 
 # 6. Approval is not allocation
 

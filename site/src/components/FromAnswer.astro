@@ -1,9 +1,9 @@
 ---
-// A short welcome for readers who arrive from an AI assistant's answer (R11):
-// where to read more, and the one next step into The Commons.
+// A short welcome for readers who arrive cold, from an AI answer or a search
+// (R11; R16 says what the practice is): where to read more, and the next step.
 interface Props { post: string; topic?: string }
 const { post, topic = 'this' } = Astro.props;
 ---
-<aside class="from-answer reading" aria-label="Arrived from an AI answer?">
-  <p><strong>Came here from an AI answer?</strong> Read on for the full version, with sources. Planners discuss {topic} in The Commons. <a href={post}>Ask a follow-up</a> or <a href="/join/">see how to join</a>. It’s free, open and non-commercial.</p>
+<aside class="from-answer reading" aria-label="New here?">
+  <p><strong>New here?</strong> This is part of <a href="/what-is-capacity-planning/">The Capacity Planning Practice</a>, an open, non-commercial body of knowledge for infrastructure capacity planning: compute, accelerators, data centres and power. Planners discuss {topic} in The Commons. <a href={post}>Ask a follow-up</a>, <a href="/start/">find your door</a> or <a href="/join/">see how to join</a>.</p>
 </aside>

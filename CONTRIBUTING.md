@@ -9,7 +9,7 @@ You'll need a free [GitHub account](https://github.com/signup). That's all.
 ### Say something about a section (2 minutes)
 
 1. Open the section on the site.
-2. Click **Discuss** at the bottom. It starts a new thread in GitHub Discussions, with the section's name filled in. (To join an earlier thread instead, click **See the discussion**.)
+2. Click **Talk about this page** at the bottom. It starts a new post in The Commons, the practice's category in GitHub Discussions, with the page's name and link filled in. To quote one passage, select it and click **Discuss this passage**. To join an earlier thread instead, click **See the discussion**.
 3. Write your comment and click **Start discussion**.
 
 That's a contribution. It gets credited.
@@ -39,7 +39,8 @@ Go to the repository and pick a form. Each one asks only what's needed.
 
 **Discussions** are for anything that needs talking through:
 
-- **Sections**: one thread per section of the body of knowledge
+- **The Commons**: the main place to ask, push back and share. Start here
+- **Sections**: the open-problem threads, one per section of the body of knowledge
 - **Proposals**: changes to an idea, method or structure
 - **Terms**: new terms and definitions
 - **Cases**: anonymized "what happened" stories

@@ -21,9 +21,10 @@ export function references(ctx) {
 export const paperDate = () => new Date(`${versions.versions[0].date} 12:00 UTC`);
 export const isoDay = (d) => d.toISOString().slice(0, 10);
 
-export function citeLine({ title, url, author = 'The Capacity Planning Practice contributors', date }) {
+export function citeLine({ title, url, author = 'The Capacity Planning Practice contributors', date, doi }) {
   const when = date ?? paperDate().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const who = author.replace(/\.+$/, '');
   const t = /[.?!]$/.test(title) ? title : `${title}.`;
-  return `${who}. “${t}” The Capacity Planning Practice, ${when}. ${url}. CC BY-SA 4.0.`;
+  // With a DOI (the seed paper's pages, R16), the DOI follows the URL.
+  return `${who}. “${t}” The Capacity Planning Practice, ${when}. ${url}.${doi ? ` https://doi.org/${doi}.` : ''} CC BY-SA 4.0.`;
 }

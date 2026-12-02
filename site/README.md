@@ -20,9 +20,8 @@ for capacity planning, at **cpp.anacay.org**. Stewarded by its founder; hosted b
   `../CONTRIBUTING.md`, `../CODE_OF_CONDUCT.md`), rendered by
   `src/lib/community.mjs` at `/charter/`, `/how-it-grows/` and so on.
 - `paper.config.json → community` holds the repository URL, the edition name,
-  the LinkedIn group URL (empty until it exists) and `open` (false until the
-  repository is public: Discuss and Suggest-an-edit links are shown with an
-  "Opening soon" note).
+  a LinkedIn URL and `open` (true: the repository is public, so the
+  "Talk about this page" and "Suggest an edit" links are live).
 - `paper.config.json → site.indexable` decides whether search engines may
   index the site. false: robots.txt disallows all, every page carries meta
   robots noindex, and `_headers` sends X-Robots-Tag. true: all three are off
@@ -40,10 +39,11 @@ for capacity planning, at **cpp.anacay.org**. Stewarded by its founder; hosted b
 | `/charter/` … `/code-of-conduct/` | the repository's Markdown files |
 | `/license/` | CC BY-SA 4.0 and MIT, how to credit |
 
-Every body-of-knowledge page ends with **Help build this section**
-(`src/components/HelpBuild.astro`): Discuss (a new thread in the `sections`
-discussion category, title prefilled), Suggest an edit (GitHub's editor on
-the page's file under `../body-of-knowledge/seed/`) and See the discussion.
+Every body-of-knowledge page ends with **Help build this page**
+(`src/components/HelpBuild.astro`): Talk about this page (a new post in The Commons
+category, title, link and NDA line prefilled), Suggest an edit (GitHub's
+editor on the page's file under `../body-of-knowledge/seed/`) and See the
+discussion.
 
 `npm run export` writes those files from the manifest
 (`scripts/export-bok.mjs`), one per page, with figures. Run it whenever the
@@ -73,8 +73,8 @@ script also reports console errors, CSP violations and horizontal overflow.
 ## How the content flows
 
 ```
-06_WHITEPAPER/drafts/v7_6.md
-   └─ web/build_manifest.py ─→ web/manifest_v7_6.json  (+ figures/v71, v72 SVGs, pdf/, ipad/)
+06_WHITEPAPER/drafts/v7_9_1.md
+   └─ web/build_manifest_v7_9_1.py ─→ web/manifest_v7_9_1.json  (+ figures/v71, v72 SVGs, pdf/, ipad/)
          └─ scripts/sync-paper.mjs ─→ src/generated/{manifest,figures,downloads}.json
                                       public/figures/<id>.svg   (byte-for-byte copies)
                                       public/downloads/*         (PDF, iPad PDF, EPUB)
@@ -146,11 +146,28 @@ alphabetical, with where each term is used), `/downloads/`, `/404.html`,
 3. There are no external URLs in `src`/`href`. The exceptions are outbound
    links inside reference lists (`.refs`), the host link to anacay.org and
    the site's own canonical URL.
-4. There are no `<script>` tags and no emitted JavaScript.
+4. No scripts except the site's own `/comment.js`, and nothing inline.
 5. Every internal link resolves, anchors included, and no page has duplicate
    ids.
 6. Every page has a title, a meta description, one `h1`, `lang` and a skip
    link.
+7. No words fused across a tag boundary.
+8. No banned terms and no placeholder text, in every published text file
+   (pages, alt text, JSON-LD, Markdown twins, llms files, feed). The private
+   list lives in `site/.banned-terms` (gitignored). Without it the build
+   fails, unless `CPP_ALLOW_NO_TERM_LIST=1` is set on purpose.
+9. No hiring words on the community pages, outside the stated rule.
+10. No name shown without consent.
+11. Sentences of 30 words or fewer on the community pages.
+12. Every indexable page has a Markdown twin, an Updated date, one citation
+    line and JSON-LD.
+13. Signals agree and nothing slips: canonical and `og:url`; one date across
+    the page, JSON-LD, sitemap and twin; twins keep the page's words; noindex
+    pages stay out of the sitemap and llms.txt; one `/*.md` noindex rule;
+    redirect targets, the share image and download hashes; no shallow clone.
+
+`sync-paper.mjs` fails if the paper folder is unreachable, unless
+`CPP_ALLOW_STALE_PAPER=1` asks it to keep the last synced copy.
 
 It also checks `robots.txt`, `sitemap.xml`, `llms.txt`, `_headers` and the 404
 page.
@@ -194,9 +211,8 @@ npx wrangler versions deploy     # stage 2: promote, only after review
 
 Before the first deploy, and on the preview URL:
 
-- [ ] **TODO (author): confirm the comment address `cpp@anacay.org`** in
-  `paper.config.json → site.contact` (shown on /about/), and that the mailbox
-  exists.
+- [x] The comment address `cpp@anacay.org` (`paper.config.json → site.contact`)
+  is confirmed and the mailbox exists.
 - [ ] Bind the custom domain `cpp.anacay.org` (the `routes` line in
   `wrangler.jsonc`). Make sure it isn't also bound elsewhere.
 - [ ] Confirm `_headers` is applied on a real response and `/_headers` returns

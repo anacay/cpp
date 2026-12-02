@@ -1,23 +1,23 @@
 {
   "$comment": "Where the paper lives and which manifest version the site is built from. Paths are relative to this file. Bump 'manifest' and 'downloads' when a new version of the paper is built.",
   "paperDir": "../../06_WHITEPAPER",
-  "manifest": "web/manifest_v7_9.json",
+  "manifest": "web/manifest_v7_9_1.json",
   "downloads": [
     {
       "key": "pdf",
-      "file": "pdf/The_Coefficient_Is_an_Agreement_v7_9.pdf",
+      "file": "pdf/The_Coefficient_Is_an_Agreement_v7_9_1.pdf",
       "label": "PDF",
       "detail": "Print layout, letter size"
     },
     {
       "key": "ipad",
-      "file": "ipad/The_Coefficient_Is_an_Agreement_v7_9_iPad.pdf",
+      "file": "ipad/The_Coefficient_Is_an_Agreement_v7_9_1_iPad.pdf",
       "label": "iPad PDF",
       "detail": "Tablet layout, larger type"
     },
     {
       "key": "epub",
-      "file": "ipad/The_Coefficient_Is_an_Agreement_v7_9.epub",
+      "file": "ipad/The_Coefficient_Is_an_Agreement_v7_9_1.epub",
       "label": "EPUB",
       "detail": "Reflowable, for e-readers"
     }
@@ -33,8 +33,10 @@
     "contact": "cpp@anacay.org",
     "founder": {
       "name": "Guillermo Martinez",
-      "linkedin": "https://www.linkedin.com/in/guillermo-martinez-technology/"
+      "linkedin": "https://www.linkedin.com/in/guillermo-martinez-technology/",
+      "orcid": ""
     },
+    "paperDoi": "",
     "indexable": true,
     "$indexable": "false keeps search engines out (robots.txt, meta robots, X-Robots-Tag). Set true when you want the site found by search. Sharing the link works either way."
   },
@@ -44,7 +46,7 @@
     "branch": "main",
     "bokDir": "body-of-knowledge/seed",
     "edition": "Seed edition, v0.1",
-    "editionNote": "built from the working paper, version 7.9",
+    "editionNote": "built from the working paper, version 7.9.1",
     "linkedinPage": "https://www.linkedin.com/company/capacity-planning-practice/",
     "linkedin": "",
     "open": true,

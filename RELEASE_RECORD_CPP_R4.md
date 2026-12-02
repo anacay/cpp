@@ -31,7 +31,7 @@ cpp (`anacay/cpp`, `main`):
 - **Build:** `npm run build`, all checks passed (63 pages, dist 36.1 MB, 169 manifest blocks, 61 figure blocks, 148 outbound reference links, 5280 internal links).
 - **Sources:** the nine A1 to A9 links respond. One (A2, Microsoft Research) returns 403 to scripts and 200 to a browser.
 - **Local:** under `wrangler dev`, the nine old download URLs (v7.6, v7.7, v7.8; PDF, iPad PDF and EPUB) returned 301 to the v7.9 files. The three v7.9 files returned 200.
-- **Preview:** https://c510ec8c-cpp-anacay.martinez-giol.workers.dev returned 200, with v7.9 on /changes/, the new list on /references/, and the v7.8 PDF returning 301. Approved by Guillermo.
+- **Preview:** the cpp-anacay preview of version `c510ec8c` returned 200, with v7.9 on /changes/, the new list on /references/, and the v7.8 PDF returning 301. Approved by Guillermo.
 
 ## Deploy
 

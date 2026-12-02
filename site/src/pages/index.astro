@@ -13,6 +13,7 @@ import { anyPost, stream, threadUrl } from '../data/room.mjs';
 import { load, quote, renderMarkdown, renderFigure, wordCount, readingTime } from '../lib/paper.mjs';
 
 import { ENTITY } from '../data/entity.mjs';
+import versions from '../data/versions.json';
 const ctx = load();
 const { manifest, targets, config } = ctx;
 const c = config.community;
@@ -29,17 +30,17 @@ const covers = [
   ['Cost', 'Drivers, coefficients and rates: what a unit of demand costs, and who owns each number.'],
   ['The agreement', 'Capital funds, supply builds and demand uses. The planner brokers between them.'],
   ['Operating it', 'Cadence, intake, ledgers, reviews, and what to do when a plan misses.'],
-  ['Settings', 'Large fleets, AI and accelerator fleets, cloud commitments, and mid-sized companies.'],
+  ['Settings', 'Large fleets, <a href="/guide/settings/#ai-and-accelerator-fleets">AI and accelerator fleets</a>, cloud commitments, and mid-sized companies.'],
 ];
 
 const forWhom = [
   ['Resource and quota managers', 'You hand out quota and arbitrate who gets what. Capacity planning is the same problem, a year earlier. <a href="/start/#resource-managers">Your door.</a>'],
   ['New to the role', 'You may come from hardware, site reliability, finance or supply chain. Each route brings part of the work, and the work asks for all of it. Start with <a href="/one-page/">the one page</a> and <a href="/summary/">the executive summary</a>. Then read <a href="/guide/the-work-and-the-path/">The work and the path</a>: your route in, and what to read next. Or take <a href="/start/new/">your door</a>, a 35-minute route.'],
-  ['Practicing planners', 'You’ve run planning cycles and seen where plans break. The seed needs your corrections, your terms and your cases.'],
+  ['Practicing planners', 'You’ve run planning cycles and seen where plans break. The seed needs your corrections, your terms and your cases. <a href="/start/#practicing">Your door.</a>'],
   ['Finance and supply partners', 'You fund the capacity or build it. The handshake below is about you, too. Your doors: <a href="/start/finance/">finance</a> and <a href="/start/supply/">supply</a>.'],
   ['Program managers', 'Many accelerator fleets are planned by program managers. <a href="/start/#program-managers">Your door is here.</a>'],
   ['Chip and accelerator experts', `You know the chip, its interconnect and its power. Planning asks when to order it, in what shape, and who gets it when it runs short. <a href="/start/#chip-experts">Your door</a>, then <a href="${threadUrl('accelerators')}">tell planners what they get wrong</a>.`],
-  ['People who lead planning teams', 'What should a planner at each level be able to do? The <a href="/roadmap/#3-a-capacity-planner-competency-map">competency map</a> starts there.'],
+  ['People who lead planning teams', 'What should a planner at each level be able to do? The <a href="/roadmap/#3-a-capacity-planner-competency-map">competency map</a> starts there. <a href="/start/#head">Your door.</a>'],
 ];
 
 // The handshake (Section 10) and its figure, quoted from the paper.
@@ -65,7 +66,7 @@ const prior = ['The Computer Measurement Group (roots in 1971)', 'ITIL’s capac
   { '@context': 'https://schema.org', '@type': 'Organization', '@id': config.site.url + '/#practice', name: config.site.name, alternateName: 'CPP', url: config.site.url + '/', description: ENTITY, foundingDate: '2026', founder: { '@id': config.site.url + '/#founder' }, sameAs: [c.repo, c.linkedinPage].filter(Boolean), knowsAbout: ['Infrastructure capacity planning', 'Capacity planning', 'Demand forecasting', 'Infrastructure planning', 'Data center capacity', 'AI accelerator capacity'] },
   // R15: the founder as one entity that every article's author points at.
   // Add sameAs links (LinkedIn, ORCID) here once they are live and stable.
-  { '@context': 'https://schema.org', '@type': 'Person', '@id': config.site.url + '/#founder', name: config.site.founder.name, url: config.site.url + '/about/', jobTitle: 'Founder and steward, The Capacity Planning Practice', knowsAbout: ['Infrastructure capacity planning', 'Capacity planning', 'Demand forecasting'] },
+  { '@context': 'https://schema.org', '@type': 'Person', '@id': config.site.url + '/#founder', name: config.site.founder.name, url: config.site.url + '/about/', jobTitle: 'Founder and steward, The Capacity Planning Practice', ...(config.site.founder.orcid ? { sameAs: [`https://orcid.org/${config.site.founder.orcid}`] } : {}), knowsAbout: ['Infrastructure capacity planning', 'Capacity planning', 'Demand forecasting'] },
 ]} seoTitle="The Capacity Planning Practice: open infrastructure capacity planning" title={config.site.name} description="An open, non-commercial community for infrastructure capacity planners: compute, data centres, accelerators and power. Built from public sources.">
   <div class="wrap">
     <section class="hero" aria-labelledby="hero-h">
@@ -74,7 +75,7 @@ const prior = ['The Computer Measurement Group (roots in 1971)', 'ITIL’s capac
       <p class="lede">An open, non-commercial <a href="/body-of-knowledge/">body of knowledge</a> and community for infrastructure capacity planners: compute, data centres, accelerators and power. It starts from one seed paper, written to be challenged. Planners meet in <a href="/commons/">The Commons</a> to ask, argue and work the open problems.</p>
       <p class="hero__actions"><a class="btn" href="/join/">Join The Commons</a> <a class="btn btn--quiet" href="/start/">Pick your door</a> <a class="btn btn--quiet" href="/what-is-capacity-planning/">What is infrastructure capacity planning?</a></p>
       <LiveThreads />
-      <RoomRule />
+      <RoomRule nda />
       <p class="hero__paper muted">The seed paper: <a href="/paper/"><em>{manifest.title}</em></a> · <a href="/one-page/">one page</a> · <a href="/downloads/">PDF and EPUB</a> · <a href="/body-of-knowledge/">the body of knowledge, in progress</a> · <a href="/questions/">questions, answered</a></p>
     </section>
 
@@ -115,7 +116,7 @@ const prior = ['The Computer Measurement Group (roots in 1971)', 'ITIL’s capac
       </div>
       <h3 class="subkicker">What the practice covers</h3>
       <ul class="cover-grid">
-        {covers.map(([t, d]) => <li><strong>{t}.</strong> {d}</li>)}
+        {covers.map(([t, d]) => <li><strong>{t}.</strong> <Fragment set:html={d} /></li>)}
       </ul>
     </section>
 
@@ -161,7 +162,7 @@ const prior = ['The Computer Measurement Group (roots in 1971)', 'ITIL’s capac
       <h2 class="kicker" id="grow-h">How it grows</h2>
       <p class="display">Comment on a section. Discuss it. Reach consensus. The text changes.</p>
       <ol class="steps">
-        <li><h3>Discuss</h3><p>Every section has a Discuss link. Ask a question, push back, or add what you know.</p></li>
+        <li><h3>Talk about it</h3><p>Every page ends with <strong>Talk about this page</strong>, and any passage can be quoted with <strong>Discuss this passage</strong>. Ask a question, push back, or add what you know.</p></li>
         <li><h3>Suggest an edit</h3><p>Every section is a Markdown file. Change it on GitHub, and it becomes a proposal.</p></li>
         <li><h3>Rough consensus</h3><p>Changes stay open at least 14 days. Every objection gets an answer. An editor calls it and writes down why.</p></li>
         <li><h3>Editions, with credit</h3><p>Accepted changes go into the next version. Everyone who helped is named.</p></li>
@@ -186,7 +187,7 @@ const prior = ['The Computer Measurement Group (roots in 1971)', 'ITIL’s capac
 
     <section class="band" aria-labelledby="ver-h">
       <h2 class="kicker" id="ver-h">This version</h2>
-      <p class="version-line">{c.edition}, {c.editionNote}. October 2026.</p>
+      <p class="version-line">{c.edition}, {c.editionNote}. {versions.versions[0].date.split(' ').slice(1).join(' ')}.</p>
       <p><a class="more" href="/changes/">What changed</a> · <a class="more" href="/roadmap/">What comes next</a></p>
     </section>
   </div>

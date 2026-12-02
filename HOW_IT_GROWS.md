@@ -8,15 +8,15 @@ That's the whole mechanism. This page explains the details.
 
 Select any passage on the site, and a bar offers **Discuss this passage**. It opens a new GitHub discussion with your selection quoted and linked back to the exact spot. That's the quickest way in.
 
-Every section of the body of knowledge also has three links at the bottom.
+Every page of the body of knowledge also has three links at the bottom, under **Help build this page**.
 
-- **Discuss.** Starts a new thread about that section in GitHub Discussions, with its name filled in. Ask a question, push back, or add what you know.
+- **Talk about this page.** Starts a new post in The Commons, the practice's category in GitHub Discussions, with the page's name and link filled in. Ask a question, push back, or add what you know.
 - **See the discussion.** Lists the earlier threads about that section, so you can join one instead.
 - **Suggest an edit.** Opens that section's Markdown file on GitHub, ready to edit. Change the text and GitHub turns it into a pull request for you.
 
 You need a free GitHub account. You don't need to know Git. [CONTRIBUTING.md](CONTRIBUTING.md) walks through the clicks.
 
-Not sure which to use? Use **Discuss**. Someone will help turn it into an edit.
+Not sure which to use? Use **Talk about this page**. Someone will help turn it into an edit.
 
 ## Kinds of contribution
 

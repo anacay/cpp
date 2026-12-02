@@ -635,3 +635,6 @@ h2:hover > .h-link, h3:hover > .h-link, .h-link:focus-visible, :target > .h-link
 .qa-group { margin-top: 2.5rem; }
 .qa h3 { margin-bottom: .35rem; }
 .qa__more { font-size: .92rem; color: var(--ink-muted); }
+
+/* R16: code blocks scroll inside their column instead of widening the page. */
+pre { overflow-x: auto; max-width: 100%; }
