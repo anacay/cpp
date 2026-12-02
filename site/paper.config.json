@@ -34,9 +34,9 @@
     "founder": {
       "name": "Guillermo Martinez",
       "linkedin": "https://www.linkedin.com/in/guillermo-martinez-technology/",
-      "orcid": ""
+      "orcid": "0009-0001-7736-553X"
     },
-    "paperDoi": "",
+    "paperDoi": "10.5281/zenodo.24757463",
     "indexable": true,
     "$indexable": "false keeps search engines out (robots.txt, meta robots, X-Robots-Tag). Set true when you want the site found by search. Sharing the link works either way."
   },

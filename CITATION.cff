@@ -5,6 +5,7 @@ abstract: "An open, non-commercial body of knowledge and community for infrastru
 authors:
   - family-names: Martinez
     given-names: Guillermo
+    orcid: "https://orcid.org/0009-0001-7736-553X"
   - name: "The Capacity Planning Practice contributors"
 version: "0.1 (seed paper v7.9.1)"
 date-released: "2026-12-01"
@@ -25,10 +26,16 @@ preferred-citation:
   authors:
     - family-names: Martinez
       given-names: Guillermo
+      orcid: "https://orcid.org/0009-0001-7736-553X"
+  doi: "10.5281/zenodo.24757463"
   version: "7.9.1"
   date-published: "2026-10-08"
   date-released: "2026-12-01"
   publisher:
     name: "The Capacity Planning Practice"
   url: "https://cpp.anacay.org/paper/"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.24757464"
+      description: "The DOI for version 7.9.1"
   license: CC-BY-SA-4.0
