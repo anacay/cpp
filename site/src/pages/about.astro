@@ -62,10 +62,11 @@ const version = manifest.version.replace(/^v/, '').replace(/\s*draft$/, '');
     <section class="prose reading" aria-labelledby="who">
       <h2 id="who">Who started it, and who stewards it</h2>
       <dl class="facts">
-        <dt>Founder and seed author</dt><dd>Guillermo Martinez</dd>
+        <dt>Founder and seed author</dt><dd>Guillermo Martinez{site.founder.orcid && <> (ORCID <a href={`https://orcid.org/${site.founder.orcid}`}>{site.founder.orcid}</a>)</>}</dd>
         <dt>Steward</dt><dd>Guillermo Martinez, until the community runs it; see <a href="/governance/">Governance</a></dd>
         <dt>Host</dt><dd><a href={site.host.url}>Anacay</a>, which pays the running costs and holds no rights</dd>
         <dt>Edition</dt><dd>{config.community.edition}, {config.community.editionNote}</dd>
+        {site.paperDoi && <><dt>Seed paper DOI</dt><dd><a href={`https://doi.org/${site.paperDoi}`}>{site.paperDoi}</a> (Zenodo; always the latest version)</dd></>}
         <dt>Licence</dt><dd><a href="/license/">CC BY-SA 4.0</a> for text and figures; MIT for site code</dd>
       </dl>
       <Behind heading="h3" />

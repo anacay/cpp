@@ -141,7 +141,9 @@ const mdText = (m) => squash(cheerio.load(md.render(m)).root().text());
   // ([data-outbound]). Nothing external is ever loaded (src).
   const communityHosts = new Set([new URL(config.community.repo).host, ...[config.community.linkedin, config.community.linkedinPage].filter(Boolean).map((u) => new URL(u).host),
     ...Object.entries(config.elsewhere ?? {}).filter(([k, v]) => !k.startsWith('$') && v).map(([, v]) => new URL(v).host)]);
-  let refLinks = 0, srcLinks = 0, commLinks = 0;
+  // R16.1: the paper's DOI and the founder's ORCID iD, as exact links only.
+  const idLinks = new Set([config.site.paperDoi && `https://doi.org/${config.site.paperDoi}`, config.site.founder?.orcid && `https://orcid.org/${config.site.founder.orcid}`].filter(Boolean));
+  let refLinks = 0, srcLinks = 0, commLinks = 0, idCount = 0;
   const allowed = new Map();
   for (const [u, $] of docs) {
     $('[src], [href]').each((_, el) => {
@@ -153,6 +155,7 @@ const mdText = (m) => squash(cheerio.load(md.render(m)).root().text());
           if ($(el).closest('.refs').length) { refLinks++; continue; }
           if ($(el).closest('[data-outbound]').length) { srcLinks++; continue; }
           if (communityHosts.has(host)) { commLinks++; continue; }
+          if (idLinks.has(v)) { idCount++; continue; }
         }
         if (allowedHosts.has(host)) { allowed.set(v, (allowed.get(v) ?? 0) + 1); continue; }
         c.fails.push(`${u}: ${el.tagName} ${attr}="${v}"`);
@@ -160,6 +163,7 @@ const mdText = (m) => squash(cheerio.load(md.render(m)).root().text());
     });
   }
   c.notes.push(`${refLinks} outbound links inside reference lists, ${srcLinks} inside cited-source blocks, ${commLinks} community links (allowed)`);
+  if (idLinks.size) c.notes.push(`${idCount} links to the paper's DOI and the founder's ORCID record (allowed, exact URLs only)`);
   const own = [...allowed.keys()].filter((v) => v.startsWith(config.site.url)).length;
   c.notes.push(`also allowed: the host link (${config.site.host.url}) and ${own} canonical/og:url self-references to ${config.site.url}`);
   // Stylesheets must be the site's own, and no @import or url() pointing out.
