@@ -50,6 +50,20 @@ const ld = [
       {conceptPage && <p>Taught in the guide: <a href={conceptPage.url}>{concept[1]}</a>.</p>}
       <p>All terms: <a href={`/glossary/#${page.id}`}>the glossary</a>.</p>
     </section>
+    {page.example && (
+      <section class="prose reading" aria-labelledby="ex-h">
+        <h2 id="ex-h">An example</h2>
+        <p>{page.example}</p>
+        <p class="note">Invented to show the shape; every number is illustrative.</p>
+        {page.formula && <p><strong>Worked out:</strong> {page.formula}</p>}
+      </section>
+    )}
+    {page.not?.length > 0 && (
+      <section class="prose reading" aria-labelledby="not-h">
+        <h2 id="not-h">What it is not</h2>
+        <ul>{page.not.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    )}
     {qs.length > 0 && (
       <section class="prose reading" aria-labelledby="q-h">
         <h2 id="q-h">Related questions</h2>

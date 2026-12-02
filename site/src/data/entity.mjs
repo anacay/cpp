@@ -23,4 +23,4 @@ export const AT_A_GLANCE = [
 // Search engines and chatbots mostly read "capacity planning" as planning
 // people's time on a team; this practice is about infrastructure.
 export const SCOPE_Q = 'Is this the same as capacity planning for teams and sprints?';
-export const SCOPE_A = 'No. Many tools use capacity planning to mean people’s time on a team. This practice covers the capacity of computing infrastructure: machines, accelerators, storage, networks, data centres and power.';
+export const SCOPE_A = 'No. Infrastructure capacity planning is not about people’s time. Many tools use capacity planning to mean people’s time on a team. This practice covers the capacity of computing infrastructure: machines, accelerators, storage, networks, data centres and power.';
