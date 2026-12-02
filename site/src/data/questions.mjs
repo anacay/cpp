@@ -72,11 +72,11 @@ export const QUESTIONS = [
   { id: 'plan-gpu-capacity', group: 'ai', tag: 'gpu', thread: 'accelerators',
     q: 'How do you plan capacity for GPUs and AI accelerators?',
     a: 'The structure holds, but the units move. For the largest operators, by their own public account, the binding constraint has moved toward power. Topology is a shape, so a fleet can hold enough chips and still be unable to place a training run. A busy chip is not always a productive one.',
-    more: [['AI and accelerator fleets', '/guide/settings/#ai-and-accelerator-fleets'], ['Buildings at AI density', '/notes/buildings-at-ai-density/']] },
+    more: [['GPU and accelerator capacity planning', '/guide/accelerators/'], ['AI and accelerator fleets', '/guide/settings/#ai-and-accelerator-fleets'], ['Buildings at AI density', '/notes/buildings-at-ai-density/']] },
   { id: 'price-ai-inference', group: 'ai', tag: 'gpu',
     q: 'Why is a single price per token misleading?',
     a: 'The token is a non-uniform driver. Prefill and decode cost differently, so one price per token misprices prefill-heavy, decode-heavy and long-context work. An AI release is also two shapes: a transient inference spike on a persistent step.',
-    more: [['AI and accelerator fleets', '/guide/settings/#ai-and-accelerator-fleets']] },
+    more: [['The token is not a uniform driver', '/guide/accelerators/#the-token-is-not-a-uniform-driver'], ['AI and accelerator fleets', '/guide/settings/#ai-and-accelerator-fleets']] },
 
   { id: 'spot-a-drifting-coefficient', group: 'practice', tag: 'forecasting',
     q: 'How do you notice when resource-per-request numbers drift?',

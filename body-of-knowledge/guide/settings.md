@@ -29,7 +29,7 @@ The structure holds. The units move.
 - **The token is a non-uniform driver.** Prefill and decode cost differently [104]. One price per token misprices prefill-heavy, decode-heavy and long-context work.
 - **A busy chip isn't a productive one.** Productivity goodput splits time into scheduled, saved and efficient work [105]. Each lost slice gets its own owner.
 
-Scarcity also turns unused capacity into competing claims [101]. Operators disclose splits between internal and external demand, not the mechanisms behind them [90, 102]. See [three prices](concept-three-prices.md) for ranking by the binding resource.
+Scarcity also turns unused capacity into competing claims [101]. Operators disclose splits between internal and external demand, not the mechanisms behind them [90, 102]. See [three prices](concept-three-prices.md) for ranking by the binding resource, and [GPU and accelerator capacity planning](accelerators.md) for the full page, with a worked example.
 
 ## Mid-sized companies
 
