@@ -6,7 +6,7 @@
   "detail": "Print layout, letter size",
   "name": "The_Coefficient_Is_an_Agreement_v7_9_1.pdf",
   "href": "/downloads/The_Coefficient_Is_an_Agreement_v7_9_1.pdf",
-  "bytes": 5179362
+  "bytes": 5179512
  },
  {
   "key": "ipad",
@@ -15,7 +15,7 @@
   "detail": "Tablet layout, larger type",
   "name": "The_Coefficient_Is_an_Agreement_v7_9_1_iPad.pdf",
   "href": "/downloads/The_Coefficient_Is_an_Agreement_v7_9_1_iPad.pdf",
-  "bytes": 13832151
+  "bytes": 13832357
  },
  {
   "key": "epub",
@@ -24,6 +24,6 @@
   "detail": "Reflowable, for e-readers",
   "name": "The_Coefficient_Is_an_Agreement_v7_9_1.epub",
   "href": "/downloads/The_Coefficient_Is_an_Agreement_v7_9_1.epub",
-  "bytes": 15280873
+  "bytes": 15280909
  }
 ]

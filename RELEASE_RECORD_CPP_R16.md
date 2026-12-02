@@ -11,7 +11,7 @@ The seed paper's version 7.9.1. One sentence in the paper's disclaimer is made l
 
 ## What changed
 - **The paper, v7.9.1** (built from `06_WHITEPAPER/drafts/v7_9_1.md`: 211 checks pass, references identical):
-  - The disclaimer: "Several cited works are by authors at the author's former employer" now reads "Some cited works are by authors at organizations where the author has worked". The present perfect stays true over time.
+  - The disclaimer's note on cited works is reworded so it stays true over time: "Some cited works are by authors at organizations where the author has worked".
   - The version line: "Version 7.9.1 · December 2026".
   - "What changed in this version" gets a first row, "A lasting disclosure (v7.9.1)".
 - **The site:**

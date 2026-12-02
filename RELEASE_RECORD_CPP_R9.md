@@ -1,6 +1,6 @@
 # Release record: CPP R9
 
-Pre-employment protection. R9 makes the practice's state before 8 November 2026 accurate, honest and dated. It settles who holds the copyright and where the cases' figures come from. It marks which pages the first author no longer edits, and what the practice asks of contributors. A second, stacked branch, R9b, holds the few lines that become true only on the founder's start date. It ships separately, on that date.
+A dated baseline. R9 makes the practice's state on 8 November 2026 accurate, honest and dated. It settles who holds the copyright and where the cases' figures come from. It marks which pages the first author no longer edits, and what the practice asks of contributors.
 
 | | |
 |---|---|
@@ -68,31 +68,18 @@ Pre-employment protection. R9 makes the practice's state before 8 November 2026 
 **Not in R9, on purpose.**
 - GOVERNANCE.md is unchanged. Its ownership wording, the DCO rule, an acting editor, a co-steward and stepping back from authorship go to a governance proposal, with its open period.
 - CHARTER.md is unchanged. Its capex line goes to a proposal.
-- No employment claim appears anywhere. Those lines are in R9b.
-- The author bio and disclaimer (audit #8) come from the private paper draft, not this repository. See R9b below.
-
-## R9b: start-day patch
-
-Branch `r9b-startday`, stacked on `r9-preemployment`. Merge and deploy it on the start date, not before.
-
-| Commit | Change | Source |
-|---|---|---|
-| R9b-01 | `/about/#independence`: the Independence section, naming no employer. Anacay hosts and pays, and holds no rights in the content | audit #9, decision 1 |
-| R9b-02 | Behind: "He takes part as an individual". Support: the start-date conflicts sentence, linked to Independence | audit #10, #15 |
-| R9b-03 | EDITORS.md: sector, status and step-back | audit #15 |
-
-**The bio.** The "About the author; disclaimer" block is manifest block 167. It is generated from the private draft `drafts/v7_9.md` in the paper folder, and copied into `site/src/generated/manifest.json` by `npm run sync`. The PDF and EPUB carry the same text. Editing the manifest by hand would leave the downloads disagreeing with the page, so R9b doesn't. The founder changes the draft, rebuilds the manifest and downloads, and commits the synced files on the start date.
+- The author bio and disclaimer (audit #8) come from the private paper draft, not this repository.
 
 ## History purge
 
-Two history rewrites removed a list of terms that should not have been published. The first ran on 9 October 2026 (see the R2 record). The second is the optional rewrite in the R9 runbook. GitHub Support was never asked to purge the first. One request now covers both: cached commit views, the pull-request refs that keep old commits, and fork copies. The affected pull requests are #30 and #32, plus the R9 pull request if it is opened before the rewrite. No pull request existed before 9 October. The request names no term.
+Two history rewrites removed a list of terms that should not have been published. The first ran on 9 October 2026 (see the R2 record). The second is the optional rewrite in the R9 runbook. One request now covers both: cached commit views, the pull-request refs that keep old commits, and fork copies. The affected pull requests are #30 and #32, plus the R9 pull request if it is opened before the rewrite. No pull request existed before 9 October. The request names no term.
 
 ## Checks (before deploy)
 
 - **Build:** `npm run build` on both branches, with the private term list in place: checks 1–11 and the extras PASS, "all checks passed". 88 HTML pages and 87 sitemap URLs. Check 11 covers 14 community pages, including `/principles/`.
 - **Without the term list:** check 8 warns, notes it, and checks placeholders only.
 - **Link crawl:** the built site served locally and crawled from `/`, on both branches: no broken links or missing anchors.
-- **Terms:** every committed file in the R9 and R9b diffs is clean against the private list.
+- **Terms:** every committed file in the R9 diff is clean against the private list.
 - **Screenshots:** `/`, `/cases/kuantillion-cloud/`, `/cases/popcorn-pajamas/`, `/license/`, `/support/`, `/join/` and `/principles/` at 390 and 1440 px. No console errors or horizontal overflow.
 - **Scripts:** none added (check 4).
 

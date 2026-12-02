@@ -37,8 +37,8 @@ anacay.org (`anacay/anacay-org`, `main`):
 - **Text check:** the added lines were searched against the author's private term list before the commit. No new terms. The only matches were words already live in earlier versions, all in published reference titles or the paper's existing vocabulary, and the counts were the same before and after.
 - **Build:** `npm run build`, all checks passed (63 pages, dist 36.0 MB, 168 manifest blocks, 61 figure blocks, 5275 internal links).
 - **Local:** under `wrangler dev`, the v7.6 and v7.7 PDF, iPad PDF and EPUB URLs returned 301 to the v7.8 files. The v7.8 PDF returned 200 (`application/pdf`).
-- **Preview:** https://b602ee90-cpp-anacay.martinez-giol.workers.dev returned 200, with v7.8 on /changes/ and the v7.7 PDF returning 301. Approved by Guillermo.
-- **anacay.org preview:** https://22cc3c23-anacay-org.martinez-giol.workers.dev had the og:image tag, and `/og/card.jpg` returned 200 (`image/jpeg`). The image carries no metadata beyond its size and colour space. Approved by Guillermo.
+- **Preview:** the cpp-anacay preview of version `b602ee90` returned 200, with v7.8 on /changes/ and the v7.7 PDF returning 301. Approved by Guillermo.
+- **anacay.org preview:** the anacay-org preview of version `22cc3c23` had the og:image tag, and `/og/card.jpg` returned 200 (`image/jpeg`). The image carries no metadata beyond its size and colour space. Approved by Guillermo.
 
 ## Deploy
 

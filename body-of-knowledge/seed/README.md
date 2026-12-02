@@ -6,7 +6,7 @@ Licensed [CC BY-SA 4.0](../../LICENSE). Short quotations from cited works stay t
 
 ## How to change it
 
-- **Discuss** a page: every page on the site links to a new thread in the `sections` discussion category.
+- **Talk about** a page: every page on the site links to a new post in The Commons, the practice's GitHub Discussions category.
 - **Suggest an edit**: edit the file here on GitHub. It becomes a pull request.
 - Small fixes are merged by one editor. Anything that changes what the text claims stays open at least 14 days, and an editor calls rough consensus. See [HOW_IT_GROWS.md](../../HOW_IT_GROWS.md).
 

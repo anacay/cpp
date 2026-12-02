@@ -45,7 +45,7 @@ On https://cpp.anacay.org/paper/13-where-this-breaks/:
 - **Tip:** "Select any sentence to comment. How it works" (→ /join/#new) is added at the foot of the page. 43 of the 62 pages in the sitemap load `comment.js`: the reading pages.
 - **/join/#new:** the "New here? How commenting works" box is present.
 - **"Opening soon":** gone from section 13, /open-questions/ and the home page. The only "opening soon" left is the LinkedIn group line on /join/, which is expected.
-- **workers.dev:** `https://cpp-anacay.martinez-giol.workers.dev/` returns 404 `error code: 1042`. The site isn't served there.
+- **workers.dev:** the workers.dev address returns 404 `error code: 1042`. The site isn't served there.
 - **anacay.com:** unchanged (etag `e2b113528f2a0a5892580e80e714382b`, the same as before R1).
 
 ## Update, same day: the request-for-comments box
@@ -83,26 +83,7 @@ The first commit put the author's private list of banned terms into `body-of-kno
 - **Tool:** `git filter-repo --replace-text` (2.47.0) with one rule, which removed one line of internal notes from the guide spec and put the current "Banned words" line from `_SPEC.md` in its place.
 - **Push:** `origin` re-added; `main` force-pushed (`e67dd05` → `b570e2b`) after checking that GitHub's `main` was still `e67dd05`.
 - **Checks:** Searching the full history (`git log --all -p`) for a term from the list finds 0 matches. The 15 commits are all kept, and the latest files are unchanged. https://github.com/anacay/cpp/blob/main/body-of-knowledge/guide/_SPEC.md shows the new line, and the page has none of the listed terms.
-- **Still to do:** the old commits still open on github.com by hash (`/commit/98ab77f` and `/commit/013657a` returned 200 after the push). GitHub Support has to purge them. Send them the 12 old commits marked "yes" below, plus the old blob `af0c0a1f6ef903c6de4ce490e2754a0f2c477ee8` (`_SPEC.md` with the list). Clones or forks made while the repo was public keep the old history.
-- **Old hashes in this record:** the commit hashes cited above (`c0b1a21`, `ae57e03`, `969d16c`, `aa3f46c` and so on) are from before the rewrite. Look up the new ones here.
-
-| Old | New | Commit | Had the list |
-|---|---|---|---|
-| `98ab77f` | `10be3d1` | The Capacity Planning Practice: seed edition v0.1, site and founding documents | yes |
-| `6bd874a` | `bd6f500` | site: add wrangler as a dev dependency for deploys | yes |
-| `69bc357` | `a665849` | Release R1: cpp.anacay.org live, not indexable; custom domain route enabled | yes |
-| `62faff4` | `48e2acc` | site: add "Who's behind this" section; serve only on cpp.anacay.org (workers_dev off) | yes |
-| `275e02c` | `c3610ad` | Newcomer help: resting comment tip, email fallback, /join/#new box; welcome discussion text; drop Sections form so prefilled text arrives | yes |
-| `f39d5be` | `003a9e1` | Open the community: community.open = true | yes |
-| `4452215` | `87aa256` | Author's notes: Reply links open each note's own thread (seed-discussions writes rfc/threads.json) | yes |
-| `6964ae1` | `de42070` | Release record R2: community open | yes |
-| `c0b1a21` | `0dc556d` | Request-for-comments box: clearer call to action with a CSS demo of selecting text; shown on guide pages too | yes |
-| `30ccff3` | `c732a11` | Release record R2: request-for-comments box update | yes |
-| `ae57e03` | `3dff26c` | comment.js: keep the Discuss bar up after a tap clears the selection (8 s on touch screens) | yes |
-| `013657a` | `30b6faa` | Release record R2: Discuss bar phone fix (d1ab21fd) | yes |
-| `969d16c` | `20e9fa2` | v7.7 and the pre-review pass: prior-art labels, home page framing, share card, preview bots, JSON-LD, OPERATIONS.md | no |
-| `aa3f46c` | `7d793e0` | site: 301 the old v7.6 download URLs to the v7.7 files | no |
-| `e67dd05` | `b570e2b` | Release record R2: v7.7 and the pre-review pass (4522d28f) | no |
+- **Still to do:** old commits can stay reachable on github.com by hash after a rewrite. A purge request to GitHub Support covers them; the list of affected commits is kept privately, not in this record.
 
 ## Still open
 

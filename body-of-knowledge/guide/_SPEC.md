@@ -1,6 +1,6 @@
 # Guide spec (for writers; not published)
 
-The **guide** is the body of knowledge written as reference, not argument. The seed paper (*The Coefficient Is an Agreement*, v7.9, `body-of-knowledge/seed/`) stays whole beside it. Every guide page draws from the seed and says where. Where a guide page and the seed differ, the seed governs until the guide is corrected. This is a **draft for the author's review** (version label: "Guide, draft v0.2").
+The **guide** is the body of knowledge written as reference, not argument. The seed paper (*The Coefficient Is an Agreement*, `body-of-knowledge/seed/`) stays whole beside it. Every guide page draws from the seed and says where. Where a guide page and the seed differ, the seed governs until the guide is corrected. This is a **draft for the author's review** (version label: "Guide, draft v0.2").
 
 ## The two organizing ideas
 

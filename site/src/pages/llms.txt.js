@@ -37,7 +37,7 @@ ${SCOPE_Q} ${SCOPE_A}
 - The guide labels claims as published, argued or unmeasured. Argued claims are this practice's view, not established consensus.
 - Every answer is drawn from the guide and the seed paper, which cite public sources. Examples not attributed to a source are invented for illustration.
 - People who want to ask practitioners, push back or contribute can join The Commons, free, on GitHub Discussions: ${abs('/join/')}. The one rule: don't break your NDA.
-- The practice is non-commercial. It sells nothing and recruits no one.
+- The practice is non-commercial. It sells nothing.
 
 ## How to cite
 - The practice: ${citeLine({ title: config.site.name, url: abs('/'), date: longDay(lastmodFor('/')) ?? undefined })}
@@ -64,7 +64,6 @@ ${TERM_PAGES.map((t) => `- [${t.slug.replace(/-/g, ' ')}](${abs('/glossary/' + t
 - [The Commons](${abs('/commons/')}): one place on GitHub Discussions, its rules and tags.
 - [Start here](${abs('/start/')}): doors by kind of reader, each ending in open problems and a first contribution.
 ${doorPages().map((d) => `  - [Start here: ${d.name}](${abs(`/start/${d.id}/`)})`).join('\n')}
-- [The founding circle](${abs('/circle/')}): what members commit to, and who they are, with consent.
 - [Roles](${abs('/roles/')}): eight roles, each with duties, hours, a term and a way out.
 - [Working groups](${abs('/working-groups/')}): later, when a topic in The Commons outgrows a thread.
 - [Agenda](${abs('/agenda/')}): the open problems, each with a thread and a status.
@@ -87,7 +86,6 @@ ${['worksheet', 'public-record'].map((id) => line(pages.get(id))).join('\n')}
 - [Glossary](${abs('/glossary/')}): the paper's term lists, merged and alphabetical.
 - [Visual tour](${abs('/visual-tour/')}): every figure in order, with captions.
 - [References](${abs('/references/')}): the full reference list.
-- [What changed](${abs('/changes/')}): this version's changes and the version history.
 - [About](${abs('/about/')}): what this site is, how it will change, how to comment.
 `;
   return new Response(body, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -58,10 +58,10 @@ An open room. On the night of 18–19 November 2026, five independent reviews lo
 - **NDA wording:** #31's NDA sentence now includes "demand forecasts". The old welcome #1 points at #31.
 - **#36:** "the founder or the steward" becomes "the steward".
 - **New threads:** "Introduce yourself" and "Lead something small" are created in The Commons.
-- **Old branches:** the merged branches r8-community, r8-record, r9-1-principles and r9-preemployment are deleted.
+- **Old branches:** the merged branches r8-community, r8-record, r9-1-principles and one R9 branch are deleted.
 
 URLs are unchanged. `/og/card.jpg` is retired for `/og/card-r14.jpg`.
 
 ## Not in R14
-- **The author note in the paper ("Several cited works are by authors at the author's former employer…"):** it lives in the private draft and the PDF/EPUB. It waits for the founder's decision and a paper rebuild.
+- **A note in the paper's disclaimer:** it lives in the private draft and the PDF/EPUB. It waits for the founder's decision and a paper rebuild (done in R16).
 - **GitHub Support purge:** the pull-request refs #30, #32 and #33 still hold pre-rewrite commits. The request is in `r9/GITHUB_SUPPORT_REQUEST.md` and goes to GitHub Support by hand.

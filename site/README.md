@@ -41,9 +41,10 @@ for capacity planning, at **cpp.anacay.org**. Stewarded by its founder; hosted b
 | `/license/` | CC BY-SA 4.0 and MIT, how to credit |
 
 Every body-of-knowledge page ends with **Help build this section**
-(`src/components/HelpBuild.astro`): Discuss (a new thread in the `sections`
-discussion category, title prefilled), Suggest an edit (GitHub's editor on
-the page's file under `../body-of-knowledge/seed/`) and See the discussion.
+(`src/components/HelpBuild.astro`): Talk about this page (a new post in The Commons
+category, title, link and NDA line prefilled), Suggest an edit (GitHub's
+editor on the page's file under `../body-of-knowledge/seed/`) and See the
+discussion.
 
 `npm run export` writes those files from the manifest
 (`scripts/export-bok.mjs`), one per page, with figures. Run it whenever the

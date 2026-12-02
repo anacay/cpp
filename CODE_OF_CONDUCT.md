@@ -12,12 +12,19 @@ We adopt the **[Contributor Covenant, version 2.1](https://www.contributor-coven
 
 The Contributor Covenant is by Coraline Ada Ehmke and contributors, and is licensed under CC BY 4.0.
 
+## Two house rules
+
+These sit beside the Covenant and apply everywhere below.
+
+- **Don't break your NDA.** Don't share your company's prices, contract terms, demand forecasts, future plans or any other confidential information. Methods and public facts are fair game.
+- **No jobs, no recruiting, no selling.**
+
 ## Where it applies
 
 Everywhere the practice lives:
 
 - the GitHub repository: issues, discussions, pull requests and reviews;
-- the LinkedIn group;
+- the practice's LinkedIn page;
 - the site's comment address;
 - any event or call held in the practice's name.
 
@@ -30,6 +37,6 @@ These sit alongside the Covenant. They come from the kind of work we do.
 
 ## Reporting
 
-Write to **cpp@anacay.org** with "Conduct" in the subject. Conduct reports are handled only by the people who enforce this code. If your report involves one of them, say so, and it will go to someone else. For now the founder is the only editor and handles reports himself. A report about him can go to GitHub instead, with **Report content** on the post or comment. [EDITORS.md](EDITORS.md) explains this, and names an independent reviewer once there is one.
+Write to **cpp@anacay.org** with "Conduct" in the subject. Conduct reports are handled only by the people who enforce this code. For now that is the founder alone: he is the only editor, and he reads every message to that address. A report about him can go to GitHub instead, with **Report content** on the post or comment. [EDITORS.md](EDITORS.md) explains this, and names an independent reviewer once there is one.
 
 Reports are kept confidential. We'll reply to say we got it, and act following the Covenant's enforcement guidelines: correction, warning, temporary ban or permanent ban.

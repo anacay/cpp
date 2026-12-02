@@ -13,6 +13,7 @@ import { anyPost, stream, threadUrl } from '../data/room.mjs';
 import { load, quote, renderMarkdown, renderFigure, wordCount, readingTime } from '../lib/paper.mjs';
 
 import { ENTITY } from '../data/entity.mjs';
+import versions from '../data/versions.json';
 const ctx = load();
 const { manifest, targets, config } = ctx;
 const c = config.community;
@@ -186,7 +187,7 @@ const prior = ['The Computer Measurement Group (roots in 1971)', 'ITIL’s capac
 
     <section class="band" aria-labelledby="ver-h">
       <h2 class="kicker" id="ver-h">This version</h2>
-      <p class="version-line">{c.edition}, {c.editionNote}. October 2026.</p>
+      <p class="version-line">{c.edition}, {c.editionNote}. {versions.versions[0].date.split(' ').slice(1).join(' ')}.</p>
       <p><a class="more" href="/changes/">What changed</a> · <a class="more" href="/roadmap/">What comes next</a></p>
     </section>
   </div>

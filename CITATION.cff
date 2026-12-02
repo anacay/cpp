@@ -7,7 +7,7 @@ authors:
     given-names: Guillermo
   - name: "The Capacity Planning Practice contributors"
 version: "0.1 (seed paper v7.9.1)"
-date-released: "2026-10-10"
+date-released: "2026-12-01"
 license: CC-BY-SA-4.0
 url: "https://cpp.anacay.org"
 repository-code: "https://github.com/anacay/cpp"
@@ -19,3 +19,15 @@ keywords:
   - infrastructure planning
   - site reliability engineering
   - body of knowledge
+preferred-citation:
+  type: report
+  title: "The Coefficient Is an Agreement"
+  authors:
+    - family-names: Martinez
+      given-names: Guillermo
+  version: "7.9.1"
+  date-published: "2026-12-01"
+  publisher:
+    name: "The Capacity Planning Practice"
+  url: "https://cpp.anacay.org/paper/"
+  license: CC-BY-SA-4.0

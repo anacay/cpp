@@ -10,7 +10,7 @@ Capacity planning is growing into a serious discipline. This repository is where
 
 ## Take part in five minutes
 
-Read a section on the site. If something is wrong, unclear or missing, click **Discuss** or **Suggest an edit** at the foot of the page. You need a free GitHub account, not Git. [CONTRIBUTING.md](CONTRIBUTING.md) walks through the clicks, and [HOW_IT_GROWS.md](HOW_IT_GROWS.md) says how a change is decided.
+Read a section on the site. If something is wrong, unclear or missing, click **Talk about this page** or **Suggest an edit** at the foot of the page. You need a free GitHub account, not Git. [CONTRIBUTING.md](CONTRIBUTING.md) walks through the clicks, and [HOW_IT_GROWS.md](HOW_IT_GROWS.md) says how a change is decided.
 
 ## What's here
 
@@ -27,7 +27,7 @@ Read a section on the site. If something is wrong, unclear or missing, click **D
 | [`body-of-knowledge/guide/`](body-of-knowledge/guide/) | The guide (draft v0.2): principles, the work and the path, the map, one page per cadence, concepts, cases, limits. `_SPEC.md` is the writers' spec | CC BY-SA 4.0 |
 | [`body-of-knowledge/seed/`](body-of-knowledge/seed/) | The seed edition, one Markdown file per page, with figures | CC BY-SA 4.0 |
 | [`community/`](community/) | Kits for running the community spaces: The Commons's GitHub kit, the staged Code of Conduct proposal, and the older LinkedIn group kit | CC BY-SA 4.0 |
-| [`site/`](site/) | The code that builds cpp.anacay.org (Astro, static, no client JavaScript) | MIT |
+| [`site/`](site/) | The code that builds cpp.anacay.org (Astro, static; one small script for highlight-to-comment, no tracking) | MIT for code; the text, figures and downloads it publishes are CC BY-SA 4.0 |
 | [`.github/`](.github/) | Issue and discussion forms | MIT |
 
 Text, figures and code © 2026 Guillermo Martinez and contributors. Text and figures are licensed CC BY-SA 4.0 ([LICENSE](LICENSE)); code is licensed MIT ([LICENSE-CODE](LICENSE-CODE)). Anacay LLC hosts the practice and pays its running costs; it holds no rights in the content. See [NOTICE](NOTICE). Short quotations from cited works stay their owners'.
