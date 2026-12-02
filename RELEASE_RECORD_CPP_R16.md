@@ -4,9 +4,9 @@ The seed paper's version 7.9.1, the fixes from a ten-angle deep review on 1 Dece
 
 | | |
 |---|---|
-| Date | (fill in at deploy) |
+| Date | 1 December 2026 (2 December UTC) |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy) |
+| Live version | `82008074-0aba-4bbd-96fc-375c0c91ee77`, deployed 2026-12-02 02:25 UTC from merge commit `a6c0338` |
 | Previous version | R15, `4fe8dcdc-a672-47ec-86e6-bc2e7c8b8e0b` |
 | Rollback | `npx wrangler versions deploy 4fe8dcdc-a672-47ec-86e6-bc2e7c8b8e0b@100%` |
 
@@ -81,4 +81,10 @@ The seed paper's version 7.9.1, the fixes from a ten-angle deep review on 1 Dece
 - **The GitHub Support purge and switching off old previews:** done by hand; see the runbook.
 
 ## Checks
-(fill in at deploy: build result, check counts, preview checks)
+- **Build:** `npm run build` at `a6c0338`: 100 HTML pages, 96 Markdown twins, dist 39.4 MB, all checks passed (1 to 13 and the extras).
+  - 169 manifest blocks (108 text, 61 figure) across 24 pages; 10,209 internal links and images resolve.
+  - Check 8: 26 private and 4 placeholder patterns on 205 files.
+  - Check 13: 96 pages agree on canonical, `og:url` and date; twins lose at most 0.3% of a page's words (/glossary/).
+  - Sitemap: 96 URLs; indexable, no `X-Robots-Tag`.
+- **Live** (2 December): cpp.anacay.org returns 200, /paper/ reads "Version 7.9.1 · December 2026", the v7.9.1 PDF download returns 200, and `curl -sI https://cpp.anacay.org/ | grep -i x-robots` prints nothing.
+- **Preview URLs off:** switched off in the dashboard after the deploy (Production and Preview toggles). The R16 and R15 version preview URLs and the workers.dev address all return 404 `error code: 1042`.
