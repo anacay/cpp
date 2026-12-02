@@ -261,21 +261,56 @@ const pageText = ($, drop = '') => {
   return `${$c('title').text()}\n${$c('meta[name="description"]').attr('content') ?? ''}\n${$c('body').text()}`;
 };
 {
-  const c = check('8. No banned terms and no placeholder text');
+  const c = check('8. No banned terms and no placeholder text, in every published text file');
   // The banned-term list is private: it is read from site/.banned-terms (or
   // $CPP_BANNED_FILE), which is gitignored and never committed. One regex per
-  // line, then a tab and its flags. Without the file, only placeholders are checked.
+  // line, then a tab and its flags. R16: a missing list FAILS the build, unless
+  // CPP_ALLOW_NO_TERM_LIST=1 says so on purpose. Private matches are reported by
+  // page and line only, never with the matched text.
   const LIST = process.env.CPP_BANNED_FILE || path.join(root, '.banned-terms');
   const extra = fs.existsSync(LIST)
-    ? fs.readFileSync(LIST, 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#')).map((l) => { const [src, flags = ''] = l.split('\t'); return new RegExp(src, flags.trim()); })
-    : (console.warn('check 8: private term list not found; placeholder check only'), []);
-  if (!extra.length) c.notes.push('WARNING: no private term list loaded (site/.banned-terms); placeholder check only');
-  const banned = [...extra, /\bTODO\b/, /\bTBD\b/, /\bFIXME\b/, /\blorem ipsum\b/i];
-  for (const [u, $] of docs) {
-    const t = pageText($, '.refs');
-    for (const b of banned) { const m = t.match(new RegExp(`.{0,30}${b.source}.{0,30}`, b.flags)); if (m) c.fails.push(`${u}: ${b} in "${m[0].trim()}"`); }
+    ? fs.readFileSync(LIST, 'utf8').split('\n').map((l) => l.replace(/\r$/, '')).filter((l) => l.trim() && !l.startsWith('#')).map((l) => { const [src, flags = ''] = l.split('\t'); return new RegExp(src.trim(), flags.trim()); })
+    : [];
+  if (!extra.length) {
+    if (process.env.CPP_ALLOW_NO_TERM_LIST === '1') c.notes.push('WARNING: no private term list loaded (CPP_ALLOW_NO_TERM_LIST=1); placeholder check only');
+    else c.fails.push('no private term list loaded (site/.banned-terms). Put it in place, or set CPP_ALLOW_NO_TERM_LIST=1 on purpose');
   }
-  c.notes.push(`${banned.length} patterns (${extra.length} private, 4 placeholder) on ${docs.size} pages; reference lists (.refs) are exempt, as cited titles`);
+  const placeholders = [/\bTODO\b/, /\bTBD\b/, /\bFIXME\b/, /\blorem ipsum\b/i];
+  const scan = (where, text) => {
+    const lines = text.split('\n');
+    lines.forEach((line, k) => {
+      extra.forEach((b, bi) => { if (b.test(line)) c.fails.push(`${where}: line ${k + 1}: private term #${bi + 1}`); });
+      for (const b of placeholders) { const m = line.match(b); if (m) c.fails.push(`${where}: line ${k + 1}: ${b} in "${line.trim().slice(0, 80)}"`); }
+    });
+  };
+  let files = 0;
+  for (const [u, $] of docs) {
+    // Visible text (reference lists exempt, as cited titles), plus alt text,
+    // titles and the JSON-LD a machine reads.
+    const vis = pageText($, '.refs');
+    const attrs = $('[alt], [title], [aria-label]').map((_, e) => [$(e).attr('alt'), $(e).attr('title'), $(e).attr('aria-label')].filter(Boolean).join('\n')).get().join('\n');
+    // JSON-LD, minus its citation list (cited titles, exempt like .refs).
+    const ld = $('script[type="application/ld+json"]').map((_, e) => { try { const j = JSON.parse($(e).html()); const strip = (o) => { if (o && typeof o === 'object') { delete o.citation; Object.values(o).forEach(strip); } }; strip(j); return JSON.stringify(j, null, 1); } catch { return $(e).html(); } }).get().join('\n');
+    const meta = $('meta[content]').map((_, e) => $(e).attr('content')).get().join('\n');
+    scan(u, [vis, attrs, ld, meta].join('\n'));
+    files++;
+  }
+  // Every other published text file: Markdown twins, llms files, feed, robots.
+  (function walkText(d) {
+    for (const f of fs.readdirSync(d)) {
+      const p = path.join(d, f);
+      if (fs.statSync(p).isDirectory()) walkText(p);
+      else if (/\.(md|txt|xml)$/.test(f) && !f.startsWith('_')) {
+        const rel = '/' + path.relative(dist, p).split(path.sep).join('/');
+        let text = fs.readFileSync(p, 'utf8');
+        // Cited titles are exempt in text files too: drop the reference list.
+        text = text.replace(/\n#+ References[\s\S]*?(?=\n# |\n## (?!\d)|$)/g, '\n');
+        scan(rel, text);
+        files++;
+      }
+    }
+  })(dist);
+  c.notes.push(`${extra.length} private and ${placeholders.length} placeholder patterns on ${files} files; reference lists are exempt, as cited titles`);
 }
 {
   const c = check('9. No hiring words on the community pages, outside the stated rule');
@@ -346,6 +381,94 @@ const pageText = ($, drop = '') => {
   c.notes.push(`${twins} Markdown twins`);
 }
 
+{
+  const c = check('13. Signals agree, and nothing slips (R16)');
+  const SITE = config.site.url;
+  const NOIDX = ['/privacy/', '/changes/', '/circle/'];
+  const indexable = [...docs.keys()].filter((u) => u !== '/404.html' && !NOIDX.includes(u));
+  const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
+  const lastmods = new Map([...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1].replace(SITE, ''), m[2].slice(0, 10)]));
+  const htmlWords = ($) => {
+    const m = $('main').clone();
+    m.find('.page-meta, .skip, aside.rfc, nav.progress, .progress__label, [aria-hidden="true"], [hidden], script, style, svg, button').remove();
+    return (m.html() || '').replace(/<[^>]+>/g, ' ').replace(/&[a-z#0-9]+;/gi, ' ');
+  };
+  const tokens = (t) => (t.toLowerCase().match(/[a-z0-9]+(?:['’][a-z]+)?/g) || []).map((w) => w.replace(/’/g, "'"));
+  let worst = 0, worstU = '';
+  for (const u of indexable) {
+    const $ = docs.get(u);
+    // a) canonical and og:url are this page.
+    const can = $('link[rel="canonical"]').attr('href');
+    if (can !== SITE + u) c.fails.push(`${u}: canonical is ${can}`);
+    if ($('meta[property="og:url"]').attr('content') !== SITE + u) c.fails.push(`${u}: og:url differs from the page`);
+    // b) one date: visible, JSON-LD, sitemap, twin.
+    const vis = $('.page-meta time[datetime]').attr('datetime');
+    const ldDates = $('script[type="application/ld+json"]').map((_, e) => { try { const j = JSON.parse($(e).html()); return [j.dateModified, ...((j['@graph'] || []).map((g) => g.dateModified))].filter(Boolean); } catch { return []; } }).get().map((d) => String(d).slice(0, 10));
+    const twinPath = path.join(dist, u === '/' ? '' : u, 'index.md');
+    const twin = fs.existsSync(twinPath) ? fs.readFileSync(twinPath, 'utf8') : '';
+    const twinDay = (twin.match(/\nupdated: (\S+)/) || [])[1];
+    const days = new Set([vis, lastmods.get(u), twinDay, ...ldDates]);
+    if (days.size !== 1 || days.has(undefined)) c.fails.push(`${u}: dates disagree or are missing (${[...days].join(', ')})`);
+    if (!twin) continue;
+    // e) the twin keeps the page's words.
+    const want = tokens(htmlWords($)); const have = new Map();
+    for (const w of tokens(twin)) have.set(w, (have.get(w) || 0) + 1);
+    let missing = 0; for (const w of want) { const n = have.get(w) || 0; if (n) have.set(w, n - 1); else missing++; }
+    const share = want.length ? missing / want.length : 0;
+    if (share > worst) { worst = share; worstU = u; }
+    if (share > 0.03) c.fails.push(`${u}: index.md lacks ${(share * 100).toFixed(1)}% of the page's words`);
+    // f) no words run together in the twin, judged against the page's words
+    //    split at every tag boundary.
+    const alts = $('main [alt]').map((_, e) => $(e).attr('alt')).get().join(' ');
+    const known = new Set(((htmlWords($) + ' ' + alts).match(/\S+/g) || []).map((w) => w.replace(/^[^A-Za-z]+|[^A-Za-z)]+$/g, '')));
+    const prose = twin.replace(/^---[\s\S]*?\n---/, '').replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ').replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ');
+    for (const m of prose.matchAll(/\S*[A-Za-z)\]][A-Z][a-z]\S*/g)) {
+      const tok = m[0].replace(/\\/g, '').replace(/^[^A-Za-z]+|[^A-Za-z)]+$/g, '');
+      if (!tok || known.has(tok) || /[._]\w/.test(tok)) continue;
+      c.fails.push(`${u}: words run together in index.md: "${tok.slice(0, 40)}"`);
+      break;
+    }
+  }
+  // c) noindex pages stay out of the sitemap, llms.txt and have no twin.
+  const llms = fs.readFileSync(path.join(dist, 'llms.txt'), 'utf8');
+  for (const u of NOIDX) {
+    if (sitemap.includes(`<loc>${SITE}${u}</loc>`)) c.fails.push(`${u}: noindex page in the sitemap`);
+    if (llms.includes(`${SITE}${u})`)) c.fails.push(`${u}: noindex page in llms.txt`);
+    if (fs.existsSync(path.join(dist, u, 'index.md'))) c.fails.push(`${u}: noindex page has a Markdown twin`);
+    const r = docs.get(u)?.('meta[name="robots"]').attr('content') || '';
+    if (!/noindex/.test(r)) c.fails.push(`${u}: lost its noindex meta`);
+  }
+  // d) exactly one /*.md block, and it says noindex.
+  const hdr = fs.readFileSync(path.join(dist, '_headers'), 'utf8');
+  const mdBlocks = [...hdr.matchAll(/^\/\*\.md\n((?:[ \t]+.*\n?)*)/gm)];
+  if (mdBlocks.length !== 1 || !/X-Robots-Tag:\s*noindex/i.test(mdBlocks[0]?.[1] || '')) c.fails.push(`_headers: want one /*.md block with X-Robots-Tag: noindex (found ${mdBlocks.length})`);
+  // g) every redirect target and the share image exist; downloads match their hashes.
+  const red = fs.readFileSync(path.join(dist, '_redirects'), 'utf8').split('\n').filter((l) => l.trim() && !l.startsWith('#'));
+  for (const l of red) {
+    const to = l.trim().split(/\s+/)[1] || '';
+    if (!to.startsWith('/')) continue;
+    const p = to.split('#')[0];
+    const f = p.endsWith('/') ? path.join(dist, p, 'index.html') : path.join(dist, p);
+    if (!fs.existsSync(f)) c.fails.push(`_redirects: target missing: ${to}`);
+  }
+  const og = docs.get('/')('meta[property="og:image"]').attr('content') || '';
+  if (!fs.existsSync(path.join(dist, og.replace(SITE, '')))) c.fails.push(`og:image missing: ${og}`);
+  const dls = JSON.parse(fs.readFileSync(path.join(root, 'src/generated/downloads.json'), 'utf8'));
+  for (const d of dls) {
+    const f = path.join(dist, d.href);
+    if (!fs.existsSync(f)) { c.fails.push(`download missing: ${d.href}`); continue; }
+    const h = crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+    if (!d.sha256) c.fails.push(`downloads.json has no sha256 for ${d.name}`);
+    else if (h !== d.sha256) c.fails.push(`download differs from downloads.json: ${d.name}`);
+  }
+  // i) a shallow clone would date every page by its tip.
+  try {
+    const { execFileSync } = await import('node:child_process');
+    const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (shallow === 'true') c.fails.push('shallow git clone: page dates would be wrong. Fetch full history (git fetch --unshallow)');
+  } catch { c.notes.push('no git: dates come from nothing, and check 12 fails if any is missing'); }
+  c.notes.push(`${indexable.length} pages: canonical, og:url and one date each; twins lose at most ${(worst * 100).toFixed(1)}% of a page's words (${worstU})`);
+}
 {
   const c = check('Extras: robots, sitemap, llms.txt, _headers, 404');
   const read = (f) => (fs.existsSync(path.join(dist, f)) ? fs.readFileSync(path.join(dist, f), 'utf8') : null);

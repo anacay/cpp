@@ -5,9 +5,8 @@
 //   PAPER_DIR=/path/to/06_WHITEPAPER node scripts/sync-paper.mjs
 //
 // It fails if a figure or download named in the config or manifest is missing.
-// If the paper directory itself is unreachable, it keeps the last synced copy
-// (src/generated/) and says so, so the site still builds from a clean checkout
-// that carries that copy.
+// If the paper directory itself is unreachable, it fails, unless
+// CPP_ALLOW_STALE_PAPER=1 asks it to keep the last synced copy (src/generated/).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -23,8 +22,10 @@ const dlOut = path.join(root, 'public/downloads');
 const fail = (msg) => { console.error(`sync-paper: ${msg}`); process.exit(1); };
 
 if (!fs.existsSync(path.join(paperDir, cfg.manifest))) {
-  if (fs.existsSync(path.join(genDir, 'manifest.json'))) {
-    console.warn(`sync-paper: ${paperDir} not reachable; keeping the last synced copy in src/generated/.`);
+  // R16: keeping a stale copy is opt-in, so an unreachable paper folder can't
+  // ship old downloads silently.
+  if (fs.existsSync(path.join(genDir, 'manifest.json')) && process.env.CPP_ALLOW_STALE_PAPER === '1') {
+    console.warn(`sync-paper: ${paperDir} not reachable; keeping the last synced copy in src/generated/ (CPP_ALLOW_STALE_PAPER=1).`);
     process.exit(0);
   }
   fail(`manifest not found: ${path.join(paperDir, cfg.manifest)}`);
@@ -66,7 +67,7 @@ for (const d of cfg.downloads) {
   if (!fs.existsSync(src)) fail(`missing download: ${src}`);
   const name = path.basename(d.file);
   fs.copyFileSync(src, path.join(dlOut, name));
-  downloads.push({ ...d, name, href: `/downloads/${name}`, bytes: fs.statSync(src).size });
+  downloads.push({ ...d, name, href: `/downloads/${name}`, bytes: fs.statSync(src).size, sha256: crypto.createHash('sha256').update(fs.readFileSync(src)).digest('hex') });
 }
 // Remove downloads left over from an earlier version.
 for (const f of fs.readdirSync(dlOut)) {

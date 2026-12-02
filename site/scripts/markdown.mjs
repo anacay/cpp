@@ -39,12 +39,16 @@ function inline($, el) {
     const t = n.tagName.toLowerCase();
     const inner = () => inline($, n).trim();
     if (['script', 'style', 'svg', 'button', 'noscript', 'template'].includes(t)) return;
+    if ($(n).attr('aria-hidden') === 'true' || $(n).attr('hidden') !== undefined) {
+      if (/^[›»/·]$/.test($(n).text().trim())) out += ` ${$(n).text().trim()} `; // breadcrumb separators
+      return;
+    }
     if (t === 'br') { out += '  \n'; return; }
     // Author's-note markers in the paper ("8") read as "[note 8]".
     if ($(n).is('a.anno-ref, [data-apparatus]')) { const x = $(n).text().trim(); if (x) out += ` [note ${x}] `; return; }
     if (BLOCKISH.has(t)) { const x = inline($, n).trim(); if (x) out += ` ${x} `; return; }
     if (t === 'a') {
-      const text = inner();
+      const text = inner() || clean($(n).attr('aria-label') || '').trim();
       const href = $(n).attr('href');
       if (!text || /^[#¶§]$/.test(text)) return; // heading self-links
       // Prefilled "new post" links carry long query strings; the Markdown copy
@@ -53,6 +57,8 @@ function inline($, el) {
       out += target && !target.startsWith('#') ? `[${text}](${abs(target)})` : text;
       return;
     }
+    // A download's name and its description are two spans with no space.
+    if (t === 'span' && $(n).hasClass('dn')) { const x = inner(); out += x ? `**${x}**: ` : ''; return; }
     if (t === 'strong' || t === 'b') { const x = inner(); out += x ? `**${x}**` : ''; return; }
     if (t === 'em' || t === 'i' || t === 'cite') { const x = inner(); out += x ? `_${x}_` : ''; return; }
     if (t === 'code' || t === 'kbd') { out += '`' + $(n).text() + '`'; return; }
@@ -76,11 +82,15 @@ function block($, el, depth = 0) {
     if (t === 'p') { const x = inline($, n).trim(); if (x) parts.push(x); return; }
     if (t === 'ul' || t === 'ol') {
       const items = [];
-      $n.children('li').each((i, li) => {
+      let num = Number($n.attr('start')) || 1;
+      $n.children().each((_, li) => {
         const $li = $(li);
+        // Anything a list holds that isn't an item (an author's note, say) is
+        // kept, indented under the item before it.
+        if (li.tagName !== 'li') { const x = block($, $('<div>').append($li.clone()), depth + 1).trim(); if (x) items.push(x.split('\n').map((l) => '  '.repeat(depth + 1) + l).join('\n')); return; }
         const nested = $li.children('ul, ol');
         const own = $li.clone(); own.children('ul, ol').remove();
-        const lead = t === 'ol' ? `${i + 1}. ` : '- ';
+        const lead = t === 'ol' ? `${num++}. ` : '- ';
         // Items holding blocks (a heading plus a paragraph, say) read as
         // "**Heading.** Body", never as words run together.
         own.find('h1, h2, h3, h4, h5, h6').each((__, hd) => {
@@ -90,7 +100,9 @@ function block($, el, depth = 0) {
         const hasBlocks = own.find('p, div, aside, section, dl, blockquote').length > 0;
         let txt = hasBlocks ? block($, own, depth + 1).replace(/\n+/g, ' ') : inline($, own);
         txt = txt.replace(/[ \t]{2,}/g, ' ').trim();
-        items.push('  '.repeat(depth) + lead + txt);
+        // Items that already carry their number ("1. Three prices") keep it once.
+        const ownNumber = /^\[?\d+\.\s/.test(txt);
+        items.push('  '.repeat(depth) + (t === 'ol' && ownNumber ? '- ' : lead) + txt);
         nested.each((_, sub) => items.push(block($, $('<div>').append($(sub).clone()), depth + 1)));
       });
       if (items.length) parts.push(items.join('\n'));
@@ -98,12 +110,14 @@ function block($, el, depth = 0) {
     }
     if (t === 'dl') {
       const rows = [];
-      $n.children().each((_, c) => {
-        const x = inline($, c).trim();
+      // Pairs may sit in wrapper divs (the glossary); read dt/dd in order.
+      $n.find('dt, dd').each((_, c) => {
+        if ($(c).closest('dl')[0] !== n) return;
+        const x = (c.tagName === 'dd' && $(c).find('p, ul, ol, div').length ? block($, c, depth).replace(/\n{2,}/g, '\n') : inline($, c)).trim();
         if (!x) return;
-        rows.push(c.tagName === 'dt' ? `**${x}**` : `: ${x}`);
+        rows.push(c.tagName === 'dt' ? `\n**${x}**` : x);
       });
-      if (rows.length) parts.push(rows.join('\n'));
+      if (rows.length) parts.push(rows.join('\n').trim());
       return;
     }
     if (t === 'blockquote') { const x = block($, n, depth).trim(); if (x) parts.push(x.split('\n').map((l) => '> ' + l).join('\n')); return; }
@@ -160,7 +174,9 @@ for (const file of walk(dist)) {
   const cite = clean(main.find('.cite-this__text').first().text()).trim();
   // The author as the citation line names it, so the two never disagree.
   const citeAuthor = ((cite.match(/^(.*?)\. “/) ?? [])[1] ?? '').replace(/ ([A-Z])$/, ' $1.');
-  main.find('.page-meta, .skip').remove();
+  // Interface, not content: the comment help, the section stepper and its
+  // label, and the page footer block (its citation is in the front matter).
+  main.find('.page-meta, .skip, aside.rfc, nav.progress, .progress__label').remove();
   const body = block($, main)
     .split('\n').map((l) => (l.startsWith('    ') ? l : l.replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/ +([,.;:!?)])/g, '$1'))).join('\n')
     .replace(/\n{3,}/g, '\n\n').trim();
@@ -186,7 +202,8 @@ for (const file of walk(dist)) {
 // The twins are for direct reading, not for search results: the HTML page is
 // the one to index.
 const hf = path.join(dist, '_headers');
-let h = fs.readFileSync(hf, 'utf8').replace(/\n# Markdown twins \(R15\)[\s\S]*?(?=\n#|\n\/|$)/, '');
+// Idempotent: drop any earlier copy of the block (comment and rule) first.
+let h = fs.readFileSync(hf, 'utf8').replace(/\n*(?:# Markdown twins \(R15\)[^\n]*\n)?\/\*\.md\n(?:[ \t]+[^\n]*\n?)*/g, '\n').replace(/\n+$/, '\n');
 h += '\n# Markdown twins (R15): read directly, never indexed in place of the page.\n/*.md\n  X-Robots-Tag: noindex\n  Cache-Control: public, max-age=3600\n';
 fs.writeFileSync(hf, h);
 console.log(`markdown: ${n} twins written`);
