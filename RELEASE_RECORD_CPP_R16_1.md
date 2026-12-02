@@ -4,9 +4,9 @@ The seed paper's DOI and the founder's ORCID iD, wired in. No new authored conte
 
 | | |
 |---|---|
-| Date | (fill in at deploy) |
+| Date | 2 December 2026 |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy) |
+| Live version | `01fa4b3b-f448-4094-a25b-c4791ecc5788`, deployed 2026-12-02 18:22 UTC from merge commit `a2a8f1b` |
 | Previous version | R16, `82008074-0aba-4bbd-96fc-375c0c91ee77` |
 | Rollback | `npx wrangler versions deploy 82008074-0aba-4bbd-96fc-375c0c91ee77@100%` |
 
@@ -31,4 +31,8 @@ The seed paper's DOI and the founder's ORCID iD, wired in. No new authored conte
 - https://zenodo.org/records/24757464: Report, CC BY-SA 4.0, version 7.9.1, file sha256 `f9de12dc…`. It is identical to the site's PDF download.
 
 ## Checks
-(fill in at deploy)
+- **Build:** `npm run build` on `r16-1-doi` (`14481d2`) and again on `main` after the merge (`a2a8f1b`): 100 HTML pages, 96 Markdown twins, 96 sitemap URLs, dist 39.4 MB, all checks passed (1 to 13 and the extras). Check 3 notes "3 links to the paper's DOI and the founder's ORCID record". `git status --porcelain` printed nothing after each build.
+- **Built output:** /paper/ `citation_doi` is `10.5281/zenodo.24757463`; the home page carries `orcid.org/0009-0001-7736-553X`; the DOI link appears once on /about/ and once on /downloads/.
+- **No preview step:** version URLs stay off. `wrangler triggers deploy` applied the custom domain `cpp.anacay.org`.
+- **IndexNow:** HTTP 200, 96 URLs sent.
+- **Live:** /paper/ `citation_doi` is `10.5281/zenodo.24757463`; no `X-Robots-Tag` on /paper/; /about/ carries the ORCID iD (1 match). The R16.1 version preview URL and the workers.dev address both return 404 `error code: 1042`. No rollback needed.
