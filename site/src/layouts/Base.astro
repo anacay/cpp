@@ -153,7 +153,7 @@ const links = [
   <slot />
   {!isUtility && (
     <div class="wrap wrap--reading page-meta">
-      {cite && <Cite title={citeTitleFinal} author={citeAuthor} url={canonical} date={longDay(day) ?? undefined} />}
+      {cite && <Cite title={citeTitleFinal} author={citeAuthor} url={canonical} date={longDay(day) ?? undefined} doi={path === '/paper/' ? (site.paperDoi || undefined) : undefined} />}
       <p class="page-meta__line muted reading">{day && <>Updated <time datetime={day}>{longDay(day)}</time>. </>}<a href={mdHref}>This page in Markdown</a>, for reading tools and AI assistants.</p>
     </div>
   )}

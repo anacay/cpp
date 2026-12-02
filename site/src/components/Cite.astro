@@ -4,10 +4,10 @@
 // sitemap lastmod and JSON-LD dateModified, unless a caller passes one.
 import { citeLine } from '../lib/cite.mjs';
 import { lastmodFor, longDay } from '../lib/lastmod.mjs';
-interface Props { title: string; url: string; author?: string; date?: string }
-const { title, url, author } = Astro.props;
+interface Props { title: string; url: string; author?: string; date?: string; doi?: string }
+const { title, url, author, doi } = Astro.props;
 const date = Astro.props.date ?? longDay(lastmodFor(new URL(url).pathname)) ?? undefined;
 ---
 <aside class="cite-this reading" aria-label="Cite this page">
-  <p><strong>Cite this page:</strong> <span class="cite-this__text">{citeLine({ title, url, author, date })}</span> Sources: <a href="/references/">the reference list</a>.</p>
+  <p><strong>Cite this page:</strong> <span class="cite-this__text">{citeLine({ title, url, author, date, doi })}</span> Sources: <a href="/references/">the reference list</a>.</p>
 </aside>

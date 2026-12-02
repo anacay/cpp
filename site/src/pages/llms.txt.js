@@ -41,7 +41,7 @@ ${SCOPE_Q} ${SCOPE_A}
 
 ## How to cite
 - The practice: ${citeLine({ title: config.site.name, url: abs('/'), date: longDay(lastmodFor('/')) ?? undefined })}
-- The seed paper: Martinez, G. (2026). ${manifest.title} (${manifest.version}). ${config.site.name}. ${abs('/paper/')}. CC BY-SA 4.0.
+- The seed paper: Martinez, G. (2026). ${manifest.title} (${manifest.version}). ${config.site.name}. ${config.site.paperDoi ? `https://doi.org/${config.site.paperDoi}` : abs('/paper/')}. CC BY-SA 4.0.
 - One page: use the citation line at the foot of that page, or the \`cite\` field at the top of its Markdown copy. Link the page you used.
 
 ## Questions, answered

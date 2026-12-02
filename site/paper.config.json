@@ -33,8 +33,10 @@
     "contact": "cpp@anacay.org",
     "founder": {
       "name": "Guillermo Martinez",
-      "linkedin": "https://www.linkedin.com/in/guillermo-martinez-technology/"
+      "linkedin": "https://www.linkedin.com/in/guillermo-martinez-technology/",
+      "orcid": ""
     },
+    "paperDoi": "",
     "indexable": true,
     "$indexable": "false keeps search engines out (robots.txt, meta robots, X-Robots-Tag). Set true when you want the site found by search. Sharing the link works either way."
   },
