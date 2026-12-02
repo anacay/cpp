@@ -7,8 +7,8 @@ New guide pages on the topics people search for (GPU and accelerator capacity pl
 | Date | (fill in at deploy) |
 | Worker | `cpp-anacay` |
 | Live version | (fill in at deploy) |
-| Previous version | R16.1, (fill in) |
-| Rollback | `npx wrangler versions deploy <R16.1 version>@100%` |
+| Previous version | R16.1, `01fa4b3b-f448-4094-a25b-c4791ecc5788` |
+| Rollback | `npx wrangler versions deploy 01fa4b3b-f448-4094-a25b-c4791ecc5788@100%` |
 
 ## New authored content (written 2 December 2026, from public sources; approved by the founder before release)
 - **/guide/accelerators/: GPU and accelerator capacity planning.** Covers:
