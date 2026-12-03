@@ -1,6 +1,6 @@
 # Release record: CPP R17
 
-New guide pages on the topics people search for (GPU and accelerator capacity planning, the other names for this work, capacity planning and FinOps), deeper glossary pages, standalone answers, and the phone and citation fixes held over from R16.
+Four guide pages on topics people search for: GPU and accelerator capacity planning, buying accelerator capacity, capacity planning and FinOps, and the other names for this work. Also: deeper glossary pages, standalone answers, and the phone and citation fixes held over from R16.
 
 | | |
 |---|---|
@@ -10,41 +10,58 @@ New guide pages on the topics people search for (GPU and accelerator capacity pl
 | Previous version | R16.1, `01fa4b3b-f448-4094-a25b-c4791ecc5788` |
 | Rollback | `npx wrangler versions deploy 01fa4b3b-f448-4094-a25b-c4791ecc5788@100%` |
 
-## New authored content (written 2 December 2026, from public sources; approved by the founder before release)
+## How it was made
+- **Step 1, 2 December 2026:** first drafts of the new pages, the glossary pages and the answers.
+- **Step 2, 2 December 2026:** review by five independent agents (facts and arithmetic, seed rules and voice, phone and technical, usefulness and discoverability, consistency with the seed paper and the site). Three research agents looked for newer public sources.
+- **Step 3, 3 December 2026:** rework from the review and the research. Every new quote and figure was checked against its source. Items not taken up are tracked in `R17_NOT_IMPLEMENTED.md` (outside the repository).
+- **Step 4:** the founder reviews section by section and approves before release.
+
+## New authored content (from public sources; approved by the founder before release)
 - **/guide/accelerators/: GPU and accelerator capacity planning.** Covers:
-  - why accelerators feel different;
-  - what stays the same and what moves: the unit per layer, training against inference, the token as a driver, demand as policy, topology as a shape, goodput, and buying lanes;
-  - an invented worked example;
+  - why GPU capacity feels different, with public figures on fleet use and idle time;
+  - what stays the same, and what changes: the unit for each part of the plan, training against inference, the token as an uneven driver, demand as policy, topology as a shape, goodput, and fleets as vintages;
+  - an invented worked example, per second, with named buffers;
   - what to do first, and open questions.
 
-  Draws on Sections 5, 6, 8, 11 and 13 of the seed paper and six public sources.
-- **/guide/names/: Other names for this work.** Maps GPU, data center, space and power, compute, fleet, capacity delivery, demand planning, capacity engineering, capacity management, resource management and FinOps to the parts of the discipline they cover.
-- **/guide/finops/: Capacity planning and FinOps.** How the two differ, where they overlap and pull apart, and one way to split the work. Consistent with /related-work/#cpp-and-finops.
-- **Glossary term pages (10):** each gains an invented example, the formula where there is one, and "What it is not".
+  It notes that the fragmentation figure in the seed paper's reference [103] has been overtaken by a 2026 study. Draws on Sections 4, 5, 6 and 11 of the seed paper and dated public sources.
+- **/guide/buying-accelerators/: Buying accelerator capacity (new).** Covers:
+  - the lanes (owned, reserved, on-demand, spot or flexible) and token tiers;
+  - why a quota, a commitment discount and a reservation are three different things, in the providers' own words;
+  - reservation terms as commit points, rising rents, slipping rented supply, own or rent, power lanes, and who gets scarce accelerators.
+- **/guide/finops/: Capacity planning and FinOps.** How the two differ, whether capacity planning is part of FinOps, where they meet and pull apart, and one way to split the work using the seed paper's owners. Consistent with /related-work/#cpp-and-finops.
+- **/guide/names/: Other names for infrastructure capacity planning.** Maps 18 names to the parts of the discipline they cover, with public writing that uses each.
+- **Glossary term pages (10):** each gains:
+  - an invented, labeled example, rewritten to match the seed paper's own numbers (commit point, coefficient);
+  - the formula where there is one;
+  - "What … is not";
+  - "What other fields call it", with sources.
 - **/questions/:**
   - every answer restates its subject in the first sentence;
-  - new questions on other names, and on forecasting GPU demand for inference.
+  - new questions on other names, FinOps, forecasting GPU demand, reserving or on-demand, idle GPUs and planning for agents.
 
 ## Links
-- **Home:** "GPU and accelerator fleets" now goes to the new page.
-- **Doors:** the program-manager and chip-expert doors start with it.
-- **Elsewhere:** the "in your words" hints, the definition page and the questions point to it, and settings links to it.
+- **Home:** the Settings card links to settings, the GPU page and buying accelerator capacity.
+- **Doors:** the program-manager and chip-expert doors start with the GPU page.
+- **Elsewhere:** the concept pages, settings, the buildings note, the definition page and the questions link to the new pages.
 
 ## Signals and layout
 - **Page dates:**
   - each page is dated from its own source: a repository document from its Markdown file; an Astro page from its own file and the data files it imports;
-  - a page that renders the paper is never dated before the paper version;
+  - the index pages (/body-of-knowledge/, /notes/, /cases/) also date from the guide folder they list;
+  - a page that puts paper text on the page is never dated before the paper version; pages that only read the version number are not;
   - the shared layout no longer re-dates every page at each release.
 - **llms-full.txt:**
-  - every paper heading carries a `Source:` URL to its page and anchor;
+  - every guide page and paper section carries a `Source:` URL to its page and anchor;
   - the case studies moved to /llms-cases.txt;
-  - llms-full.txt is about 520,000 characters, down from 983,000.
+  - llms-full.txt is about 554,000 characters, down from 959,169.
 - **Phones:**
   - paper figures scroll sideways, with a cue, instead of shrinking;
   - wide tables show edge shadows when they scroll;
+  - the home page no longer scrolls sideways at 390 px;
   - the comment tip leaves the footer clear and comes first in keyboard order.
 
 ## Checks
-- **Check 12:** requires /llms-cases.txt.
-- **New:** every `Source:` URL in the llms files resolves to a page and anchor.
+- **Extras check:** requires /llms-cases.txt.
+- **New:** every `Source:` line in the llms files must be well formed, on this site, and resolve to a page and anchor. There must be at least one per guide page. Every on-site link in llms.txt must be published.
+- **Glossary:** outbound source links on term pages sit in cited-source blocks.
 - **Results:** (fill in at deploy).

@@ -39,6 +39,10 @@ const OWN_SOURCES = [
   [(u) => u === '/questions/', ['src/data/questions.mjs', 'src/data/entity.mjs', 'src/pages/questions.astro']],
   [(u) => u === '/what-is-capacity-planning/', ['src/data/entity.mjs', 'src/data/questions.mjs', 'src/pages/what-is-capacity-planning.astro']],
   [(u) => /^\/glossary\/[^/]+\/$/.test(u), ['src/data/term-pages.mjs', 'src/pages/glossary/[term].astro']],
+  // Index pages list guide pages, so a new or retitled page dates them too.
+  [(u) => u === '/body-of-knowledge/', ['src/pages/body-of-knowledge.astro', 'src/data', '../body-of-knowledge/guide']],
+  [(u) => u === '/notes/', ['src/pages/notes/index.astro', '../body-of-knowledge/guide']],
+  [(u) => u === '/cases/', ['src/pages/cases/index.astro', '../body-of-knowledge/guide']],
 ];
 // Everything else: the site and the body of knowledge, not the whole repository.
 const SITE_SOURCES = ['.', '../body-of-knowledge'];
@@ -46,6 +50,9 @@ export const PAPER_ROUTES = ['/paper/', '/summary/', '/abstract/', '/one-page/',
 const paperDay = new Date(`${versions.versions[0].date} 12:00 UTC`).toISOString().slice(0, 10);
 
 // The page's own source files, relative to site/ (R17).
+// A page counts as rendering the paper only if it imports a function that puts
+// paper text on the page, not just load() for the version or title.
+const PAPER_RENDER = /import\s*\{[^}]*\b(renderBlocks|quote|renderFigure|glossary)\b[^}]*\}\s*from\s*'[^']*lib\/paper\.mjs'/;
 const DOC_BY_URL = new Map(Object.entries(DOCS).map(([f, u]) => [u, f]));
 const _own = new Map();
 function ownSources(url) {
@@ -64,7 +71,7 @@ function ownSources(url) {
       const src = fs.readFileSync(page, 'utf8');
       const files = [page];
       for (const m of src.matchAll(/from\s+'((?:\.\.\/)+data\/[^']+)'/g)) files.push(path.posix.join(path.posix.dirname(page), m[1]));
-      out = { files: [...new Set(files)], paper: /lib\/paper\.mjs'/.test(src) };
+      out = { files: [...new Set(files)], paper: PAPER_RENDER.test(src) };
     }
   }
   _own.set(url, out);

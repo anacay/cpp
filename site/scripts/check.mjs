@@ -507,18 +507,40 @@ const pageText = ($, drop = '') => {
   if (!read('llms-cases.txt')) c.fails.push('no llms-cases.txt');
   // R17: every "Source:" URL in the llms files is a page that exists, and its
   // #anchor is an id on that page, so a model can cite a passage precisely.
+  // R17 review 9.4: malformed, indented, off-site or unparsable Source lines
+  // fail instead of being skipped, and a floor catches a generator that drops them.
   let srcN = 0;
+  const siteOrigin = new URL(config.site.url).origin;
+  const perFile = {};
   for (const f of ['llms-full.txt', 'llms-cases.txt']) {
-    for (const m of (read(f) ?? '').matchAll(/^Source: (\S+)$/gm)) {
-      const u = new URL(m[1]);
-      if (u.origin !== new URL(config.site.url).origin) continue;
-      srcN++;
+    perFile[f] = 0;
+    for (const line of (read(f) ?? '').split(/\r?\n/)) {
+      if (!/^\s*source:/i.test(line)) continue;
+      const m = /^Source: (\S+)$/.exec(line);
+      if (!m) { c.fails.push(`${f}: malformed Source line: ${line.slice(0, 80)}`); continue; }
+      let u, id = '';
+      try { u = new URL(m[1]); id = decodeURIComponent(u.hash.slice(1)); }
+      catch { c.fails.push(`${f}: bad Source URL ${m[1]}`); continue; }
+      if (u.origin !== siteOrigin) { c.fails.push(`${f}: Source is not on this site: ${m[1]}`); continue; }
+      srcN++; perFile[f]++;
       const $ = docs.get(u.pathname);
       if (!$) c.fails.push(`${f}: source ${u.pathname} is not a page`);
-      else if (u.hash && !$(`[id="${decodeURIComponent(u.hash.slice(1))}"]`).length) c.fails.push(`${f}: no anchor ${u.pathname}${u.hash}`);
+      else if (id && !$('[id]').filter((_, el) => $(el).attr('id') === id).length) c.fails.push(`${f}: no anchor ${u.pathname}${u.hash}`);
     }
   }
-  c.notes.push(`llms files: ${srcN} source links, each to a page and anchor that exist`);
+  const guideN = [...docs.keys()].filter((u) => u.startsWith('/guide/')).length;
+  if (perFile['llms-full.txt'] < guideN) c.fails.push(`llms-full.txt: only ${perFile['llms-full.txt']} Source lines for ${guideN} guide pages`);
+  if (perFile['llms-cases.txt'] < 1) c.fails.push('llms-cases.txt: no Source lines');
+  // Every on-site link in llms.txt points at a page or a published file.
+  let llmsLinks = 0;
+  for (const m of (read('llms.txt') ?? '').matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) {
+    let u; try { u = new URL(m[1]); } catch { c.fails.push(`llms.txt: bad link ${m[1]}`); continue; }
+    if (u.host !== new URL(config.site.url).host) continue;
+    if (u.protocol !== 'https:') { c.fails.push(`llms.txt: not https: ${m[1]}`); continue; }
+    llmsLinks++;
+    if (!docs.has(u.pathname) && !read(u.pathname.replace(/^\//, ''))) c.fails.push(`llms.txt: link to ${u.pathname}, which is not published`);
+  }
+  c.notes.push(`llms files: ${srcN} source links (${perFile['llms-full.txt']} full, ${perFile['llms-cases.txt']} cases), each to a page and anchor that exist; ${llmsLinks} llms.txt links, each published`);
   if (!read('404.html')) c.fails.push('no 404.html');
   const h = read('_headers') ?? '';
   if (!/Content-Security-Policy: default-src 'self'; script-src 'self'/.test(h)) c.fails.push('_headers lacks the strict CSP');
