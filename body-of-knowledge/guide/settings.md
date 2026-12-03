@@ -1,6 +1,6 @@
 ---
 title: Settings: how much of this you need
-seoTitle: Infrastructure capacity planning for AI fleets and cloud
+seoTitle: Scaling infrastructure capacity planning to your setting
 short: How to scale the discipline to the size and risk of your setting, from an accelerator fleet to a mid-sized company, and what to start with.
 kind: across
 order: 21
@@ -20,7 +20,7 @@ One way to answer it is layer by layer. Compare each supply layer's lead time wi
 
 ## AI and accelerator fleets
 
-The structure holds. The units move.
+The full treatment, with a worked example, is [GPU and accelerator capacity planning](accelerators.md); how to buy the capacity is [buying accelerator capacity](buying-accelerators.md). In brief: the structure holds. The units move.
 
 - **Power binds.** For the largest operators, by their own public account, the binding constraint has moved toward power [72, 90, 100]. The SRE chapter says "strict supply constraints define fleet planning" [7]. Rank asks by value per megawatt, and say which power you mean.
 - **Topology is a shape.** A training job needs contiguous accelerators in one interconnect domain. A fleet can hold enough chips and still be unable to place it [18, 103].

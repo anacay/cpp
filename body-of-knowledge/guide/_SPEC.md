@@ -74,7 +74,8 @@ Then the body. No H1 (the title is the H1). Use `##` for sections, `###` sparing
 ### Page pattern: concept pages
 1. `## The idea` 2. `## Where it shows up on the map` (cadence × altitude, in words or a small table) 3. `## How to use it` 4. `## What goes wrong` 5. `## Where this comes from`.
 
-### Across pages (people, settings, cases, limits) choose sections that fit, but end with `## Where this comes from`.
+### Across pages (people, settings, cases, limits, accelerators, buying accelerators, FinOps, other names) choose sections that fit, but end with `## Where this comes from`.
+Across pages that bring in public sources beyond the seed paper list them under a `**Sources.**` line inside `## Where this comes from`, each with the date it was checked, and open with a status line that says so. Vendor and provider documents are quoted for their terms only. Preprints carry `[Preprint]`.
 
 ## Conventions the site understands
 - **Citations:** `[7]`, `[1, 6]` use the seed paper's reference numbers; they link to the reference list. Only cite a number for what that source actually says in the paper. Check the paper's own use of it.
@@ -94,4 +95,4 @@ Then the body. No H1 (the title is the H1). Use `##` for sections, `###` sparing
 - **Banned words:** the author keeps a private list of terms that must never appear (internal names and phrasing from past employers). Editors get it privately; it is never committed here.
 - Don't state anything as fact the paper doesn't support. If the guide adds a new idea (for example the map itself, or the career path), mark it [argued].
 - Short quotations from cited works only, with the citation.
-- Length: stage pages about 700–1,100 words; concept pages 400–700; across pages 600–1,000.
+- Length: content earns its place by adding value, not by a word count. As a guide: stage pages about 700–1,100 words; concept pages 400–700; across pages as long as their content needs, split into clear sections so readers can scan.

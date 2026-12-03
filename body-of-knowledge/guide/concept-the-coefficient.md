@@ -35,6 +35,7 @@ That's the seed paper's first claim: **a coefficient is an agreement** between t
 - **Quarterly**, unit row: the coefficient is agreed and published. See [the quarterly stage](stage-quarterly.md).
 - **Monthly** and **weekly**, unit row: the ratio is watched and tuned. See [monthly](stage-monthly.md) and [weekly](stage-weekly.md).
 - **Post-launch**, unit and portfolio rows: actuals become the next coefficient, breaks are logged and variance is split by owner. See [post-launch](stage-post-launch.md).
+- **For inference**, the coefficient moves with output length, context length and cache hits. See [the token is not a uniform driver](accelerators.md#the-token-is-not-a-uniform-driver).
 
 ## How to use it
 

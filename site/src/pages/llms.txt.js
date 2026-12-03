@@ -15,7 +15,7 @@ export function GET() {
 
 > ${ENTITY} ${ENTITY_MORE} Its seed edition (${config.community.edition}) is ${manifest.title} (${manifest.version}): ${manifest.subtitle.toLowerCase()}. Examples not attributed to a source are invented for illustration.
 
-The full text of the seed paper, and of the guide and glossary, is in one file: ${abs('/llms-full.txt')}
+The full text of the seed paper, the guide and the glossary is in one file, with a source URL under every guide page and every paper section: ${abs('/llms-full.txt')}. The fictional case studies are in ${abs('/llms-cases.txt')}.
 The community, The Commons, is on GitHub Discussions: ${config.community.repo}/discussions
 
 ## Scope

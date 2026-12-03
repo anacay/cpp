@@ -153,6 +153,8 @@ export function renderGuide(p) {
       return `<tr id="${id}" class="row-target">${pre}<td><a class="row-link" id="${alias}" href="#${id}" aria-label="Link to mechanism ${n}, ${name}">${n}</a></td>${sp}<td>${name}</td>`;
     });
   });
+  // Column headers say they are column headers (R17 review), for screen readers.
+  html = html.replace(/<thead>([\s\S]*?)<\/thead>/g, (m, h) => `<thead>${h.replace(/<th(\s+style="[^"]*")?>/g, '<th scope="col"$1>')}</thead>`);
   // Heading anchors and the page's table of contents.
   const toc = [];
   const seen = new Set();
