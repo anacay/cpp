@@ -4,9 +4,9 @@ Four guide pages on topics people search for: GPU and accelerator capacity plann
 
 | | |
 |---|---|
-| Date | (fill in at deploy) |
+| Date | 3 December 2026 |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy) |
+| Live version | `7009d0db-0e81-4950-baac-fb4d58b3e899`, deployed 2026-12-03 22:35 UTC from merge commit `8397143` |
 | Previous version | R16.1, `01fa4b3b-f448-4094-a25b-c4791ecc5788` |
 | Rollback | `npx wrangler versions deploy 01fa4b3b-f448-4094-a25b-c4791ecc5788@100%` |
 
@@ -69,4 +69,8 @@ Four guide pages on topics people search for: GPU and accelerator capacity plann
 - **Extras check:** requires /llms-cases.txt.
 - **New:** every `Source:` line in the llms files must be well formed, on this site, and resolve to a page and anchor. There must be at least one per guide page. Every on-site link in llms.txt must be published.
 - **Glossary:** outbound source links on term pages sit in cited-source blocks.
-- **Results:** (fill in at deploy).
+- **Results:**
+  - **Build:** `npm run build` on r17 and again on merged main: 104 HTML pages, dist 39.7 MB, all checks passed; llms files: 110 source links (103 full, 7 cases); `git status --porcelain` empty.
+  - **Preview skipped at the founder's request:** version URLs stayed off; no iPhone preview check. `wrangler triggers deploy` applied the custom domain `cpp.anacay.org`.
+  - **IndexNow:** HTTP 200, 100 URLs sent.
+  - **Live:** /guide/buying-accelerators/ returns 200; /glossary/commit-point/ has "What other fields call it" (1 match); /llms-cases.txt returns 200; /llms-full.txt has "Part 4" (1 match); no `X-Robots-Tag` on /guide/accelerators/. No rollback needed.
