@@ -97,7 +97,7 @@ No break-even figure is given here. Every public one found so far comes from a s
 
 Power can be bought on more than one clock. A firm grid connection is the slow lane. A connection that accepts being cut back at peak can come sooner. One operator has written 1 gigawatt of demand response into its utility contracts. It can "limit or shift a portion of machine learning" work at peak times (Google, March 2026).
 
-The limits are real. One 2026 study finds that "Most regions require curtailment deeper than 90% in at least one hour" (Johnson et al., November 2026, preprint). So flexible power is a lane only for work that can stop. Training and batch work can; interactive serving can't.
+The limits are real. One 2026 study finds that "Most regions require curtailment deeper than 90% in at least one hour" (Johnson et al., November 2026, preprint). So flexible power is a lane only for work that can stop. Training and batch work can; interactive serving can't. What density does to the buildings themselves is in the working note [buildings at AI density](note-buildings-at-ai-density.md).
 
 ## Who gets scarce accelerators
 
