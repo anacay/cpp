@@ -6,7 +6,8 @@
 // passage can be cited to its section, not to this file. The long fictional
 // case studies moved to /llms-cases.txt, which keeps this file about half
 // the size.
-import { load } from '../lib/paper.mjs';
+import { load, glossary } from '../lib/paper.mjs';
+import { TERM_PAGES } from '../data/term-pages.mjs';
 import { guide } from '../lib/guide.mjs';
 import { PRACTICE_TERMS } from '../data/practice-glossary.mjs';
 import { ENTITY, ENTITY_MORE, DEFINITION, SCOPE_Q, SCOPE_A } from '../data/entity.mjs';
@@ -48,5 +49,17 @@ export function GET() {
   }
   out.push('---', '# Part 3. Practice terms', `The seed paper's own terms are in Part 1 and at ${abs('/glossary/')}.`);
   for (const t of PRACTICE_TERMS) out.push(`- **${t.term}**: ${t.def}`);
+  // R17: the central terms' own pages, with their invented examples and the
+  // words other fields use, so a model can cite the term page itself.
+  out.push('---', '# Part 4. Central terms, one page each');
+  const gl = glossary(ctx);
+  for (const t of TERM_PAGES) {
+    const g = gl.find((x) => x.id === t.id);
+    out.push(`## ${g ? g.term : t.slug}`, `Source: ${abs(`/glossary/${t.slug}/`)}`, t.plain);
+    if (t.example) out.push(`An example (invented; every number is illustrative): ${t.example}`);
+    if (t.formula) out.push(`Worked out: ${t.formula}`);
+    if (t.not?.length) out.push(t.not.map((x) => `- ${x}`).join('\n'));
+    if (t.also) out.push(`What other fields call it: ${t.also}`);
+  }
   return new Response(out.join('\n\n') + '\n', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
 }

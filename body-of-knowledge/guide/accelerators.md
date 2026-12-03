@@ -50,7 +50,7 @@ Accelerator plans often go wrong by counting the wrong thing. Use a different un
 | Sites and regions | Megawatts | For the largest operators, by their own account, power is now the binding constraint [72, 90, 100]. See [buildings at AI density](note-buildings-at-ai-density.md). |
 | Training | Accelerator-hours, placed as one block | A run needs its accelerators together, in one interconnect domain: the set of chips linked by the fastest network [18]. |
 | Inference | Tokens per second at a latency target, plus the cache memory held | Throughput only counts if it meets the latency users accept: the time to the first token, and the time between tokens. |
-| One service | Goodput | A busy chip isn't always a productive one [105]. |
+| One service | Goodput: the useful progress the chips make | A busy chip isn't always a productive one [105]. |
 
 Say which one you mean. "We need 500 GPUs" hides the chip generation, the topology, the power, and whether the number is peak or average.
 
