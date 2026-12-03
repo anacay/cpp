@@ -46,6 +46,8 @@ The cloud providers say so in their own documentation:
 - Google Cloud: "commitments don't reserve zonal capacity for your committed resources."
 - The FinOps Foundation: "commitment discounts are not resources."
 
+A few products are both. Amazon Web Services says "A zonal Reserved Instance reserves capacity in the specified Availability Zone," while "A regional Reserved Instance does *not* reserve capacity."
+
 So ask of every contract which of the three it buys. A committed-spend deal can lower the rate and still leave the team without machines (Section 12).
 
 ## Short reservations have hard edges
@@ -118,6 +120,7 @@ Seed paper: Section 4 (three prices), Section 6.2 (lead times, contracts and fir
 
 - Amazon Web Services. "Capacity Blocks for ML." Amazon EC2 User Guide: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html
 - Amazon Web Services. "Reserve compute capacity with EC2 On-Demand Capacity Reservations." Amazon EC2 User Guide: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html
+- Amazon Web Services. "Regional and zonal Reserved Instances (scope)." Amazon EC2 User Guide: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/reserved-instances-scope.html
 - Amazon Web Services. "Amazon Bedrock service tiers": https://aws.amazon.com/bedrock/service-tiers/
 - FinOps Foundation. "Rate Optimization" capability, FinOps Framework: https://www.finops.org/framework/capabilities/rate-optimization/
 - Terrell, M. Google blog post on 1 GW of data center demand response, 19 March 2026: https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/demand-response-data-center-milestone/
