@@ -9,7 +9,7 @@
 // resolve: the build's link check (check 5) covers anchors too.
 export const doors = [
   {
-    id: 'new', name: 'New to the role', time: '35 minutes', page: true,
+    id: 'new', name: 'New to the role', page: true,
     who: 'Up to two years in. You may arrive from hardware, site reliability, finance, supply chain or program management.',
     steps: [
       ['One page', '/one-page/', 2, 'The whole argument on one screen.'],
@@ -27,7 +27,7 @@ export const doors = [
     first: { item: 'glossary-terms', text: 'Name one word that confused you, and where you read it.', title: 'A word that confused me', prompt: 'I’m new to capacity planning. The word that confused me: …\n\nWhere I read it: …' },
   },
   {
-    id: 'practicing', name: 'Practicing planners', time: '55 minutes',
+    id: 'practicing', name: 'Practicing planners',
     who: 'You run intakes, supply reviews and the ledger.',
     steps: [
       ['One page', '/one-page/', 2, 'The whole argument on one screen.'],
@@ -45,7 +45,7 @@ export const doors = [
     first: { item: 'q2', text: 'Say how declarations usually land against what was asked, in general terms or from public sources. Bands are fine; no company figures.', title: 'How declarations usually land, by stage', prompt: 'In general terms, or from public sources, declarations usually move this much between stages: … Bands are fine. No company figures.' },
   },
   {
-    id: 'senior', name: 'Senior planners', time: '1 hour 50 minutes',
+    id: 'senior', name: 'Senior planners',
     who: 'You design the portfolio, the envelope and the process across organizations.',
     steps: [
       ['Executive summary', '/summary/', 5, 'The seed paper’s argument, end to end.'],
@@ -64,7 +64,7 @@ export const doors = [
     first: { item: 'six-mechanisms', text: 'Propose a test that can fail for one of the six mechanisms that have none.', title: 'A test that can fail for one mechanism', prompt: 'A test that could fail for this mechanism: …\n\nWhat would count as failing: …' },
   },
   {
-    id: 'head', name: 'People who lead planning teams', time: '42 minutes',
+    id: 'head', name: 'People who lead planning teams',
     who: 'You run a team and own the forum where capacity is decided.',
     steps: [
       ['One page', '/one-page/', 2, 'Including “Five questions for your own planning”.'],
@@ -83,7 +83,7 @@ export const doors = [
     first: { item: 'competency-map', text: 'Describe what a planner at each level should be able to do. The competency map is about skills and growth.', title: 'What a planner at each level should be able to do', prompt: 'At each level, I’d expect a planner to be able to: …' },
   },
   {
-    id: 'program-managers', name: 'Program managers', time: '28 minutes',
+    id: 'program-managers', name: 'Program managers',
     who: 'Many accelerator fleets are planned by program managers. You hold the schedule, the forum and the trade-offs.',
     steps: [
       ['GPU and accelerator capacity planning', '/guide/accelerators/', 8, 'Pick the unit for each layer, split training from inference, and measure goodput.'],
@@ -97,7 +97,7 @@ export const doors = [
     first: { item: 'q3', text: 'Describe how a fair accelerator forum should decide, in general terms.', title: 'How an accelerator forum should decide', prompt: 'When accelerators are short, a fair forum would decide like this, in general terms: …' },
   },
   {
-    id: 'chip-experts', name: 'Chip and accelerator experts', time: '26 minutes',
+    id: 'chip-experts', name: 'Chip and accelerator experts',
     who: 'You know the chip, its interconnect and its power. Planning asks when to order it, in what shape, and who gets it when it runs short.',
     steps: [
       ['GPU and accelerator capacity planning', '/guide/accelerators/', 8, 'Pick the unit for each layer, split training from inference, and measure goodput.'],
@@ -111,7 +111,7 @@ export const doors = [
     first: { item: 'q13', thread: 'accelerators', text: 'Tell planners what they get wrong about accelerators, in general terms.', title: 'What planners get wrong about accelerators', prompt: 'From the hardware side, here is what capacity planning often gets wrong about accelerators, in general terms: …' },
   },
   {
-    id: 'resource-managers', name: 'Coming from resource or quota management?', time: '15 minutes',
+    id: 'resource-managers', name: 'Coming from resource or quota management?',
     who: 'You hand out quota, budgets or shared resources, and arbitrate who gets what. Capacity planning is the same problem, a year earlier.',
     steps: [
       ['Approval and allocation', '/guide/concepts/approval-and-allocation/', 4, 'Granting quota is approval. Delivering machines of the right shape is allocation.'],
@@ -125,7 +125,7 @@ export const doors = [
     first: { item: 'q3', text: 'How should a fair quota process decide between teams when supply is short? Describe the rule in general terms.', title: 'Quota rules when supply is short', prompt: 'I come from quota and resource management. When supply is short, a fair process would decide between teams like this, in general terms: …' },
   },
   {
-    id: 'sre', name: 'Site reliability engineers', time: '20 minutes', page: true,
+    id: 'sre', name: 'Site reliability engineers', page: true,
     who: 'You know load, headroom and failure. The new parts are money, supply and the annual cycle.',
     steps: [
       ['Scale it to the risk', '/guide/settings/#scale-it-to-the-risk', 5, 'Where autoscaling is enough, and where a layer needs a commit point. Then read “Mid-sized companies” on the same page.'],
@@ -139,7 +139,7 @@ export const doors = [
     first: { item: 'q6', text: 'Say how you would attribute cost for a cache or stateful service, in general terms.', title: 'Attributing cost for a cache', prompt: 'For a cache or stateful service, I would attribute cost like this, in general terms: …' },
   },
   {
-    id: 'finance', name: 'Finance partners', time: '25 minutes', page: true,
+    id: 'finance', name: 'Finance partners', page: true,
     who: 'You fund the capacity, set the rates or run FinOps.',
     steps: [
       ['Three prices', '/guide/concepts/three-prices/', 4, 'Rates, build decisions and scarcity each need their own price. Finance usually owns the first.'],
@@ -154,7 +154,7 @@ export const doors = [
     first: { item: 'q9', text: 'Say what shortage-to-idle ratio you would set for one layer, and which role should sign it.', title: 'A shortage-to-idle ratio for one layer', prompt: 'For this layer I would set the shortage-to-idle ratio at about …, and this role would sign it: …' },
   },
   {
-    id: 'supply', name: 'Supply partners', time: '30 minutes', page: true,
+    id: 'supply', name: 'Supply partners', page: true,
     who: 'You build or source the capacity: supply chain, data centres, power or network.',
     steps: [
       ['Supply layers and lead times', '/guide/concepts/supply-layers-and-lead-times/', 5, 'Each layer has its own lead time and terms.'],

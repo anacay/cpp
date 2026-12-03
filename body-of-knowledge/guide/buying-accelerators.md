@@ -22,7 +22,7 @@ Accelerators are bought on different clocks, at different prices. The four lanes
 - **Owned or colocated clusters:** the longest lead time, and the most risk if demand moves. The unit cost is low only if the cluster stays busy.
 - **Reservations:** capacity held for a period, sometimes with a start date weeks ahead and a minimum commitment. A long term can outlast the hardware generation it buys.
 - **On-demand:** paid as used, when it's available. In a short market it may not be.
-- **Spot, preemptible, batch or flex:** cheaper, can be taken back, and suits work that can wait or restart.
+- **Spot, preemptible, batch or flexible:** cheaper, can be taken back, and suits work that can wait or restart.
 
 The rule: put each workload in the cheapest lane that still meets its value and urgency [argued]. Persistent demand wants capacity you hold; transient demand wants capacity you can return (Section 6.6). A common mapping:
 
@@ -31,7 +31,7 @@ The rule: put each workload in the cheapest lane that still meets its value and 
 | Steady inference baseline | Owned or reserved | It is the lasting step, and it runs every hour. |
 | Launch spike | On-demand, if available | It is transient. Rent it and release it. |
 | A dated training run | A reservation with a start date | The run needs its accelerators together, on a date. |
-| Batch work and training that can restart | Spot, preemptible or flex | It can wait, and it can be taken back. |
+| Batch work and training that can restart | Spot, preemptible or flexible | It can wait, and it can be taken back. |
 
 Each lane has its own commit point: the last date you can buy it and still have it in time ([commit points](concept-commit-points.md)).
 
@@ -87,7 +87,7 @@ Whether owning beats renting depends on numbers this practice already asks for [
 - **Goodput:** measured, not assumed. An owned cluster is cheap per hour only if the hours are productive ([a busy chip isn't a productive one](accelerators.md#a-busy-chip-isnt-a-productive-one)).
 - **The term against the generation:** whether a commitment outlasts the hardware it buys.
 - **The lead time of the owned lane:** power, buildings and cluster orders, from the slowest layer down.
-- **The useful life you assume:** it swings the answer. In one public model of a one-gigawatt site, a three-year server life puts the annual cost near $12 billion and a seven-year life near $7 billion (Epoch AI, May 2026).
+- **The useful life you assume:** it swings the answer. In one public cost breakdown of a one-gigawatt site, a three-year server life puts the annual cost near $12 billion and a seven-year life near $7 billion (Epoch AI, May 2026).
 
 No break-even figure is given here. Every public one found so far comes from a seller.
 
@@ -95,7 +95,7 @@ No break-even figure is given here. Every public one found so far comes from a s
 
 Power can be bought on more than one clock. A firm grid connection is the slow lane. A connection that accepts being cut back at peak can come sooner. One operator has written 1 gigawatt of demand response into its utility contracts. It can "limit or shift a portion of machine learning" work at peak times (Google, March 2026).
 
-The limits are real. One 2026 model finds that "Most regions require curtailment deeper than 90% in at least one hour" (Johnson et al., November 2026, preprint). So flexible power is a lane only for work that can stop. Training and batch work can; interactive serving can't.
+The limits are real. One 2026 study finds that "Most regions require curtailment deeper than 90% in at least one hour" (Johnson et al., November 2026, preprint). So flexible power is a lane only for work that can stop. Training and batch work can; interactive serving can't.
 
 ## Who gets scarce accelerators
 

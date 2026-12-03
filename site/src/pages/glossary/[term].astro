@@ -20,6 +20,8 @@ const page = TERM_PAGES.find((t) => t.id === Astro.props.id);
 const term = glossary(ctx).find((t) => t.id === page.id);
 if (!term) throw new Error(`term page: unknown glossary id ${page.id}`);
 const name = term.term.replace(/\s*\(.*\)\s*$/, '');
+const lc = name.charAt(0).toLowerCase() + name.slice(1);
+const article = /^(the |a |an |firmness)/i.test(lc) ? '' : (/^[aeiou]/i.test(lc) ? 'an ' : 'a ');
 const concept = SEED_CONCEPTS[page.id];
 const g = guide();
 const conceptPage = concept ? g.byFile.get(concept[0]) : null;
@@ -52,16 +54,23 @@ const ld = [
     </section>
     {page.example && (
       <section class="prose reading" aria-labelledby="ex-h">
-        <h2 id="ex-h">An example</h2>
-        <p>{page.example}</p>
+        <h2 id="ex-h">An example of {article}{lc}</h2>
         <p class="note">Invented to show the shape; every number is illustrative.</p>
+        <p>{page.example}</p>
         {page.formula && <p><strong>Worked out:</strong> {page.formula}</p>}
       </section>
     )}
     {page.not?.length > 0 && (
       <section class="prose reading" aria-labelledby="not-h">
-        <h2 id="not-h">What it is not</h2>
+        <h2 id="not-h">What {article}{lc} is not</h2>
         <ul>{page.not.map((x) => <li>{x}</li>)}</ul>
+      </section>
+    )}
+    {page.also && (
+      <section class="prose reading" aria-labelledby="also-h">
+        <h2 id="also-h">What other fields call it</h2>
+        <p>{page.also}</p>
+        {page.alsoSources?.length > 0 && <p class="note" data-outbound>Source{page.alsoSources.length > 1 ? 's' : ''}: {page.alsoSources.map(([t, u], i) => <>{i > 0 && '; '}<a href={u} rel="noopener">{t}</a></>)}.</p>}
       </section>
     )}
     {qs.length > 0 && (
