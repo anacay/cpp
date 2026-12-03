@@ -8,7 +8,7 @@ order: 21.6
 cadence: annual, quarterly, monthly
 altitude: envelope, region, portfolio, launch
 levels: practicing, leading, capital, supply
-seed: 4, 6.2, 6.6, 8.2, 11, 12
+seed: 4, 6.2, 6.6, 6.7, 11, 12, 13
 ---
 
 *Status: draft, open for argument. Written in December 2026 from the seed paper and public sources. Provider documents are cited only for their terms, never as a recommendation. Discussion: [#45, planning accelerators](https://github.com/anacay/cpp/discussions/45). How to size the capacity is on [GPU and accelerator capacity planning](accelerators.md).*
@@ -58,7 +58,7 @@ Even a reservation has a lead time and terms. Public examples, read in December 
 - One provider sells blocks of accelerators that can start "up to eight weeks in the future"; "Capacity Block cancellations aren't allowed".
 - One provider sells calendar reservations of "a minimum of 1 day and a maximum of 90 days", created only "If approved", and "You can't modify a future reservation request."
 
-Read the terms as a commit point. Once a reservation is booked, the forecast behind it is a liability.
+Read the terms as a commit point. Once a reservation's cancel window closes, the forecast behind it is a liability (Section 6.2). Some reservations can't be cancelled at all.
 
 ## Teams that buy tokens, not chips
 
@@ -80,7 +80,7 @@ A renewal is a new purchase at the market price. Put every renewal date in the p
 
 ## Rented supply slips too
 
-A supplier's delivery date is a declaration too. In October 2026, one of the largest buyers told investors that "some third-party capacity deliveries we expected in Q1 were delayed" (Microsoft, October 2026). Give every reserved or contracted block a stage, such as signed, building, delivered or accepted, and an owner for the gap if it is late. This is the seed paper's firmness, applied to rented supply (Section 6.2).
+A supplier's delivery date is a declaration too. In October 2026, one of the largest buyers told investors that "some third-party capacity deliveries we expected in Q1 were delayed" (Microsoft, October 2026). Give every reserved or contracted block a stage, using the seed paper's firmness stages: planned, contracted, under construction, delivered, live. Name an owner for the gap if it is late. This is firmness applied to rented supply (Section 6.7).
 
 ## Own or rent
 
@@ -103,7 +103,7 @@ The limits are real. One 2026 study finds that "Most regions require curtailment
 
 When accelerators are short, someone decides between teams, and between internal and external demand. Some operators now state their order in public. Alphabet's chief executive puts frontier research first: "that's non-negotiable". He adds that "Our cloud business is at any given moment in time forgoing short-term revenues" (October 2026). Microsoft's chief financial officer calls its cloud guidance "an allocated capacity guide". Its own usage comes first, then research, then cloud customers (January 2026).
 
-None publishes the mechanism: who decides, on what data, and how often. The one published mechanism remains a quota marketplace with dynamic prices [18]. Write your rule down, with the cost of the order stated, while nobody is waiting [argued]. The shadow price, what one more unit of the scarce resource is worth, is the price for this decision ([three prices](concept-three-prices.md)).
+None publishes the mechanism: who decides, on what data, and how often (Section 13). The one published mechanism, a quota marketplace with dynamic prices, covers internal teams only [18]. Write your rule down, with the cost of the order stated, while nobody is waiting [argued]. The shadow price, what one more unit of the scarce resource is worth, is the price for this decision ([three prices](concept-three-prices.md)).
 
 ## Where we're unsure
 
@@ -114,7 +114,7 @@ None publishes the mechanism: who decides, on what data, and how often. The one 
 
 ## Where this comes from
 
-Seed paper: Section 4 (three prices), Section 6.2 (lead times, contracts and firmness), Section 6.6 (timing, size and persistence), Section 8.2 (the eight steps), Section 11 (what changes in the AI era) and Section 12 (mid-sized companies). References cited by number are in the paper's references. The lanes, the mapping table, the own-or-rent list and the allocation advice are this guide's [argued]. Provider documents are quoted for their terms only. The sources below are new to this page and were checked in December 2026.
+Seed paper: Section 4 (three prices), Section 6.2 (lead times and contracts), Section 6.6 (timing, size and persistence), Section 6.7 (firmness), Section 11 (what changes in the AI era) and Section 12 (mid-sized companies) and Section 13 (what is unknown). References cited by number are in the paper's references. The lanes, the mapping table, the own-or-rent list and the allocation advice are this guide's [argued]. Provider documents are quoted for their terms only. The sources below are new to this page and were checked in December 2026.
 
 **Sources.**
 

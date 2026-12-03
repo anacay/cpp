@@ -90,7 +90,7 @@ Seed paper: Section 3 (what is published), Section 4 (three prices), Section 5.2
 
 **Sources.**
 
-- FinOps Foundation. "FinOps for Data Center," FinOps Framework technology category: https://www.finops.org/framework/technology-categories/data-center/
+- FinOps Foundation. "FinOps for Data Center," FinOps Framework technology category, the current text of the seed paper's [22]: https://www.finops.org/framework/technology-categories/data-center/
 - FinOps Foundation. "FinOps for Data Center: Applying the FinOps Framework," working group paper, updated 12 March 2026: https://www.finops.org/wg/finops-for-data-center-applying-the-finops-framework/
 - FinOps Foundation. "How to Forecast AI Services Costs in Cloud," working group paper, updated 7 July 2025: https://www.finops.org/wg/how-to-forecast-ai-services-costs-in-cloud
 - FinOps Foundation. "Intersecting Disciplines" capability, FinOps Framework: https://www.finops.org/framework/capabilities/intersecting-disciplines/

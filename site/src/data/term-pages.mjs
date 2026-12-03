@@ -68,7 +68,7 @@ export const TERM_PAGES = [
     plain: 'The shortage-to-idle ratio compares the cost of running short with the cost of holding spare, and sets how far up the range of demand outcomes to plan.',
     example: "If running short costs four times as much as holding the same amount spare, the ratio is 4 : 1. The plan then covers demand in 8 of 10 equally likely outcomes: the eighth-lowest of ten scenarios. At an illustrative 19 : 1, as for power and buildings in a growing business, it covers 19 of 20 outcomes. At 1 : 1 it covers the median.",
     formula: "Share of outcomes to cover = k ÷ (k + 1), for a ratio of k : 1.",
-    not: ["Not a utilization target.", "Not one number for the whole fleet: slower layers, which are costlier to miss, get higher ratios.", "Not a share of the demand range: it is how far up the range of outcomes to plan."],
+    not: ["Not a utilization target.", "Not one number for the whole fleet: the seed paper argues, not as a published result, that slower layers are costlier to miss and so get higher ratios, for lasting demand in a growing business.", "Not a share of the demand range in units: it is a share of outcomes, how far up the range of outcomes to plan."],
     also: "Textbooks call the two costs underage and overage, and the fraction the critical fractile or critical ratio: underage ÷ (underage + overage). It comes from the newsvendor model.",
     alsoSources: [["MIT OpenCourseWare, newsvendor notes", "https://ocw.mit.edu/courses/15-772j-d-lab-supply-chains-fall-2014/6952be57b43aa185119c6f114908bcc5_MIT15_772JF14_Newsboy.pdf"]] },
   { id: 'term-unallocated-line', slug: 'unallocated-line', tag: 'cost', q: [],

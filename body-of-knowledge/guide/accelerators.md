@@ -8,7 +8,7 @@ order: 21.5
 cadence: all
 altitude: all
 levels: all
-seed: 4, 5.2, 5.4, 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 11
+seed: 4, 5.2, 5.4, 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 11, 13
 ---
 
 *Status: draft, open for argument. Written in December 2026 from the seed paper and public sources. Every example is invented and labeled. Discussion: [#45, planning accelerators](https://github.com/anacay/cpp/discussions/45). How to buy the capacity is on its own page: [buying accelerator capacity](buying-accelerators.md).*
@@ -54,7 +54,7 @@ Accelerator plans often go wrong by counting the wrong thing. Use a different un
 
 Say which one you mean. "We need 500 GPUs" hides the chip generation, the topology, the power, and whether the number is peak or average.
 
-**Megawatts need a power policy before they become a count.** One operator runs each accelerator at 80% of its rated power. In its 150 MW site, that fits about 86,000 accelerators where full power would fit about 74,000, for about 11% more total throughput (Ardestani et al., 2026, preprint). So the watts per accelerator is a coefficient too, with versions. Say also which megawatts: contracted, built or drawn (Section 11).
+**Megawatts need a power policy before they become a count.** One operator runs each accelerator at 80% of its rated power. In its 150 MW site, that fits about 86,000 accelerators where full power would fit about 74,000, for about 11% more total throughput (Ardestani et al., 2026, preprint). So the watts per accelerator is a coefficient too, with versions. Say also which megawatts: contracted, provisioned or drawn (Section 11).
 
 ### Training is a step; inference is a slope with spikes
 
@@ -102,7 +102,7 @@ Capacity held and unused is a slice too. On one national laboratory system, 12% 
 
 ### A fleet is a stack of vintages
 
-Accelerator vendors now ship a new generation about every year. So a fleet is a stack of vintages, each with its own coefficient and its own power cost per token. Accounting lives for servers run to about five or six years, and they move: one cloud provider lengthened its servers' life "from four to five years" for 2026 (Nebius, 2026).
+Accelerator vendors now ship a new generation about every year. So a fleet is a stack of vintages, each with its own coefficient and its own power cost per token. Accounting lives for servers run to about five or six years, and they move both ways (Section 4) [45]: one cloud provider lengthened its servers' life "from four to five years" for 2026 (Nebius, 2026).
 
 Economic life is not a schedule; it depends on scarcity. In 2026, older chips were re-rented at higher prices ([buying accelerator capacity](buying-accelerators.md)). One analyst firm warns of the reverse once supply catches up: more than $3.5 trillion of AI infrastructure "could be exposed to impairment by the end of 2030" (Gartner, October 2026). The assumed life swings the cost of owning. In one public cost breakdown of a one-gigawatt site, a three-year server life puts the annual cost near $12 billion, and a seven-year life near $7 billion (Epoch AI, May 2026). State the life you assumed next to any own-or-rent answer, and plan a second use for each vintage.
 
@@ -150,14 +150,14 @@ Open questions; the thread for all of them is [#45](https://github.com/anacay/cp
 1. **Is the token the right business driver,** or should the coefficient hang on something users value, such as tasks completed or questions answered?
 2. **How should reasoning effort be declared?** It can change the coefficient more than user growth does, and it is often decided late.
 3. **Is the cache the real unit for agent work?** When most of a prompt is reused, capacity hangs on how long caches are kept. That trades memory against compute. Who owns that dial?
-4. **What does a first accelerator cluster use as a reference class,** when the team has no history at all? The seed paper starts from the record of same-stage launches (Section 5.4); public benchmarks can help, with care.
+4. **What does a first accelerator cluster use as a reference class,** when the team has no history at all? The seed paper starts from the record of same-stage launches (Section 5.4), and names a first accelerator cluster as a hard case (Section 13). Public benchmarks can help, with care.
 5. **How much headroom does heavy-tailed traffic need?** The public record has simulations, not measurements.
 6. **What failure rate should a first cluster assume?** Public rates come from very large operators, and they differ several-fold.
 7. **Does an old accelerator hold its value?** In 2026 it did, in a shortage. Nobody has shown what happens in a glut.
 
 ## Where this comes from
 
-Seed paper: Section 4 (three prices), Section 5.2 (the coefficient), Section 5.4 (declarations), Section 6.1 (the gap after approval, and shapes), Section 6.2 (lead times), Section 6.4 (the geometry failure), Sections 6.5, 6.6 and 6.7 (two clocks, two shapes, supply steps) and Section 11 (what changes in the AI era). References cited by number are in the paper's references. The worked example is invented. The sources below are new to this page and were checked in December 2026. Preprints are marked; vendor sources are labeled.
+Seed paper: Section 4 (three prices), Section 5.2 (the coefficient), Section 5.4 (declarations), Section 6.1 (the gap after approval, and shapes), Section 6.2 (lead times), Section 6.4 (the geometry failure), Sections 6.5, 6.6 and 6.7 (two clocks, two shapes, supply steps), Section 11 (what changes in the AI era) and Section 13 (where this breaks). References cited by number are in the paper's references. The worked example is invented. The sources below are new to this page and were checked in December 2026. Preprints are marked; vendor sources are labeled.
 
 **Sources.**
 
