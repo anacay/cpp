@@ -39,7 +39,10 @@ Four guide pages on topics people search for: GPU and accelerator capacity plann
   - every answer restates its subject in the first sentence;
   - new questions on other names, FinOps, forecasting GPU demand, reserving or on-demand, idle GPUs and planning for agents.
 
+- **/notes/buildings-at-ai-density/:** a new section, "What's changed since October", covers three public 2026 findings: watts per chip as a policy, the curtailment floor on flexible power, and stranding down to chip models. The provenance line now says the first author extended the note once, in December 2026, from public sources only. The note was never on the frozen list.
+
 ## Links
+- **Buying page:** links to the buildings note.
 - **Home:** the Settings card links to settings, the GPU page and buying accelerator capacity.
 - **Doors:** the program-manager and chip-expert doors start with the GPU page.
 - **Elsewhere:** the concept pages, settings, the buildings note, the definition page and the questions link to the new pages.

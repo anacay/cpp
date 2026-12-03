@@ -7,7 +7,7 @@ order: 4
 cadence: annual
 altitude: envelope, region
 levels: leading, capital, supply
-seed: 6.2, 8.2, 8.3, 13
+seed: 6.2, 8.2, 8.3, 11, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -16,7 +16,7 @@ reviewers:
 
 *For the accelerators inside the hall, see [GPU and accelerator capacity planning](accelerators.md).*
 
-*Provenance, dated 8 November 2026. Written in October 2026 from the seed paper, public sources and public discussion in [#18](https://github.com/anacay/cpp/discussions/18). It uses no confidential information. Anyone can develop it; its first author doesn't extend it after 8 November 2026.*
+*Provenance, dated 8 November 2026. Written in October 2026 from the seed paper, public sources and public discussion in [#18](https://github.com/anacay/cpp/discussions/18). It uses no confidential information. Anyone can develop it. Its first author extended it once, in December 2026, with the section "What's changed since October", drawn from public sources only.*
 
 ## The seed
 
@@ -70,6 +70,18 @@ If fungibility at the building layer is no longer free, the practice can buy bac
 
 **An invented example, labeled illustrative.** A portfolio holds 100 units of hall capacity, forecast to split 60 air-cooled against 40 liquid-cooled. The mix lands 45 against 55. Total demand was forecast perfectly. With fungible halls, the error costs nothing. With typed halls and no chain, 15 units sit idle in air halls while 15 units of liquid demand wait years for a building. If one hall in five had been built convertible, the chain covers the swing for the conversion premium on 20 units. Every number here is invented to show the shape.
 
+## What's changed since October
+
+Three public findings from 2026 bear on this note. Each is sourced; what it means for buildings is argued.
+
+**Watts per chip is a coefficient too.** One operator runs each accelerator at 80% of its rated power. In its 150 MW site, that fits about 86,000 accelerators where full power would fit about 74,000, for about 11% more total throughput (Ardestani et al., 2026, preprint). So a building's capacity in chips depends on a power policy, and the policy can change after the pour. That buys back a little fungibility in software [argued].
+
+**Flexible power has a floor.** A grid connection that accepts being cut back at peak can arrive sooner than a firm one. But one 2026 study finds that "Most regions require curtailment deeper than 90% in at least one hour" (Johnson et al., November 2026, preprint). A hall on flexible power suits only work that can stop. So buildings get typed by the firmness of their power, not only by their cooling [argued].
+
+**The typing runs down to the chip.** In 2023, the published cause of stranded accelerators at one operator was GPU sharing [103]. By 2026 the same operator reports that this cause "is now negligible", and over 99% of its jobs ask for one exact GPU model (Li et al., OSDI 2026). Chips now strand on partly used machines. The pools this note describes for halls also form among chip models: a fleet splits into pools that don't substitute for each other [argued].
+
+More on each is in [GPU and accelerator capacity planning](accelerators.md) and [buying accelerator capacity](buying-accelerators.md#power-has-lanes-too).
+
 ## Where we're unsure
 
 Open questions, each an invitation. The thread for all of them is [#18](https://github.com/anacay/cpp/discussions/18).
@@ -82,7 +94,7 @@ Open questions, each an invitation. The thread for all of them is [#18](https://
 
 ## Where this comes from
 
-The thread is [discussion #18](https://github.com/anacay/cpp/discussions/18); this note's framing and mistakes are the practice's own. Seed paper: Section 6.2 (fungibility, postponement and chained flexibility), Section 8.2 (walking the commit points), Section 8.3 (accepted substitutes), Section 13 (limits). The operations and economics results cited by number are in the paper's references. Their application to buildings is argued, not measured. The sources below are new to this note and were checked in October 2026.
+The thread is [discussion #18](https://github.com/anacay/cpp/discussions/18); this note's framing and mistakes are the practice's own. Seed paper: Section 6.2 (fungibility, postponement and chained flexibility), Section 8.2 (walking the commit points), Section 8.3 (accepted substitutes), Section 11 (the AI era), Section 13 (limits). The operations and economics results cited by number are in the paper's references. Their application to buildings is argued, not measured. The sources below are new to this note and were checked in October 2026; the last three were added in December 2026.
 
 **Sources.**
 
@@ -94,3 +106,6 @@ The thread is [discussion #18](https://github.com/anacay/cpp/discussions/18); th
 - The cancelled and rescoped expansion projects (Dec 2022): https://www.datacenterdynamics.com/en/news/exclusive-after-meta-cancels-odense-data-center-expansion-other-projects-are-being-rescoped/
 - Retrofit economics and constraints (industry analysis): https://stlpartners.com/articles/data-centres/liquid-cooled-data-centre-retrofits-economics/
 - Grid connection waits in primary data center markets (JLL, January 2026): https://www.jll.com/en-us/insights/market-outlook/data-center-outlook
+- Ardestani, E. K., Piga, L., Stojkovic, J., et al. "Provisioning to Runtime Optimization of a 100 MW-Scale AI Cluster." arXiv:2605.24461, version 3, 2 October 2026 [Preprint]: https://arxiv.org/abs/2605.24461
+- Johnson, N., Blanford, G., & Bistline, J. E. T. "Siting and Curtailment Depth Limit the Grid Headroom Available to New Large Loads." arXiv:2611.00462, 3 November 2026 [Preprint]: https://arxiv.org/abs/2611.00462
+- Li, S., Yang, L., Yu, H., et al. "Heterogeneity at Hyperscale: Characterization and Scheduling of Large Production AI Clusters at Alibaba." Proc. OSDI '26, July 2026, pp. 2187–2203: https://www.usenix.org/conference/osdi26/presentation/li-suyi
