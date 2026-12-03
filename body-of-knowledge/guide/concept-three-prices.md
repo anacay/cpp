@@ -33,6 +33,7 @@ The shadow price is the textbooks' dual value of the capacity constraint [35]. M
 - **Annual**, envelope row: long-run incremental cost sizes the envelope and strategic bets. See [the annual stage](stage-annual.md).
 - **Quarterly** and **monthly**, portfolio and unit rows: the average rate sets budgets; the shadow price ranks scarce shapes. See [quarterly](stage-quarterly.md) and [monthly](stage-monthly.md).
 - **Post-launch**, unit row: the rate term of the variance split, and the unused line. See [post-launch](stage-post-launch.md).
+- **When accelerators are short**, the shadow price decides who gets them. See [who gets scarce accelerators](buying-accelerators.md#who-gets-scarce-accelerators).
 
 ## How to use it
 

@@ -40,6 +40,7 @@ The gap isn't new. Auxon reports requirements it could not satisfy [1]. The 2026
 - **Quarterly**, portfolio row: asks are approved in a common unit, with shapes asked for. See [the quarterly stage](stage-quarterly.md).
 - **Monthly**, portfolio and region rows: the fulfillment ledger; machines arrive and turn up; netting runs. See [the monthly stage](stage-monthly.md).
 - **Weekly**, region and unit rows: shortages, bridges, brokered trades. See [the weekly stage](stage-weekly.md).
+- **For accelerators**, the gap is wider: capacity claimed is not capacity busy. See [GPU and accelerator capacity planning](accelerators.md#why-gpu-capacity-feels-different).
 
 ## How to use it
 

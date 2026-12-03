@@ -203,7 +203,7 @@ export const yourWords = [
     hint: 'The guide lays the work on one map: the planning cycle, and the altitude from fleet to service.' },
   { yours: 'Goodput, utilization', ours: [['A busy chip isn’t a productive one', '/guide/accelerators/#a-busy-chip-isnt-a-productive-one']], terms: [],
     hint: 'A busy chip is not always a productive one. The guide plans on the useful work done.' },
-  { yours: 'Power envelope, TDP', ours: [['Pick the unit for each layer', '/guide/accelerators/#pick-the-unit-for-each-layer'], ['Buildings at AI density', '/notes/buildings-at-ai-density/']], terms: [],
+  { yours: 'Power envelope, TDP', ours: [['Pick the unit of measure for each part of the plan', '/guide/accelerators/#pick-the-unit-of-measure-for-each-part-of-the-plan'], ['Buildings at AI density', '/notes/buildings-at-ai-density/']], terms: [],
     hint: 'For the largest operators, by their own public account, power is now the binding constraint.' },
   { yours: 'Pod, cluster, interconnect domain', ours: [['Topology is a shape', '/guide/accelerators/#topology-is-a-shape']], terms: [],
     hint: 'Topology is a shape. A fleet can hold enough chips and still be unable to place a training run.' },
