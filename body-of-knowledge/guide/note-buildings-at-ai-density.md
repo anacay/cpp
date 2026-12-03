@@ -16,7 +16,7 @@ reviewers:
 
 *For the accelerators inside the hall, see [GPU and accelerator capacity planning](accelerators.md).*
 
-*Provenance, dated 8 November 2026. Written in October 2026 from the seed paper, public sources and public discussion in [#18](https://github.com/anacay/cpp/discussions/18). It uses no confidential information. Anyone can develop it. Its first author extended it once, in December 2026, with the section "What's changed since October", drawn from public sources only.*
+*Provenance, dated 8 November 2026 and updated 3 December 2026. Written in October 2026 from the seed paper, public sources and public discussion in [#18](https://github.com/anacay/cpp/discussions/18). It uses no confidential information. Anyone can develop it. Its first author extended it once, in December 2026, with the section "What's changed since October", drawn from public sources only.*
 
 ## The seed
 

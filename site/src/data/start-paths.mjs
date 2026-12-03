@@ -86,7 +86,7 @@ export const doors = [
     id: 'program-managers', name: 'Program managers',
     who: 'Many accelerator fleets are planned by program managers. You hold the schedule, the forum and the trade-offs.',
     steps: [
-      ['GPU and accelerator capacity planning', '/guide/accelerators/', 8, 'Pick the unit for each layer, split training from inference, and measure goodput.'],
+      ['GPU and accelerator capacity planning', '/guide/accelerators/', 13, 'Pick the unit for each part of the plan, split training from inference, and measure goodput.'],
       ['Approval and allocation', '/guide/concepts/approval-and-allocation/', 4, 'An approved ask still has to become machines of the right shape, place and time.'],
       ['Three prices', '/guide/concepts/three-prices/', 4, 'Who pays, should we build, and who gets scarce capacity now.'],
       ['Buildings at AI density', '/notes/buildings-at-ai-density/', 9, 'What planning loses when halls stop being interchangeable.'],
@@ -100,7 +100,7 @@ export const doors = [
     id: 'chip-experts', name: 'Chip and accelerator experts',
     who: 'You know the chip, its interconnect and its power. Planning asks when to order it, in what shape, and who gets it when it runs short.',
     steps: [
-      ['GPU and accelerator capacity planning', '/guide/accelerators/', 8, 'Pick the unit for each layer, split training from inference, and measure goodput.'],
+      ['GPU and accelerator capacity planning', '/guide/accelerators/', 13, 'Pick the unit for each part of the plan, split training from inference, and measure goodput.'],
       ['Supply layers and lead times', '/guide/concepts/supply-layers-and-lead-times/', 5, 'Why chips, halls and power each have their own order-by date.'],
       ['Approval and allocation', '/guide/concepts/approval-and-allocation/', 4, 'An approved ask still has to become chips of the right shape, place and time.'],
       ['Buildings at AI density', '/notes/buildings-at-ai-density/', 9, 'What planning loses when halls stop being interchangeable.'],

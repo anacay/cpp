@@ -47,7 +47,7 @@ Accelerator plans often go wrong by counting the wrong thing. Use a different un
 
 | Part of the plan | Plan in | Why |
 |---|---|---|
-| Sites and regions | Megawatts | For the largest operators, by their own account, power is now the binding constraint [72, 90, 100]. See [buildings at AI density](note-buildings-at-ai-density.md). |
+| Sites and regions | Megawatts | For the largest operators, by their own account, the binding constraint has moved toward power [72, 90, 100]. See [buildings at AI density](note-buildings-at-ai-density.md). |
 | Training | Accelerator-hours, placed as one block | A run needs its accelerators together, in one interconnect domain: the set of chips linked by the fastest network [18]. |
 | Inference | Tokens per second at a latency target, plus the cache memory held | Throughput only counts if it meets the latency users accept: the time to the first token, and the time between tokens. |
 | One service | Goodput: the useful progress the chips make | A busy chip isn't always a productive one [105]. |
@@ -71,10 +71,10 @@ A request has two phases. Reading the prompt (prefill) is mostly compute. Writin
 Three things move the coefficient fastest:
 
 - **Output length.** A reasoning model writes far more tokens per answer than a chat model. Measure it in your own traffic; published multiples vary too much to borrow.
-- **Context length.** An agent re-sends a growing history on every call. In four production agent traces, "the median context grows from about 10K to 68K tokens by the 30th call" (Arya et al., October 2026, preprint).
-- **Cache hits.** A reused prompt prefix skips prefill. In those traces, "about 80% of context tokens are served from the prefix cache". In a trace of a coding assistant, the median call read 68,000 prompt tokens, 63,000 of them cached, and wrote 247 (Liu et al., July 2026, preprint).
+- **Context length.** An agent re-sends a growing history on every call. A study of four production traces found that in one, a research agent, "the median context grows from about 10K to 68K tokens by the 30th call" (Arya et al., October 2026, preprint).
+- **Cache hits.** A reused prompt prefix skips prefill. Across that study, "about 80% of context tokens are served from the prefix cache". In a trace of a coding assistant, the median call read 68,000 prompt tokens, 63,000 of them cached, and wrote 247 (Liu et al., July 2026, preprint).
 
-So agent work is mostly reading, mostly cached and mostly waiting. The scarce thing becomes the accelerator memory that holds the cache between calls. In the agent traces, the model ran for only 5.6% of the time the cache was held. And cache hits fade with idle time: in the coding trace, after ten minutes the collapse "is essentially complete". Plan cache memory as its own line, and set how long a cache is kept as a written policy.
+So agent work is mostly reading, mostly cached and mostly waiting. The scarce thing becomes the accelerator memory that holds the cache between calls. In that study, the model ran for only 5.6% of the time the cache was held. And cache hits fade with idle time: in the coding trace, after ten minutes the collapse "is essentially complete". Plan cache memory as its own line, and set how long a cache is kept as a written policy.
 
 Each of these is a product decision with a capacity cost. Treat a change in any of them as a new version of the coefficient, with an owner. "The unit economics of inference are non-stationary," as the FinOps Foundation puts it [106].
 
@@ -102,7 +102,7 @@ Capacity held and unused is a slice too. On one national laboratory system, 12% 
 
 ### A fleet is a stack of vintages
 
-Accelerator vendors now ship a new generation about every year. So a fleet is a stack of vintages, each with its own coefficient and its own power cost per token. Accounting lives for servers run to about five or six years, and they move both ways (Section 4) [45]: one cloud provider lengthened its servers' life "from four to five years" for 2026 (Nebius, 2026).
+Accelerator vendors now ship a new generation about every year. So a fleet is a stack of vintages, each with its own coefficient and its own power cost per token. Accounting lives for servers run to about five or six years, and they move both ways (Section 4) [45, 46]: one cloud provider lengthened its servers' life "from four to five years" for 2026 (Nebius, 2026).
 
 Economic life is not a schedule; it depends on scarcity. In 2026, older chips were re-rented at higher prices ([buying accelerator capacity](buying-accelerators.md)). One analyst firm warns of the reverse once supply catches up: more than $3.5 trillion of AI infrastructure "could be exposed to impairment by the end of 2030" (Gartner, October 2026). The assumed life swings the cost of owning. In one public cost breakdown of a one-gigawatt site, a three-year server life puts the annual cost near $12 billion, and a seven-year life near $7 billion (Epoch AI, May 2026). State the life you assumed next to any own-or-rent answer, and plan a second use for each vintage.
 
@@ -177,5 +177,5 @@ Seed paper: Section 4 (three prices), Section 5.2 (the coefficient), Section 5.4
 - Microsoft. FY27 first-quarter earnings call, 28 October 2026 (A. Hood): https://www.microsoft.com/en-us/investor/events/fy-2027/earnings-fy-2027-q1
 - Mitra, T., Borkar, R., Bhatia, N., et al. "A Pragmatic Exploration of Prefill-Decode Disaggregation in Large Scale Inference." Proc. MLSys 2026, industry track (all authors at one accelerator vendor): https://proceedings.mlsys.org/paper_files/paper/2026/file/d49cee5f3a79d97d719df255689d83d7-Paper-Conference.pdf
 - Nebius Group. First-quarter 2026 results, Form 6-K exhibit: https://www.sec.gov/Archives/edgar/data/1513845/000110465926064092/nbis-20260331xex99d2.htm
-- Stewart, D., Kusters, J., Bhattacharjee, D., et al. "Compute power." Deloitte TMT Predictions 2026, 18 November 2025: https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/compute-power-ai.html
+- Stewart, D., Kusters, J., Bhattacharjee, D., et al. "Why AI's next phase will likely demand more computational power, not less." Deloitte TMT Predictions 2026, 18 November 2025: https://www.deloitte.com/us/en/insights/industry/technology/technology-media-and-telecom-predictions/2026/compute-power-ai.html
 - Wan, B., Liu, G., Song, Z., et al. "Robust LLM Training Infrastructure at ByteDance." arXiv:2509.16293, version 4, 20 October 2025 [Preprint]: https://arxiv.org/abs/2509.16293

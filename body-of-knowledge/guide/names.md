@@ -2,7 +2,7 @@
 title: Other names for infrastructure capacity planning
 seoTitle: Other names for infrastructure capacity planning
 short: The same discipline goes by many names: capacity management, GPU capacity planning, data center capacity planning, space and power planning, fulfillment, capacity engineering. A map from each name to the part of the work it covers.
-description: Capacity management, GPU, data center, cloud and space and power capacity planning, fulfillment and capacity engineering: a map from each name to its part of the work.
+description: Capacity management, GPU, data center, cloud, space and power planning, fulfillment and capacity engineering: a map from each name to its part of the work.
 kind: across
 order: 23.5
 cadence: all
@@ -65,7 +65,7 @@ That is why the practice keeps one vocabulary ([the glossary](/glossary/)) and t
 
 ## Where this comes from
 
-Seed paper: Section 1 (the problem), Section 3 (what is published), Section 6.3 and Section 9.1 (what it borrows from operations research and manufacturing) and Section 14 (who keeps each term true). References cited by number are in the paper's references. The table is this guide's [argued]; the list is drawn from public writing and is not exhaustive. Job titles and job postings are deliberately not used as sources.
+Seed paper: Section 1 (the problem), Section 3 (what is published), Section 6.3 and Section 9.1 (what it borrows from operations research and manufacturing) and Section 14 (who keeps each term true). References cited by number are in the paper's references. The table is this guide's [argued]; the list is drawn from public writing and is not exhaustive. Only published writing is used as a source.
 
 **Where the names are used in public writing** (checked in December 2026):
 

@@ -14,7 +14,9 @@ Four guide pages on topics people search for: GPU and accelerator capacity plann
 - **Step 1, 2 December 2026:** first drafts of the new pages, the glossary pages and the answers.
 - **Step 2, 2 December 2026:** review by five independent agents (facts and arithmetic, seed rules and voice, phone and technical, usefulness and discoverability, consistency with the seed paper and the site). Three research agents looked for newer public sources.
 - **Step 3, 3 December 2026:** rework from the review and the research. Every new quote and figure was checked against its source. Items not taken up are tracked in `R17_NOT_IMPLEMENTED.md` (outside the repository).
-- **Step 4:** the founder reviews section by section and approves before release.
+- **Step 4, 3 December 2026:** an independent check by an agent that hadn't seen the work: no blockers; five should-fix items, all fixed.
+- **Step 5, 3 December 2026:** the founder reviewed each item section by section and approved it. The FinOps page was revised once more, at his request.
+- **Step 6, 3 December 2026:** a pre-deploy review of the whole release by a second model: no blockers; nine fixes and five nits applied.
 
 ## New authored content (from public sources; approved by the founder before release)
 - **/guide/accelerators/: GPU and accelerator capacity planning.** Covers:
@@ -23,12 +25,12 @@ Four guide pages on topics people search for: GPU and accelerator capacity plann
   - an invented worked example, per second, with named buffers;
   - what to do first, and open questions.
 
-  It notes that the fragmentation figure in the seed paper's reference [103] has been overtaken by a 2026 study. Draws on Sections 4, 5, 6 and 11 of the seed paper and dated public sources.
+  It notes that the cause of stranded chips reported in the seed paper's reference [103] has been overtaken by a 2026 study. Draws on Sections 4, 5, 6, 11 and 13 of the seed paper and dated public sources.
 - **/guide/buying-accelerators/: Buying accelerator capacity (new).** Covers:
   - the lanes (owned, reserved, on-demand, spot or flexible) and token tiers;
   - why a quota, a commitment discount and a reservation are three different things, in the providers' own words;
   - reservation terms as commit points, rising rents, slipping rented supply, own or rent, power lanes, and who gets scarce accelerators.
-- **/guide/finops/: Capacity planning and FinOps.** How the two differ, whether capacity planning is part of FinOps, where they meet and pull apart, and one way to split the work using the seed paper's owners. Consistent with /related-work/#cpp-and-finops.
+- **/guide/finops/: Capacity planning and FinOps.** How the two differ, whether capacity planning is part of FinOps, where they meet and pull apart, and one way to split the work using the seed paper's owners. It also reads the seed's Section 7 overrun both ways, translates six FinOps measures, applies the Framework's 9-month break-even test, and gives a handover calendar. Consistent with /related-work/#cpp-and-finops.
 - **/guide/names/: Other names for infrastructure capacity planning.** Maps 18 names to the parts of the discipline they cover, with public writing that uses each.
 - **Glossary term pages (10):** each gains:
   - an invented, labeled example, rewritten to match the seed paper's own numbers (commit point, coefficient);

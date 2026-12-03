@@ -48,7 +48,7 @@ export const TERM_PAGES = [
     example: "A new hall is planned in January, contracted in March, under construction from June and delivered the next spring. A plan that counts planned capacity as available is counting on its least firm stage. Firmness is that stage.",
     formula: "",
     not: ["Not demand firmness: launches firm up too, on their own stages (intent, dated, configured). The commit-point method joins the two clocks.", "Not a firmness class: that is the stated odds an approval carries, such as firm, best-effort or preemptible."],
-    also: "Material planning moves an order from planned to firm planned to released. Data center market reports use a similar ladder: early stage, committed, under construction, live.",
+    also: "Material planning moves an order from planned to firm planned to released. Utilities and operators already report their power in stages like these (seed paper, Appendix B).",
     alsoSources: [["Microsoft Learn, “Firm planned orders”", "https://learn.microsoft.com/en-us/dynamics365/supply-chain/master-planning/planning-optimization/planned-order-firming"]] },
   { id: 'term-envelope', slug: 'envelope', tag: 'forecasting', q: [],
     plain: 'The envelope is the capacity budget for a planning horizon, used to size layers that must be committed before any declaration exists.',

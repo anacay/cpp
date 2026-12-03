@@ -46,7 +46,7 @@ The table compares the two on six points.
 | **Failure it fears** | Waste and surprise bills | Running short, or stranded capacity of the wrong shape |
 | **Grew up in** | Public cloud | Mainframes, data centers, telecoms, hyperscale fleets |
 
-Both are broader than this table. FinOps now covers data centers [22] and AI [106], not just public cloud. In the 2026 State of FinOps survey of 1,192 respondents, 98% manage AI spend, up from 31% two years earlier, and 48% include data centers, up from 36% (FinOps Foundation, 2026). Capacity planning in public cloud is mostly about commitments and quotas, not buildings (Section 12).
+Both are broader than this table. FinOps now covers data centers [22] and AI [106], not just public cloud. In the 2026 State of FinOps survey of 1,192 respondents, 98% manage AI spend, up from 31% two years earlier, and 48% include data centers, up from 36% (FinOps Foundation, 2026). Capacity planning in public cloud is mostly about commitments and quotas, not buildings (Sections 6.1 and 12).
 
 ## Where they meet
 
@@ -86,7 +86,7 @@ The two sides often measure the same thing under different names. One translatio
 | Unallocated cost | Spend not traced to an owner | The unallocated line, and its owner |
 | Idle capacity | Spend on capacity nobody used | Named, priced buffers, and the unused line beyond them |
 
-One FinOps test shows the dependency plainly. The Framework suggests buying commitments with "a break-even within 9 months", and comparing options "against validated demand before purchase" (FinOps Foundation, Rate Optimization capability). A commitment only breaks even if the workload outlives it. The planner holds the dates that say whether it will: launches, migrations, retirements and the next hardware generation.
+One FinOps test shows the dependency plainly. The Framework suggests buying commitments with "a break-even within 9 months", and comparing options "against validated demand before purchase" (FinOps Foundation, Rate Optimization capability). A commitment only reaches break-even if the workload runs that long. The planner holds the dates that say whether it will: launches, migrations, retirements and the next hardware generation.
 
 ## Where they pull apart
 

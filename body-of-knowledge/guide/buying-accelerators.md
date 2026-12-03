@@ -2,7 +2,7 @@
 title: Buying accelerator capacity
 seoTitle: GPU reservations, on-demand or spot: buying AI capacity
 short: How to choose between owned, reserved, on-demand and spot accelerators, or between token tiers: the difference between quota, discount and reservation, and who gets capacity when it's short.
-description: How to buy GPU and AI accelerator capacity: owned, reserved, on-demand or spot; token tiers; why a discount isn't capacity; renewals; and who gets it when short.
+description: How to buy GPU and AI accelerator capacity: owned, reserved, on-demand or spot; token tiers; why a discount isn't capacity; and who gets it when short.
 kind: across
 order: 21.6
 cadence: annual, quarterly, monthly
@@ -114,7 +114,7 @@ None publishes the mechanism: who decides, on what data, and how often (Section 
 
 ## Where this comes from
 
-Seed paper: Section 4 (three prices), Section 6.2 (lead times and contracts), Section 6.6 (timing, size and persistence), Section 6.7 (firmness), Section 11 (what changes in the AI era) and Section 12 (mid-sized companies) and Section 13 (what is unknown). References cited by number are in the paper's references. The lanes, the mapping table, the own-or-rent list and the allocation advice are this guide's [argued]. Provider documents are quoted for their terms only. The sources below are new to this page and were checked in December 2026.
+Seed paper: Section 4 (three prices), Section 6.2 (lead times and contracts), Section 6.6 (timing, size and persistence), Section 6.7 (firmness), Section 11 (what changes in the AI era), Section 12 (mid-sized companies) and Section 13 (what is unknown). References cited by number are in the paper's references. The lanes, the mapping table, the own-or-rent list and the allocation advice are this guide's [argued]. Provider documents are quoted for their terms only. The sources below are new to this page and were checked in December 2026.
 
 **Sources.**
 
