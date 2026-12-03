@@ -1,19 +1,19 @@
 ---
 title: Capacity planning and FinOps
 seoTitle: Capacity planning vs FinOps: how they differ, who does what
-short: FinOps manages what the bill buys. Capacity planning makes sure there is something to buy, in the right shape, when it's needed. How they differ, where they meet and pull apart, and how to split the work.
+short: FinOps manages what the bill buys. Capacity planning makes sure there is something to buy, in the right shape, when it's needed. How they differ, one overrun read both ways, how their measures translate, and how to split the work.
 description: Capacity planning vs FinOps: FinOps manages the bill and its value; capacity planning secures supply ahead of demand. How they differ and how to split work.
 kind: across
 order: 24
 cadence: all
 altitude: envelope, portfolio, unit
 levels: practicing, leading, capital
-seed: 3, 4, 5.2, 6.3, 9.2, 9.3, 11, 12
+seed: 3, 4, 5.2, 6.3, 7, 9.2, 9.3, 11, 12
 ---
 
 *Status: draft, open for argument. Written in December 2026 from the seed paper and public sources. Discussion: [The Commons](https://github.com/anacay/cpp/discussions/categories/the-commons), tag #cost.*
 
-Capacity planning and FinOps differ in where they start. FinOps starts from the bill and asks whether the spend returns value. Capacity planning starts from demand and supply, and asks whether the right machines, accelerators and power will be there when demand arrives. They meet on forecasts, rates and chargeback, commitments, the unallocated line and the unit cost of AI work.
+Capacity planning and FinOps differ in where they start. FinOps starts from the bill and asks whether the spend returns value. Capacity planning starts from demand and supply, and asks whether the right machines, accelerators and power will be there when demand arrives. They meet on forecasts, rates and chargeback, commitments, the unallocated line and the unit cost of AI work. When a bill misses, FinOps sees that it missed; planning can say which of three numbers moved it, and who owns each.
 
 ## The short answer
 
@@ -52,9 +52,41 @@ Both are broader than this table. FinOps now covers data centers [22] and AI [10
 
 - **Forecasts.** FinOps forecasts spend [108]; planning forecasts demand in physical units. A spend forecast that ignores a launch declaration is wrong in the same way a capacity plan is ([demand and declarations](concept-demand-and-declarations.md)). FinOps guidance on AI says the dependency plainly: "AI Forecasting accuracy relies upon proper capacity planning by the business across multiple teams" (FinOps Foundation, July 2025).
 - **Rates, allocation and chargeback.** FinOps allocates the bill [21, 99]. The rate behind that bill is the service owner's, set with finance, on a versioned rate card (Section 9.2). Planning needs the same split, by caller and driver, to own coefficients. This practice reads the rate as [three prices](concept-three-prices.md).
-- **Commitments.** Buying reserved capacity or committed spend is a FinOps lever, and the date it must be bought by is a planning commit point. A discount is not the same as capacity: the cloud providers' own documents say a commitment discount reserves no capacity, and the FinOps Framework says "commitment discounts are not resources" ([buying accelerator capacity](buying-accelerators.md#quota-discount-and-reservation-are-three-different-things)).
+- **Commitments.** Buying reserved capacity or committed spend is a FinOps lever, and the date it must be bought by is a planning commit point. The FinOps Framework already asks for planning's input: "Analysis for making commitment purchases is supplemented with planned infrastructure and/or resource capacity changes". A discount is not the same as capacity: the cloud providers' own documents say a commitment discount reserves no capacity, and the FinOps Framework says "commitment discounts are not resources" ([buying accelerator capacity](buying-accelerators.md#quota-discount-and-reservation-are-three-different-things)).
 - **The unallocated line.** Both sides measure cost that can't be traced to a caller. It needs one named owner. The seed paper gives it to the service owner, with finance keeping score (Section 9.2, mechanism 4; Section 9.3).
 - **The unit cost of AI work.** Cost per request or per token is a coefficient times a rate. "The unit economics of inference are non-stationary," as the FinOps Foundation puts it [106]: both numbers move, and someone has to own each one. A budget cap on an agent fleet is a FinOps control and a demand declaration at once ([some demand is a policy](accelerators.md#some-demand-is-a-policy-not-a-forecast)).
+
+## The same overrun, read two ways
+
+The seed paper's invented year-end review shows why each side needs the other's numbers (Section 7). A team forecast 500,000 requests per second and landed at 480,000, within 4%. Its bill came in at $683,280 against a plan of $525,600, 30% over. The numbers are illustrative.
+
+FinOps tracks forecast accuracy twice: once for spend and once for usage (FinOps Foundation, Forecasting capability). Here the two disagree. The usage forecast looks good; the spend forecast looks bad. Neither says who moved the bill.
+
+The seed paper splits the miss into its three terms, each with its owner (Section 5.2):
+
+| Term | Moved the bill by | Owned by | Why it moved |
+|---|---|---|---|
+| Volume | −$21,024 | The product team | Demand came in 4% under forecast. |
+| Coefficient | +$126,144 | The shared service | A release raised CPU per call. |
+| Rate | +$52,560 | The service owner, with finance | Power was re-priced. |
+| **Total** | **+$157,680** | | |
+
+The two terms the team didn't own add up to more than the whole overrun. So a FinOps variance report and the planner's split are two halves of one analysis. The report says the bill missed. The split says who moved it, and each fix goes to that owner. Who pays is a separate rule, agreed before any miss (Section 7).
+
+## Translating their numbers
+
+The two sides often measure the same thing under different names. One translation, this guide's [argued]:
+
+| FinOps measure | What it tracks | What planning brings to it |
+|---|---|---|
+| Forecast accuracy, for spend and for usage | Forecast against actual, by period | The split of a miss into volume, coefficient and rate; launch declarations for driver-based forecasts |
+| Unit cost, such as cost per API call or per token | Spend per unit of value | The coefficient and its versions: unit cost is the coefficient times the rate |
+| Commitment utilization and commitment discount waste | How much of a commitment gets used | The migrations, retirements and hardware generations that will leave a commitment unused |
+| Effective savings rate | The discount won against on-demand prices | Whether the capacity will be there at all: a discount is not a reservation |
+| Unallocated cost | Spend not traced to an owner | The unallocated line, and its owner |
+| Idle capacity | Spend on capacity nobody used | Named, priced buffers, and the unused line beyond them |
+
+One FinOps test shows the dependency plainly. The Framework suggests buying commitments with "a break-even within 9 months", and comparing options "against validated demand before purchase" (FinOps Foundation, Rate Optimization capability). A commitment only breaks even if the workload outlives it. The planner holds the dates that say whether it will: launches, migrations, retirements and the next hardware generation.
 
 ## Where they pull apart
 
@@ -76,6 +108,15 @@ One workable split, from the seed paper's owners, offered as a starting point [a
 4. **The rate and the allocation:** the service owner sets the rate with finance, on a versioned rate card. FinOps runs the allocation. Who pays for a miss is agreed with finance before any miss, not after.
 5. **The miss:** split into volume, coefficient and rate. Volume goes to the product team, the coefficient to the service owner, and the rate to the service owner with finance. FinOps reports the split; planning keeps the record of each cause.
 
+The two sides also hand each other numbers on a calendar. One version [argued]:
+
+| When | Planning hands FinOps | FinOps hands planning |
+|---|---|---|
+| Each year | The envelope, and the commit points for the slow layers | The budget, and the commitments coming up for renewal |
+| Each quarter | Launch declarations, at their stage | Commitment purchase windows, and spend against forecast |
+| Each month | New versions of the coefficient, and why they changed | The bill split by caller, and the unallocated line |
+| After a miss | The split by volume, coefficient and rate | The variance, as reported |
+
 A mid-sized company may have one person doing all five. The split still helps, because it says which question each number answers ([settings](settings.md)).
 
 ## Where we're unsure
@@ -86,13 +127,14 @@ A mid-sized company may have one person doing all five. The split still helps, b
 
 ## Where this comes from
 
-Seed paper: Section 3 (what is published), Section 4 (three prices), Section 5.2 (the cost equation), Section 6.3 (buffers), Section 9.2 (the mechanisms and their owners), Section 9.3 (the unallocated line and efficiency), Section 11 (the AI era) and Section 12 (mid-sized companies). References cited by number are in the paper's references. The one-line reading and the split are this guide's [argued]. The sources below are new to this page and were checked in December 2026.
+Seed paper: Section 3 (what is published), Section 4 (three prices), Section 5.2 (the cost equation and the variance split), Section 6.3 (buffers), Section 7 (the worked example), Section 9.2 (the mechanisms and their owners), Section 9.3 (the unallocated line and efficiency), Section 11 (the AI era) and Section 12 (mid-sized companies). References cited by number are in the paper's references. The one-line reading, the translation table, the calendar and the split are this guide's [argued]. The sources below are new to this page and were checked in December 2026.
 
 **Sources.**
 
 - FinOps Foundation. "FinOps for Data Center," FinOps Framework technology category, the current text of the seed paper's [22]: https://www.finops.org/framework/technology-categories/data-center/
 - FinOps Foundation. "FinOps for Data Center: Applying the FinOps Framework," working group paper, updated 12 March 2026: https://www.finops.org/wg/finops-for-data-center-applying-the-finops-framework/
 - FinOps Foundation. "How to Forecast AI Services Costs in Cloud," working group paper, updated 7 July 2025: https://www.finops.org/wg/how-to-forecast-ai-services-costs-in-cloud
+- FinOps Foundation. "Forecasting" capability, FinOps Framework: https://www.finops.org/framework/capabilities/forecasting/
 - FinOps Foundation. "Intersecting Disciplines" capability, FinOps Framework: https://www.finops.org/framework/capabilities/intersecting-disciplines/
 - FinOps Foundation. "Rate Optimization" capability, FinOps Framework: https://www.finops.org/framework/capabilities/rate-optimization/
 - FinOps Foundation. State of FinOps 2026: https://data.finops.org/
