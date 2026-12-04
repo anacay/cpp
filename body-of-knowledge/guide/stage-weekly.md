@@ -76,7 +76,7 @@ Product A's launch on Service X, from launch to about +3 months. All numbers are
 
 ## How to tell it's working
 
-The commit-point map's test applies: bridge premiums shrink, and fewer orders are placed after their commit point (mechanism 13). For the forum, watch decisions reopened and overrides; that has no failing test yet. The seed paper adds a *shortage budget* as an analogy, not a result. At a 4 : 1 ratio, about one launch in five should need a bridge at that layer (Section 10.2). Far fewer for two years suggests padding; far more suggests optimistic records.
+Stale allocations and unrecorded use found each week should fall over time [argued]. The commit-point map's test applies: bridge premiums shrink, and fewer orders are placed after their commit point (mechanism 13). For the forum, watch decisions reopened and overrides; that has no failing test yet. The seed paper adds a *shortage budget* as an analogy, not a result. At a 4 : 1 ratio, about one launch in five should need a bridge at that layer (Section 10.2). Far fewer for two years suggests padding; far more suggests optimistic records.
 
 ## What it hands on
 

@@ -38,7 +38,7 @@ Each name below usually covers one part of the work [argued]. The table says whi
 | **Fleet management, fleet optimization** | The machine population: what to buy, where, and when to retire it | Envelope and region | [The annual plan](stage-annual.md) |
 | **Fulfillment, cloud supply chain** | Getting ordered supply installed and turned up on time | Region; monthly and weekly | [Monthly: commit, fulfil, name the gap](stage-monthly.md) |
 | **Capacity procurement** | Deciding what hardware to buy, and when | Envelope and region | [Commit points](concept-commit-points.md) |
-| **Sales and operations planning (S&OP), integrated business planning (IBP)** | A recurring cycle that reconciles demand with supply and takes the gaps to an executive decision; IBP adds the financial and strategic plans | Quarterly and monthly; the forum | [Quarterly: rank, shape, place](stage-quarterly.md) |
+| **Sales and operations planning (S&OP), integrated business planning (IBP)** | A recurring cycle that reconciles demand with supply and takes the gaps to an executive decision; IBP adds the financial and strategic plans | Quarterly and monthly; the forum | [Quarterly: forecast, declare, agree the coefficients](stage-quarterly.md) |
 | **Sales and operations execution (S&OE)** | The weekly cycle that steers inside the plan | Weekly | [Weekly: steer, bridge, test before launch](stage-weekly.md) |
 | **Demand forecasting, capacity forecasting** | Forecasts and launch declarations | Portfolio and launch | [Demand and declarations](concept-demand-and-declarations.md) |
 | **Capacity engineering** | One service's resource needs per unit of load | Unit | [The coefficient](concept-the-coefficient.md) |
@@ -61,7 +61,7 @@ Planners trained in supply chain will recognize the cycle. The seed paper calls 
 | Supply planning | The supply review: what supply can commit, where it can't, which risks moved (Section 9.1) |
 | Pre-meeting | The baselines and the ranked list, walked up with the leaders of the biggest launches, who rank and trim (Section 9.1) |
 | Executive meeting | The standing forum, which owns the cut line ([operating mechanisms](concept-operating-mechanisms.md)) |
-| S&OE | Weekly steering: bridges, brokered trades, the fulfillment ledger ([weekly](stage-weekly.md)) |
+| Beside it: S&OE | Weekly steering: bridges, brokered trades, the fulfillment ledger ([weekly](stage-weekly.md)) |
 
 Two differences matter. S&OP is typically run monthly (Wikipedia, above). Capacity planning nests its cycles by lead time, from years for power to minutes for placement (Section 9.1). And the seed paper adds two things for infrastructure: a coefficient with an owner, and a ledger for the gap between approval and allocation.
 

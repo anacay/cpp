@@ -70,7 +70,7 @@ In the running example, high-memory machines take two quarters and standard mach
 
 Delivered isn't live. Between them sits turn-up: everything that turns a machine on the dock into capacity that can run work. The seed paper found no published turn-up duration (Section 6.2). On the fulfillment ledger, supply owns *delivered* and the site team owns *live* (mechanism 5).
 
-Turn-up is several steps, not one. One cloud provider describes its own: parts are received by "unboxing it, adding an asset tag, and scanning it into our system"; then racked; then the team must "install, power, and cable everything in the rack". After that come inventory, firmware, software and settings, and "Running validation tests", before the server "becomes available for use in production" (IBM, 2025, a provider's account).
+Turn-up is several steps, not one. One cloud provider describes its own: parts are received by "unboxing it, adding an asset tag, and scanning it into our system"; then the rack is built: the team must "install, power, and cable everything in the rack". After that come inventory, firmware, software and settings, and "Running validation tests", before the server "becomes available for use in production" (IBM, 2025, a provider's account).
 
 Treat the path from site to service as a series of gates, each with a written pass test [argued]:
 
@@ -83,11 +83,11 @@ Treat the path from site to service as a series of gates, each with a written pa
 | Accepted | Each machine, then the network between them, then a real job, passes its tests |
 | Live | In service, and the scheduler can place work on it |
 
-Each gate is a queue with its own rate: crews, dock space and test positions set it, as for turn-up as a whole. So count machines at each gate every week. A backlog that ages at one gate shows where turn-up is stuck, long before launch day [argued].
+Each gate after the first is a queue with its own rate: crews, dock space and test positions set it, as for turn-up as a whole. So count machines at each gate every week. A backlog that ages at one gate shows where turn-up is stuck, long before launch day [argued].
 
 Acceptance is where a delivery shows what it really is. One provider tests new accelerator clusters "hierarchically", because clusters "often contain misassembled, misconfigured, or dead-on-arrival (DoA) components" (Together AI, 2024, a provider's account). Capacity can also go live in phases, with basic compute early and more risk of shortfalls in the meantime (Section 6.7) [7].
 
-Count capacity as available only once it is live. Record a failed acceptance as a supply slip, with a date and an owner. And write down what "healthy" means before the first delivery arrives, not after. For accelerators, the failure slice of [goodput](accelerators.md#a-busy-chip-isnt-a-productive-one) starts here.
+Count capacity as available only once it is live. Record a failed acceptance as a supply slip, with a date and an owner. And write down what "healthy" means before the first delivery arrives, not after [argued]. For accelerators, the failure slice of [goodput](accelerators.md#a-busy-chip-isnt-a-productive-one) starts here.
 
 ## What goes wrong
 
