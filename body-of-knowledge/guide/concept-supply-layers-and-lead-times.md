@@ -68,9 +68,9 @@ In the running example, high-memory machines take two quarters and standard mach
 
 ### From delivered to live
 
-Delivered isn't live. Between them sits turn-up: installing, configuring and testing. The seed paper found no published lead times for it (Section 6.2). On the fulfillment ledger, supply owns *delivered* and the site team owns *live* (mechanism 5).
+Delivered isn't live. Between them sits turn-up: installing, configuring and testing. The seed paper found no published turn-up duration (Section 6.2). On the fulfillment ledger, supply owns *delivered* and the site team owns *live* (mechanism 5).
 
-Treat the step as a series of gates, each with a written pass test [argued]:
+Treat the path from site to service as a series of gates, each with a written pass test [argued]:
 
 | Gate | Passes when |
 |---|---|

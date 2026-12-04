@@ -59,11 +59,11 @@ Planners trained in supply chain will recognize the cycle. The seed paper calls 
 | Data gathering | The pre-filled intake: last year's ask beside its actual (Section 9.3) |
 | Demand planning | Driver forecasts and staged declarations ([demand and declarations](concept-demand-and-declarations.md)) |
 | Supply planning | The supply review: what supply can commit, where it can't, which risks moved (Section 9.1) |
-| Pre-meeting | The ranked list and the cut line, walked up with the leaders of the biggest launches (Section 9.1) |
+| Pre-meeting | The baselines and the ranked list, walked up with the leaders of the biggest launches, who rank and trim (Section 9.1) |
 | Executive meeting | The standing forum, which owns the cut line ([operating mechanisms](concept-operating-mechanisms.md)) |
 | S&OE | Weekly steering: bridges, brokered trades, the fulfillment ledger ([weekly](stage-weekly.md)) |
 
-Two differences matter. S&OP usually runs monthly on one horizon. Capacity planning nests its cycles by lead time, from years for power to minutes for placement (Section 9.1). And the seed paper adds what S&OP texts rarely spell out for infrastructure: a coefficient with an owner, and a ledger for the gap between approved and delivered.
+Two differences matter. S&OP is typically run monthly (Wikipedia, above). Capacity planning nests its cycles by lead time, from years for power to minutes for placement (Section 9.1). And the seed paper adds two things for infrastructure: a coefficient with an owner, and a ledger for the gap between approval and allocation.
 
 ## Same words, different work
 

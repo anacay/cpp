@@ -1,6 +1,6 @@
 # Release record: CPP R18
 
-Five additions drawn from what the work asks of practitioners, each built from the seed paper and public sources: capacity states in one place, sales and operations planning, the weekly reconciliation, a checklist for qualifying capacity before signing, and the gates from delivered to live.
+Five additions to the guide's practical coverage, built from the seed paper and public sources. They cover capacity states, sales and operations planning, the weekly reconciliation, qualifying capacity before signing, and the gates from delivered to live.
 
 | | |
 |---|---|
@@ -11,10 +11,11 @@ Five additions drawn from what the work asks of practitioners, each built from t
 | Rollback | `npx wrangler versions deploy 7009d0db-0e81-4950-baac-fb4d58b3e899@100%` |
 
 ## How it was made
-- **Step 1, 3–4 December 2026:** a private scan of public descriptions of capacity-planning work showed where the guide was thin. The scan is never cited, and nothing on the site refers to it.
+- **Step 1, 3–4 December 2026:** a review of where the guide's practical coverage was thin.
 - **Step 2, 4 December 2026:** drafts written from the seed paper and public sources, with every new idea marked [argued].
+- **Step 3, 4 December 2026:** an independent review: no blockers; seven fixes and seven nits applied.
 
-## New authored content (from public sources; approved by the founder before release)
+## New authored content (from public sources; to be approved by the founder before release)
 - **/guide/concepts/approval-and-allocation/:** a new section, "Forecast, plan, approval and allocation". It places the four records side by side, each with its owner, and lists the states supply moves through.
 - **/questions/:** a new question, "What is the difference between a forecast, a plan and an allocation?"
 - **Glossary:** a new practice term, "Plan of record".

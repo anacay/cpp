@@ -33,7 +33,7 @@ Job placement and admission commit here, at Live, in minutes to days. Turn-up an
 - **Use nobody recorded:** capacity in use that no allocation explains, such as a trade made in a hallway or a draw on a pool with no replenishment owed. Log it as a trade (mechanism 10) or a draw (mechanism 5).
 - **Supply that moved:** a delivery that slipped, or a batch that failed its tests. Explain the week's change in supply as a short list of named moves, each with an owner, not as a new total.
 
-Each finding becomes a ledger entry with an owner. Supply chains call this weekly loop *sales and operations execution* (S&OE): "a weekly (or more frequent) planning process" that works inside the longer plan (ASCM; see [other names](names.md#if-you-come-from-supply-chain)).
+Each finding becomes a ledger entry with an owner. Supply chains call the weekly loop *sales and operations execution* (S&OE): "a weekly (or more frequent) planning process" that works inside the longer plan (ASCM; see [other names](names.md#if-you-come-from-supply-chain)).
 
 **Run the bridges.** When approved demand can't be sourced in time, you bridge, fastest lever first. Charge each premium to its cause, such as a late ask or a forecast miss. The full lever list is in [approval and allocation](concept-approval-and-allocation.md).
 

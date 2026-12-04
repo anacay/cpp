@@ -57,11 +57,11 @@ A contract's headline count of chips is rarely what binds. Before signing for a 
 1. **Shape:** the chip model, its interconnect domain and the machine around it ([topology is a shape](accelerators.md#topology-is-a-shape)). A count of chips is not a shape.
 2. **Place:** the region and site, and whether the network reaches the data and the users (Section 6.1).
 3. **Time:** the start date against your need date, and the cancel window against your commit point (Section 6.2).
-4. **Supporting resources:** CPU, memory, local storage, the storage tier and network egress the work needs. In one operator's fleet, idle chips "can remain unutilizable because free resources are split across the wrong nodes, lack matching CPU capacity, violate network-locality requirements" (Li et al., OSDI 2026).
+4. **Supporting resources:** CPU, memory, local storage, the storage tier and network egress the work needs. In one operator's fleet, idle chips "can remain unutilizable because free resources are split across the wrong nodes, lack matching CPU capacity, violate network-locality requirements", among other causes (Li et al., OSDI 2026).
 5. **What it buys:** a quota, a discount or a reservation (above).
 6. **Firmness:** which stage the supply has reached (planned, contracted, under construction, delivered or live), and who owns the gap if it slips (Section 6.7).
-7. **Terms that outlive the need:** minimum commitments, take-or-pay floors, ramps and renewal dates. Each renewal is a commit point (Section 6.2).
-8. **Acceptance:** the tests the capacity must pass before it counts as delivered ([from delivered to live](concept-supply-layers-and-lead-times.md#from-delivered-to-live)).
+7. **Terms that outlive the need:** minimum commitments, take-or-pay floors, ramps and renewal dates. Each renewal is a commit point (Section 12).
+8. **Acceptance:** the tests the capacity must pass after delivery, before it counts as live ([from delivered to live](concept-supply-layers-and-lead-times.md#from-delivered-to-live)).
 
 Answer each line in writing, with an owner. A line nobody can answer is a named gap, not a detail to settle after signing.
 
