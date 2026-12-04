@@ -22,7 +22,7 @@ Five additions to the guide's practical coverage, built from the seed paper and 
 - **/guide/names/:** two new rows, for S&OP and IBP, and for S&OE. A new section, "If you come from supply chain", maps the five S&OP steps to this practice.
 - **/guide/weekly/:** a new step, "Reconcile the plan with what is running", covering stale allocations, use nobody recorded and supply that moved.
 - **/guide/buying-accelerators/:** a new section, "Before you sign: qualify the capacity", an eight-line checklist.
-- **/guide/concepts/supply-layers-and-lead-times/:** a new section, "From delivered to live", covering the gates from site ready to live and what acceptance shows.
+- **/guide/concepts/supply-layers-and-lead-times/:** a new section, "From delivered to live", covering the steps of turn-up, six gates from site ready to live, a weekly count by gate, and what acceptance shows.
 - **/guide/finops/:** an invented example of one quarterly handover.
 - **/guide/settings/:** a pointer to the 2026 update of reference [103].
 
