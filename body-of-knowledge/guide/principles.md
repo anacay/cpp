@@ -16,7 +16,7 @@ The first two are the seed paper's two claims. The rest are practices that show 
 
 ## A coefficient is an agreement
 
-The ratio that turns a team's demand into resources (requests per core, terabytes per thousand users) is also a price. When it moves, someone's bill moves. So it needs an owner, a version and a date, and it gets restated when the hardware or the meter changes. [argued]
+The ratio that turns a team's demand into resources (cores per thousand requests, terabytes per thousand users) is also a price. When it moves, someone's bill moves. So it needs an owner, a version and a date, and it gets restated when the hardware or the meter changes. [argued]
 
 Auxon and Hixson and Guliani anticipated stating launches in units the planner already prices [1, 6]. The 2026 SRE chapter treats the mapping as "a living model that evolves alongside the system" [7]. The seed paper adds the other reading: the same number is a price, so it's agreed, not just measured.
 

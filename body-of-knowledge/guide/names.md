@@ -95,12 +95,12 @@ Seed paper: Section 1 (the problem), Section 3 (what is published), Section 6.3 
 - **Cloud capacity planning:** the seed paper, Section 12 and [109].
 - **Fleet management, fleet optimization:** Yakovlev, I. "Improving infrastructure efficiency for growing demand in the age of AI." Dropbox, 18 August 2026, which lists "Capacity planning, fleet optimization, storage systems, hardware lifecycle management, and data center engineering": https://dropbox.tech/infrastructure/improving-infrastructure-efficiency-for-growing-demand-in-the-age-of-ai
 - **Fulfillment, cloud supply chain:** INFORMS, "Microsoft Cloud Supply Chain," 20 May 2026: "The focus of our work is the fulfillment phase – installing data center capacity": https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/Microsoft-Cloud-Supply-Chain
-- **Capacity procurement:** Andreadis, G., Mastenbroek, F., van Beek, V., & Iosup, A. "Capelin: Data-Driven Capacity Procurement for Cloud Datacenters using Portfolios of Scenarios." arXiv:2103.02060, 2 March 2021: https://arxiv.org/abs/2103.02060
+- **Capacity procurement:** Andreadis, G., Mastenbroek, F., van Beek, V., & Iosup, A. "Capelin: Data-Driven Capacity Procurement for Cloud Datacenters using Portfolios of Scenarios." arXiv:2103.02060, 2 March 2021 [Preprint]: https://arxiv.org/abs/2103.02060
 - **Demand forecasting:** Fry (above): "forecasting and capacity planning models that exploit demand and supply fungibility".
 - **Capacity engineering:** [13].
 - **Capacity efficiency:** [100].
 - **Resource management, quota management:** [17].
-- **Performance and capacity:** the Computer Measurement Group, founded in 1974, whose members focus on the performance of existing systems and on "capacity management" (Wikipedia, "Computer Measurement Group"): https://en.wikipedia.org/wiki/Computer_Measurement_Group
+- **Performance and capacity:** the Computer Measurement Group, whose roots go back to a user group first formed in 1971, whose members focus on the performance of existing systems and on "capacity management" (Wikipedia, "Computer Measurement Group"): https://en.wikipedia.org/wiki/Computer_Measurement_Group
 - **Resource provisioning:** Quesada Torres and Colish (above).
 - **Sales and operations planning, integrated business planning:** Wikipedia, "Sales and operations planning": https://en.wikipedia.org/wiki/Sales_and_operations_planning ; Wikipedia, "Integrated business planning", which describes IBP as aiming "to align strategic, operational, and financial planning into a single, integrated process": https://en.wikipedia.org/wiki/Integrated_business_planning ; the seed paper, Section 9.1 and [23].
 - **Sales and operations execution:** Bower, P. "Direct your supply chain plans to execution." ASCM Insights, which calls S&OE "a weekly (or more frequent) planning process" and says "The processes go hand in hand": https://www.ascm.org/ascm-insights/direct-your-supply-chain-plans-to-execution/

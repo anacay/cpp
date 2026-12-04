@@ -83,7 +83,7 @@ export const SEED_CONCEPTS = {
   'term-shortage-to-idle-ratio': ['concept-buffers-and-reserves.md', 'Buffers and reserves'],
   'term-launch-reserve': ['concept-buffers-and-reserves.md', 'Buffers and reserves'],
   'term-stocked-pool': ['concept-buffers-and-reserves.md', 'Buffers and reserves'],
-  'term-bridge': ['concept-buffers-and-reserves.md', 'Buffers and reserves'],
+  'term-bridge': ['concept-approval-and-allocation.md', 'Approval and allocation'],
   'term-supply-layer': ['concept-supply-layers-and-lead-times.md', 'Supply layers and lead times'],
   'term-lead-time': ['concept-supply-layers-and-lead-times.md', 'Supply layers and lead times'],
   'term-cancel-window': ['concept-supply-layers-and-lead-times.md', 'Supply layers and lead times'],

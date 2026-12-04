@@ -112,7 +112,7 @@ export const QUESTIONS = [
 
   { id: 'measure-capacity-planning', group: 'practice', tag: 'forecasting',
     q: 'How do you measure whether capacity planning is working?',
-    a: 'To measure whether capacity planning is working, read each common measure beside the mechanism it checks. Forecast accuracy becomes bias by owner at the commit point. On-time delivery becomes promised against actual dates, beside late changes to the asks. Launches delayed for capacity become the ledger’s open gaps. Utilization becomes the unused line beyond named buffers, or goodput for accelerators. A single accuracy number hides who moved it.',
+    a: 'To measure whether capacity planning is working, read each common measure beside the mechanism it checks. Forecast accuracy becomes bias by owner at the commit point. On-time delivery becomes promised against actual dates, beside late changes to the asks. Launches delayed for capacity become the ledger’s open gaps. Utilization becomes the unused line, read against the named buffers it holds, or goodput for accelerators. A single accuracy number hides who moved it.',
     more: [['In the words dashboards use', '/guide/concepts/operating-mechanisms/#how-to-use-it'], ['The operating mechanisms', '/guide/concepts/operating-mechanisms/']] },
   { id: 'spot-a-drifting-coefficient', group: 'practice', tag: 'forecasting',
     q: 'How do you notice when resource-per-request numbers drift?',

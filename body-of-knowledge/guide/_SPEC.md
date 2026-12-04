@@ -45,8 +45,10 @@ One Markdown file per page in `body-of-knowledge/guide/`, with frontmatter:
 ```
 ---
 title: Annual: the envelope and strategic bets
+seoTitle: Annual infrastructure capacity planning   # optional; the browser and search title, ~60 characters
+description: One sentence for search results.      # optional; at most about 156 characters; falls back to `short`
 short: One sentence, plain, that says what the page is for. Rendered as "In short".
-kind: stage            # foundation | stage | across | concept
+kind: stage            # foundation | stage | across | concept | case | note
 order: 10
 cadence: annual        # one or more of: annual, quarterly, monthly, weekly, post-launch, all
 altitude: envelope, region, portfolio   # one or more of: envelope, region, portfolio, launch, unit, all
@@ -58,6 +60,15 @@ reviewers: a-handle, Another Name       # optional; comma-separated; empty = no 
 ```
 
 `author` and `reviewers` render as a byline on case and note pages. Name a person only with their agreement; a handle is fine. Leave both empty rather than guess.
+
+A meta description longer than about 156 characters is cut in search results; keep `description` (or `short`, when there is no `description`) within it.
+
+## Rules added since the first edition
+- **Sources.** Cite published writing only. Job postings are never a source on guide, concept, stage, across or note pages. Vendor and provider documents are labeled as such and quoted for their terms only. Preprints carry `[Preprint]`. An across page that adds outside sources lists them under a `**Sources.**` line with the date they were checked.
+- **The frozen cases.** Cases 2 and 3 (`case-popcorn-pajamas*`, `case-kuantillion-cloud*`) were written before the sources rule. They draw on public, anonymized material, including public role descriptions, and keep their sources as written. The founder decided this on 3 December 2026. New cases follow the sources rule.
+- **Words.** Say "non-commercial", never "non-profit". Name no employer as an author's employer.
+- **Frozen pages.** A page listed in `site/src/data/room.mjs` (`frozen`) is frozen for its first author and shows a line saying so. Another editor makes any change to it.
+- **Adding a page.** Add the Markdown file with full frontmatter, link it from at least one existing page, and run the build: it lists the page in the index, the sitemap and the llms files, and fails on a missing anchor.
 
 Then the body. No H1 (the title is the H1). Use `##` for sections, `###` sparingly.
 

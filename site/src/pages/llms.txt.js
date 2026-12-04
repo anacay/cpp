@@ -13,7 +13,7 @@ export function GET() {
   const line = (p) => `- [${pageMeta(p).title}](${abs(p.url)}): ${pageMeta(p).description}`;
   const body = `# ${config.site.name}
 
-> ${ENTITY} ${ENTITY_MORE} Its seed edition (${config.community.edition}) is ${manifest.title} (${manifest.version}): ${manifest.subtitle.toLowerCase()}. Examples not attributed to a source are invented for illustration.
+> ${ENTITY} ${ENTITY_MORE} Its seed edition (${config.community.edition}) is ${manifest.title} (${manifest.version.replace(/\s*draft$/, '')}): ${manifest.subtitle.toLowerCase()}. Examples not attributed to a source are invented for illustration.
 
 The full text of the seed paper, the guide and the glossary is in one file, with a source URL under every guide page and every paper section: ${abs('/llms-full.txt')}. The fictional case studies are in ${abs('/llms-cases.txt')}.
 The community, The Commons, is on GitHub Discussions: ${config.community.repo}/discussions
@@ -41,7 +41,7 @@ ${SCOPE_Q} ${SCOPE_A}
 
 ## How to cite
 - The practice: ${citeLine({ title: config.site.name, url: abs('/'), date: longDay(lastmodFor('/')) ?? undefined })}
-- The seed paper: Martinez, G. (2026). ${manifest.title} (${manifest.version}). ${config.site.name}. ${config.site.paperDoi ? `https://doi.org/${config.site.paperDoi}` : abs('/paper/')}. CC BY-SA 4.0.
+- The seed paper: Martinez, G. (2026). ${manifest.title} (${manifest.version.replace(/\s*draft$/, '')}). ${config.site.name}. ${config.site.paperDoi ? `https://doi.org/${config.site.paperDoi}` : abs('/paper/')}. CC BY-SA 4.0.
 - One page: use the citation line at the foot of that page, or the \`cite\` field at the top of its Markdown copy. Link the page you used.
 
 ## Questions, answered
@@ -70,12 +70,16 @@ ${doorPages().map((d) => `  - [Start here: ${d.name}](${abs(`/start/${d.id}/`)})
 - [Sharing safely](${abs('/sharing-safely/')}): how to share planning experience without confidential detail.
 
 ## The guide (draft)
+- [Body of knowledge](${abs('/body-of-knowledge/')}): the hub for the guide, on one map of cadence and altitude.
+- [Case studies](${abs('/cases/')}): the fictional cases, each with a full case, a strategy and a plan.
+- [Emerging topics](${abs('/notes/')}): working notes on open topics, each with its discussion.
 ${guide().pages.map((p) => `- [${p.title}](${abs(p.url)}): ${p.short}`).join('\n')}
 
 ## Layers
 ${['abstract', 'summary', 'one-page'].map((id) => line(pages.get(id))).join('\n')}
 
 ## The paper
+- [The paper, contents](${abs('/paper/')}): The Coefficient Is an Agreement, from the abstract to the appendices.
 ${chapters.map(line).join('\n')}
 ${line(pages.get('terms'))}
 
@@ -84,6 +88,9 @@ ${['worksheet', 'public-record'].map((id) => line(pages.get(id))).join('\n')}
 
 ## Reference
 - [Glossary](${abs('/glossary/')}): the paper's term lists, merged and alphabetical.
+- [Downloads](${abs('/downloads/')}): the paper as PDF, iPad PDF and EPUB.
+- [Open questions](${abs('/open-questions/')}): where the seed paper runs out.
+- [Licence](${abs('/license/')}): CC BY-SA 4.0, and how to reuse the text.
 - [Visual tour](${abs('/visual-tour/')}): every figure in order, with captions.
 - [References](${abs('/references/')}): the full reference list.
 - [About](${abs('/about/')}): what this site is, how it will change, how to comment.

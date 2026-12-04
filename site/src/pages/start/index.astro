@@ -29,7 +29,7 @@ const probs = (d) => d.problems.map(agendaItem);
           <li><a href={d.page ? `/start/${d.id}/` : `#${d.id}`}><span class="time">{d.time}</span><span class="sr-only">:&nbsp;</span><span class="name">{d.name}</span><span class="sr-only">:&nbsp;</span><span class="what">{d.who}</span></a></li>
         ))}
       </ul>
-      <p class="muted">More doors from neighbouring fields can follow. Want to draft one? See <a href="/roles/">Roles</a>.</p>
+      <p class="muted">Plan capacity that you sell, as a cloud or GPU provider? Start with <a href="/guide/selling-capacity/">Planning capacity you sell</a>. More doors from neighbouring fields can follow. Want to draft one? See <a href="/roles/">Roles</a>.</p>
     </nav>
 
     <aside class="words-box reading" aria-labelledby="your-words">
@@ -43,7 +43,7 @@ const probs = (d) => d.problems.map(agendaItem);
           </div>
         ))}
       </dl>
-      <p class="muted">The same list sits in the <a href="/glossary/#your-words">glossary</a>.</p>
+      <p class="muted">The same list sits in the <a href="/glossary/#your-words">glossary</a>. Know the work by another name, such as S&amp;OP, FinOps or resource management? See <a href="/guide/names/">Other names for infrastructure capacity planning</a>.</p>
     </aside>
 
     {doors.map((d) => (

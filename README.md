@@ -24,7 +24,7 @@ Read a section on the site. If something is wrong, unclear or missing, click **T
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) | How to contribute; how we treat each other | CC BY-SA 4.0 |
 | [`LICENSE`](LICENSE), [`LICENSE-CODE`](LICENSE-CODE), [`NOTICE`](NOTICE) | The two licences, and who holds the copyright | — |
 | [`CONTRIBUTORS.md`](CONTRIBUTORS.md), [`EDITORS.md`](EDITORS.md) | Who has helped, by edition; who edits | CC BY-SA 4.0 |
-| [`body-of-knowledge/guide/`](body-of-knowledge/guide/) | The guide (draft v0.2): principles, the work and the path, the map, one page per cadence, concepts, cases, limits. `_SPEC.md` is the writers' spec | CC BY-SA 4.0 |
+| [`body-of-knowledge/guide/`](body-of-knowledge/guide/) | The guide (draft): principles, the work and the path, the map, one page per cadence, concepts, cases, settings, limits, and pages on GPU and accelerator capacity, buying and selling capacity, FinOps and other names. `_SPEC.md` is the writers' spec | CC BY-SA 4.0 |
 | [`body-of-knowledge/seed/`](body-of-knowledge/seed/) | The seed edition, one Markdown file per page, with figures | CC BY-SA 4.0 |
 | [`community/`](community/) | Kits for running the community spaces: The Commons's GitHub kit, the staged Code of Conduct proposal, and the older LinkedIn group kit | CC BY-SA 4.0 |
 | [`site/`](site/) | The code that builds cpp.anacay.org (Astro, static; one small script for highlight-to-comment, no tracking) | MIT for code; the text, figures and downloads it publishes are CC BY-SA 4.0 |

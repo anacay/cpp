@@ -75,7 +75,7 @@ Mechanisms 1, 4, 6, 7, 9 and 10 have no such test yet. Watch their indicators.
 | On-time delivery, delivery cycle time | Promised against actual dates and sizes, by stage, beside changes to asks inside the lead time | 11 |
 | Launches delayed for capacity | The fulfillment ledger's open gaps, and their age | 5 |
 | Orders placed late | Orders placed after their commit point, by cause: a late ask or a late order | 13 |
-| Utilization | The unused line beyond named buffers; for accelerators, goodput | 4 |
+| Utilization | The unused line, read against the named buffers it holds; for accelerators, goodput | 4 |
 | Unallocated share of the bill | The unallocated line, with its owner | 4 |
 
 A single accuracy number hides who moved it. Split it by owner, stage or layer before anyone acts on it [argued].
