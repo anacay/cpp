@@ -4,9 +4,9 @@ Five additions to the guide's practical coverage, built from the seed paper and 
 
 | | |
 |---|---|
-| Date | (fill in at deploy) |
+| Date | 3 December 2026 (4 December UTC) |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy) |
+| Live version | `2fee7cfa-d0c3-408e-b9af-f95b189c5af2`, deployed 2026-12-04 01:07 UTC from merge commit `13bb172` |
 | Previous version | R17, `7009d0db-0e81-4950-baac-fb4d58b3e899` |
 | Rollback | `npx wrangler versions deploy 7009d0db-0e81-4950-baac-fb4d58b3e899@100%` |
 
@@ -29,4 +29,8 @@ Five additions to the guide's practical coverage, built from the seed paper and 
 - **/guide/settings/:** a pointer to the 2026 update of reference [103].
 
 ## Checks
-- **Results:** (fill in at deploy).
+- **Results:**
+  - **Build:** `npm run build` on r18 and again on merged main: 104 HTML pages, dist 39.8 MB, all checks passed; `git status --porcelain` empty. The new anchors (forecast-plan-approval-and-allocation, if-you-come-from-supply-chain, before-you-sign-qualify-the-capacity, from-delivered-to-live), "Reconcile the plan with what is running" on /guide/weekly/ and "Plan of record" in llms-full.txt each found once.
+  - **No preview step:** version URLs stay off. `wrangler triggers deploy` applied the custom domain `cpp.anacay.org`.
+  - **IndexNow:** HTTP 200, 100 URLs sent.
+  - **Live:** /guide/concepts/approval-and-allocation/ carries forecast-plan-approval-and-allocation (1 match); /guide/concepts/supply-layers-and-lead-times/ carries from-delivered-to-live (1); /guide/names/ carries if-you-come-from-supply-chain (2); /llms-full.txt has "Plan of record" (1); no `X-Robots-Tag` on /guide/weekly/. No rollback needed.
