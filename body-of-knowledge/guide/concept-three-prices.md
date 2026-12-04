@@ -61,3 +61,5 @@ After the review, the three prices give three answers. Average rates for CPU and
 ## Where this comes from
 
 Seed paper, Sections 4, 6.1 and 7. Shadow price as dual value [35]; transfer pricing [36]; incorrigibility [37]; subjective weights [38]. Axiomatic allocation [39–42] and peak-load pricing [43, 44]. Useful-life changes [45, 46]; the death spiral [47]; time-driven activity-based costing and the unused line [48, 49]; cloud cost tools [50, 51].
+
+Term pages, with an invented example and what each term is not: [unallocated line](/glossary/unallocated-line/), [coefficient](/glossary/coefficient/).

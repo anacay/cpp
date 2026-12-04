@@ -26,7 +26,7 @@ export function GET() {
     `The NDA rule: ${NDA_LINE}`,
     `Live threads: ${threadUrl('introduce')} (introduce yourself), ${threadUrl('forecasting')} (forecasting a launch with no history), ${threadUrl('accelerators')} (planning accelerators).`,
     '---', '# Questions, answered', `Source: ${abs('/questions/')}`];
-  for (const x of QUESTIONS.filter((y) => y.q !== SCOPE_Q)) out.push(`## ${x.q}`, x.a, `More: ${x.more.map(([l, u]) => `${l} (${abs(u)})`).join('; ')}`);
+  for (const x of QUESTIONS.filter((y) => y.q !== SCOPE_Q)) out.push(`## ${x.q}`, `Source: ${abs(`/questions/#${x.id}`)}`, x.a, `More: ${x.more.map(([l, u]) => `${l} (${abs(u)})`).join('; ')}`);
   out.push('---', '# Part 1. The seed paper');
   for (const b of manifest.blocks) {
     if (b.starts_heading) {

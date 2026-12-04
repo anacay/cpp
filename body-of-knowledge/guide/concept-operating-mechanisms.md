@@ -108,3 +108,5 @@ A single accuracy number hides who moved it. Split it by owner, stage or layer b
 ## Where this comes from
 
 Seed paper, Sections 1, 9.1–9.4. Published pieces: consensus forecasting [8], capacity contracts [31], a driver-based intake [34], the plan of record [7], gain-sharing [4], unallocated cost practice [21, 38]. Little has been measured in public. Olavson reports component safety stock at about 0.6 times its customer-driven level under triangulation [8]. Gupta reports a driver-based intake cutting a three-to-four-month exercise to about one month [34].
+
+Term pages, with an invented example and what each term is not: [unallocated line](/glossary/unallocated-line/).

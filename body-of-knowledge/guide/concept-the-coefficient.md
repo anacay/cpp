@@ -61,3 +61,5 @@ Watching the ratio is [the measuring loop](concept-measuring-loop.md); the rate'
 ## Where this comes from
 
 Seed paper, Sections 1, 5.1–5.3 and 9.2 (mechanisms 3 and 6); the worked numbers are from Section 7. Accuracy checks and written design assumptions come from Hixson and Guliani [6]. The service-identity tag comes from Twitter's chargeback design [14]. The claim extends Meta's capacity contracts [31]. Also cited: [52, 55, 56].
+
+Term pages, with an invented example and what each term is not: [coefficient](/glossary/coefficient/).

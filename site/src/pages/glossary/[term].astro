@@ -20,6 +20,10 @@ const page = TERM_PAGES.find((t) => t.id === Astro.props.id);
 const term = glossary(ctx).find((t) => t.id === page.id);
 if (!term) throw new Error(`term page: unknown glossary id ${page.id}`);
 const name = term.term.replace(/\s*\(.*\)\s*$/, '');
+// Other term pages with the same tag, so each term page links to its neighbours.
+const gl = glossary(ctx);
+const related = TERM_PAGES.filter((t) => t.id !== page.id && t.tag === page.tag)
+  .map((t) => ({ slug: t.slug, plain: t.plain, name: (gl.find((x) => x.id === t.id)?.term ?? t.slug).replace(/\s*\(.*\)\s*$/, '') }));
 const lc = name.charAt(0).toLowerCase() + name.slice(1);
 const article = /^(the |a |an |firmness)/i.test(lc) ? '' : (/^[aeiou]/i.test(lc) ? 'an ' : 'a ');
 const concept = SEED_CONCEPTS[page.id];
@@ -71,6 +75,12 @@ const ld = [
         <h2 id="also-h">What other fields call it</h2>
         <p>{page.also}</p>
         {page.alsoSources?.length > 0 && <p class="note" data-outbound>Source{page.alsoSources.length > 1 ? 's' : ''}: {page.alsoSources.map(([t, u], i) => <>{i > 0 && '; '}<a href={u} rel="noopener">{t}</a></>)}.</p>}
+      </section>
+    )}
+    {related.length > 0 && (
+      <section class="prose reading" aria-labelledby="rel-h">
+        <h2 id="rel-h">Related terms</h2>
+        <ul>{related.map((t) => <li><a href={`/glossary/${t.slug}/`}>{t.name}</a>: {t.plain}</li>)}</ul>
       </section>
     )}
     {qs.length > 0 && (

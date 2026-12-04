@@ -56,3 +56,5 @@ In the running example, the method buys Product A's machines to 70,000, the conf
 ## Where this comes from
 
 Seed paper, Sections 6.3, 6.5, 6.6 and 10.2. Blow-up factors, tolerance and the correlation check are Hixson and Guliani's [6]. Summed peaks, pooling savings and hoarding come from the 2026 SRE chapter [7]. Also cited: [8, 31, 54, 78, 81–83].
+
+Term pages, with an invented example and what each term is not: [shortage-to-idle ratio](/glossary/shortage-to-idle-ratio/), [bridge](/glossary/bridge/).

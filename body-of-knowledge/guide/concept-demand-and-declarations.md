@@ -70,3 +70,5 @@ In the running example, Product A's launch on Service X entered as an intent of 
 ## Where this comes from
 
 Seed paper, Sections 3, 5.4, 6.6 and 9.3; terms from Appendix A. The organic and step-change split and itemizing come from Hixson and Guliani [6]. Planned and unplanned demand come from the 2026 SRE chapter [7]. Base and high scenarios and the customer-versus-statistical check come from Olavson [8]. The inside and outside views come from Kahneman and Lovallo [9] and Flyvbjerg [10]. The five stages, stage scoring and the blend are the seed paper's additions.
+
+Term pages, with an invented example and what each term is not: [declaration](/glossary/declaration/), [envelope](/glossary/envelope/).
