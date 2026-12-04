@@ -4,9 +4,9 @@ This release finishes the LLM and search optimization pass. The glossary term pa
 
 | | |
 |---|---|
-| Date | (fill in at deploy) |
+| Date | 3 December 2026 (4 December UTC) |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy) |
+| Live version | `ede9c122-cf3f-41d5-b60b-596c4da27fb3`, deployed 2026-12-04 03:19 UTC from merge commit `1aa5147` |
 | Previous version | R19, `498738b8-df24-4df8-8303-8a2cc9e33a1e` |
 | Rollback | `npx wrangler versions deploy 498738b8-df24-4df8-8303-8a2cc9e33a1e@100%` |
 
@@ -25,4 +25,8 @@ This release finishes the LLM and search optimization pass. The glossary term pa
 - **feed.xml:** across guide pages now appear as "New guide page", dated from their first commit.
 
 ## Checks
-- **Results:** (fill in at deploy).
+- **Results:**
+  - Build on `r20` and again on `main` after the merge: 105 HTML pages, all checks passed; 135 source links (128 full, 7 cases); clean working tree.
+  - Built pages: the coefficient page links /glossary/coefficient/ (1); /guide/selling-capacity/ has a BreadcrumbList (1); llms-full.txt has 24 per-answer Source lines; feed.xml has 9 "New guide page" entries.
+  - Live, after deploy: /glossary/commit-point/ has Related terms (1); /guide/selling-capacity/ has a BreadcrumbList (1); llms-full.txt has 24 per-answer Source lines; feed.xml has 9 "New guide page" entries; no X-Robots-Tag header.
+  - IndexNow: HTTP 200, 101 URLs sent.
