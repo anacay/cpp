@@ -8,7 +8,7 @@ order: 34
 cadence: quarterly, monthly, weekly
 altitude: region, portfolio, unit
 levels: learning, practicing, leading, supply
-seed: 1, 6, 6.1, 6.4, 7, 9.2
+seed: 1, 3, 5.4, 6, 6.1, 6.2, 6.4, 6.7, 7, 8, 9.1, 9.2
 ---
 
 ## The idea
@@ -34,6 +34,21 @@ Demand then passes seven steps: declared, approved, allocated, delivered, live, 
 Until supply answers with a dated commit or a named gap, label an approval *uncommitted*.
 
 The gap isn't new. Auxon reports requirements it could not satisfy [1]. The 2026 SRE chapter says capacity must reach "the right consumer, in the right location, at the right time" [7]. The seed paper adds an owner and a ledger.
+
+### Forecast, plan, approval and allocation
+
+Four words get used as if they meant the same thing. They are four records, each with its own owner. The parts are the seed paper's; putting them side by side, and the owner of the plan, are this guide's [argued].
+
+| Word | What it is | Who owns it | Seed paper |
+|---|---|---|---|
+| **Forecast** | What demand is expected to be, unconstrained: a driver forecast for steady growth, plus declarations for step changes | The team that causes the demand | Section 5.4; mechanisms 1 and 12 |
+| **Plan** | The forecast fitted to supply's real limits and to the envelope: what gets bought, by when, with which buffers. The 2026 SRE chapter calls it the "capacity plan of record" [7]. Not the same as supply's own plan of record, its dated commits (mechanism 11) | Planning, with supply and finance [argued] | Sections 3, 6.2, 8 and 9.1 |
+| **Approval** | The forum's yes to an ask, in a common unit, above the cut line | The forum | Section 6.1; mechanism 10 |
+| **Allocation** | Approved demand placed on physical machines of the right shape, in the right place, on time | Each step's performer owns its entry; planning carries the gap | Section 6.1; mechanism 5 |
+
+Each can be right while the next is wrong. A forecast can land within a few percent while the plan is short. An approval can be granted when no machines exist. Machines can be allocated while nothing runs on them.
+
+Capacity has states too. On the fulfillment ledger, an approved ask moves through net, committed, allocated, delivered, live and adopted (mechanism 5). A building or a contract moves through planned, contracted, under construction, delivered and live (Section 6.7). Name the state whenever you report a number: "500 accelerators" means something different at each one.
 
 ## Where it shows up on the map
 
@@ -69,4 +84,4 @@ In the running example, the [forum](/glossary/#term-forum (The standing arbitrat
 
 ## Where this comes from
 
-Seed paper, Sections 1, 6, 6.1, 6.4, 7 and 9.2 (mechanism 5). The lead-time line is Hixson and Guliani's [6]. Placement limits and unsatisfied requirements come from Auxon [1]. Pooled quota, the Meet case and the right-consumer framing come from the 2026 SRE chapter [7]. Also cited: [16–18, 57, 89]. See also [the commit-point method](concept-commit-points.md) and [buffers and reserves](concept-buffers-and-reserves.md).
+Seed paper, Sections 1, 3, 5.4, 6, 6.1, 6.2, 6.4, 6.7, 7, 8, 9.1 and 9.2 (mechanisms 1, 5, 10, 11 and 12). The lead-time line is Hixson and Guliani's [6]. Placement limits and unsatisfied requirements come from Auxon [1]. Pooled quota, the Meet case, the right-consumer framing and the capacity plan of record come from the 2026 SRE chapter [7]. Also cited: [16–18, 57, 89]. See also [the commit-point method](concept-commit-points.md) and [buffers and reserves](concept-buffers-and-reserves.md).

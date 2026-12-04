@@ -7,7 +7,7 @@ order: 31
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region
 levels: practicing, leading, supply
-seed: 6.2, 6.4, 6.7, 8.2, Appendix B
+seed: 6.2, 6.4, 6.7, 8.2, 9.2, Appendix B
 ---
 
 ## The idea
@@ -66,6 +66,29 @@ The stage pages say what lands in each: [annual](stage-annual.md), [quarterly](s
 
 In the running example, high-memory machines take two quarters and standard machines come from a stocked pool in weeks (illustrative). The two need different commit points inside one launch. See [commit points](concept-commit-points.md).
 
+### From delivered to live
+
+Delivered isn't live. Between them sits turn-up: everything that turns a machine on the dock into capacity that can run work. The seed paper found no published turn-up duration (Section 6.2). On the fulfillment ledger, supply owns *delivered* and the site team owns *live* (mechanism 5).
+
+Turn-up is several steps, not one. One cloud provider describes its own: parts are received by "unboxing it, adding an asset tag, and scanning it into our system"; then the rack is built: the team must "install, power, and cable everything in the rack". After that come inventory, firmware, software and settings, and "Running validation tests", before the server "becomes available for use in production" (IBM, 2025, a provider's account).
+
+Treat the path from site to service as a series of gates, each with a written pass test [argued]:
+
+| Gate | Passes when |
+|---|---|
+| Site ready | Power, cooling and network are in place at the positions the racks will use |
+| Received | The machines are on the dock, tagged and counted against the order. On the ledger, this is *delivered* |
+| Built | Racked, powered and cabled to the build guide |
+| Configured | Registered in inventory, with firmware, software and settings applied |
+| Accepted | Each machine, then the network between them, then a real job, passes its tests |
+| Live | In service, and the scheduler can place work on it |
+
+Each gate after the first is a queue with its own rate: crews, dock space and test positions set it, as for turn-up as a whole. So count machines at each gate every week. A backlog that ages at one gate shows where turn-up is stuck, long before launch day [argued].
+
+Acceptance is where a delivery shows what it really is. One provider tests new accelerator clusters "hierarchically", because clusters "often contain misassembled, misconfigured, or dead-on-arrival (DoA) components" (Together AI, 2024, a provider's account). Capacity can also go live in phases, with basic compute early and more risk of shortfalls in the meantime (Section 6.7) [7].
+
+Count capacity as available only once it is live. Record a failed acceptance as a supply slip, with a date and an owner. And write down what "healthy" means before the first delivery arrives, not after [argued]. For accelerators, the failure slice of [goodput](accelerators.md#a-busy-chip-isnt-a-productive-one) starts here.
+
 ## What goes wrong
 
 - Planning on the usual lead time, then expediting in a bad year.
@@ -73,7 +96,9 @@ In the running example, high-memory machines take two quarters and standard mach
 - Liabilities discovered at quarter close.
 - Taking supply promises at face value while discounting demand intents: half an outside view.
 - A slipped decommission stalling an on-time delivery.
+- Delivered capacity counted as available while it is still failing its tests.
+- A turn-up backlog nobody counts by gate, found only when a launch needs the machines.
 
 ## Where this comes from
 
-Seed paper, Sections 6.2, 6.4 and 6.7, step 1 of Section 8.2, and Appendix B. Order times and planning horizon from Hixson and Guliani [6]. Public lead times from [8, 60–64]; the power wait from [65]. Contracts and the mismatch risk from [68, 69]. Staging sites and option value from Meta [74]. Postponement from Feitzinger and Lee [73]; quantity flexibility from Tsay [70, 71]. Supply stages from [68, 92]; decommission as negative supply from Flux [2].
+Seed paper, Sections 6.2, 6.4 and 6.7, step 1 of Section 8.2, and Appendix B. Order times and planning horizon from Hixson and Guliani [6]. Public lead times from [8, 60–64]; the power wait from [65]. Contracts and the mismatch risk from [68, 69]. Staging sites and option value from Meta [74]. Postponement from Feitzinger and Lee [73]; quantity flexibility from Tsay [70, 71]. Supply stages from [68, 92]; decommission as negative supply from Flux [2]. The gates from delivered to live are this guide's [argued]. The steps of turn-up are described in Grossbart, Z. "How servers become part of the Cloud." IBM Developer, 13 April 2025 (a provider's account): https://developer.ibm.com/articles/awb-servers-become-part-of-cloud/ . Acceptance testing is described in Lucchese, R., Birkner, N., Hagai, Y., & Adams, V. "A practitioner's guide to testing and running large GPU clusters for training generative AI models." Together AI, 13 August 2024 (a provider's account): https://together.ai/blog/a-practitioners-guide-to-testing-and-running-large-gpu-clusters-for-training-generative-ai-models

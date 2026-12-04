@@ -117,6 +117,8 @@ The two sides also hand each other numbers on a calendar. One version [argued]:
 | Each month | New versions of the coefficient, and why they changed | The bill split by caller, and the unallocated line |
 | After a miss | The split by volume, coefficient and rate | The variance, as reported |
 
+*An invented example of one quarterly handover.* Planning tells FinOps that a launch is now dated for the second quarter at about 60,000 more requests per second, and that a new hardware generation lands in the third. FinOps answers that a one-year commitment renews in the second quarter. So the two size the renewal to the declared launch and the coming generation, not to last year's usage.
+
 A mid-sized company may have one person doing all five. The split still helps, because it says which question each number answers ([settings](settings.md)).
 
 ## Where we're unsure

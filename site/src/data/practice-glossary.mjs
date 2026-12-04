@@ -30,6 +30,8 @@ export const PRACTICE_TERMS = [
     seed: 'Section 10.1', read: [['people.md#the-three-seams', 'People: brokering the handshake']] },
   { term: 'Handshake', def: 'The agreement among capital, supply and demand that every capacity plan rests on. The planner brokers it, usually owning no capacity and no budget.',
     seed: 'Section 10', read: [['people.md', 'People: brokering the handshake'], ['the-work-and-the-path.md', 'The work and the path']] },
+  { term: 'Plan of record', def: 'The forecast fitted to supply’s real limits and the envelope: what gets bought, by when, with which buffers. It is the 2026 SRE chapter’s term [7]. A forecast is unconstrained; a plan is not; an allocation places approved demand on machines. Not the same as supply’s plan of record (mechanism 11), which records supply’s dated commits.',
+    seed: 'Sections 3 and 9', read: [['concept-approval-and-allocation.md#forecast-plan-approval-and-allocation', 'Approval and allocation']] },
   { term: 'Firmness class', def: 'The stated odds an approval carries, such as firm, best-effort or preemptible. An approval supply hasn’t answered yet is *uncommitted*, a class of its own.',
     seed: 'Section 6.1', read: [['concept-approval-and-allocation.md', 'Approval and allocation']] },
   { term: 'Reference class', def: 'The record of comparable past cases, used as an outside view of a forecast [10]. Start from all teams’ record at a stage, and weight a team’s own record as it grows.',

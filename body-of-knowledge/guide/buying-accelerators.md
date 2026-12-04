@@ -8,7 +8,7 @@ order: 21.6
 cadence: annual, quarterly, monthly
 altitude: envelope, region, portfolio, launch
 levels: practicing, leading, capital, supply
-seed: 4, 6.2, 6.6, 6.7, 11, 12, 13
+seed: 4, 6.1, 6.2, 6.6, 6.7, 11, 12, 13
 ---
 
 *Status: draft, open for argument. Written in December 2026 from the seed paper and public sources. Provider documents are cited only for their terms, never as a recommendation. Discussion: [#45, planning accelerators](https://github.com/anacay/cpp/discussions/45). How to size the capacity is on [GPU and accelerator capacity planning](accelerators.md).*
@@ -49,6 +49,21 @@ The cloud providers say so in their own documentation:
 A few products are both. Amazon Web Services says "A zonal Reserved Instance reserves capacity in the specified Availability Zone," while "A regional Reserved Instance does *not* reserve capacity."
 
 So ask of every contract which of the three it buys. A committed-spend deal can lower the rate and still leave the team without machines (Section 12).
+
+## Before you sign: qualify the capacity
+
+A contract's headline count of chips is rarely what binds. Before signing for a block of capacity, owned, reserved or rented, check it against the plan. The checklist is this guide's [argued]; each line points to its basis.
+
+1. **Shape:** the chip model, its interconnect domain and the machine around it ([topology is a shape](accelerators.md#topology-is-a-shape)). A count of chips is not a shape.
+2. **Place:** the region and site, and whether the network reaches the data and the users (Section 6.1).
+3. **Time:** the start date against your need date, and the cancel window against your commit point (Section 6.2).
+4. **Supporting resources:** CPU, memory, local storage, the storage tier and network egress the work needs. In one operator's fleet, idle chips "can remain unutilizable because free resources are split across the wrong nodes, lack matching CPU capacity, violate network-locality requirements", among other causes (Li et al., OSDI 2026).
+5. **What it buys:** a quota, a discount or a reservation (above).
+6. **Firmness:** which stage the supply has reached (planned, contracted, under construction, delivered or live), and who owns the gap if it slips (Section 6.7).
+7. **Terms that outlive the need:** minimum commitments, take-or-pay floors, ramps and renewal dates. Each renewal is a commit point (Section 12).
+8. **Acceptance:** the tests the capacity must pass after delivery, before it counts as live ([from delivered to live](concept-supply-layers-and-lead-times.md#from-delivered-to-live)).
+
+Answer each line in writing, with an owner. A line nobody can answer is a named gap, not a detail to settle after signing.
 
 ## Short reservations have hard edges
 
@@ -114,7 +129,7 @@ None publishes the mechanism: who decides, on what data, and how often (Section 
 
 ## Where this comes from
 
-Seed paper: Section 4 (three prices), Section 6.2 (lead times and contracts), Section 6.6 (timing, size and persistence), Section 6.7 (firmness), Section 11 (what changes in the AI era), Section 12 (mid-sized companies) and Section 13 (what is unknown). References cited by number are in the paper's references. The lanes, the mapping table, the own-or-rent list and the allocation advice are this guide's [argued]. Provider documents are quoted for their terms only. The sources below are new to this page and were checked in December 2026.
+Seed paper: Section 4 (three prices), Section 6.1 (shape, place and time), Section 6.2 (lead times and contracts), Section 6.6 (timing, size and persistence), Section 6.7 (firmness), Section 11 (what changes in the AI era), Section 12 (mid-sized companies) and Section 13 (what is unknown). References cited by number are in the paper's references. The lanes, the mapping table, the checklist, the own-or-rent list and the allocation advice are this guide's [argued]. Provider documents are quoted for their terms only. The sources below are new to this page and were checked in December 2026.
 
 **Sources.**
 
@@ -128,6 +143,7 @@ Seed paper: Section 4 (three prices), Section 6.2 (lead times and contracts), Se
 - Google Cloud. "Combine reservations with committed use discounts," Compute Engine documentation: https://docs.cloud.google.com/compute/docs/instances/reservations-with-commitments
 - Google Cloud. "Request a future reservation in calendar mode," Cloud TPU documentation: https://docs.cloud.google.com/tpu/docs/calendar-mode-reservation
 - Johnson, N., Blanford, G., & Bistline, J. E. T. "Siting and Curtailment Depth Limit the Grid Headroom Available to New Large Loads." arXiv:2611.00462, 3 November 2026 [Preprint]: https://arxiv.org/abs/2611.00462
+- Li, S., Yang, L., Yu, H., et al. "Heterogeneity at Hyperscale: Characterization and Scheduling of Large Production AI Clusters at Alibaba." Proc. OSDI '26, July 2026: https://www.usenix.org/conference/osdi26/presentation/li-suyi
 - Kantrowitz, A. Interview with Sundar Pichai, reported by CMSWire, 21 October 2026: https://www.cmswire.com/digital-experience/sundar-pichai-googles-frontier-imperative-compute-scarcity-dilemmas-future-ai-products-and-busin/
 - Michael, A., & Cottier, B. "Servers account for 60% of the total cost of ownership of a one-gigawatt AI data center." Epoch AI, 14 May 2026: https://epoch.ai/data-insights/ai-datacenter-cost-breakdown
 - Microsoft. FY26 second-quarter earnings call, 28 January 2026 (A. Hood): https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
