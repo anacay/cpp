@@ -35,6 +35,21 @@ Until supply answers with a dated commit or a named gap, label an approval *unco
 
 The gap isn't new. Auxon reports requirements it could not satisfy [1]. The 2026 SRE chapter says capacity must reach "the right consumer, in the right location, at the right time" [7]. The seed paper adds an owner and a ledger.
 
+### Forecast, plan, approval and allocation
+
+Four words get used as if they meant the same thing. They are four records, each with its own owner. The parts are the seed paper's; putting them side by side is this guide's [argued].
+
+| Word | What it is | Who owns it | Seed paper |
+|---|---|---|---|
+| **Forecast** | What demand is expected to be, unconstrained: a driver forecast for steady growth, plus declarations for step changes | The team that causes the demand | Section 5.4; mechanisms 1 and 12 |
+| **Plan** | The forecast fitted to supply's real limits and to the envelope: what gets bought, by when, with which buffers. The 2026 SRE chapter calls it the "capacity plan of record" [7] | Planning, with supply and finance | Sections 6.2, 8 and 9.1 |
+| **Approval** | The forum's yes to an ask, in a common unit, above the cut line | The forum | Section 6.1; mechanism 10 |
+| **Allocation** | Approved demand placed on physical machines of the right shape, in the right place, on time | Supply and the site; planning carries the gap | Section 6.1; mechanism 5 |
+
+Each can be right while the next is wrong. A forecast can land within a few percent while the plan is short. An approval can be granted when no machines exist. Machines can be allocated while nothing runs on them.
+
+Supply has states too. On the fulfillment ledger, an approved ask moves through net, committed, allocated, delivered, live and adopted (mechanism 5). A building or a contract moves through planned, contracted, under construction, delivered and live (Section 6.7). Name the state whenever you report a number: "500 accelerators" means something different at each one.
+
 ## Where it shows up on the map
 
 - **Quarterly**, portfolio row: asks are approved in a common unit, with shapes asked for. See [the quarterly stage](stage-quarterly.md).

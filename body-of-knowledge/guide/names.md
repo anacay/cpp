@@ -1,7 +1,7 @@
 ---
 title: Other names for infrastructure capacity planning
 seoTitle: Other names for infrastructure capacity planning
-short: The same discipline goes by many names: capacity management, GPU capacity planning, data center capacity planning, space and power planning, fulfillment, capacity engineering. A map from each name to the part of the work it covers.
+short: The same discipline goes by many names: capacity management, GPU capacity planning, data center capacity planning, space and power planning, fulfillment, S&OP, capacity engineering. A map from each name to the part of the work it covers.
 description: Capacity management, GPU, data center, cloud, space and power planning, fulfillment and capacity engineering: a map from each name to its part of the work.
 kind: across
 order: 23.5
@@ -38,6 +38,8 @@ Each name below usually covers one part of the work [argued]. The table says whi
 | **Fleet management, fleet optimization** | The machine population: what to buy, where, and when to retire it | Envelope and region | [The annual plan](stage-annual.md) |
 | **Fulfillment, cloud supply chain** | Getting ordered supply installed and turned up on time | Region; monthly and weekly | [Monthly: commit, fulfil, name the gap](stage-monthly.md) |
 | **Capacity procurement** | Deciding what hardware to buy, and when | Envelope and region | [Commit points](concept-commit-points.md) |
+| **Sales and operations planning (S&OP), integrated business planning (IBP)** | A recurring cycle that reconciles demand with supply and takes the gaps to an executive decision; IBP adds the financial and strategic plans | Quarterly and monthly; the forum | [Quarterly: rank, shape, place](stage-quarterly.md) |
+| **Sales and operations execution (S&OE)** | The weekly cycle that steers inside the plan | Weekly | [Weekly: steer, bridge, test before launch](stage-weekly.md) |
 | **Demand forecasting, capacity forecasting** | Forecasts and launch declarations | Portfolio and launch | [Demand and declarations](concept-demand-and-declarations.md) |
 | **Capacity engineering** | One service's resource needs per unit of load | Unit | [The coefficient](concept-the-coefficient.md) |
 | **Capacity efficiency** | Lowering resource use per unit of work, and catching regressions | Unit | [The coefficient](concept-the-coefficient.md) |
@@ -47,6 +49,21 @@ Each name below usually covers one part of the work [argued]. The table says whi
 | **Cloud cost management, FinOps** | The bill, its allocation and its optimization | Envelope, portfolio and unit | [Capacity planning and FinOps](finops.md) |
 
 The seed paper's own sources show the same spread. One operator writes of "global capacity management" [2], another of "capacity engineering" [13]. The nesting of plans by horizon comes from hierarchical production planning in manufacturing [3].
+
+## If you come from supply chain
+
+Planners trained in supply chain will recognize the cycle. The seed paper calls its cadence "sales and operations planning for internal infrastructure" (Section 9.1) [23]. A common description of S&OP runs five steps: "data gathering, demand planning, supply planning, pre-meeting, and executive meeting" (Wikipedia, "Sales and operations planning"). Here is how they map, as this guide reads it [argued]:
+
+| S&OP step | In this practice |
+|---|---|
+| Data gathering | The pre-filled intake: last year's ask beside its actual (Section 9.3) |
+| Demand planning | Driver forecasts and staged declarations ([demand and declarations](concept-demand-and-declarations.md)) |
+| Supply planning | The supply review: what supply can commit, where it can't, which risks moved (Section 9.1) |
+| Pre-meeting | The ranked list and the cut line, walked up with the leaders of the biggest launches (Section 9.1) |
+| Executive meeting | The standing forum, which owns the cut line ([operating mechanisms](concept-operating-mechanisms.md)) |
+| S&OE | Weekly steering: bridges, brokered trades, the fulfillment ledger ([weekly](stage-weekly.md)) |
+
+Two differences matter. S&OP usually runs monthly on one horizon. Capacity planning nests its cycles by lead time, from years for power to minutes for placement (Section 9.1). And the seed paper adds what S&OP texts rarely spell out for infrastructure: a coefficient with an owner, and a ledger for the gap between approved and delivered.
 
 ## Same words, different work
 
@@ -65,7 +82,7 @@ That is why the practice keeps one vocabulary ([the glossary](/glossary/)) and t
 
 ## Where this comes from
 
-Seed paper: Section 1 (the problem), Section 3 (what is published), Section 6.3 and Section 9.1 (what it borrows from operations research and manufacturing) and Section 14 (who keeps each term true). References cited by number are in the paper's references. The table is this guide's [argued]; the list is drawn from public writing and is not exhaustive. Only published writing is used as a source.
+Seed paper: Section 1 (the problem), Section 3 (what is published), Section 6.3 and Section 9.1 (what it borrows from operations research, manufacturing and sales and operations planning) and Section 14 (who keeps each term true). References cited by number are in the paper's references. The tables are this guide's [argued]; the list is drawn from public writing and is not exhaustive. Only published writing is used as a source.
 
 **Where the names are used in public writing** (checked in December 2026):
 
@@ -85,4 +102,6 @@ Seed paper: Section 1 (the problem), Section 3 (what is published), Section 6.3 
 - **Resource management, quota management:** [17].
 - **Performance and capacity:** the Computer Measurement Group, founded in 1974, whose members focus on the performance of existing systems and on "capacity management" (Wikipedia, "Computer Measurement Group"): https://en.wikipedia.org/wiki/Computer_Measurement_Group
 - **Resource provisioning:** Quesada Torres and Colish (above).
+- **Sales and operations planning, integrated business planning:** Wikipedia, "Sales and operations planning": https://en.wikipedia.org/wiki/Sales_and_operations_planning ; Wikipedia, "Integrated business planning", which describes IBP as aiming "to align strategic, operational, and financial planning into a single, integrated process": https://en.wikipedia.org/wiki/Integrated_business_planning ; the seed paper, Section 9.1 and [23].
+- **Sales and operations execution:** Bower, P. "Direct your supply chain plans to execution." ASCM Insights, which calls S&OE "a weekly (or more frequent) planning process" and says "The processes go hand in hand": https://www.ascm.org/ascm-insights/direct-your-supply-chain-plans-to-execution/
 - **Telecom dimensioning:** Wikipedia, "Network planning and design": https://en.wikipedia.org/wiki/Network_planning_and_design

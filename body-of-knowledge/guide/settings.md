@@ -23,7 +23,7 @@ One way to answer it is layer by layer. Compare each supply layer's lead time wi
 The full treatment, with a worked example, is [GPU and accelerator capacity planning](accelerators.md); how to buy the capacity is [buying accelerator capacity](buying-accelerators.md). In brief: the structure holds. The units move.
 
 - **Power binds.** For the largest operators, by their own public account, the binding constraint has moved toward power [72, 90, 100]. The SRE chapter says "strict supply constraints define fleet planning" [7]. Rank asks by value per megawatt, and say which power you mean.
-- **Topology is a shape.** A training job needs contiguous accelerators in one interconnect domain. A fleet can hold enough chips and still be unable to place it [18, 103].
+- **Topology is a shape.** A training job needs contiguous accelerators in one interconnect domain. A fleet can hold enough chips and still be unable to place it [18, 103]. A 2026 trace updates the cause in [103]; see [topology is a shape](accelerators.md#topology-is-a-shape).
 - **A training cluster is a step on both sides.** Power and cooling are committed while the run is still an intent. The commitment rides on a hardware generation that may slip.
 - **An AI release is two shapes.** It is a transient inference spike on a persistent step. Declare each separately.
 - **The token is a non-uniform driver.** Prefill and decode cost differently [104]. One price per token misprices prefill-heavy, decode-heavy and long-context work.

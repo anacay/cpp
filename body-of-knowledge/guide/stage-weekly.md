@@ -1,7 +1,8 @@
 ---
 title: "Weekly: steer, bridge, test before launch"
 seoTitle: Weekly infrastructure capacity planning: steer and bridge
-short: Between monthly reviews, you arbitrate, broker trades, run the bridges, test the coefficient before launch and keep the ledger true.
+description: Weekly capacity planning: reconcile the plan with what is running, broker trades, run bridges, test before launch and keep the ledger true.
+short: Between monthly reviews, you reconcile the plan with what is running, arbitrate, broker trades, run the bridges, test the coefficient before launch and keep the ledger true.
 kind: stage
 order: 13
 cadence: weekly
@@ -25,6 +26,14 @@ The seed paper calls this cycle *continuous steering*. You arbitrate, broker, ru
 Job placement and admission commit here, at Live, in minutes to days. Turn-up and allocation committed monthly; here you run the queue against the staffed rate. A bridge also has a lead time. It works on your clock only if it was arranged before you needed it (Section 6.4). So the weekly cycle mostly spends options set up earlier. See [the map](the-map.md) and [commit points](concept-commit-points.md).
 
 ## What you do
+
+**Reconcile the plan with what is running.** Once a week, compare the ledger's allocated and live entries with what is actually running in the fleet. Three things turn up [argued]:
+
+- **Stale allocations:** capacity granted but not used, often for a launch that slipped. A configured launch's grant lapses if its date passes unconfirmed (Section 9.3).
+- **Use nobody recorded:** capacity in use that no allocation explains, such as a trade made in a hallway or a draw on a pool with no replenishment owed. Log it as a trade (mechanism 10) or a draw (mechanism 5).
+- **Supply that moved:** a delivery that slipped, or a batch that failed its tests. Explain the week's change in supply as a short list of named moves, each with an owner, not as a new total.
+
+Each finding becomes a ledger entry with an owner. Supply chains call this weekly loop *sales and operations execution* (S&OE): "a weekly (or more frequent) planning process" that works inside the longer plan (ASCM; see [other names](names.md#if-you-come-from-supply-chain)).
 
 **Run the bridges.** When approved demand can't be sourced in time, you bridge, fastest lever first. Charge each premium to its cause, such as a late ask or a forecast miss. The full lever list is in [approval and allocation](concept-approval-and-allocation.md).
 
@@ -63,6 +72,7 @@ Product A's launch on Service X, from launch to about +3 months. All numbers are
 - Trades live in one person's head and become an invisible second forum.
 - A "no" comes without a path, and demand routes around the plan.
 - A launch's coefficient is first measured on live traffic, after the machines were bought.
+- Allocations outlive the launches they were for, and the plan keeps counting capacity that sits idle.
 
 ## How to tell it's working
 
@@ -83,4 +93,4 @@ Placing each artifact at this cadence is the guide's reading [argued].
 
 ## Where this comes from
 
-Seed paper, Sections 5.2, 5.4, 6.2, 6.4, 6.5, 6.7, 7, 9.1, 9.3, 10.2, 10.4 and 13, and Appendix A. Pre-launch tests and the measuring loop come from the 2026 SRE chapter [7]. Its Meet case ran a daily loop asking whether there were enough resources for the load expected a week out, and bridged by borrowing from other teams [7]. Admission control at the top of a predictable peak follows Alibaba's account [33].
+Seed paper, Sections 5.2, 5.4, 6.2, 6.4, 6.5, 6.7, 7, 9.1, 9.3, 10.2, 10.4 and 13, and Appendix A. Pre-launch tests and the measuring loop come from the 2026 SRE chapter [7]. Its Meet case ran a daily loop asking whether there were enough resources for the load expected a week out, and bridged by borrowing from other teams [7]. Admission control at the top of a predictable peak follows Alibaba's account [33]. The weekly reconciliation is this guide's [argued]; the S&OE description is from Bower, P., "Direct your supply chain plans to execution," ASCM Insights: https://www.ascm.org/ascm-insights/direct-your-supply-chain-plans-to-execution/
