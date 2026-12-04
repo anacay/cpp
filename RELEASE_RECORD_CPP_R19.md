@@ -4,9 +4,9 @@ A new page on planning capacity you sell. It turns the guide around for cloud an
 
 | | |
 |---|---|
-| Date | (fill in at deploy) |
+| Date | 3 December 2026 (4 December UTC) |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy) |
+| Live version | `498738b8-df24-4df8-8303-8a2cc9e33a1e`, deployed 2026-12-04 02:26 UTC from merge commit `9e21106` |
 | Previous version | R18, `2fee7cfa-d0c3-408e-b9af-f95b189c5af2` |
 | Rollback | `npx wrangler versions deploy 2fee7cfa-d0c3-408e-b9af-f95b189c5af2@100%` |
 
@@ -62,4 +62,8 @@ A new page on planning capacity you sell. It turns the guide around for cloud an
   - `OPERATIONS.md` says the site is open to search engines and that the LinkedIn group isn't used.
 
 ## Checks
-- **Results:** (fill in at deploy).
+- **Results:**
+  - **Build:** `npm run build` on r19 and again on merged main: 105 HTML pages, dist 39.8 MB, all checks passed; `git status --porcelain` empty. /guide/selling-capacity/ built; "In the words dashboards use" on /guide/concepts/operating-mechanisms/ (1); "v7.9.1 draft" in llms.txt (0); /guide/finops/ linked from /start/finance/ (1); "Appendix A of The Coefficient" on /worksheet/ (1).
+  - **No preview step:** version URLs stay off. `wrangler triggers deploy` applied the custom domain `cpp.anacay.org`.
+  - **IndexNow:** HTTP 200, 101 URLs sent.
+  - **Live:** /guide/selling-capacity/ returns 200; /llms.txt has no "v7.9.1 draft" (0) and lists selling-capacity (1); /start/finance/ links /guide/finops/ (1); no `X-Robots-Tag` on /guide/selling-capacity/. No rollback needed.
