@@ -91,9 +91,9 @@ v0.x for the seed: small and frequent. Numbered editions come later, each after 
 
 **Rollback:** `npx wrangler versions deploy <previous-id>@100%` from `site/`. The ID is in the last release record. Record the rollback too.
 
-## The LinkedIn Page and group
+## The LinkedIn Page
 
-LinkedIn is for talking. GitHub is where text changes and decisions are recorded. Group rules are in the [group kit](community/linkedin-group-kit.md).
+The practice has a LinkedIn Page; the LinkedIn group described in the older [group kit](community/linkedin-group-kit.md) is not used. LinkedIn is for talking. GitHub is where text changes and decisions are recorded. Group rules are in the [group kit](community/linkedin-group-kit.md).
 
 - [ ] Never sell. No services or offers, the steward's included.
 - [ ] Every post links back to a thread, a section or a page.
@@ -115,9 +115,9 @@ LinkedIn is for talking. GitHub is where text changes and decisions are recorded
 
 **If an account is lost or taken over:** use recovery codes, then the provider's recovery. Change the password and revoke sessions and tokens. Check recent commits, settings and deploys for anything you didn't do. Roll back if needed. Post a short note in Governance.
 
-## Opening the site to search engines later
+## Search engines
 
-It's one switch: `site.indexable` in `site/paper.config.json`. Check first:
+The site has been open to search engines since R13 (`site.indexable` is `true` in `site/paper.config.json`). Before closing or reopening it, check:
 
 - [ ] The first comment round has had time to work, and the text isn't changing daily.
 - [ ] Nothing on the site breaks the "can't be contributed" list.

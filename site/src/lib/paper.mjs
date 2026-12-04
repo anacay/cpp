@@ -401,6 +401,15 @@ export function pageLabel(p) {
 const firstSentence = (md) => plainText(md).replace(/^In short:\s*/, '').match(/^.*?[.?!](?=\s|$)/)?.[0] ?? plainText(md).slice(0, 160);
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+// Meta descriptions where the paper's own first sentence makes a poor one
+// (R19 review): an appendix that opens with a bold label, and a section whose
+// in-short line runs past the length search results show.
+const DESC_OVERRIDE = {
+  appA: 'Appendix A of The Coefficient Is an Agreement: a worksheet that walks one declaration through the commit-point method, layer by layer.',
+  appB: 'Appendix B of The Coefficient Is an Agreement: what public sources say about supply lead times, contracts and firmness, layer by layer.',
+  s5: 'One coefficient forecasts the service’s load and prices the caller’s growth, so it needs an owner, versions and restating at breaks.',
+};
+
 export function pageMeta(p) {
   const { manifest } = load();
   const firstText = p.blocks.find((b) => b.type === 'text' && b.markdown)?.markdown ?? '';
@@ -410,14 +419,14 @@ export function pageMeta(p) {
         title: `${p.number}. ${p.title}`,
         short: `Section ${p.number}`,
         label: `Section ${p.number} · ${p.title}`,
-        description: cap(p.inShort ?? firstSentence(firstText)),
+        description: DESC_OVERRIDE[`s${p.number}`] ?? cap(p.inShort ?? firstSentence(firstText)),
       };
     case 'appendix':
       return {
         title: p.heading,
         short: `Appendix ${p.letter}`,
         label: p.heading.replace(/^(Appendix [A-Z])\.\s*/, '$1 · '),
-        description: `${p.heading}, from ${manifest.title}. ${firstSentence(p.blocks.find((b) => b.markdown && !b.starts_heading && !/^#/.test(b.markdown.trim()))?.markdown ?? firstText)}`.replace(/\*\*/g, ''),
+        description: DESC_OVERRIDE[`app${p.letter}`] ?? `${p.heading}, from ${manifest.title}. ${firstSentence(p.blocks.find((b) => b.markdown && !b.starts_heading && !/^#/.test(b.markdown.trim()))?.markdown ?? firstText)}`.replace(/\*\*/g, ''),
       };
     case 'terms':
       return { title: p.heading, short: 'Terms', label: p.heading, description: `The short glossary that follows Section 14 of ${manifest.title}.` };

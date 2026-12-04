@@ -20,7 +20,7 @@ One way to answer it is layer by layer. Compare each supply layer's lead time wi
 
 ## AI and accelerator fleets
 
-The full treatment, with a worked example, is [GPU and accelerator capacity planning](accelerators.md); how to buy the capacity is [buying accelerator capacity](buying-accelerators.md). In brief: the structure holds. The units move.
+The full treatment, with a worked example, is [GPU and accelerator capacity planning](accelerators.md); how to buy the capacity is [buying accelerator capacity](buying-accelerators.md); how to plan it as a seller is [planning capacity you sell](selling-capacity.md). In brief: the structure holds. The units move.
 
 - **Power binds.** For the largest operators, by their own public account, the binding constraint has moved toward power [72, 90, 100]. The SRE chapter says "strict supply constraints define fleet planning" [7]. Rank asks by value per megawatt, and say which power you mean.
 - **Topology is a shape.** A training job needs contiguous accelerators in one interconnect domain. A fleet can hold enough chips and still be unable to place it [18, 103]. A 2026 trace updates the cause in [103]; see [topology is a shape](accelerators.md#topology-is-a-shape).

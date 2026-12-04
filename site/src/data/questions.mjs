@@ -81,6 +81,10 @@ export const QUESTIONS = [
     a: 'A coefficient is the amount of a resource a service uses per unit of the driver of its load, such as CPU time per request. The planner reads it as a load forecast and the caller reads it as a price. The seed paper argues it is an agreement, so it needs an owner, versions and restating at breaks.',
     more: [['The coefficient', '/guide/concepts/the-coefficient/'], ['The seed paper, Section 5', '/paper/5-coefficients-are-agreements/']] },
 
+  { id: 'plan-capacity-you-sell', group: 'ai', tag: 'gpu', thread: 'accelerators',
+    q: 'How do cloud and GPU providers plan the capacity they sell?',
+    a: 'Cloud and GPU providers plan sold capacity by keeping signed contracts apart from the sales pipeline. Contracts are committed demand, with dates and ramps. The pipeline is forecast demand, scored by stage like any declaration. Sellable capacity is practical capacity at a stated firmness, minus named buffers and committed demand, by shape, site and month. Oversubscription is fine when it is a declared firmness class written into the contract.',
+    more: [['Planning capacity you sell', '/guide/selling-capacity/'], ['Before you sign', '/guide/buying-accelerators/#before-you-sign-qualify-the-capacity']] },
   { id: 'plan-gpu-capacity', group: 'ai', tag: 'gpu', thread: 'accelerators',
     q: 'How do you plan capacity for GPUs and AI accelerators?',
     a: 'To plan GPU and accelerator capacity, use a different unit for each part of the plan: megawatts for sites, accelerator-hours for training, and tokens per second at a latency target for inference. Plan cache memory as its own line. Topology is a shape, so a fleet can hold enough chips and still be unable to place a training run. A busy chip is not always a productive one, so measure goodput.',
@@ -106,6 +110,10 @@ export const QUESTIONS = [
     a: 'One price per token misleads because the token is a non-uniform driver. Prefill (reading the prompt) and decode (writing the answer) cost differently, so one price per token misprices prompt-heavy, answer-heavy and long-context work. An AI release is also two shapes: a transient inference spike on a persistent step.',
     more: [['The token is not a uniform driver', '/guide/accelerators/#the-token-is-not-a-uniform-driver'], ['AI and accelerator fleets', '/guide/settings/#ai-and-accelerator-fleets']] },
 
+  { id: 'measure-capacity-planning', group: 'practice', tag: 'forecasting',
+    q: 'How do you measure whether capacity planning is working?',
+    a: 'To measure whether capacity planning is working, read each common measure beside the mechanism it checks. Forecast accuracy becomes bias by owner at the commit point. On-time delivery becomes promised against actual dates, beside late changes to the asks. Launches delayed for capacity become the ledger’s open gaps. Utilization becomes the unused line, read against the named buffers it holds, or goodput for accelerators. A single accuracy number hides who moved it.',
+    more: [['In the words dashboards use', '/guide/concepts/operating-mechanisms/#how-to-use-it'], ['The operating mechanisms', '/guide/concepts/operating-mechanisms/']] },
   { id: 'spot-a-drifting-coefficient', group: 'practice', tag: 'forecasting',
     q: 'How do you notice when resource-per-request numbers drift?',
     a: 'To notice coefficient drift, pick a business driver, instrument it with the infrastructure, and compute the ratio continuously. Alert when the ratio shifts or consumption departs from the forecast, and route it to planning. Treat a shift as a new version with an owner, not a quiet edit.',

@@ -63,7 +63,7 @@ A contract's headline count of chips is rarely what binds. Before signing for a 
 7. **Terms that outlive the need:** minimum commitments, take-or-pay floors, ramps and renewal dates. Each renewal is a commit point (Section 12).
 8. **Acceptance:** the tests the capacity must pass after delivery, before it counts as live ([from delivered to live](concept-supply-layers-and-lead-times.md#from-delivered-to-live)).
 
-Answer each line in writing, with an owner. A line nobody can answer is a named gap, not a detail to settle after signing.
+Answer each line in writing, with an owner. A line nobody can answer is a named gap, not a detail to settle after signing. If you are the one selling the capacity, the same questions turn around: see [planning capacity you sell](selling-capacity.md).
 
 ## Short reservations have hard edges
 
