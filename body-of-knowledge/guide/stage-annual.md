@@ -94,3 +94,5 @@ Placing each artifact at this cadence is the guide's reading [argued]. See [the 
 ## Where this comes from
 
 Seed paper, Section 9.1 (cadence, closing the gap, no surprises), Sections 5.4, 6.2, 6.5 and 6.6, Section 8.4, Section 9.2, Section 10.2 (signed ratios), and Appendix A and Appendix B. Hixson and Guliani supply the funding gap, order times and the correlation check [6]. Olavson's team supplies the slow layers' lead times [8]. The cadence is sales and operations planning [23], nested as in hierarchical production planning [3].
+
+Term pages, with an invented example and what each term is not: [envelope](/glossary/envelope/), [commit point](/glossary/commit-point/).

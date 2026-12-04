@@ -66,3 +66,5 @@ Use the method knowing what it isn't. It isn't an estimator: its ratios and band
 ## Where this comes from
 
 Seed paper, Sections 6.5 and 8, and Appendix A. Hixson and Guliani supply the frame: plan at least as far ahead as the order time, and use fungibility [6]. Olavson supplies base-and-high consensus [8]. Operations research supplies the rest [70, 71, 73, 76–78]. The 2026 SRE chapter supplies pieces of the read half [7]. The per-layer walk tied to a launch's stage is the seed paper's addition.
+
+Term pages, with an invented example and what each term is not: [commit point](/glossary/commit-point/), [lead time](/glossary/lead-time/).

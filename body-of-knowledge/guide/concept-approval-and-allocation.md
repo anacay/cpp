@@ -85,3 +85,5 @@ In the running example, the [forum](/glossary/#term-forum (The standing arbitrat
 ## Where this comes from
 
 Seed paper, Sections 1, 3, 5.4, 6, 6.1, 6.2, 6.4, 6.7, 7, 8, 9.1 and 9.2 (mechanisms 1, 5, 10, 11 and 12). The lead-time line is Hixson and Guliani's [6]. Placement limits and unsatisfied requirements come from Auxon [1]. Pooled quota, the Meet case, the right-consumer framing and the capacity plan of record come from the 2026 SRE chapter [7]. Also cited: [16–18, 57, 89]. See also [the commit-point method](concept-commit-points.md) and [buffers and reserves](concept-buffers-and-reserves.md).
+
+Term pages, with an invented example and what each term is not: [bridge](/glossary/bridge/), [firmness](/glossary/firmness/).
