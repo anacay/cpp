@@ -66,13 +66,13 @@ Each stage page lists its artifacts in a table under "What it hands on".
 
 Mechanisms 1, 4, 6, 7, 9 and 10 have no such test yet. Watch their indicators.
 
-**In the words dashboards use.** Planning teams often report a handful of common measures. Each one reads best beside the mechanism it tests. This pairing is the guide's [argued]:
+**In the words dashboards use.** Planning teams often report a handful of common measures. Each one reads best beside the mechanism it checks. This pairing is the guide's own [argued]:
 
 | Common measure | Read it as | Mechanism |
 |---|---|---|
 | Forecast accuracy | Bias by owner, at the commit point the forecast fed, not one accuracy figure for the whole plan | 2 |
 | Forecast drift | Declarations scored by stage: how size and date moved between intent, dated and configured | 12 |
-| On-time delivery, delivery cycle time | Promised against actual delivery dates, by supply layer | 11 |
+| On-time delivery, delivery cycle time | Promised against actual dates and sizes, by stage, beside changes to asks inside the lead time | 11 |
 | Launches delayed for capacity | The fulfillment ledger's open gaps, and their age | 5 |
 | Orders placed late | Orders placed after their commit point, by cause: a late ask or a late order | 13 |
 | Utilization | The unused line beyond named buffers; for accelerators, goodput | 4 |
