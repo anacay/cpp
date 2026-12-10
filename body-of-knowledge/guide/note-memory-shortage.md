@@ -210,7 +210,7 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 - **Move the commit points.** A longer cautious lead time moves each memory commit point earlier (Section 6.5). In this scenario it moves two quarters. Put every memory order and agreement date on the commit-point map (mechanism 13).
 - **Widen what you can accept.** Qualify more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued].
 - **Re-shape the server, not only the ask.** A lower memory-per-core ratio for new standard machines saves memory across the whole fleet. Keep a separate, smaller pool of high-memory machines for the work that needs them [argued]. Test the performance cost first: fewer or smaller modules can mean less memory bandwidth.
-- **Count retiring servers as supply.** Memory in machines due to retire is the nearest stock. Either defer the retirement, as a dated bridge, or harvest the modules for reuse. [Second lives](note-second-lives.md) sets out the gates a harvested part must pass.
+- **Count retiring servers as supply.** Memory in machines due to retire is the nearest stock. Either defer the retirement, as a dated bridge, or harvest the modules for reuse. [Second lives](note-second-lives.md) sets out the gates a harvested part must pass. [The work on the floor](#the-work-on-the-floor) covers the hands it takes.
 - **Read the agreement as a liability.** A long agreement turns a forecast into a debt (Section 6.2). Before signing, put seven terms in the commitment register (mechanism 11) [argued]:
 
 | Term | What to record | Why it matters at the exit |
@@ -396,6 +396,59 @@ Efficiency work costs engineers. Compare its cost per GB freed with the bridge a
 
 **Working if:** the efficiency pipeline is reviewed with the supply plan, each line's stage moves or is closed, and the bridge shrinks as levers land.
 
+## The work on the floor
+
+Some levers are software. Others need people with carts, screwdrivers and test benches in the data center. A plan that books the hardware levers without the field work behind them will miss its dates [argued].
+
+Everything in this section is this note's argument. The figures are invented and illustrative.
+
+### Which levers need hands
+
+| Lever | Work on the floor | Usual owner |
+|---|---|---|
+| Reclaim, compression, offload, tiering in software | None beyond normal operations | Service and platform teams |
+| Keep a machine past decommission (bridge) | Keep it powered, cooled and repaired; hold its rack space | Site operations |
+| Harvest memory from retiring servers | Pull, test, grade, label and store each module | Site operations, with a test bench |
+| Re-populate servers | Fill empty memory channels, or swap smaller modules for larger ones | Site operations, after the service drains the machine |
+| Add memory expanders behind CXL | Install cards, update firmware, re-test | Site operations and platform engineers |
+| Move servers or modules between pools or sites | Pack, ship, receive, re-rack, re-test | Site operations and logistics |
+| Keep the spares pool stocked | Count, store and issue spare modules | Site operations |
+
+### The floor is a supply layer with a rate
+
+The guide's turn-up gates apply to reworked servers too ([from delivered to live](concept-supply-layers-and-lead-times.md#from-delivered-to-live)). Each gate after the first is a queue, and "crews, dock space and test positions set it." A reworked server passes the same gates: parts received, built, configured, accepted, live. It counts as supply only when it is live.
+
+Three rates set how fast the floor delivers. The slowest one wins [argued]:
+
+1. **Hands.** Technician hours on shift.
+2. **Test positions.** Benches or racks where a reworked server can run its burn-in.
+3. **Drains.** How many machines a service can give up at once. The service owner sets this from its failure domains, not the site.
+
+For example, suppose 2,000 servers each need two more modules in empty channels. Each needs about 30 minutes of hands-on work. With carts, tickets and walking, one technician finishes about 10 a shift. Four technicians on one shift finish 40 a day, so 2,000 servers take 50 working days, about a quarter. If the services can only release 25 machines a day, drains become the limit: 80 working days. The plan dates the GB to the drain rate, not to the hands.
+
+### Plan the floor work like any supply
+
+- **Order the work by GB per technician hour.** A server with empty channels gains memory in one visit, without removing anything. A swap takes longer and needs the old modules handled. Do the first kind first [argued].
+- **Use the crews a shortage frees.** A shortage slows new deliveries, so less turn-up work arrives. The same crews can harvest and rework. Plan that move, rather than finding it by accident [argued].
+- **Batch remote sites.** Where work is done by a colocation provider's staff on request, each request has a cost and a wait. Send one large, planned request, not many small ones [argued].
+- **Book the field plan in the supply plan of record** (mechanism 11). Each batch has a date, a GB figure and an owner, and it is scored promised against actual, like any supplier.
+
+### Handle the parts as stock
+
+Memory is worth more in a shortage than it was. Treat harvested modules as inventory, not scrap [argued]:
+
+- **Track each module by serial number,** from the server it left to the one it enters. A module with a history of errors goes to the bottom grade.
+- **Test before reuse.** Run each module through the same acceptance test as a new one. Old memory fails more than people assume (Schroeder et al., 2009, below).
+- **Mix carefully.** Servers usually expect matched modules in each channel. Qualify every mix of size, speed and maker before it goes into service, and record which mixes are allowed.
+- **Store and ship safely.** Use antistatic packaging. Count the parts cage weekly, and reconcile it with the ledger.
+- **Keep the data chain intact.** Memory loses its contents when power is off, but the server's drives don't. A harvest must not skip the steps that wipe or destroy drives on retirement.
+
+### Who owns it
+
+The seed paper's ledger gives the site team ownership of *live* (mechanism 5). So site operations owns the field plan and its rate. Service owners own the drains. Planning owns the dates the field plan feeds into the gap [argued].
+
+**Working if:** servers reworked per week and GB added per technician hour are on the dashboard, and no reworked server counts as supply until it is accepted and live.
+
 ## What each lever risks
 
 Every lever spends something that isn't memory. Know what, and how to back out, before you book the GB [argued]. The published figures are each author's own.
@@ -549,7 +602,8 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 6. **Memory's shadow price,** and its weight in the common unit.
 7. **Late servers, by blocking part,** so memory shows up by name.
 8. **The efficiency pipeline,** GB by stage, weighted and landed.
-9. **The split by kind of demand,** against its floors, with each override and what it cost.
+9. **The field plan,** servers reworked per week against plan, and its slowest rate.
+10. **The split by kind of demand,** against its floors, with each override and what it cost.
 
 ## What goes wrong
 
@@ -618,7 +672,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the field plan, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
