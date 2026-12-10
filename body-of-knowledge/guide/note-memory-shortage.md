@@ -8,7 +8,7 @@ order: 6
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region, portfolio, unit
 levels: practicing, leading, capital, supply
-seed: 4, 5.3, 6, 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 10.4, 12, 13
+seed: 4, 5.3, 5.4, 6, 6.1, 6.3, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 10.3, 10.4, 12, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -22,7 +22,7 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
-2. **The response.** The five moves, and making efficiency the real supply. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
+2. **The response.** The five moves, making efficiency the real supply, and questioning the organic plan. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
 3. **Where you sit.** Inside a company that sells cloud and builds AI, and if you are not the largest buyer.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -506,6 +506,60 @@ Two cautions. A claw-back counted as supply must actually happen. The seed paper
 
 **Working if:** the efficiency pipeline is reviewed with the supply plan, each line's stage moves or is closed, and the bridge shrinks as levers land.
 
+## Question the organic plan
+
+*Extends moves 1 and 2: the growth nobody declares.*
+
+Most memory isn't granted through a declaration. It arrives on the organic path: a trend rolled forward, a standing growth rule, an automatic top-up, a default machine shape, a renewal at last year's grant plus growth. Organic growth is the kind that comes from "the natural adoption and usage of your product by customers" (Hixson and Guliani, via the seed paper [6]).
+
+The seed paper aims its discipline at step changes. Organic demand goes to a statistical baseline: "smooth the organic baseline statistically, keep a register of discontinuities, and declare launches" (Section 5.3). A launch joins that baseline once its ramp is complete (Section 5.4). In a normal year, that is right. The organic path is cheap on purpose, and nobody reviews every trend line.
+
+In a shortage, it becomes the largest claim nobody has looked at [argued]. Five reasons:
+
+1. **Nobody asks for it.** It arrives by formula, so no one defends it at the forum, and no one is asked to.
+2. **The trend was set when memory was cheap.** It carries the habits of that time: generous headroom, large default shapes, caches never trimmed.
+3. **It is often a trend of grants, not of use.** A forecast fitted to allocated memory grows the over-held line along with the work.
+4. **It can't see the break.** The seed paper warns that a capacity trend "can't tell a one-time jump from a change in direction" (Section 5.3). A price that doubles is a break. So is every efficiency lever that lands.
+5. **Steps hide in it.** The seed paper names the game of declaring organic growth as a launch to jump the queue (Section 10.3). In a shortage, the reverse pays: a launch that rides the trend never meets the forum.
+
+### What to question
+
+**Forecast from use, not from grants.** Fit the organic trend to used memory at peak, normalized by the driver, from the move 1 baseline. Then add a stated buffer, sized and owned like any other (Section 6.3). A trend of grants is a trend of hoarding.
+
+**Restate the trend at the break.** Treat the shortage as a split. Restate the series from the frozen baseline, and let each landed lever lower it. Don't let a trend from 2025 extend into 2027.
+
+**List every rule that grants memory without a person.** Each one gets an owner, a trigger, a cap and a shortage setting [argued]:
+
+| Rule | What it does in a normal year | The shortage setting to consider |
+|---|---|---|
+| Renewal at last year's grant plus growth | Rolls the old grant forward | Renew at used at peak, plus the trend of use, plus a stated buffer |
+| Top-up at a utilization trigger | Grants more when use reaches, say, 80% of a grant | Raise the trigger for services that can wait, and keep it for those that can't |
+| Autoscaler maximums | Let a service grow on its own up to a ceiling | Check that each ceiling still fits the confirmed supply |
+| Default machine shape | Hands every new service a memory-rich shape | Default to the leanest shape that fits; ask for a reason to go larger |
+| Default container or VM memory size | Sizes new work by template | Size from measured use after a short trial ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically) catches the rest) |
+| Headroom percentage | Adds a fixed share to every grant | Size headroom per service, by kind (Section 6.3) |
+
+**Give organic growth a place on the ranked list.** Organic growth isn't free because it is expected. Split it into tranches: growth already sold to customers, internal services' trend, and speculative growth. Rank each tranche with everything else. The cut line applies to all three (Section 9.2) [argued].
+
+**Pull the steps out.** Any jump in a trend larger than a set size goes to the discontinuity register (mechanism 6). If it is a launch, it becomes a declaration (mechanism 12). Then it is ranked like one.
+
+**Keep it light.** The organic path is cheap because it isn't reviewed line by line. Review by exception: the largest services, the fastest trends, and every automatic rule once. Leave the rest on the formula [argued].
+
+### For example
+
+Invented and illustrative. Suppose X's 1.6 TB ask came from rolling its allocation growth forward: about 28% on 5,700 GB allocated.
+
+| Basis | Next year's need | Ask beyond 6,000 GB installed |
+|---|---|---|
+| Allocation trend: 5,700 × 1.28 ≈ 7,300, with the 300 GB reserve kept | about 7,600 GB | about 1.6 TB |
+| Use trend: used at peak 5,520 × 1.21 ≈ 6,680, plus 3% headroom ≈ 6,880, plus the 300 GB reserve | about 7,180 GB | about 1.18 TB |
+
+Re-sized from use, the ask falls by about 420 GB. That is most of X's 480 GB gap, before any lever runs. Part of it is the same 180 GB that reclaim frees, since both come from memory granted and not used. Count it once.
+
+The 2027 timeline below keeps the original ask, so that each lever shows. In practice, re-run the organic forecast first. It is the cheapest lever on the ladder: it costs a spreadsheet, not a migration [argued].
+
+**Working if:** every automatic rule that grants memory has an owner and a shortage setting. Organic forecasts are fitted to use, not grants. Organic growth sits on the ranked list in tranches.
+
 ## The example, through 2027
 
 Invented and illustrative. Service X enters 2027 with 6 TB of installed memory and a 480 GB gap from the second quarter.
@@ -982,6 +1036,7 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 - **Compressing the wrong memory.** Hot pages compressed to hit a target slow the service down. Measure coldness first.
 - **Freed memory paid for in disk.** A cache shrinks, misses fall to flash and disk, and rebuilds slow at the bottom priority. Nobody connects the two until a second drive fails.
 - **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the tickets and visits, and the second crew finds the rack empty.
+- **A trend nobody owns.** The forum fights over every declared launch, while renewals and top-ups roll last year's grants forward untouched. The organic path quietly takes the supply.
 - **A claw-back that teaches hoarding.** The sweep takes memory and gives nothing back at the next peak. Teams learn to touch memory to keep it.
 - **A tier sized to the harvest.** Expanders are built for every module that passed its test. Half the hosts have too little cold memory to fill them.
 - **Memory pulled before the drives are clean.** The urgent part leaves first, and the server can no longer run its own sanitization.
@@ -1144,14 +1199,16 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the seven designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
+Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the seven designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
 
 **Seed paper:**
 - Section 4: practical capacity.
-- Section 5.3: restating a coefficient after a split.
+- Section 5.3: restating a coefficient after a split, and the organic baseline.
+- Section 5.4: a launch joining the organic baseline.
 - Section 6: netting, and the reclaim that doesn't happen.
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
 - Section 6.2: supplier rationing, buying the base and holding options.
+- Section 6.3: buffers, sized and owned.
 - Section 6.4: bridges and clearing.
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
@@ -1159,9 +1216,10 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 12: a sales pipeline weighted by win rates by stage.
 - Section 10: the planner who owns no capacity and no budget.
 - Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11, 12 and 13, the cut-line override, shortage rules, the landing rule and the rules for an automated sweep.
+- Section 10.3: relabeling, organic growth declared as a launch.
 - Section 10.4: the right of recall.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
