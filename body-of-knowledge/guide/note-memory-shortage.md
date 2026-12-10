@@ -430,6 +430,13 @@ The seed paper already uses a clock for unused claims: "a configured launch's gr
 - **Exemptions, written down.** The failure reserve, launches with a dated declaration, and recorded seasonal peaks are exempt. Everything else is in scope.
 - **Report it weekly.** GB on the shelf, GB returned, GB granted, and how long memory waits on the shelf.
 
+**How the shelf fits what the practice already has.** It is new to this guide as a named place, but it plugs into two existing ideas [argued]:
+
+- **It is "on hand" when supply nets a need.** Each cycle, "supply planners take approved demand, subtract what's on hand, on the way, on order or due back from reclaim, and add back what's scheduled to retire" (Section 6). Memory on the shelf is on hand. Memory due back under the claw-back rule is "due back from reclaim", with its date.
+- **It is not a buffer.** A buffer is held on purpose against forecast error, with an owner and a size ([buffers and reserves](concept-buffers-and-reserves.md)). The shelf is memory between holders. Keep the two on separate lines, or the buffer quietly empties into grants.
+
+A healthy shelf is small and turns over fast. Memory that sits on it for weeks is either in the wrong shape or the wrong site, or nobody needs it. Each of those is a finding for the forum.
+
 For example, in March 2027 Service X's 180 GB over-held passes its eight weeks and goes back on the shelf. Another product returns 500 GB the same week. The forum grants the 680 GB to the top of the ranked list, before any new supply arrives. All figures are invented.
 
 Two cautions. A claw-back counted as supply must actually happen. The seed paper warns that "A reclaim that doesn't happen, or a decommission that slips, becomes a shortage that looks like a supply failure" (Section 6). And automatic return only redeploys memory across products that share a shape and a site. Across shapes, it still needs the floor work above.
