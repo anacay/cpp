@@ -8,7 +8,7 @@ order: 6
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region, portfolio, unit
 levels: practicing, leading, capital, supply
-seed: 4, 5.2, 5.3, 5.4, 6, 6.1, 6.3, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 10.2, 10.3, 10.4, 12, 13
+seed: 3, 4, 5, 5.2, 5.3, 5.4, 6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 10.2, 10.3, 10.4, 12, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -22,7 +22,7 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
-2. **The response.** Re-baselining the plan, the five moves, making efficiency the real supply, and questioning the organic plan. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
+2. **The response.** Re-baselining the plan, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
 3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; and a streaming service from Case 2.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -589,6 +589,99 @@ Review by exception. Say the 20 largest services hold 140 TB, 70% of the grants.
 It is the cheapest lever on the ladder: it costs a spreadsheet and a rule change, not a migration [argued].
 
 **Working if:** every automatic rule that grants memory has an owner and a shortage setting. Organic forecasts are fitted to use, not grants. Organic growth sits on the ranked list in tranches.
+
+## Forecasting organic memory: drivers and methods
+
+*Extends move 1 and the organic review: how to fit the curve.*
+
+To forecast a service, understand it in terms of what it consumes. Find a metric such as daily active users or queries per second that tracks its resource use closely. Then forecast the organic part from past use, with statistical methods such as linear regression, Holt–Winters smoothing or ARIMA.
+
+That advice holds for memory, with two twists. Memory follows a different driver from CPU. And in a shortage, the past stops describing the future at exactly the point you need it [argued].
+
+### Pick the driver memory actually follows
+
+CPU is a flow: it tracks the work arriving each second. Memory is mostly a stock: it tracks what the service holds. So the driver that fits CPU often fits memory poorly [argued].
+
+Split a service's memory into four parts, each with its own driver:
+
+| Part | What it holds | Its driver |
+|---|---|---|
+| Fixed | Binaries, runtimes, indexes loaded at start | None: a step per instance or per release |
+| Per stock | Sessions, profiles, keys, data in memory, model weights | Users, stored GB, keys, models served |
+| Per flow | Requests in flight and their buffers | Requests per second × time in system × bytes per request |
+| Cache | Whatever the service chose to keep | A choice, sized by its hit-rate curve |
+
+The per-flow part follows Little's law: what is in flight equals the arrival rate times the time each request stays. So queries per second drive memory only through latency. Double the latency and the same traffic holds twice the memory in flight.
+
+The cache isn't driven at all. It is a decision ([what each lever risks](#what-each-lever-risks)). Forecast it as the size the owner chose, not as a trend.
+
+So for most memory-heavy services, a stock driver beats queries per second: daily active users, GB stored, keys or models served. The seed paper's sources pick a business driver the same way, such as daily active users [7]. One fleet regressed each service on "the most-correlated business metric" (Section 3) [13].
+
+### Test the correlation honestly
+
+Two series that both grow will correlate, whether one drives the other or not. A high correlation of levels proves little [argued].
+
+- **Correlate the changes, not the levels.** Compare month-over-month changes in memory with changes in the driver. A real driver moves with memory in the short run too.
+- **Watch the ratio.** Memory per unit of driver should hold steady, or move only when something changed. A ratio that drifts every month is a sign of the wrong driver.
+- **Use the peak.** Fit used memory at a high percentile, not the average. Memory that runs short at the peak kills processes (move 1).
+- **Check the residuals by season.** A driver that explains the year but misses every December misses the month that matters.
+
+### What the methods assume, and how each fails here
+
+Simple statistical methods are often "surprisingly effective" (Section 5.3) [56]. Each one still assumes the past continues:
+
+| Method | What it assumes | Good for | How it fails in a shortage |
+|---|---|---|---|
+| Linear regression on a driver | Memory = a + b × driver, with a steady b | An attributable forecast: each term has an owner | When a lever changes b, it averages the old and new regimes |
+| Quantile regression | The same, for a high percentile | Forecasting the peak directly; one published fleet used the 99th percentile [13] | Same as above |
+| Holt–Winters smoothing | A level, a trend and a season, each updated as data arrives | Seasonal organic series | It reads a one-time drop as slower growth |
+| ARIMA, with seasonal terms | The series' own past values and errors predict the next | Short horizons with stable patterns | Needs several seasons of history; misreads the break the same way |
+| Pretrained forecasting models | Patterns learned from many other series | Many series at once ([shift 6](#what-public-work-already-shows)) | Has never seen this break either |
+
+A capacity trend "can't tell a one-time jump from a change in direction" (Section 5.3). Every method in the table shares that blind spot. The fix isn't a better method. It is restating the series at the break.
+
+### Forecast the driver; decide the coefficient
+
+In a shortage, split the forecast in two [argued]:
+
+1. **Forecast the driver statistically.** Users, GB stored or keys follow the product, not the shortage. Holt–Winters or ARIMA does this well.
+2. **Decide the coefficient.** Memory per unit of driver is no longer a trend. It is what the team commits to ([tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to)), restated each time a lever lands (Section 5.3).
+3. **Add the parts back.** Memory = fixed + driver forecast × committed coefficient + per-flow memory + the cache the owner chose.
+
+The split also gives each error an owner. A miss in the driver belongs to the product. A miss in the coefficient belongs to the service. That is the seed paper's variance decomposition, volume against coefficient (Section 5).
+
+### A worked comparison
+
+Invented and illustrative. A service's memory at peak grows with its daily active users, about 2% a month, with a December peak. Each million users holds 3 TB. In July 2026 a compression lever lands, and each million users now holds 2.55 TB. Queries per user drift up 1.2% a month as features grow, so queries per second grow faster than users.
+
+Each method is fitted on 2023–2026 and forecasts 2027. A short script generated the series 100 times with different noise. The table shows the median result.
+
+| Method | Average error in 2027 | Direction |
+|---|---|---|
+| Holt–Winters on memory itself | 4.5% | Under: it read the drop as slower growth |
+| Seasonal ARIMA on memory itself | 4.5% | Under, for the same reason |
+| Regression on users, all history | 4.4% | Over: it averaged the two coefficients |
+| Regression on queries per second | 7.7% | Over: queries grew faster than memory |
+| Users forecast by Holt–Winters × the restated coefficient | 1.9% | Slightly under: the users forecast ran low |
+
+Four readings:
+
+- **Levels fooled both drivers.** Memory correlated 0.97 with users and 0.95 with queries per second, in levels. In monthly changes, users scored 0.62 and queries 0.46. The changes picked the right driver; the levels didn't.
+- **Methods fitted through the break erred in opposite directions.** Smoothing undershot; regression overshot. Neither is a safe default.
+- **The split forecast won 86 runs of 100.** Its remaining error sat in the users forecast, where the product team can own it.
+- **A lucky month proves nothing.** Regression on all history won 13 runs, usually because two errors cancelled: a coefficient too high against a users forecast too low. The seed paper calls offsetting errors "luck, not a plan working" (Section 7).
+
+A 4% error sounds small. On 100 TB it is 4 TB, eight times Service X's 480 GB gap. In a shortage that is memory either not ordered in time, or ordered and stranded.
+
+### Practice rules
+
+- **Forecast the peak, at a high percentile,** not the average (move 1).
+- **Keep two to three years of history** before trusting a seasonal method. Fewer seasons and the seasonal terms are guesses.
+- **Size the forecast-error buffer from the method's intervals** (Section 6.3). Errors in capacity forecasts tend to run in one direction for cycles at a time, so they don't cancel. Widen the intervals for that.
+- **Back-test before you trust a method.** Fit on older data, forecast the next year, and score it, rolling forward one period at a time.
+- **Version every fit.** A fit is a coefficient. Record it, with its date and its range, in the coefficient register (mechanism 3). Re-fit when the drift costs more than a set sum of money (Section 5.2).
+
+**Working if:** every memory-heavy service names its driver and shows the changes correlate, forecasts the driver and commits the coefficient, and back-tests its method each year.
 
 ## The example, through 2027
 
@@ -1312,10 +1405,12 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
+Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
 
 **Seed paper:**
+- Section 3: published driver regression.
 - Section 4: practical capacity.
+- Section 5: the variance decomposition, volume against coefficient.
 - Section 5.2: re-baselining as a routine.
 - Section 5.3: restating a coefficient after a split, and the organic baseline.
 - Section 5.4: a launch joining the organic baseline.
@@ -1329,12 +1424,12 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 7: Service X, and its memory driver.
 - Section 12: a sales pipeline weighted by win rates by stage.
 - Section 10: the planner who owns no capacity and no budget.
-- Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11, 12 and 13, the cut-line override, shortage rules, the landing rule and the rules for an automated sweep.
+- Section 9.2 and Section 9.3: mechanisms 3, 4, 5, 6, 8, 10, 11, 12 and 13, the cut-line override, shortage rules, the landing rule and the rules for an automated sweep.
 - Section 10.2: shocks, the same briefing for every team, and re-baselining the plan.
 - Section 10.3: relabeling, organic growth declared as a launch.
 - Section 10.4: the right of recall.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Case 2](case-popcorn-pajamas.md) is the streaming service worked through in Part 3. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
