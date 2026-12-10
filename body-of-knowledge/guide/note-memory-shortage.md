@@ -17,6 +17,16 @@ reviewers:
 
 *Provenance, dated 10 December 2026. Written in December 2026 from the seed paper and public sources. The scenario is invented; the market facts it starts from are public and dated. It uses no confidential information and describes no company's internal practice. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
 
+## How this note is organized
+
+The note runs in five parts. Read it in order the first time; come back to any part on its own after.
+
+1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
+2. **The response.** The five moves; making efficiency, reuse and re-shaping the real supply; the work on the floor; what carries over from Case 3; what each lever risks; and Service X through 2027.
+3. **Where you sit.** Inside a company that sells cloud and builds AI, and if you are not the largest buyer.
+4. **Running it.** What to watch each week, and what goes wrong.
+5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
+
 ## The seed
 
 The seed paper's worked example already turns on memory. "X's memory grows with stored data, not requests," the intake asked only about CPU, and the high-memory machines arrived a quarter after launch (Section 7). That was one service, one launch and one shape, short for a few months.
@@ -452,7 +462,7 @@ In netting, the shelf is what's "on hand". Each cycle, "supply planners take app
 
 For example, in March 2027 Service X's 180 GB over-held passes its eight weeks and goes back on the shelf. Another product returns 500 GB the same week. The forum grants the 680 GB to the top of the ranked list, before any new supply arrives. All figures are invented.
 
-Two cautions. A claw-back counted as supply must actually happen. The seed paper warns that "A reclaim that doesn't happen, or a decommission that slips, becomes a shortage that looks like a supply failure" (Section 6). And automatic return only redeploys memory across products that share a shape and a site. Across shapes, it still needs the floor work above.
+Two cautions. A claw-back counted as supply must actually happen. The seed paper warns that "A reclaim that doesn't happen, or a decommission that slips, becomes a shortage that looks like a supply failure" (Section 6). And automatic return only redeploys memory across products that share a shape and a site. Across shapes, it still needs the floor work below.
 
 ### Starting in the first 30 days
 
@@ -462,98 +472,6 @@ Two cautions. A claw-back counted as supply must actually happen. The seed paper
 4. **Week 4.** Hold the first re-shaping reviews, and size the bridge from what is rolling out.
 
 **Working if:** the efficiency pipeline is reviewed with the supply plan, each line's stage moves or is closed, and the bridge shrinks as levers land.
-
-## What AI and automation can change
-
-The five moves and the tools above are old ideas: ledgers, prices, rules and trades. What algorithms change is how fast and how often they run, who does the routine work, and what can be predicted instead of waited for. A shortage that lasts two years is long enough to make that change pay [argued].
-
-This section has three parts. First, what public work already shows. Second, the practice's own designs, built on top of it. Third, a path from manual to learning, and what must stay with people.
-
-### Then and now
-
-| | The usual way | With algorithms and automation [argued] |
-|---|---|---|
-| **How often the plan clears** | Quarterly, in a forum | Continuously, by a solver, inside rules the forum set |
-| **How memory is sized** | By the request, padded | By a prediction of each workload's peak |
-| **Forecasts** | Built by hand for the largest services | A first forecast for every service, reviewed by exception |
-| **Reclaim** | A campaign, now and then | A daily loop: the claw-back rule runs itself |
-| **Cold memory** | A project per service | A control loop that backs off when work stalls |
-| **Packing heuristics** | Tuned by hand, rarely revisited | Searched for by AI, tested, then adopted |
-| **Harvest and bridges** | Graded by test, chosen by age | Ranked by predicted failure |
-| **The forum's papers** | Slides, built by hand | Answers to plain-language what-if questions |
-| **Scenarios** | A base, a high and a low case | Thousands of simulated futures |
-
-### What public work already shows
-
-Eight shifts, each with a published example. The results are each author's own, on their fleets.
-
-1. **From a quarterly plan to a continuous one.** Meta's RAS uses a solver that "continuously optimizes server-to-reservation assignments," across "millions of servers." It re-plans "every few tens of minutes," with "close to 94% of servers" allocated as guaranteed capacity (Newell et al., 2021). The seed paper's heading says "A common unit prices; it doesn't clear" (Section 6.1). A solver can clear, inside floors, ranks and reserves people set. A learning layer can speed it up: one design beat a plain solver "by over 15%" and ran about 100 times faster [Preprint] (Chen et al., 2023).
-2. **From sizing by request to sizing by prediction.** In one fleet, automatically sized jobs carried half the slack of manually sized ones: 23% against 46% (Rzadca et al., 2020, above). Microsoft's Coach predicts how each machine's use rises and falls over time. It let a platform "host up to ~26% more VMs" with "minimal performance degradation" (Reidys et al., 2025).
-3. **From campaigns to control loops.** Meta's TMO watches how much work stalls for lack of memory, and offloads only while stalls stay low (Weiner et al., 2022, above). Set the stall budget once per service, and the loop finds the GB every day.
-4. **From reports to explanations.** A Microsoft research team built a tool that lets people ask an optimizer what-if questions in plain text. It answers "what-if scenarios" quantitatively, and was shown "on a real server placement scenario within Microsoft's cloud supply chain" [Preprint] (Li et al., 2023).
-5. **From hand-tuned heuristics to searched ones.** Google DeepMind reported that its AlphaEvolve agent found "a simple yet remarkably effective heuristic" for Borg's scheduling. In production it "continuously recovers, on average, 0.7% of Google's worldwide compute resources" (Google DeepMind, May 2025). Packing is where memory gets stranded, so a better packing rule is supply.
-6. **From a few forecasts to all of them.** Pretrained forecasting models now give usable forecasts for series they were never trained on. Chronos reported "comparable and occasionally superior zero-shot performance on new datasets" [Preprint] (Ansari et al., 2024). Every service's memory coefficient can have a first forecast. Planners review the exceptions.
-7. **From reacting to failures to predicting them.** Memory failures can be predicted from error logs. One study used Alibaba Cloud's "more than three millions of records" of error data to test seven classifiers [Preprint] (Wu et al., 2021). Predicted failure can rank which modules to reuse, and which old servers are safe to keep as bridges.
-8. **From a committee to a market.** Google once ran an internal market in which users bid for quota in "a simulated clock auction which determines uniform, fair resource prices that balance supply and demand." It reported "an efficient transition of users from more congested resource pools to less congested resources" (Stokely et al., 2009). The seed paper cites a later quota marketplace too [18].
-
-### The practice's own designs, built on top
-
-The published work covers pieces. The practice's contribution is to join them to the mechanisms above, with people kept at the decisions that matter. Seven designs follow. Each is this note's proposal, untested as a whole [argued].
-
-**A. The agentic intake.** An agent interviews whoever asks for memory. It fills in the driver forecast, pre-filled by a pretrained model, and the memory coefficient. It proposes a re-shaped ask by tier (tool 5), prices it at the shadow price, and files it with the cost of each order. A person approves.
-*Needs first:* the memory ledger and a coefficient per service (move 1).
-
-**B. The self-clearing shelf.** Predictions size each holder's need every day. The claw-back rule and memory loans run on those predictions (tools 7 and 9). A solver grants from the shelf in ranked-list order, inside the floors. The forum sees only exceptions: any grant above a set size, any override, and any shelf memory waiting more than a set number of days.
-*Needs first:* written floors, ranks and exemptions (move 2), and a baseline to measure against.
-
-**C. The learning lever ladder.** Each lever's landed GB, against what it promised, updates the pipeline's stage weights by lever type (tool 1). The shadow price then recomputes itself as levers land, and the bridge shrinks on its own.
-*Needs first:* two quarters of promised-against-actual records.
-
-**D. The memory twin.** A simulation of the fleet's memory, fed each night by the ledger. It runs the makers' and forecasters' cases, lead times and lever yields. It reports the chance of a gap by quarter, not one number. The forum tests a new floor or shortage rule in the twin before using it.
-*Needs first:* the ledger, the supply plan of record (mechanism 11) and the efficiency pipeline.
-
-**E. The signpost radar.** An agent reads the public record each week: the makers' quarterly statements and analysts' price reports. When an exit signpost trips, it posts the quote, the source and the trigger written for it. Exit decisions then start from evidence, on time.
-*Needs first:* signposts and triggers written down (see "When it ends").
-
-**F. Failure-aware harvest and bridges.** A failure model scores each retiring server and each module. It ranks which to keep as a bridge, which to redeploy whole and which to harvest (Case 3 reading 5). It also grades harvested modules (tool 6).
-*Needs first:* error logs kept per module, by serial number.
-
-**G. Bidding agents in an internal market.** Each product's agent bids for memory at what memory is worth to that product, inside floors people set. The market clears often, perhaps hourly. The forum watches prices, not individual asks. A rising price is the earliest sign of where memory binds.
-*Needs first:* the shadow price (the lever ladder) and agreed floors. This is the boldest design. Start it in shadow, beside the ranked list, and compare.
-
-Two cross-cutting rules apply to all seven [argued]:
-
-- **Every automated decision carries a one-line reason and its cost,** readable by finance and the forum.
-- **Every design starts in shadow:** it proposes, people decide, and the proposals are scored. It acts on its own only after its record is good.
-
-### A path from manual to learning
-
-Few fleets can start at the top. A path in five levels, each built on the one before [argued]:
-
-| Level | What runs | What people do | What it needs |
-|---|---|---|---|
-| 0. Manual | Spreadsheets and meetings | Everything | Nothing new |
-| 1. Assisted | Agents do the paperwork: intake, ledger reconciliation, stale-grant lists | Decide every grant | A clean ledger |
-| 2. Automated within rules | The claw-back, loans and shelf grants run themselves | Set rules; handle exceptions | Written floors, ranks and exemptions |
-| 3. Optimizing | A solver clears; the twin tests rules before use | Set and test rules; own overrides | A supply plan and a pipeline in data |
-| 4. Learning | Weights, coefficients and heuristics update from results | Approve each update; audit the log | Two quarters of scored records |
-
-Start at the level your ledger supports, not the level you want. A fleet that can't yet say what it holds isn't ready for a solver.
-
-The quietest use may matter most day to day. Agents can do the paperwork: check every ask for a memory coefficient, draft the re-shaping review, reconcile the ledger each night, and list stale grants for the claw-back. That is level 1, and almost any fleet can start there.
-
-### What doesn't change
-
-Automation runs the rules faster. It doesn't choose them [argued].
-
-- **The rules stay with people.** Floors, ranking classes, the shortage rule and the landing rule are agreed in advance, by the people with the decision rights (Section 9.2). The solver executes them. It never sets them.
-- **A model's number is still an agreement.** A predicted peak or coefficient moves someone's plan. It needs an owner who accepts it, like any coefficient ([principles](principles.md)).
-- **Mistakes spread faster.** An automated claw-back that is wrong is wrong everywhere at once. Roll out in shadow first, one service and one site at a time, with a switch to turn it off. The far-memory and TPP papers did the same.
-- **Every move is logged with its reason.** The decision log records what the algorithm did and why, and every human override (mechanism 10).
-- **Bad data gets worse faster.** An optimizer trusts the ledger. Build the ledger and the baseline first (move 1), then automate.
-- **The tools use memory too.** Models that serve planners run on the same short fleet. They are small next to the savings, but count them.
-
-**Working if:** the forum spends its time on exceptions, not routine grants; every automated move can be explained from the log; each loop has an owner and an off switch; and each design acts on its own only after its shadow record is good.
 
 ## The work on the floor
 
@@ -834,6 +752,98 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 2. **Who carries memory bought at the peak?** Machines bought in 2027 carry 2027 memory prices for their whole useful life. Decide before the fall whether rates follow book cost or replacement cost. Otherwise teams will avoid the dear machines.
 3. **When does the GB budget retire?** The GB allocation exists because money stopped working. Retire it when the supply plan shows no gap for two quarters, so it doesn't become a second budget.
 4. **How fast does peak-price memory reach the margin?** One provider told investors that "rising memory prices would impact capital expenditures." The effect on margins would "build more gradually," over six years of depreciation (Microsoft, January 2026). So memory bought in 2027 is still on the books in 2033. Show that schedule beside the plan.
+
+## What AI and automation can change
+
+The five moves and the tools above are old ideas: ledgers, prices, rules and trades. What algorithms change is how fast and how often they run, who does the routine work, and what can be predicted instead of waited for. A shortage that lasts two years is long enough to make that change pay [argued].
+
+This section has three parts. First, what public work already shows. Second, the practice's own designs, built on top of it. Third, a path from manual to learning, and what must stay with people.
+
+### Then and now
+
+| | The usual way | With algorithms and automation [argued] |
+|---|---|---|
+| **How often the plan clears** | Quarterly, in a forum | Continuously, by a solver, inside rules the forum set |
+| **How memory is sized** | By the request, padded | By a prediction of each workload's peak |
+| **Forecasts** | Built by hand for the largest services | A first forecast for every service, reviewed by exception |
+| **Reclaim** | A campaign, now and then | A daily loop: the claw-back rule runs itself |
+| **Cold memory** | A project per service | A control loop that backs off when work stalls |
+| **Packing heuristics** | Tuned by hand, rarely revisited | Searched for by AI, tested, then adopted |
+| **Harvest and bridges** | Graded by test, chosen by age | Ranked by predicted failure |
+| **The forum's papers** | Slides, built by hand | Answers to plain-language what-if questions |
+| **Scenarios** | A base, a high and a low case | Thousands of simulated futures |
+
+### What public work already shows
+
+Eight shifts, each with a published example. The results are each author's own, on their fleets.
+
+1. **From a quarterly plan to a continuous one.** Meta's RAS uses a solver that "continuously optimizes server-to-reservation assignments," across "millions of servers." It re-plans "every few tens of minutes," with "close to 94% of servers" allocated as guaranteed capacity (Newell et al., 2021). The seed paper's heading says "A common unit prices; it doesn't clear" (Section 6.1). A solver can clear, inside floors, ranks and reserves people set. A learning layer can speed it up: one design beat a plain solver "by over 15%" and ran about 100 times faster [Preprint] (Chen et al., 2023).
+2. **From sizing by request to sizing by prediction.** In one fleet, automatically sized jobs carried half the slack of manually sized ones: 23% against 46% (Rzadca et al., 2020, above). Microsoft's Coach predicts how each machine's use rises and falls over time. It let a platform "host up to ~26% more VMs" with "minimal performance degradation" (Reidys et al., 2025).
+3. **From campaigns to control loops.** Meta's TMO watches how much work stalls for lack of memory, and offloads only while stalls stay low (Weiner et al., 2022, above). Set the stall budget once per service, and the loop finds the GB every day.
+4. **From reports to explanations.** A Microsoft research team built a tool that lets people ask an optimizer what-if questions in plain text. It answers "what-if scenarios" quantitatively, and was shown "on a real server placement scenario within Microsoft's cloud supply chain" [Preprint] (Li et al., 2023).
+5. **From hand-tuned heuristics to searched ones.** Google DeepMind reported that its AlphaEvolve agent found "a simple yet remarkably effective heuristic" for Borg's scheduling. In production it "continuously recovers, on average, 0.7% of Google's worldwide compute resources" (Google DeepMind, May 2025). Packing is where memory gets stranded, so a better packing rule is supply.
+6. **From a few forecasts to all of them.** Pretrained forecasting models now give usable forecasts for series they were never trained on. Chronos reported "comparable and occasionally superior zero-shot performance on new datasets" [Preprint] (Ansari et al., 2024). Every service's memory coefficient can have a first forecast. Planners review the exceptions.
+7. **From reacting to failures to predicting them.** Memory failures can be predicted from error logs. One study used Alibaba Cloud's "more than three millions of records" of error data to test seven classifiers [Preprint] (Wu et al., 2021). Predicted failure can rank which modules to reuse, and which old servers are safe to keep as bridges.
+8. **From a committee to a market.** Google once ran an internal market in which users bid for quota in "a simulated clock auction which determines uniform, fair resource prices that balance supply and demand." It reported "an efficient transition of users from more congested resource pools to less congested resources" (Stokely et al., 2009). The seed paper cites a later quota marketplace too [18].
+
+### The practice's own designs, built on top
+
+The published work covers pieces. The practice's contribution is to join them to the mechanisms above, with people kept at the decisions that matter. Seven designs follow. Each is this note's proposal, untested as a whole [argued].
+
+**A. The agentic intake.** An agent interviews whoever asks for memory. It fills in the driver forecast, pre-filled by a pretrained model, and the memory coefficient. It proposes a re-shaped ask by tier (tool 5), prices it at the shadow price, and files it with the cost of each order. A person approves.
+*Needs first:* the memory ledger and a coefficient per service (move 1).
+
+**B. The self-clearing shelf.** Predictions size each holder's need every day. The claw-back rule and memory loans run on those predictions (tools 7 and 9). A solver grants from the shelf in ranked-list order, inside the floors. The forum sees only exceptions: any grant above a set size, any override, and any shelf memory waiting more than a set number of days.
+*Needs first:* written floors, ranks and exemptions (move 2), and a baseline to measure against.
+
+**C. The learning lever ladder.** Each lever's landed GB, against what it promised, updates the pipeline's stage weights by lever type (tool 1). The shadow price then recomputes itself as levers land, and the bridge shrinks on its own.
+*Needs first:* two quarters of promised-against-actual records.
+
+**D. The memory twin.** A simulation of the fleet's memory, fed each night by the ledger. It runs the makers' and forecasters' cases, lead times and lever yields. It reports the chance of a gap by quarter, not one number. The forum tests a new floor or shortage rule in the twin before using it.
+*Needs first:* the ledger, the supply plan of record (mechanism 11) and the efficiency pipeline.
+
+**E. The signpost radar.** An agent reads the public record each week: the makers' quarterly statements and analysts' price reports. When an exit signpost trips, it posts the quote, the source and the trigger written for it. Exit decisions then start from evidence, on time.
+*Needs first:* signposts and triggers written down (see "When it ends").
+
+**F. Failure-aware harvest and bridges.** A failure model scores each retiring server and each module. It ranks which to keep as a bridge, which to redeploy whole and which to harvest (Case 3 reading 5). It also grades harvested modules (tool 6).
+*Needs first:* error logs kept per module, by serial number.
+
+**G. Bidding agents in an internal market.** Each product's agent bids for memory at what memory is worth to that product, inside floors people set. The market clears often, perhaps hourly. The forum watches prices, not individual asks. A rising price is the earliest sign of where memory binds.
+*Needs first:* the shadow price (the lever ladder) and agreed floors. This is the boldest design. Start it in shadow, beside the ranked list, and compare.
+
+Two cross-cutting rules apply to all seven [argued]:
+
+- **Every automated decision carries a one-line reason and its cost,** readable by finance and the forum.
+- **Every design starts in shadow:** it proposes, people decide, and the proposals are scored. It acts on its own only after its record is good.
+
+### A path from manual to learning
+
+Few fleets can start at the top. A path in five levels, each built on the one before [argued]:
+
+| Level | What runs | What people do | What it needs |
+|---|---|---|---|
+| 0. Manual | Spreadsheets and meetings | Everything | Nothing new |
+| 1. Assisted | Agents do the paperwork: intake, ledger reconciliation, stale-grant lists | Decide every grant | A clean ledger |
+| 2. Automated within rules | The claw-back, loans and shelf grants run themselves | Set rules; handle exceptions | Written floors, ranks and exemptions |
+| 3. Optimizing | A solver clears; the twin tests rules before use | Set and test rules; own overrides | A supply plan and a pipeline in data |
+| 4. Learning | Weights, coefficients and heuristics update from results | Approve each update; audit the log | Two quarters of scored records |
+
+Start at the level your ledger supports, not the level you want. A fleet that can't yet say what it holds isn't ready for a solver.
+
+The quietest use may matter most day to day. Agents can do the paperwork: check every ask for a memory coefficient, draft the re-shaping review, reconcile the ledger each night, and list stale grants for the claw-back. That is level 1, and almost any fleet can start there.
+
+### What doesn't change
+
+Automation runs the rules faster. It doesn't choose them [argued].
+
+- **The rules stay with people.** Floors, ranking classes, the shortage rule and the landing rule are agreed in advance, by the people with the decision rights (Section 9.2). The solver executes them. It never sets them.
+- **A model's number is still an agreement.** A predicted peak or coefficient moves someone's plan. It needs an owner who accepts it, like any coefficient ([principles](principles.md)).
+- **Mistakes spread faster.** An automated claw-back that is wrong is wrong everywhere at once. Roll out in shadow first, one service and one site at a time, with a switch to turn it off. The far-memory and TPP papers did the same.
+- **Every move is logged with its reason.** The decision log records what the algorithm did and why, and every human override (mechanism 10).
+- **Bad data gets worse faster.** An optimizer trusts the ledger. Build the ledger and the baseline first (move 1), then automate.
+- **The tools use memory too.** Models that serve planners run on the same short fleet. They are small next to the savings, but count them.
+
+**Working if:** the forum spends its time on exceptions, not routine grants; every automated move can be explained from the log; each loop has an owner and an off switch; and each design acts on its own only after its shadow record is good.
 
 ## Where we're unsure
 
