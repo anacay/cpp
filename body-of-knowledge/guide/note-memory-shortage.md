@@ -8,7 +8,7 @@ order: 6
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region, portfolio, unit
 levels: practicing, leading, capital, supply
-seed: 4, 5.3, 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 13
+seed: 4, 5.3, 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 12, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -136,7 +136,7 @@ The worked example's re-shaped ask, two standard and two high-memory machines, w
 
 **The re-weighted unit is no longer normalized.** A standard machine is now 1.2, not 1. Leave it so while the shortage lasts: the drift is the signal. Re-base the unit once, when you re-weight it back down [argued].
 
-**The shadow price climbs further than the price.** The seed paper's point is that a scarce dimension can be "worth more than its cost share" (Section 6.1). Here little memory can be bought beyond the allocation, and only at spot prices. So its shadow price is set by the cheapest remaining way to free a GB, not by the price list [argued]. That makes efficiency, reuse and re-shaping the real supply.
+**The shadow price climbs further than the price.** The seed paper's point is that a scarce dimension can be "worth more than its cost share" (Section 6.1). Here little memory can be bought beyond the allocation, and only at spot prices. So its shadow price is set by the cheapest remaining way to free a GB, not by the price list [argued]. That makes efficiency, reuse and re-shaping the real supply. [Making efficiency the real supply](#making-efficiency-the-real-supply), after the five moves, turns that into practice.
 
 **A lever ladder gives the shadow price a number.** List each way to free a GB, with its cost and its size. Sort by cost. The shadow price is the cost of the last lever you need to close the gap [argued]. For Service X, invented and illustrative:
 
@@ -305,6 +305,97 @@ Show each owner the dial's cost in GB and in the common unit, at the shadow pric
 
 **Working if:** intake asks arrive with a memory coefficient, and the ranked list, not the loudest team, decides who waits.
 
+## Making efficiency the real supply
+
+If efficiency, reuse and re-shaping are the real supply, run them like supply. A supplier has a pipeline, commitments, a price and a scorecard. Efficiency work usually has none of these. It lives in engineering backlogs, and it is counted only after it lands. In a long shortage, that is too late to plan with [argued].
+
+Everything in this section is this note's proposal, built from the seed paper's mechanisms. The figures are invented and illustrative [argued].
+
+### 1. Keep an efficiency pipeline, weighted by stage
+
+The seed paper suggests treating a sales pipeline as a declaration register, "with stages and historical win rates by stage" (Section 12). Do the same with memory you plan to free. Give each lever a stage, and count only part of what it promises until it moves on.
+
+| Stage | What it means | Counted at (illustrative) |
+|---|---|---|
+| Candidate | Someone thinks it will free memory | 25% |
+| Qualified | Measured in shadow; the GB is known | 50% |
+| Rolling out | Live on some services, with a date for the rest | 90% |
+| Landed | Freed, and given to someone by the landing rule | 100% |
+
+Start with these weights. Replace them with your own record after two quarters: what share of each stage actually landed, and how late. That is the same promised-against-actual score the paper applies to suppliers (Section 9.2, mechanism 11).
+
+For Service X in January 2027:
+
+| Lever | GB promised | Stage | Counted (GB) |
+|---|---|---|---|
+| Reclaim over-held memory | 180 | Rolling out | 162 |
+| Compress cold pages | 400 | Qualified | 200 |
+| Shorten one cache's time-to-live | 200 | Candidate | 50 |
+| Cut a retention period from 365 to 180 days | 300 | Candidate | 75 |
+| **Total** | **1,080** | | **487** |
+
+The pipeline promises 1,080 GB. The weighted count is 487 GB, close to the 480 GB gap. Only 180 GB is rolling out or landed.
+
+### 2. Size the bridge from what is committed, not what is promised
+
+The bridge covers the gap until efficiency lands. Size it from the levers that are rolling out or landed, not from the weighted total. For X: 480 GB gap − 180 GB rolling out = 300 GB of bridge. That is the 300 GB the old machine supplies in the 2027 timeline. As each lever moves to *landed*, shrink the bridge and bring its retire date forward [argued].
+
+### 3. Post a standing price for freed memory
+
+Teams free memory when it pays them. Post a standing price for every GB freed and landed: the shadow price from the lever ladder. Pay it in memory, not money, since money is what stopped working [argued].
+
+A simple split: the team that frees memory keeps half for its own growth, and the forum ranks the other half. That is a landing rule agreed in advance (mechanism 8). It also guards against efficiency booked as savings, one of the failures listed below. One published design goes further: a marketplace where teams trade quota among themselves [18]. It is a preprint, and it covers internal teams only.
+
+### 4. Approve growth at the coefficient a team commits to
+
+A team that asks for growth at today's memory coefficient carries today's waste into next year. Ask instead for a coefficient target, with a date. Approve the growth at the target. Hold the difference as a dated contingency [argued].
+
+For example, if X's growth needs 1.6 TB at today's coefficient, and X commits to a 7% lower coefficient by the third quarter, approve 1.6 × 0.93 ≈ 1.49 TB firm. Hold about 0.11 TB as a contingency, released only if the target slips. Then the efficiency is X's own commitment, and the forum can see it.
+
+### 5. Hold a re-shaping review for every large ask
+
+Re-shaping means asking which part of a working set needs fast memory. Make that a short, standard review for every ask above a set size. The output is a re-shaped ask, split by tier [argued]:
+
+| Question | If yes | Where it goes |
+|---|---|---|
+| Is this data read in every request? | Keep it in fast memory | Ordinary memory |
+| Is it read rarely, but must answer quickly? | Compress it | A compressed tier |
+| Is it read rarely, and can wait? | Move it off memory | Flash, or a slower memory tier |
+| Can it be recomputed more cheaply than held? | Recompute | CPU, which isn't short |
+| Is it held for a user who has gone idle? | Drop it after a set time | Nowhere: free it |
+| Is the same data held more than once? | Share one copy | Fewer replicas or a shared cache |
+
+The review takes the ask, not the team, as its subject. It should take less than an hour, and its record goes to the forum with the ask.
+
+### 6. Count retired memory as inventory, by grade
+
+Every server that retires is a memory delivery, if someone collects it. Give harvested modules a grade, and book them as supply [argued]:
+
+- **Grade A:** same generation and density as current servers. Redeploy in place of new modules.
+- **Grade B:** older or mixed. Use as a slower tier, behind CXL, where the platform supports it.
+- **Grade C:** good only as spares. Use them to keep repair times short.
+
+Track the harvest yield: GB recovered per server retired. [Second lives](note-second-lives.md) sets out the tests a part must pass first.
+
+### 7. Lend memory with a recall date
+
+Teams hold memory for peaks they may not hit this quarter. Let them lend it to the forum, with a recall date and notice. The forum gives it to the next team on the ranked list, as a loan. The lender keeps its claim. The borrower knows the date [argued].
+
+This is the seed paper's brokered trade (Section 6.4), with a date added. It turns over-held memory into memory in use, without asking anyone to give up a claim.
+
+### 8. Fund efficiency work from the price it beats
+
+Efficiency work costs engineers. Compare its cost per GB freed with the bridge and the spot market, not with zero. In the lever ladder, compression costs $4 per GB a year against $9 for the bridge and $30 on the spot market. A project that frees 400 GB a year, at $4 per GB, is a $1,600-a-year supply line against $3,600 for the same GB bridged. Staff the cheapest supply first [argued].
+
+### Starting in the first 30 days
+
+1. **Week 1.** Build the memory ledger for the ten largest memory users (move 1).
+2. **Week 2.** List every efficiency idea as a pipeline line, with a stage and an owner.
+3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule in the forum.
+4. **Week 4.** Hold the first re-shaping reviews, and size the bridge from what is rolling out.
+
+**Working if:** the efficiency pipeline is reviewed with the supply plan, each line's stage moves or is closed, and the bridge shrinks as levers land.
+
 ## What each lever risks
 
 Every lever spends something that isn't memory. Know what, and how to back out, before you book the GB [argued]. The published figures are each author's own.
@@ -457,7 +548,8 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 5. **Over-held, stranded and cold memory,** as shares of installed.
 6. **Memory's shadow price,** and its weight in the common unit.
 7. **Late servers, by blocking part,** so memory shows up by name.
-8. **The split by kind of demand,** against its floors, with each override and what it cost.
+8. **The efficiency pipeline,** GB by stage, weighted and landed.
+9. **The split by kind of demand,** against its floors, with each override and what it cost.
 
 ## What goes wrong
 
@@ -526,7 +618,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -537,6 +629,7 @@ The scenario, the memory ledger, the lever ladder, the five moves and their owne
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
 - Section 7: Service X, and its memory driver.
+- Section 12: a sales pipeline weighted by win rates by stage.
 - Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11 and 13, the cut-line override, shortage rules and the landing rule.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
 - References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
