@@ -301,7 +301,7 @@ The lines reconcile in two steps [argued]. First, installed memory splits four w
 
 Three rules make the baseline hold [argued]:
 
-1. **Use the peak, not the average.** A memory shortfall kills a process; it doesn't just slow it. So measure used memory at a high percentile over a full business cycle, with month-end and failover in it.
+1. **Use the peak, not the average.** A memory shortfall kills a process; it doesn't just slow it. So measure used memory at a high percentile over a full business cycle, with month-end and failover in it. Here that is p99 over the quarter ([which percentile](#which-percentile)).
 2. **Normalize by the driver.** Growth hides savings. Compare memory per unit of driver, not raw totals, or a lever that worked will look like it didn't.
 3. **Freeze it, and date it.** Every lever's landed GB is measured against the frozen baseline. Restate it only at a split, such as a hardware change or a change in how memory is measured (Section 5.3).
 
@@ -720,8 +720,34 @@ Two series that both grow will correlate, whether one drives the other or not. A
 
 - **Correlate the changes, not the levels.** Compare month-over-month changes in memory with changes in the driver. A real driver moves with memory in the short run too.
 - **Watch the ratio.** Memory per unit of driver should hold steady, or move only when something changed. A ratio that drifts every month is a sign of the wrong driver.
-- **Use the peak.** Fit used memory at a high percentile, not the average. Memory that runs short at the peak kills processes (move 1).
+- **Use the peak.** Fit used memory at a high percentile, not the average. Memory that runs short at the peak kills processes (move 1; [which percentile](#which-percentile)).
 - **Check the residuals by season.** A driver that explains the year but misses every December misses the month that matters.
+
+### Which percentile
+
+"Use the peak" needs a number. Two different percentiles are at work, and they answer different questions [argued]:
+
+1. **A percentile of use: what the service needs.** Take used memory over a window and read a high percentile, such as the 95th or 99th.
+2. **A percentile of the forecast: what you buy against.** A forecast is a range. The SRE chapter asks for percentile forecasts, backtested, to choose a "target confidence level" (Section 3) [7].
+
+**For use, memory needs a higher percentile than CPU.** A p95 of five-minute samples means memory runs above that line 5% of the time: over an hour a day. For CPU, that hour is slow requests. For memory, it is out-of-memory kills, unless the service can shed load gracefully. So size memory grants at p99 or the maximum over a full business cycle, with month-end, failover and the peak event in the window. Keep p95 for work that degrades rather than dies.
+
+**The window matters as much as the percentile.** A p99 over a quiet week understates a p99 over a quarter with a launch in it. Name the window with the number, every time.
+
+**Per instance and in total are different numbers.** Each instance's p99 sizes its own limit. The fleet total is smaller, because instances don't all peak together. Size the pool to the coincident peak, as the seed paper prices capacity (Section 5.2), and each instance's limit to its own.
+
+**For the forecast, the signed ratio picks the percentile.** The seed paper's example: "a 4 : 1 ratio covers the eighth of ten outcomes" (Section 10.2). Shortage costs four times idle, so buy to about the 80th percentile. In this shortage, running short costs more than ever, so the target percentile rises. Supply may not reach it. The distance between the target percentile and confirmed supply is the named gap (mechanism 11).
+
+For example, Service X's used memory over the first quarter of 2027, invented and illustrative:
+
+| Reading | GB | What sizing to it would mean |
+|---|---|---|
+| Average | 4,900 | Short most afternoons |
+| p95 of five-minute samples | 5,350 | Above it over an hour a day: kills at every daily peak |
+| p99 over the quarter | 5,520 | Above it about 22 hours in the quarter, mostly month-end; the baseline's "used at peak" |
+| Maximum over the quarter | 5,600 | The failover drill; covered by the failure reserve, not the grant |
+
+The baseline in move 1 uses p99 over the quarter. Grants above that are over-held (move 1). The step from p99 to the maximum is what the failure reserve is for.
 
 ### What the methods assume, and how each fails here
 
@@ -1578,7 +1604,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
 
 **Seed paper:**
-- Section 3: published driver regression.
+- Section 3: published driver regression, and the SRE chapter's percentile forecasts with a target confidence level.
 - Section 4: practical capacity.
 - Section 5: the variance decomposition, volume against coefficient.
 - Section 5.2: re-baselining as a routine.
