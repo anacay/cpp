@@ -323,6 +323,7 @@ Three rules keep these honest [argued]:
 - **Re-shape before you cut.** Ask which part of the working set really needs fast memory. The paper's advice is to question the assumption, not the total (Section 6.1). The industry is doing this at the largest scale, as the TrendForce report shows.
 - **Ask about memory first.** It is the slowest attribute now. "Ask for slow attributes first" (Section 9.3). Every intake asks for the memory coefficient and the driver forecast before cores.
 - **Trade what isn't short for what is.** CPU, flash and network are available. Spend them to save memory: compression spends CPU, offloading spends flash, recomputing spends CPU instead of caching [argued].
+- **Reopen designs approved when memory was cheap.** Latency targets, cache sizes and "everything in fast memory" were set under other prices. Ask engineering teams to re-test them, and make it pay ([reopen the latency assumption](#reopen-the-latency-assumption)) [argued].
 - **Make product choices visible.** Retention periods, cache sizes, replica counts and context windows all set memory. Put their memory cost in front of the product owner who sets them [argued].
 - **Clear trades between teams.** A team with spare memory and short of cores meets one with the opposite. The paper's example is exactly this trade (Section 6.4).
 - **Move work to where memory is.** Shift stateless work across regions or time. Stateful work like Service X moves slowly (Section 6.4).
@@ -570,6 +571,20 @@ A slower tier relieves fast memory only where data can sit on it without breakin
 | Batch and analytics that tolerate some delay | Anything whose owner won't run it in shadow first |
 
 **Size the tier to the cold share.** A slower tier frees fast memory only up to what can move onto it. For example, if a host has 1 TB of fast memory and 30% of it is cold, a 512 GB tier can take about 300 GB. The other 212 GB sits idle unless the host takes on more work. All figures are invented [argued].
+
+### Reopen the latency assumption
+
+Whether a workload fits a slower tier is mostly a question for engineering teams, not planners. Most services' memory designs were approved when memory was cheap: everything held in fast memory, generous caches, tight internal latency targets. Few teams look back at a design once it works. Without a reason to, nobody will [argued].
+
+A shortage gives the reason, if the practice makes it worth a team's time. Five steps [argued]:
+
+1. **Separate the promise from the habit.** Ask what latency the service promises its users, and how much of that its memory accesses actually use. An internal target set years ago is often far tighter than the promise needs. For example, if a service promises 200 ms and its memory accesses take a small fraction of that, a slower tier may cost nothing a user sees. The figures are illustrative.
+2. **Find what would move.** Ask what share of requests touch the data that could go to the slower tier. Cold data, by the baseline's definition, is the first candidate (move 1).
+3. **Test against the promise, not against today.** Run the slower tier in shadow, and measure the high-percentile latency against what the service promises. Today's latency is a habit, not a requirement.
+4. **Make it pay the team.** Credit the memory freed to the team that did the work, under the half-and-half split (tool 3). Fund the engineering time from the price it beats (tool 8). Show the shadow price of the memory the old design holds. A team that gains nothing from re-testing won't re-test.
+5. **Record the answer either way.** A service that passes goes on the list of workloads eligible for the slower tier. One that fails keeps its fast memory, with the reason written down, and is asked again next year or when memory's price changes. That makes the design a dated agreement, not a permanent fact.
+
+Schedule these reviews by size: the largest memory users first, one review per service per shortage, timed before the commit points that would buy their next memory (mechanism 13).
 
 ### The planner's arithmetic
 
