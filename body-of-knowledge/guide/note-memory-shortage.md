@@ -22,7 +22,7 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
-2. **The response.** The five moves; making efficiency, reuse and re-shaping the real supply; the work on the floor; what carries over from Case 3; what each lever risks; and Service X through 2027.
+2. **The response.** The five moves; making efficiency, reuse and re-shaping the real supply; the work on the floor; what carries over from Case 3; reusing old memory behind a new interface; what each lever risks; and Service X through 2027.
 3. **Where you sit.** Inside a company that sells cloud and builds AI, and if you are not the largest buyer.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -266,7 +266,7 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 - **Size the floor against the forecast range.** For example, if you commit to 1,000 TB a year for five years at a floor of $3 per GB, the floor is $3 million a year. If the market falls to $2 in year three, the floor costs $1 million a year for three years. All of these numbers are invented and illustrative. Compare that with what a year without the memory would have cost.
 - **Don't count on the older generation.** Public reports put DDR4 near the end of its life at two of the three large makers (TrendForce News, January 2026). It is a bridge for platforms you already run, not a second source for new ones [argued].
 - **Check bandwidth before you remove modules.** Fewer modules per processor can cost more than capacity. One server maker measured 69% of full memory bandwidth with 8 of 12 channels filled (Lenovo Press, vendor, August 2025). Fewer, denser modules keep every channel filled, but dense modules may be the scarcest part [argued].
-- **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026). It took a custom chip and kernel work, so treat it as a multi-year lever [argued].
+- **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026). It took a custom chip and kernel work, so treat it as a multi-year lever [argued]. [Reusing old memory behind a new interface](#reusing-old-memory-behind-a-new-interface) works it through.
 - **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
 - **Report late servers by the part that held them.** A server ships only when every part does. Add a blocking-part field to each late delivery, so memory shows up by name (mechanism 11) [argued].
 - **Don't strand the other parts.** For example, if memory covers 70% of an order, the processors, drives and boards for the rest wait in a warehouse. Order them to the memory you are confirmed for [argued].
@@ -412,7 +412,7 @@ The review takes the ask, not the team, as its subject. It should take less than
 Every server that retires is a memory delivery, if someone collects it. Give harvested modules a grade, and book them as supply [argued]:
 
 - **Grade A:** same generation and density as current servers. Redeploy in place of new modules.
-- **Grade B:** older or mixed. Use as a slower tier, behind CXL, where the platform supports it.
+- **Grade B:** older or mixed. Use as a slower tier, behind CXL, where the platform supports it ([reusing old memory](#reusing-old-memory-behind-a-new-interface)).
 - **Grade C:** good only as spares. Use them to keep repair times short.
 
 Track the harvest yield: GB recovered per server retired. [Second lives](note-second-lives.md) sets out the tests a part must pass first.
@@ -542,6 +542,66 @@ The seed paper's ledger gives the site team ownership of *live* (mechanism 5). S
 8. **Give the work a sponsor.** The seed paper places the planner in the middle, "usually owning no capacity and no budget" (Section 10). Case 3 names a sponsor who chairs the forum and funds the pipeline until the landing rule pays. A memory program spans planning, site operations, supply chain and finance, and it needs the same.
 
 For a smaller fleet, Case 3 also scales its plan down ([if your fleet is a thousand hosts](case-kuantillion-cloud-practice.md#if-your-fleet-is-a-thousand-hosts-not-millions)). The same scaling applies here: fewer gates, the same order.
+
+## Reusing old memory behind a new interface
+
+In a long shortage, the largest stock of memory a fleet can add is the memory already leaving it. Retiring servers carry older modules, often DDR4, that won't fit the newest servers' slots. A memory expander changes that. It is a card or chip that sits on a newer server's CXL link and holds older modules behind it. The server sees them as a slower tier of memory [argued].
+
+It matters more now because the older generation is ending. Public reports put DDR4 near the end of its life at two of the three large makers (TrendForce News, January 2026, above). New DDR4 is scarce, and new DDR5 is rationed. The modules in retiring servers are on hand.
+
+### What the public record shows
+
+- **One operator built its own.** Meta published a design that moves DDR4 from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026, above). As reported by Tom's Hardware, each chip holds 128 GB built from 32 GB modules recovered from retired machines, with about 50 ns of idle round-trip latency on the controller path. The same report gives 29% lower average latency for distributed caching and 33% fewer job failures.
+- **A research design counted the carbon.** GreenSKU servers used "reused old DRAM via CXL, and reused old SSDs." The most carbon-efficient design "reduces emissions per core by 28%." Designed to meet applications' performance needs, the saving was 15%, and 8% of the cloud's net emissions after data-center overheads (Wang et al., 2024). The authors note challenges that "may prevent their adoption by cloud providers."
+- **Pooling showed the latency can be small.** Pond kept performance "within 1-5% of same-NUMA-node VM allocations," using machine learning to decide how much of each VM's memory can sit in the pool (Li et al., 2023).
+- **Vendors sell it.** One controller maker says its expander "enables operators to recycle their DDR4 DIMMs from decommissioned general-purpose servers" (Marvell, vendor, July 2024). Its marketing lead called "the recycling of DDR4" CXL's "first and foremost important use case" (via Tom's Hardware, August 2026). It also claims inline compression gives "roughly 2 to 2.5 times" effective capacity. That is a vendor claim, not a measured result.
+- **Capable isn't the same as used.** Yole, as reported by Tom's Hardware, estimated two-thirds of servers shipped in early 2025 were CXL-capable. It put the share actually using CXL near zero, and about 13% by 2030.
+- **It is a host-side tool.** One analyst firm argued in 2024 that CXL is "dead for AI," because accelerators' lanes are needed for other links (SemiAnalysis, via Tom's Hardware). The expander helps the server's own memory, not the accelerator's.
+
+### Where it helps, and where it doesn't
+
+A slower tier relieves fast memory only where data can sit on it without breaking a service [argued]:
+
+| Good fit | Poor fit |
+|---|---|
+| Caches and warm data | The hot working set of a latency-critical service |
+| Virtual machines with many cold pages | Work limited by memory bandwidth |
+| Staging for AI models' KV cache on the host | The accelerator's own memory |
+| Batch and analytics that tolerate some delay | Anything whose owner won't run it in shadow first |
+
+**Size the tier to the cold share.** A slower tier frees fast memory only up to what can move onto it. For example, if a host has 1 TB of fast memory and 30% of it is cold, a 512 GB tier can take about 300 GB. The other 212 GB sits idle unless the host takes on more work. All figures are invented [argued].
+
+### The planner's arithmetic
+
+Invented and illustrative. A fleet retires 1,000 servers in 2027, each with 256 GB of DDR4.
+
+| Step | Memory |
+|---|---|
+| Harvested: 1,000 × 256 GB | 256 TB |
+| Passes acceptance testing at 70% | 179.2 TB |
+| Built into expander cards of 512 GB (16 modules of 32 GB) | 350 cards |
+| Placed where hosts' cold share covers the tier | GB of fast memory relieved, host by host |
+
+The last line is the honest one. Harvested TB is not relieved TB. Book the relief as the efficiency pipeline books any lever: by stage, and only when it lands (tool 1).
+
+### The path from a retired server to a live tier
+
+Each step is a gate with its own rate, as on [the floor](#the-work-on-the-floor) [argued]:
+
+1. **Harvest and test.** Pull, test and grade the modules (tool 6). Grade B goes to expanders.
+2. **Qualify the mix.** Each combination of controller, module and server platform needs qualifying. Do the most common module first.
+3. **Build and install.** Kit the cards, install them and update firmware.
+4. **Turn on tiering.** The operating system or hypervisor must place pages across tiers, as TPP does (Al Maruf et al., 2023, above).
+5. **Run in shadow, then live.** One service and one site first, with the risk table's guardrails. The tier counts as supply only when it is live.
+
+### Decide it early
+
+- **Specify the slot when you order new servers** [argued]. A harvested module needs a home. If the shortage's new servers have no free CXL lanes, the harvest has nowhere to go. That is a commit point (mechanism 13).
+- **Count the controllers as supply.** The expander is a chip too. Put it on the supply plan with a lead time (mechanism 11).
+- **Weigh it against selling.** Retired memory sells well in a shortage. Price reuse as margin over exit, as Case 3 does (reading 4), and at the shadow price if your agreements are take-or-pay (reading 2).
+- **Plan its life.** When new memory gets cheaper again, the tier's value as supply falls. Its value for carbon doesn't. Decide which one the program is for before you start.
+
+The risks are in the risk table below: a card is a failure domain, old modules fail more, and some workloads slow down a lot. Each has a guardrail there.
 
 ## What each lever risks
 
@@ -859,7 +919,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the uses of AI and automation, the seven designs built on them and the path from manual to learning, the field plan, the readings of Case 3, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the uses of AI and automation, the seven designs built on them and the path from manual to learning, the field plan, the readings of Case 3, the planner's view of reusing old memory behind CXL, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -907,6 +967,10 @@ The scenario, the memory ledger, the lever ladder, the efficiency pipeline and t
 - Microsoft. FY26 second-quarter earnings call, 28 January 2026 (A. Hood): https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
 - Alphabet Inc. Q3 2026 earnings call transcript, 28 October 2026 (S. Pichai, A. Ashkenazi, T. Kurian): https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf
 - Spirlet, T. (2 April 2026). *OpenAI's CFO says the company is passing on opportunities because it does not have enough compute.* Business Insider, republished by AOL: https://www.aol.com/articles/openais-cfo-says-company-passing-112355988.html
+
+*Reusing old memory:*
+- James, L. (24 August 2026). *Marvell sells CXL memory recycling into the worst DRAM shortage in years.* Tom's Hardware, with vendor statements and reporting on Meta, Yole and SemiAnalysis: https://www.tomshardware.com/pc-components/dram/marvell-sells-cxl-memory-recycling-into-the-worst-dram-shortage-in-years
+- Marvell (30 July 2024). *Marvell introduces breakthrough Structera CXL product line.* Vendor press release: https://www.marvell.com/company/newsroom/marvell-introduces-breakthrough-structera-cxl-product-line-to-address-server-memory-bandwidth-and-capacity-challenges-in-cloud-data-centers.html
 
 *Planning with algorithms:*
 - Newell, A., Skarlatos, D., Tang, C., et al. (2021). *RAS: Continuously optimized region-wide datacenter resource allocation.* SOSP '21: https://research.facebook.com/file/4561236690664587/RAS-Continuously-Optimized-Region-Wide-Datacenter-Resource-Allocation.pdf
