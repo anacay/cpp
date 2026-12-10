@@ -402,6 +402,8 @@ Some levers are software. Others need people with carts, screwdrivers and test b
 
 Everything in this section is this note's argument. The figures are invented and illustrative.
 
+[Case 3](case-kuantillion-cloud.md) works the same physical pipeline in depth for flash drives: pulling, testing, erasing, grading and shipping, with crews sized as a commit point. See its [reverse pipeline](case-kuantillion-cloud-practice.md#p7-run-the-reverse-pipeline-at-the-needed-rate) and the plan's [spares and pipeline first](case-kuantillion-cloud-plan.md#days-61-90-spares-and-the-pipeline-first). Most of it carries over to memory. Two things are lighter: memory holds no data once powered off, and it has no wear to grade.
+
 ### Which levers need hands
 
 | Lever | Work on the floor | Usual owner |
