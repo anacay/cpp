@@ -27,7 +27,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
-A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–9 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
+A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–10 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
 
 ## The seed
 
@@ -600,12 +600,31 @@ For example, in March 2027 another product's 500 GB passes its eight weeks and g
 
 Two cautions. A claw-back counted as supply must actually happen. The seed paper warns that "A reclaim that doesn't happen, or a decommission that slips, becomes a shortage that looks like a supply failure" (Section 6). And automatic return only redeploys memory across products that share a shape and a site. Across shapes, it still needs the floor work below.
 
+### 10. Catch memory regressions before they spend the supply
+
+In a normal year, a release that needs 5% more memory per unit of work is absorbed. Headroom takes it, and next quarter's order refills the headroom. In a shortage, neither is there. A regression is a supply loss, at the shadow price. It can quietly undo a lever that already landed [argued].
+
+Unexpected circumstances make it worse. Failovers, cold starts, month-end and a live peak run code paths that ordinary days don't. A regression that hides on a normal Tuesday shows up as out-of-memory kills on the worst night.
+
+Small regressions matter at scale. Meta's FBDetect catches "regressions as small as 0.005% in noisy production environments," and its authors say it catches each year "regressions that would have wasted millions of servers if left undetected" (Yoon et al., 2024). In 2026 Meta described agents that produce "a pull request to fix forward the regression automatically" (Meta, provider's account, April 2026). Both are about compute and power more than memory, but the method carries over.
+
+What to do [argued]:
+
+- **Give every release a memory budget.** Pre-launch tests report memory per unit of driver, beside latency. The seed paper's sources already reuse their ratios in "pre-launch performance testing and A/B testing" [7].
+- **Gate on money, not only percent.** A release that raises the coefficient past a threshold needs an owner and a price: GB times the shadow price. Set the threshold in money, as the seed paper suggests for re-fits (Section 5.2). Otherwise it rolls back, or fixes forward on a date.
+- **Watch the peak in the canary.** Compare used memory at a high percentile between canary and control, not only averages and latency.
+- **Test the unusual paths.** Run failover, cold start and the peak shape in the test plan. That is where a regression hides.
+- **Include the platform.** Runtime, library, kernel and agent upgrades change memory use too. Put them through the same gate as application code.
+- **Book what ships.** A regression that ships is a negative lever. It comes off the pipeline's landed total (tool 1), and its cost goes on the owning service's line, like a bridge.
+
+For example, Service X's compression lands 400 GB in the third quarter. Then a library update adds 6% to memory per GB stored. On 5,520 GB used at peak, that is about 330 GB: most of what compression freed, and over two-thirds of X's 480 GB gap. Nobody notices until the next peak. All figures are invented.
+
 ### Starting in the first 30 days
 
 1. **Week 1.** Build the memory ledger for the ten largest memory users (move 1).
 2. **Week 2.** List every efficiency idea as a pipeline line, with a stage and an owner.
 3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule and the claw-back rule in the forum.
-4. **Week 4.** Hold the first re-shaping reviews, and size the bridge from what is rolling out.
+4. **Week 4.** Hold the first re-shaping reviews, and size the bridge from what is rolling out. Turn on the memory gate for releases (tool 10).
 
 **Working if:** the efficiency pipeline is reviewed with the supply plan, each line's stage moves or is closed, and the bridge shrinks as levers land.
 
@@ -1341,6 +1360,7 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 - **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the tickets and visits, and the second crew finds the rack empty.
 - **A trend nobody owns.** The forum fights over every declared launch, while renewals and top-ups roll last year's grants forward untouched. The organic path quietly takes the supply.
 - **A claw-back that teaches hoarding.** The sweep takes memory and gives nothing back at the next peak. Teams learn to touch memory to keep it.
+- **A regression that eats a lever.** A release adds a few percent per unit of work, at the next peak, after a lever has landed. The pipeline says the memory was freed; the fleet says otherwise.
 - **A tier sized to the harvest.** Expanders are built for every module that passed its test. Half the hosts have too little cold memory to fill them.
 - **Memory pulled before the drives are clean.** The urgent part leaves first, and the server can no longer run its own sanitization.
 - **Counting a lever twice.** Freed memory booked as supply and also left in the old coefficient inflates both plans.
@@ -1617,6 +1637,8 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - vLLM Team (10 September 2026). *Tiered KV cache offloading in vLLM.* Project blog, self-reported: https://vllm.ai/blog/2026-09-10-tiered-kv-offloading
 
 *Reusing old memory, more:*
+- Yoon, D. Y., Wang, Y., Yu, M., et al. (2024). *FBDetect: Catching tiny performance regressions at hyperscale through in-production monitoring.* SOSP '24: https://tangchq74.github.io/FBDetect-SOSP24.pdf
+- Tran, T., & Zetune, M. (16 April 2026). *Capacity efficiency at Meta: How unified AI agents optimize performance at hyperscale.* Engineering at Meta, provider's account: https://engineering.fb.com/2026/04/16/developer-tools/capacity-efficiency-at-meta-how-unified-ai-agents-optimize-performance-at-hyperscale/
 - Patel, D., & Eliahou Ontiveros, J. (16 March 2024). *CXL is dead in the AI era.* SemiAnalysis, analyst newsletter: https://newsletter.semianalysis.com/p/cxl-is-dead-in-the-ai-era
 - Killian, Z. (7 October 2026). *New Linux tech compresses memory in RAM, as RAM, for 452x speedup.* Tom's Hardware, reporting a Linux Plumbers Conference talk: https://tomshardware.com/software/linux/new-linux-tech-compresses-memory-in-ram-as-ram-for-452x-speedup-new-cram-method-offers-giant-boost-to-compressed-memory-reads
 
