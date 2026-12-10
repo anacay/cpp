@@ -238,6 +238,7 @@ The seed paper names six kinds of buffer, "each with its own owner and sizing" (
 | Safeguard | What it protects in a normal year | What the shortage does to it | Early action |
 |---|---|---|---|
 | The informal channels | Every team knowing what capacity exists, and when | Often the first to break: they "can stop overnight" (Section 10.2) | Replace them on purpose: the same brief for every team, then its own forecast worked through with it (step 1 of the re-baseline) |
+| Security reserve | Service through an attack | Looks idle between attacks, so it gets raided | Name it per service with security engineering; keep it off claw-back lists ([an attack in a crunch](#an-attack-in-a-crunch)) |
 | Redundancy (N+k) | Service through the loss of a failure domain | Looks like idle memory, so it gets raided; new shapes change the domains | Keep it whole. Re-check *k* when machine shapes change ([what each lever risks](#what-each-lever-risks)) |
 | Maintenance reserve | Room for repairs and upgrades | Bridges and reused modules raise the repair load | Size it up for an older fleet |
 | Queueing headroom | Latency at the peak | Smaller caches and tighter limits eat it | Keep it per service; name who may spend it |
@@ -264,7 +265,7 @@ Three rules keep the safeguards honest [argued]:
 
 1. **A draw on a safeguard is a decision, not a leak.** Each draw is logged with an owner, a reason and a date to restore it. The seed paper treats a draw on stock the same way: "a debt with a date" (Section 6.3).
 2. **Safeguards are not slack.** The failure reserve stays off every reclaim and claw-back list (Section 4). Move 1's ledger keeps it on its own line for that reason.
-3. **Stress the plan before it meets the shortage.** Run one hard case through it: fill at 60% of orders, a four-quarter lead time, and one region lost at the peak. See which safeguard breaks first. A memory twin can run this each night once it exists ([design D](#the-practices-own-designs-built-on-top)).
+3. **Stress the plan before it meets the shortage.** Run one hard case through it: fill at 60% of orders, a four-quarter lead time, and one region lost at the peak. Then add an attack on the same night. See which safeguard breaks first. A memory twin can run this each night once it exists ([design D](#the-practices-own-designs-built-on-top)).
 
 **Working if:** every safeguard has an owner and a size re-checked against the shortage, and every draw on one is in the log with a restore date.
 
@@ -855,6 +856,29 @@ Three published results set expectations:
 - **Plan for a stockout.** The SRE chapter says pooled services need "stockout resiliency" [7]. Decide now what each service sheds when memory can't be had.
 - **Know which kind of cache you are shrinking.** The SRE book separates two kinds. With a latency cache, "the service can sustain its expected load with an empty cache." A service with a capacity cache "cannot sustain its expected load under an empty cache" (Ulrich, 2016). Shrinking the first costs latency. Shrinking the second costs capacity, and it shows at the next restart [argued].
 - **Write the ramp into the back-out.** After a restart the cache is empty. The same chapter's advice is to "slowly increase the load." Restoring a cache's size takes minutes. Warming it takes longer, so plan the ramp [argued].
+
+### An attack in a crunch
+
+The same holds for security. A denial-of-service attack in a shortage lands on thinner headroom, and autoscaling can't buy memory that isn't there. A rented burst may sit in the row with no floor ([is renting insulation?](#is-renting-insulation)) [argued].
+
+The scale is public. One large network provider mitigated 935 attacks above 1 Tbps in the first half of 2026, after "a +519% quarter-over-quarter surge." It notes that "A 100 Mbps attack is enough to overwhelm a server or website" (Cloudflare, provider's account, August 2026). Media, production and publishing drew the most of its mitigated web attack traffic. That is the streaming service's industry ([Case 2](#a-streaming-service-in-this-shortage-case-2)).
+
+**Attacks spend memory, not only bandwidth** [argued]:
+
+- **Connections and requests in flight.** Per-flow memory is the arrival rate times the time in system ([the four parts](#pick-the-driver-memory-actually-follows)). A slow attack that holds connections open multiplies the time, and so the memory.
+- **Caches.** Requests built to miss, such as unique query strings, evict the cache. The misses fall through to flash and disk, at their priority ([spinning disk](#spinning-disk-the-last-step-down)).
+- **Retries.** Clients and services that retry on error add their own load on top of the attack.
+
+The levers make it worse. A cache trimmed to save memory has less to burn through. A claw-back that left a service at its peak plus a thin margin leaves nothing for a flood.
+
+**What to do** [argued]:
+
+1. **Name a security reserve,** sized per service with security engineering. Keep it off every reclaim and claw-back list, like the failure reserve.
+2. **Absorb at the edge,** where an attack costs bandwidth, not origin memory. Know your mitigation provider's capacity and contract terms.
+3. **Cap per-flow memory directly.** Connection limits, timeouts, request-size limits and admission control protect memory before the kernel has to.
+4. **Protect the caches.** Normalize cache keys, cache negative results, and limit the rate of unique misses.
+5. **Rehearse it.** Add an attack at the peak to the stress case ([the safeguards](#then-re-check-the-safeguards)).
+6. **Decide what sheds first.** The shortage rule says which services degrade first under attack, before it happens (Section 9.3).
 
 ## The work on the floor
 
@@ -1637,6 +1661,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - vLLM Team (10 September 2026). *Tiered KV cache offloading in vLLM.* Project blog, self-reported: https://vllm.ai/blog/2026-09-10-tiered-kv-offloading
 
 *Reusing old memory, more:*
+- Cloudforce One (11 August 2026). *Cloudflare DDoS threat report H1 2026.* Cloudflare blog, provider's account: https://blog.cloudflare.com/ddos-threat-report-2026-h1/
 - Yoon, D. Y., Wang, Y., Yu, M., et al. (2024). *FBDetect: Catching tiny performance regressions at hyperscale through in-production monitoring.* SOSP '24: https://tangchq74.github.io/FBDetect-SOSP24.pdf
 - Tran, T., & Zetune, M. (16 April 2026). *Capacity efficiency at Meta: How unified AI agents optimize performance at hyperscale.* Engineering at Meta, provider's account: https://engineering.fb.com/2026/04/16/developer-tools/capacity-efficiency-at-meta-how-unified-ai-agents-optimize-performance-at-hyperscale/
 - Patel, D., & Eliahou Ontiveros, J. (16 March 2024). *CXL is dead in the AI era.* SemiAnalysis, analyst newsletter: https://newsletter.semianalysis.com/p/cxl-is-dead-in-the-ai-era
