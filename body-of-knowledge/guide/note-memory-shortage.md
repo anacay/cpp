@@ -463,6 +463,44 @@ Two cautions. A claw-back counted as supply must actually happen. The seed paper
 
 **Working if:** the efficiency pipeline is reviewed with the supply plan, each line's stage moves or is closed, and the bridge shrinks as levers land.
 
+## What AI and automation can change
+
+The five moves and the tools above are old ideas: ledgers, prices, rules and trades. What algorithms change is how fast and how often they run, and who does the routine work. A shortage that lasts two years is long enough to make that change pay [argued].
+
+### Then and now
+
+| | The usual way | With algorithms and automation [argued] |
+|---|---|---|
+| **How often the plan clears** | Quarterly, in a forum | Continuously, by a solver, inside rules the forum set |
+| **How memory is sized** | By the request, padded | By a prediction of each workload's peak |
+| **Reclaim** | A campaign, now and then | A daily loop: the claw-back rule runs itself |
+| **Cold memory** | A project per service | A control loop that backs off when work stalls |
+| **The forum's papers** | Slides, built by hand | Answers to plain-language what-if questions |
+| **Scenarios** | A base, a high and a low case | Thousands of simulated futures |
+
+### Five shifts, each with a published example
+
+1. **From a quarterly plan to a continuous one.** Meta's RAS uses a solver that "continuously optimizes server-to-reservation assignments," across "millions of servers." It re-plans "every few tens of minutes," with "close to 94% of servers" allocated as guaranteed capacity (Newell et al., 2021). The seed paper's heading says "A common unit prices; it doesn't clear" (Section 6.1). A solver can clear, inside floors, ranks and reserves people set. A learning layer can speed it up: one design beat a plain solver "by over 15%" and ran about 100 times faster [Preprint] (Chen et al., 2023).
+2. **From sizing by request to sizing by prediction.** In one fleet, automatically sized jobs carried half the slack of manually sized ones: 23% against 46% (Rzadca et al., 2020, above). Microsoft's Coach predicts how each machine's use rises and falls over time. It let a platform "host up to ~26% more VMs" with "minimal performance degradation" (Reidys et al., 2025). In a memory shortage, that is supply. The claw-back rule and memory loans (tools 7 and 9) can run on these predictions, not on manual reviews.
+3. **From campaigns to control loops.** Meta's TMO watches how much work stalls for lack of memory, and offloads only while stalls stay low (Weiner et al., 2022, above). Set the stall budget once per service. The loop finds the GB, every day, without a quarterly project.
+4. **From reports to explanations.** A Microsoft research team built a tool that lets people ask an optimizer what-if questions in plain text. It answers "what-if scenarios" quantitatively, and was shown "on a real server placement scenario within Microsoft's cloud supply chain" [Preprint] (Li et al., 2023). For the forum, that means asking "what if research gets 10 TB more?" and getting the cost of each order in seconds, not in a week of analysis.
+5. **From three scenarios to many** [argued]. Simulate the shortage: thousands of runs across the makers' and forecasters' cases, lead times and lever yields. Test the shortage rule and the floors in simulation before they are used for real. Read the public signposts automatically, from analyst reports and the makers' quarterly statements, and flag when one trips.
+
+A sixth use is quieter, and may matter most day to day [argued]. Agents can do the paperwork: check every ask for a memory coefficient, draft the re-shaping review, reconcile the ledger each night, and list stale grants for the claw-back. People then spend their time on the exceptions.
+
+### What doesn't change
+
+Automation runs the rules faster. It doesn't choose them [argued].
+
+- **The rules stay with people.** Floors, ranking classes, the shortage rule and the landing rule are agreed in advance, by the people with the decision rights (Section 9.2). The solver executes them. It never sets them.
+- **A model's number is still an agreement.** A predicted peak or coefficient moves someone's plan. It needs an owner who accepts it, like any coefficient ([principles](principles.md)).
+- **Mistakes spread faster.** An automated claw-back that is wrong is wrong everywhere at once. Roll out in shadow first, one service and one site at a time, with a switch to turn it off. The far-memory and TPP papers did the same.
+- **Every move is logged with its reason.** The decision log records what the algorithm did and why, and every human override (mechanism 10).
+- **Bad data gets worse faster.** An optimizer trusts the ledger. Build the ledger and the baseline first (move 1), then automate.
+- **The tools use memory too.** Models that serve planners run on the same short fleet. They are small next to the savings, but count them.
+
+**Working if:** the forum spends its time on exceptions, not routine grants; every automated move can be explained from the log; and each loop has an owner and an off switch.
+
 ## The work on the floor
 
 Some levers are software. Others need people with carts, screwdrivers and test benches in the data center. A plan that books the hardware levers without the field work behind them will miss its dates [argued].
@@ -757,7 +795,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the field plan, the readings of Case 3, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the uses of AI and automation, the field plan, the readings of Case 3, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -805,6 +843,12 @@ The scenario, the memory ledger, the lever ladder, the efficiency pipeline and t
 - Microsoft. FY26 second-quarter earnings call, 28 January 2026 (A. Hood): https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
 - Alphabet Inc. Q3 2026 earnings call transcript, 28 October 2026 (S. Pichai, A. Ashkenazi, T. Kurian): https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf
 - Spirlet, T. (2 April 2026). *OpenAI's CFO says the company is passing on opportunities because it does not have enough compute.* Business Insider, republished by AOL: https://www.aol.com/articles/openais-cfo-says-company-passing-112355988.html
+
+*Planning with algorithms:*
+- Newell, A., Skarlatos, D., Tang, C., et al. (2021). *RAS: Continuously optimized region-wide datacenter resource allocation.* SOSP '21: https://research.facebook.com/file/4561236690664587/RAS-Continuously-Optimized-Region-Wide-Datacenter-Resource-Allocation.pdf
+- Chen, C.-L., et al. (2023). *Learning-based two-tiered online optimization of region-wide datacenter resource allocation.* [Preprint] arXiv: https://arxiv.org/abs/2306.17054
+- Reidys, B., et al. (2025). *Coach: Exploiting temporal patterns for all-resource oversubscription in cloud platforms.* ASPLOS '25: https://doi.org/10.1145/3669940.3707226
+- Li, B., Mellou, K., Zhang, B., Pathuri, J., & Menache, I. (2023). *Large language models for supply chain optimization.* [Preprint] arXiv: https://arxiv.org/abs/2307.03875
 
 *Freeing memory:*
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23 (reference [57] in the seed paper): https://arxiv.org/abs/2203.00241
