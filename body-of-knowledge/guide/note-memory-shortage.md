@@ -23,7 +23,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
 2. **The response.** Re-baselining the plan, the five moves, making efficiency the real supply, and questioning the organic plan. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
-3. **Where you sit.** Inside a company that sells cloud and builds AI, and if you are not the largest buyer.
+3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; and a streaming service from Case 2.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
@@ -1034,6 +1034,67 @@ Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through 
 
 **Working if:** you know your supplier's allocation to you by quarter, and every order names the substitutes you accept.
 
+## A streaming service in this shortage: Case 2
+
+*Where you sit, worked through: a large buyer that rents most of its computing and owns its edge.*
+
+[Case 2](case-popcorn-pajamas.md) describes Popcorn Pajamas, a fictional streaming service built from public figures. Its plan already strains under a flash shock. This section asks what a memory shortage adds, and how each of its teams would change course. The case's figures are its own, rounded for illustration. Everything else here is this note's argument [argued].
+
+### What the case already says
+
+Four facts from the case set the stage ([the full case](case-popcorn-pajamas-full.md)):
+
+- **Three estates on three clocks.** Caching appliances live four to six years inside partner networks. A cloud fleet scales in minutes. A production estate follows shooting calendars.
+- **The request path runs in the cloud.** Every playback start passes through it, and "both public peak failures broke here."
+- **The cloud already runs short.** Teams have hit shortfalls of about 10,000 instances of one family in one region, covered by fallback families. Services are pre-scaled before known events, in one case from 25 to 300 instances.
+- **Memory was already moving.** The case records a 64 GB server module going from about $450 to over $900 between late 2025 and early 2026.
+
+### What a memory shortage adds
+
+Case 2's shock hit flash, a part the appliances need. A memory shortage reaches the service from three directions at once.
+
+1. **Through its cloud bill and its cloud stock.** The provider's own shortage shows up as memory-rich instance families that are scarce, repriced or both. Cloud prices rose in 2026 ([above](#the-link-one-wafer-many-markets)). The fallback families that saved the 10,000-instance shortfall may carry less memory per core.
+2. **On the request path, at the peak.** Manifests and playback starts run on caches and stores in the cloud. Those caches are capacity caches: the service "cannot sustain its expected load under an empty cache" (Ulrich, 2016). A live event is the worst time to find a cache was trimmed.
+3. **In every new appliance.** Each box carries memory as well as flash. The case's bill of materials rose about 2.7 times on flash alone. Memory adds to it, for the same boxes.
+
+Region failover makes the second point sharper. The case computes about +33% load on each surviving region when one of four is lost. That headroom is memory too. In a shortage it is the first thing a team is tempted to give back.
+
+### How each team changes course
+
+The case's planning team recommends; other teams buy, install and host. Each of them moves:
+
+| Team | Before the shortage | What changes |
+|---|---|---|
+| Capacity planning (the director) | One 12–18-month trigger; plans start from finance's forecast | Re-baseline the plan ([first, re-baseline the plan](#first-re-baseline-the-plan)). Add memory as its own row on the commit-point map, beside flash, ports and host consent (mechanism 13) |
+| Stream planners | Own one stream end to end, in bytes and Gbps | Add a memory coefficient to each stream: per concurrent stream on the request path, per session for games. A stream with no memory coefficient can't say what its growth costs |
+| Fleet planner | Refresh, end of life and total cost of ownership | Treat life extension as a bridge with a date. Older boxes hold more content but serve less. They fit the catalog, not the live peak |
+| Modeling planner | Models and back-tests | Add the memory ledger for the cloud fleet: allocated, used at peak, cold, by family. Rented memory is still memory held |
+| Cloud and platform engineering | Reserved for stateful, reserved plus on-demand for stateless | Reserve memory-rich families for the live calendar, at the commit point. Map each fallback family by memory per core, not only by cores. Right-size before reserving ([move 1](#1-measure-the-memory-you-hold)) |
+| Request-path owners | Starts and manifests, outside most capacity plans | Name every cache on the path as latency or capacity. Never trim a capacity cache before a live event. Warm caches before failover drills |
+| The appliance team | Flash-bound box, about 79% of its bill | Order memory and flash under one agreement, with the substitutions written in. Don't cut memory per box to save cost until live serving is tested on the smaller size |
+| Live | Pre-provisioned by prediction, two cloud regions per event | Declare each event with its memory, not only its bitrate (mechanism 12). Book the pre-scale as a reservation, not a hope |
+| Machine learning and data | The recommendation model "stopped growing because of serving cost" | That is already the memory discipline. Keep model size and cache retention as dials (move 4), priced at the shadow price |
+| Games | Staged investment; admission control at peak | Recompute owned against cloud with memory at its new price. Keep the admission policy as the declaration (Case 2, P7) |
+| Production | Calendar bursts; cloud GPU workstations | Shoots can't move, so their memory is a floor. Reserve it ahead of the slate, not in the week |
+| Host partnerships | Augments inside partner networks | Partners buy servers and routers too. Ask each host for its own memory and component dates before promising an augment (Case 2, P6) |
+| Finance | Rights signed into the 2030s | Price each new right with memory as well as flash, as a cost range before signing (Case 2, P14) |
+
+### One number to watch: the games breakeven
+
+The case puts owned game servers ahead of cloud above about 15–20% average utilization. Its point estimate is $0.07 per slice-hour owned, against about $0.42 in the cloud, or about 17% [argued].
+
+Memory moves that line. For example, if memory makes the owned server 20% dearer and cloud prices don't move, owned costs about $0.084 per slice-hour. The breakeven rises to about 20% (0.084 ÷ 0.42). If cloud GPU prices rise by the same share, the line doesn't move at all. The 20% is invented; the method is the point.
+
+### Where Case 2's open problems meet this one
+
+The case's [practice page](case-popcorn-pajamas-practice.md) ends with seven places where the practice needs new work. Three of them get harder:
+
+- **Components that appreciate** (item 6). Flash rose in price while held. Memory did too. The rule for when buying ahead stops now covers both.
+- **The request path as supply** (item 3). A memory shortage lands on the request path first, because that is where the caches are.
+- **Censored demand** (item 2). A games team that rejects sessions at peak hides its own demand. A shortage tempts it to reject more, and to read the drop as falling demand.
+
+**Working if:** every stream has a memory coefficient, the live calendar's memory is reserved at its commit point, and no capacity cache on the request path is trimmed without a test.
+
 ## What to watch each week
 
 *Part 4 of 5: running it.*
@@ -1235,7 +1296,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
+Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -1259,7 +1320,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 13: what is unknown, including how providers decide between internal and external demand.
 - References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
-**Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
+**Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Case 2](case-popcorn-pajamas.md) is the streaming service worked through in Part 3. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
 **Sources.** These are new to this note, checked 10 December 2026. Reporting on the market is labeled with its outlet; provider statements are quoted for their terms only.
 
