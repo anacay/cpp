@@ -27,7 +27,7 @@ This note asks a larger question. What if memory is short for every buyer at onc
 
 Most shortages a planner meets are local: one shape, one site, one quarter. A bridge covers them, and the order that fixes them is already placed. A market-wide memory shortage breaks five of the planner's usual assumptions at once.
 
-1. **Money stops being the lever.** Above the supplier's allocation, no price buys more. The budget can be approved and the memory still not arrive. The question moves from "can we afford it?" to "who gets it?" [argued].
+1. **Money stops being the lever.** Above the supplier's allocation, more money buys little: a thin spot market, at prices that move by the hour. The budget can be approved and the memory still not arrive. The question moves from "can we afford it?" to "who gets it?" [argued].
 2. **Memory is in every machine.** A server ships only when all its parts do. A memory shortage stalls services that never thought of themselves as memory-bound, including ones whose binding dimension is CPU [argued].
 3. **AI and general compute draw on the same fabs.** Each high-bandwidth memory (HBM) chip "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). AI demand pulls wafers away from ordinary server memory. Suppliers also serve AI customers first (EE Times). So the general fleet is short even where AI demand is not its own.
 4. **It outlasts the plan.** Two years is longer than the annual plan and its commit points. The next order must be placed before the current plan is known to be right (Section 6.5).
@@ -37,14 +37,22 @@ Most shortages a planner meets are local: one shape, one site, one quarter. A br
 
 ## What the public record says, as of December 2026
 
-These are reported facts and provider statements, each dated. They are the starting line, not a forecast.
+These are reported facts and provider statements, each dated. They are the starting line, not a forecast, and they don't all agree.
 
 - **The makers expect 2027 to be the worst year.** In July 2026, SK hynix's chief executive said: "We forecast that next year will be the worst year in the industry's history from the supply perspective." He added that demand would "remain higher than our supply capacity even beyond 2030" (as reported by Tom's Hardware).
 - **New fabs arrive slowly.** IEEE Spectrum lists new memory plants starting production from 2027 to 2028, and one not in full production until 2030. It quotes Intel's chief executive: "There's no relief until 2028."
-- **Prices rose fast.** Counterpoint Research reported DRAM prices up "80 to 90 percent" in one quarter of early 2026 (via IEEE Spectrum). TrendForce reported contract prices up a further 15 to 18% for the third quarter (via Tom's Hardware).
-- **Supply is sold forward.** An analyst told EE Times that "Long-term supply agreements now cover a significant portion of industry output." Another said next year's new capacity "seems to be fully committed."
-- **Suppliers choose whom to serve.** Micron left its consumer business in December 2025 "to improve supply and support for our larger, strategic customers in faster-growing segments" (Micron statement, reported by The Register). EE Times reports that AI customers "will continue receiving preferential treatment as long as supply remains constrained."
+- **Prices rose fast.** Counterpoint Research reported DRAM prices up "80 to 90 percent" within the first quarter of 2026 (via IEEE Spectrum). TrendForce reported contract prices up a further 15 to 18% for the third quarter (via Tom's Hardware).
+- **Supply is sold forward.** EE Times reports that "Long-term supply agreements now cover a significant portion of industry output." An analyst it quotes said next year's new capacity "seems to be fully committed."
+- **Suppliers choose whom to serve.** Micron said in December 2025 that it would leave its consumer business "to improve supply and support for our larger, strategic customers in faster-growing segments" (Micron statement, reported by The Register). EE Times reports that AI customers "will continue receiving preferential treatment as long as supply remains constrained."
 - **Buyers are already re-shaping.** TrendForce reported in August 2026 that several cloud providers are "evaluating lower HBM capacities for their next-gen in-house AI ASICs." It also reported that cloud providers and server makers cut server memory module capacities in the first half of 2026.
+- **The makers' newest statements still say short.** On 30 September 2026, Micron expected conditions "much tighter in calendar 2027 and 2028 than they were in 2026." It added: "we do not have line of sight to when supply and demand will return to balance" (Micron, prepared remarks).
+- **The newest forecast says the turn is in sight.** On 27 November 2026, TrendForce expected DRAM contract price rises "to narrow progressively throughout 2027." Its base case has "contract prices declining across all product categories beginning in 1Q28." Its bear case has prices starting to fall in the fourth quarter of 2027.
+- **The agreements are long, prepaid and take-or-pay.** Newer agreements "increasingly run for three to five years," with price formulas or floors, prepayments and take-or-pay terms (The Korea Herald, August 2026). Micron reported 26 such agreements and $32 billion of customer financial commitments, mostly cash deposits (Micron, prepared remarks).
+- **Memory now weighs on budgets.** One analyst firm put memory at "roughly 30% of total hyperscaler capex in calendar year 2026," against about 8% two years earlier (SemiAnalysis estimate, via Tom's Hardware).
+- **Smaller buyers are served last.** Server makers shortened how long a quote holds, and kept the right to re-price until shipment (The Register, February 2026). Buyers who can't prepay "risk sharply higher quotes within minutes" (Tom's Hardware, citing DigiTimes, March 2026).
+- **Even the largest buyer was cut.** In June 2026, TrendForce reported that suppliers' early 2027 plans gave one accelerator maker about 60% of the low-power memory it wanted. It halved the memory on each module.
+
+The makers and the forecasters now disagree about 2028. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (Section 6.5).
 
 The last item matters most here. The industry is already doing what the seed paper calls re-shaping: changing the ask instead of only cutting it (Section 6.1).
 
@@ -52,10 +60,10 @@ The last item matters most here. The industry is already doing what the seed pap
 
 Everything in this section is invented and illustrative.
 
-It is January 2027. Service X, the seed paper's shared document store, plans its next growth step. Product A's data keeps growing, and X needs another 1.6 TB of memory by the second quarter. X ordered it in mid-2026, under a long-term agreement. Three things have changed since the worked example:
+It is January 2027. Service X, the seed paper's shared document store, plans its next growth step. Product A's data keeps growing, and X needs another 1.6 TB of memory by the second quarter. X ordered it in early 2026, under a long-term agreement. Three things have changed since the worked example:
 
 - **Lead time.** High-memory machines took two quarters to arrive. Now the cautious lead time is four.
-- **Allocation.** In January, supply confirms only 70% of X's order. The agreement has a price floor.
+- **Allocation.** In January, supply confirms only 70% of X's order. The agreement has a price floor. The 70% is invented. Public reports in 2026 put some buyers' fill near 60%.
 - **Price.** Memory costs twice what it did per GB. Cores cost the same.
 
 Nothing else is short. Power, buildings, cores and flash are fine. So memory is the binding dimension, fleet-wide, for as long as the shortage lasts.
@@ -71,7 +79,22 @@ Nothing else is short. Power, buildings, cores and flash are fine. So memory is 
 
 The worked example's re-shaped ask, two standard and two high-memory machines, was 4.8 NMU. At the new weights it is 2 × 1.2 + 2 × 2.0 = 6.4. Nothing in the ask changed. Only the price of its binding dimension did.
 
+**The approval gap doubles.** In the worked example the forum approved 4 NMU, and the cheapest fit was 4.8: a gap of 0.8. At the new weights, four standard machines are 4.8 and the fit is 6.4. The gap is 1.6 NMU. The seed paper said a higher memory weight "would only widen the gap" (Section 7). Here it doubles it.
+
+**The re-weighted unit is no longer normalized.** A standard machine is now 1.2, not 1. Leave it so while the shortage lasts: the drift is the signal. Re-base the unit once, when you re-weight it back down [argued].
+
 **The shadow price climbs further than the price.** The seed paper's point is that a scarce dimension can be "worth more than its cost share" (Section 6.1). Here memory can't be bought at any price beyond the allocation. So its shadow price is set by the cheapest remaining way to free a GB, not by the price list [argued]. That makes efficiency, reuse and re-shaping the real supply.
+
+**A lever ladder gives the shadow price a number.** List each way to free a GB, with its cost and its size. Sort by cost. The shadow price is the cost of the last lever you need to close the gap [argued]. For Service X, invented and illustrative:
+
+| Lever | GB freed | Cost per GB freed, per year (illustrative) | What the cost is |
+|---|---|---|---|
+| Reclaim over-held memory | 180 | $1 | Effort, and friction with the holder |
+| Compress cold memory | 400 | $4 | CPU, engineering, a latency test |
+| Defer a decommission (bridge) | 300 | $9 | Power, failures, floor space |
+| Buy on the spot market | as found | $30 | The price, if any is offered |
+
+X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB, not the $30 spot price. Before compression lands, the bridge sets it at $9. Every dollar figure here is invented to show the method.
 
 **The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5).
 
@@ -94,9 +117,19 @@ You can't free memory you can't see. Before the shortage bites, build a **memory
 | Stranded | Installed, but unusable because the server's cores are full | Recoverable only by re-packing or pooling |
 | Reserved | Held for redundancy, maintenance or headroom | Already netted out of practical capacity (Section 4) |
 
-Allocated minus used is over-held memory. It belongs on the unused line, with an owner (mechanism 4). Stranded memory belongs on the unallocated line.
+Allocated minus used is over-held memory. It belongs on the unused line, with an owner (mechanism 4). Stranded memory is physical, so it keeps its own line in this ledger. Its cost sits on the pool's unused line [argued]. The seed paper's unallocated line is a cost term, not a physical one.
 
 Then **measure the coefficient** for every memory-heavy service: memory per unit of its driver. For Service X, that is memory per GB stored, the second driver the seed paper's re-fit adds (Section 7). A service with no memory coefficient can't say what its growth costs in the scarce dimension.
+
+**Measure cold memory before you act on it.** "Cold" needs a definition, a threshold and a safety limit. The published practice gives all three.
+
+- **Define it by age.** Google's far-memory system counts a page as cold "when it has not been accessed for more than T seconds." At 120 seconds, it found that "32% of memory usage is cold on average" (Lagar-Cavilla et al., 2019).
+- **Limit how often cold pages come back.** That system keeps the promotion rate below "0.2%/min" of the working set. A page promoted back is a page that wasn't really cold.
+- **Or measure the pain directly.** Meta's TMO uses pressure stall information, which "directly measures in realtime the lost work due to resource shortage across CPU, memory, and I/O" (Weiner et al., 2022). It offloads until work starts to stall, then backs off.
+- **Measure first, in shadow.** Run the cold-page scan for a full business cycle before you compress or move anything. Month-end and failover load touch memory that looks cold in an ordinary week [argued].
+- **Control it per service.** Google's system sets the threshold "in a per-job basis," and went out "in multiple stages from qualification to production." Do the same: one service, one site, then widen [argued].
+
+Three more public figures help you size the ledger before you have your own. In one cloud, "∼50% of all VMs touch less than 50% of their rented memory" (Li et al., 2023). In one fleet, automatically sized jobs carried "a slack of just 23%, compared with 46% for manually-managed jobs" (Rzadca et al., 2020). In another, about 40% of servers were "memory-capacity bound" (Gholkar et al., 2026). These are each operator's own numbers. They show the range, not your answer.
 
 **Working if:** every service over a set size reports used, cold and over-held memory monthly, and the fleet totals reconcile with installed memory.
 
@@ -123,6 +156,23 @@ Then **measure the coefficient** for every memory-heavy service: memory per unit
 - **Widen what you can accept.** Qualify more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued].
 - **Re-shape the server, not only the ask.** A lower memory-per-core ratio for new standard machines saves memory across the whole fleet. Keep a separate, smaller pool of high-memory machines for the work that needs them [argued]. Test the performance cost first: fewer or smaller modules can mean less memory bandwidth.
 - **Count retiring servers as supply.** Memory in machines due to retire is the nearest stock. Either defer the retirement, as a dated bridge, or harvest the modules for reuse. [Second lives](note-second-lives.md) sets out the gates a harvested part must pass.
+- **Read the agreement as a liability.** A long agreement turns a forecast into a debt (Section 6.2). Before signing, put seven terms in the commitment register (mechanism 11) [argued]:
+
+| Term | What to record | Why it matters at the exit |
+|---|---|---|
+| Length | Start and end dates | Public reports say three to five years. That is longer than most forecasts of the shortage. |
+| Minimum volume | GB per quarter, and whether it is take-or-pay | You owe it whether demand arrives or not |
+| Price floor | The lowest price you can pay | It is the cost of the agreement once the market falls below it |
+| Price ceiling | The highest price you can pay | It is the value of the agreement while the market is above it |
+| Prepayment | Amount, and when it is returned | Micron says deposits return late in the term, if minimum purchases are met |
+| Flexibility | How far volume can move per quarter, and the right to push out | Slips are the common miss (Section 6.6) |
+| Substitution | Whether density, generation or module type can change | Demand will move during a multi-year term |
+
+- **Size the floor against the forecast range.** For example, if you commit to 1,000 TB a year for five years at a floor of $3 per GB, the floor is $3 million a year. If the market falls to $2 in year three, the floor costs $1 million a year for three years. All of these numbers are invented and illustrative. Compare that with what a year without the memory would have cost.
+- **Don't count on the older generation.** Public reports put DDR4 near the end of its life at two of the three large makers (TrendForce News, January 2026). It is a bridge for platforms you already run, not a second source for new ones [argued].
+- **Check bandwidth before you remove modules.** Fewer modules per processor can cost more than capacity. One server maker measured 69% of full memory bandwidth with 8 of 12 channels filled (Lenovo Press, vendor, August 2025). Fewer, denser modules keep every channel filled, but dense modules may be the scarcest part [argued].
+- **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026). It took a custom chip and kernel work, so treat it as a multi-year lever [argued].
+- **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
 
 **Working if:** confirmed allocation is known per quarter, every gap has a date and an owner, and no order is placed after its commit point.
 
@@ -138,23 +188,33 @@ In a long shortage, the fleet is the nearest memory supply. Order the levers by 
 - Retire idle services and stale caches.
 
 **A quarter: store cold memory more cheaply.**
-- **Compress cold pages.** Google's far-memory system kept on average 20% of data in a compressed tier that is "significantly cheaper (67% or higher memory cost reduction)" (Lagar-Cavilla et al., 2019).
-- **Offload cold memory** to compressed memory or flash. Meta's TMO "has saved between 20-32% of the total memory across millions of servers" (Weiner et al., 2022). Flash isn't short in this scenario, so it is a fair trade.
+- **Compress cold pages.** Google's far-memory system found about a third of memory cold. It kept about 20% of that cold data in a compressed tier, "significantly cheaper (67% or higher memory cost reduction)" (Lagar-Cavilla et al., 2019). The fleet-wide result was "a 4–5% reduction in DRAM TCO."
+- **Offload cold memory** to compressed memory or flash. Meta's TMO "has saved between 20-32% of the total memory across millions of servers" (Weiner et al., 2022). Flash isn't short in this scenario. In the 2026 market it was tight too, so check before you lean on it ([Case 3](case-kuantillion-cloud.md)).
 
 **Quarters: add tiers and pools.**
 - **Place pages across tiers.** Meta's TPP ran within "<1%" of all-local memory, and "18% better than today's Linux" (Al Maruf et al., 2023). It needs a slower tier to place into.
 - **Pool memory across servers.** Pond cut DRAM costs "by 7% with performance within 1-5%" (Li et al., 2023). It needs new hardware (CXL), which has its own lead time.
 - **Reuse memory from retired servers.** GreenSKU "reused old DRAM via CXL, and reused old SSDs" (Wang et al., 2024).
 
-**For AI serving: shrink the working set.**
+**For AI serving: shrink the working set.** Two memories are short here, and they trade; see below.
 - **Page the KV cache**, the memory a model uses to keep track of a conversation. vLLM reached "2-4×" throughput at the same latency by managing it like virtual memory (Kwon et al., 2023).
-- **Quantize the KV cache.** KIVI reported "2.6× less peak memory (including model weight)" [Preprint] (Liu et al., 2024).
+- **Quantize the KV cache.** KIVI reported "2.6× less peak memory (including model weight)" (Liu et al., 2024).
 - **Quantize the weights.** GPTQ reduced weights to "3 or 4 bits per weight" with "negligible accuracy degradation" (Frantar et al., 2023). Accuracy must be checked per model and task.
+
+**Two memories are short, and they trade.**
+
+An accelerator holds weights and cache in its own high-bandwidth memory. The server around it holds ordinary memory. Both are short in this scenario. [Capacity planning for AI accelerators](accelerators.md) says to "Plan cache memory as its own line." In a shortage, keep two lines: one for accelerator memory and one for host memory [argued].
+
+- **Expect less memory per accelerator.** TrendForce reported that one accelerator maker was weighing 8-layer stacks in place of 12-layer ones. That would cut memory per chip by about a third (TrendForce News, October 2026). Plan the next generation's cache budget on the lower figure until the specification is final [argued].
+- **Know where an offloaded cache lands.** Moving idle cache out of the accelerator frees its memory. In one open-source design it lands in host memory first, then on flash (vLLM project blog, September 2026). So it spends the other short memory. Size the host line before you turn it on [argued].
+- **Set a retention rule for caches.** How long an idle conversation's cache is kept is a product choice. Write it down, with an owner, and price it in GB-hours [argued].
+- **Pick the smaller model where it passes.** Model choice is the largest memory dial in serving. A smaller or quantized model that passes the task's own quality test frees memory on every chip it runs on [argued].
+- **Separate training from serving.** Training holds memory for a job's whole run and can wait in a queue. Serving holds it per conversation and can't. When memory is short, the ranked list can delay training before it sheds serving [argued].
 
 Three rules keep these honest [argued]:
 
-1. **Book each lever as supply, in stages.** A lever planned isn't memory delivered. Book it planned, rolling out, measured, available. Score it promised against actual, like any supplier (Section 6.7 and Section 9.2, mechanism 11).
-2. **Record it and restate the coefficient when it lands.** Compression or tiering changes memory per GB stored. Log it in the discontinuity register (mechanism 6). Then "restate the coefficient series on the new basis" (Section 5.3). Otherwise next year's forecast counts the saving twice, or not at all.
+1. **Book each lever as supply, in stages.** A lever planned isn't memory delivered. Book it planned, rolling out, measured, available. These four stages are this note's, after the seed paper's supply stages (Section 6.7). Score it promised against actual, like any supplier (Section 6.7 and Section 9.2, mechanism 11).
+2. **Record it and restate the coefficient when it lands.** Compression or tiering changes memory per GB stored. Log it in the discontinuity register (mechanism 6). Then "restate the coefficient series on the new basis" (Section 5.3). Otherwise next year's forecast counts the saving twice, or not at all. Reclaim is different. It changes supply, not the coefficient, so log it but don't restate for it (Section 5.3).
 3. **Pay the owner.** Freed memory lands where the landing rule says (mechanism 8). If the team that freed it sees nothing, the next lever doesn't get built.
 
 **Working if:** GB freed per lever, planned against landed, is reported monthly, and landed memory shows up in the allocation.
@@ -167,10 +227,66 @@ Three rules keep these honest [argued]:
 - **Ask about memory first.** It is the slowest attribute now. "Ask for slow attributes first" (Section 9.3). Every intake asks for the memory coefficient and the driver forecast before cores.
 - **Trade what isn't short for what is.** CPU, flash and network are available. Spend them to save memory: compression spends CPU, offloading spends flash, recomputing spends CPU instead of caching [argued].
 - **Make product choices visible.** Retention periods, cache sizes, replica counts and context windows all set memory. Put their memory cost in front of the product owner who sets them [argued].
+
+The product dials, and the question to ask at intake [argued, illustrative]:
+
+| Product choice | How it sets memory | Question for its owner |
+|---|---|---|
+| Retention period | Data kept is data indexed and cached | What breaks if this is 90 days, not 365? |
+| Cache size and time-to-live | A cache holds what it is told to keep | What hit rate do you need, and what does the last point cost? |
+| Replica count | Each replica holds a full copy | Which replicas serve reads, and which only wait? |
+| Freshness target | Fresher results mean more held in memory | Would users notice one minute, not one second? |
+| Context window | A longer context is a larger cache per conversation | What share of requests use the full window? |
+| Idle session time | An idle session still holds its cache | How long before an idle session is dropped? |
+| Launch scope | Every region launched holds its own working set | Can the launch start in fewer regions? |
+
+A study of one company's caches found that "TTL is an important and sometimes defining parameter of cache working sets" (Yang et al., 2020). So a time-to-live is a memory decision, and it has an owner.
+
+Show each owner the dial's cost in GB and in the common unit, at the shadow price. A product owner who sees that one more year of retention costs a launch can choose [argued].
 - **Clear trades between teams.** A team with spare memory and short of cores meets one with the opposite. The paper's example is exactly this trade (Section 6.4).
 - **Move work to where memory is.** Shift stateless work across regions or time. Stateful work like Service X moves slowly (Section 6.4).
 
 **Working if:** intake asks arrive with a memory coefficient, and the ranked list, not the loudest team, decides who waits.
+
+## What each lever risks
+
+Every lever spends something that isn't memory. Know what, and how to back out, before you book the GB [argued]. The published figures are each author's own.
+
+| Lever | What it spends | What can go wrong | Guardrail | Back-out |
+|---|---|---|---|---|
+| Reclaim over-held memory | Headroom | Out-of-memory kills at the next peak | Shrink to used plus a stated headroom; keep the failure reserve whole (Section 4) | Raise the limit; minutes |
+| Re-pack servers | Migration effort | Noisy neighbors; a fuller failure domain | Hold spread across failure domains as a hard rule | Re-spread; days |
+| Compress cold pages | CPU, and latency on a cold read | Hot pages compressed; stalls at peak | A promotion-rate limit; pressure alerts per service | Turn off per service; minutes |
+| Offload to flash | Flash endurance, and read latency | Worn drives; slow recovery after restart | Cap write rates; TMO notes "SSDs have limited write endurance" | Turn off per service; minutes |
+| Tier to slower memory | Latency for some workloads | A few workloads slow down a lot | Find the outliers first, and exempt them | Move the workload; hours |
+| Pool across servers | A shared device | One pool failure reaches many servers | Keep pools small; count a pool as a failure domain | Slow: it is hardware |
+| Reuse old modules | Error rate | More memory errors and repairs | Test, track each module, use error correction | Pull the module |
+| Bridge past decommission | Power, space, repair effort | Failures rise; the bridge never retires | A retire date and an owner before it starts (Section 6.4) | Retire on the date |
+
+Three published results set expectations:
+
+- **Tiering has outliers.** In one study, hardware-managed tiering cost "no more than 5% degradation for more than 82% of workloads." A few outliers lost up to 34%, until an allocator cut that "from above 30% to below 6%" (Zhong et al., 2024).
+- **Tighter limits need not mean more failures.** The fleet that halved its slack also cut the number of jobs badly hit by out-of-memory kills "by a factor of 10" (Rzadca et al., 2020). It did that with automatic sizing, not manual limits.
+- **Old memory fails more than people assume.** A field study of one large fleet found error rates "orders of magnitude higher than previously reported," with over 8% of modules affected each year (Schroeder et al., 2009).
+
+**The rule for the reserve.** Memory held for the loss of a failure domain is not over-held. Practical capacity already holds it back (Section 4). No reclaim target may reach into it [argued].
+
+**The rule for stacking.** Levers stack badly. A service that is compressed, tiered and packed tight has spent its headroom three times. Add one lever at a time, and re-measure after each [argued].
+
+## If you are not the largest buyer
+
+Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The five moves still hold. Four things change [argued].
+
+1. **Your allocation is someone else's remainder.** Long agreements are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing.
+2. **A quote is not a price.** One server maker cut quote validity from 30 days to 14, and kept the right to adjust prices until shipment (The Register, February 2026). Treat an unshipped order as uncommitted (Section 6.1). Budget a range, not a number.
+3. **Flexibility is your currency.** You can't offer volume. You can offer a firm forecast, early orders and a list of substitutes you accept: densities, speeds, suppliers, even a different server (Section 6.2). Each one makes you easier to fill.
+4. **The fleet you own matters more.** Keep equipment longer, and plan it as a dated bridge. Buy used or refurbished memory only through the gates in [Second lives](note-second-lives.md). One analyst's advice to owners was to stockpile, keep equipment longer or buy used (TechTarget, March 2026).
+
+**If you rent instead of own,** the shortage arrives as a price rise, a quota or a stockout. Reserved cloud capacity has a lead time too. One provider takes future-dated reservations "between 5 and 120 days in advance," and may decline them [109]. Put that date on your commit-point map.
+
+**If you run accelerators,** your memory came with the chip, and you can't change it. Your lever is what you load onto it: the model, its precision and how long caches are kept. See the AI levers in move 4.
+
+**Working if:** you know your supplier's allocation to you by quarter, and every order names the substitutes you accept.
 
 ## The example, through 2027
 
@@ -179,9 +295,9 @@ Invented and illustrative. Service X enters 2027 with 6 TB of installed memory a
 | Quarter | What happens | Memory |
 |---|---|---|
 | Q1 | X builds its memory ledger. It finds 3% of its 6 TB over-held, and 20% cold. It starts testing compression. | Gap known: 480 GB from Q2 |
-| Q2 | Reclaim shrinks over-held allocations. One old 400 GB machine stays past decommission, as a dated bridge. | 180 GB reclaimed + 300 GB bridged = 480 GB |
+| Q2 | The confirmed 1.12 TB arrives. Reclaim shrinks over-held allocations. One old 400 GB machine stays past decommission, as a dated bridge. After its own failure reserve it supplies 300 GB. | 180 GB reclaimed + 300 GB bridged = 480 GB |
 | Q3 | Compression lands. Half of the cold 20% is eligible: 600 GB, stored at 3 : 1 in 200 GB. The bridge retires on its date. | 180 + 400 = 580 GB, 100 GB to spare |
-| Q4 | X logs the change in the discontinuity register and restates its coefficient. The spare 100 GB lands where the landing rule says. | Memory per GB stored falls about 7% (400 of 6,000 GB) |
+| Q4 | X logs the change in the discontinuity register and restates its coefficient. The spare 100 GB lands where the landing rule says. | Memory per GB stored falls about 7% on the January base (400 of 6,000 GB). The 180 GB reclaim isn't in it: reclaim changes supply, not the coefficient (Section 5.3). |
 
 - The bridge is costed and dated before it starts. Its power and reliability penalty sits on X's line.
 - In 2028, X's next order is sized on the restated coefficient. It asks for less, and its forecast record with supply improves.
@@ -208,6 +324,16 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 - **Bridges that never retire.** Old machines kept "for a quarter" are still running in 2029, failing more often each year.
 - **Buying the high at the top of the cycle.** Memory is "a highly cyclical industry with huge booms and devastating busts" (IEEE Spectrum). Long agreements with price floors become liabilities when prices fall.
 
+## What earlier shortages taught
+
+Three public cases, and what a planner can take from each. The readings are this note's [argued].
+
+- **Memory, 2017 to 2019.** The last long memory boom ended fast. Gartner forecast that the average DRAM price would fall 42.1% in 2019, as supply overshot and cloud demand paused (The Register, July 2019). *The lesson:* the fall is steeper than the forecast made at the top. Sign the floor with that in view.
+- **Chips, 2021 to 2022.** The U.S. Commerce Department found buyers' median inventory of scarce chips had "fallen from 40 days in 2019 to less than 5 days in 2021." It named the bottleneck: "wafer production capacity." *The lesson:* when the constraint is fab capacity, no buyer's urgency creates supply. Orders placed twice only hide real demand (Section 6.2).
+- **Hard drives, 2011.** Floods in Thailand, which then assembled "about 40 percent of the world's hard drives," cut supply for months. A year later, one consultant said prices "have not dropped to preflood levels since" (IEEE Spectrum, November 2012). One study measured price rises of "as much as 38%" (Nikolsko-Rzhevskyy et al., 2023). *The lesson:* production recovers before prices do. Plan the exit on the price you pay, not on the news of new supply.
+
+One pattern runs through all three. A shortage teaches buyers to over-order, and the glut that follows is made of those orders [67]. The planner's defense is the same each time: send the base, hold the high as options, and know the cancel dates (Section 6.2).
+
 ## When it ends
 
 Shortages end, and this one will too. Plan the exit before it arrives [argued]:
@@ -218,11 +344,29 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 - **Re-weight the common unit back down.** Memory's weight follows its price. Its shadow price falls to its weight once nothing is stranded (Section 6.1).
 - **Expect prices to fall slowly.** IEEE Spectrum notes that "prices come down much more slowly and reluctantly than they go up."
 
+**Signposts to watch monthly** [argued]. Each one is public:
+
+| Signpost | Where to see it | What it suggests |
+|---|---|---|
+| Contract price rises narrow, then stop | Analyst price reports | The turn is within a few quarters |
+| Server shipment growth slows | Analyst shipment reports | Demand is easing; TrendForce's cases turn on this |
+| Makers' inventory days rise | Makers' quarterly reports | Supply is catching up |
+| Suppliers offer volume above allocation | Your own supply plan | You are no longer rationed |
+| Quote validity lengthens | Your server maker | The sellers' market is ending |
+
+**Write the exit triggers now.** For each signpost, write what you will do when it trips. For example: stop signing new floors, let options lapse, and bring the oldest bridge's retire date forward. A trigger written during the shortage is a plan; one written after is hindsight [argued].
+
+**Three finance questions for the exit** [argued]:
+
+1. **What do the floors cost if prices halve?** Compute it per agreement, per year, from the commitment register (mechanism 11). Report it beside the shortage cost it insured against.
+2. **Who carries memory bought at the peak?** Machines bought in 2027 carry 2027 memory prices for their whole useful life. Decide before the fall whether rates follow book cost or replacement cost. Otherwise teams will avoid the dear machines.
+3. **When does the GB budget retire?** The GB allocation exists because money stopped working. Retire it when the supply plan shows no gap for two quarters, so it doesn't become a second budget.
+
 ## Where we're unsure
 
 Open questions, each an invitation. To take one up, open a discussion; the [join page](/join/) shows how.
 
-1. **How much memory does a typical fleet hold idle or cold?** The published figures come from a few large operators, on their own workloads. [unmeasured]
+1. **How much memory does a typical fleet hold idle or cold?** The published figures come from a few large operators, on their own workloads. The seed paper lists what else is unmeasured (Section 13). [unmeasured]
 2. **How should a scarce dimension be priced when it can't be bought?** The shadow price is set by the next-best lever. Nobody has published how to compute it across many levers at once. [argued]
 3. **How much allocation does a buyer's forecast record earn?** Suppliers say they ration. None publishes how. [unmeasured]
 4. **When does a long agreement stop paying?** At what point in the cycle does a price floor cost more than the security it bought? [unmeasured]
@@ -230,7 +374,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the five moves and their owners beyond the seed's mechanisms, the dashboard and the failure modes are the practice's own [argued].
+The scenario, the memory ledger, the lever ladder, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -239,9 +383,10 @@ The scenario, the memory ledger, the five moves and their owners beyond the seed
 - Section 6.2: supplier rationing, buying the base and holding options.
 - Section 6.4: bridges and clearing.
 - Section 6.5 and Section 6.7: lead times, commit points and supply stages.
+- Section 6.6: shared drivers, and the slipped launch as the common timing miss.
 - Section 7: Service X, and its memory driver.
 - Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11 and 13, shortage rules and the landing rule.
-- References used from the paper: [57] (Pond) and [A5].
+- References used from the paper: [57] (Pond), [67] (the rationing game), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
@@ -250,7 +395,7 @@ The scenario, the memory ledger, the five moves and their owners beyond the seed
 *The market:*
 - Roach, J. (11 July 2026). *SK hynix says 2027 will be the worst year for memory shortage.* Tom's Hardware, quoting Reuters: https://www.tomshardware.com/pc-components/dram/sk-hynix-says-2027-will-be-the-worst-year-for-memory-shortage-forecasts-crunch-to-last-until-2030-ceo-shares-grim-outlook-on-the-day-sk-hynix-gets-listed-on-nasdaq
 - Moore, S. K. (10 February 2026). *How and when the memory chip shortage will end.* IEEE Spectrum: https://spectrum.ieee.org/dram-shortage
-- Hilson, G. (October 2026). *AI infrastructure demand keeps DRAM supply tight through 2027.* EE Times Asia: https://www.eetasia.com/ai-infrastructure-demand-keeps-dram-supply-tight-through-2027/
+- Hilson, G. (5 October 2026). *AI infrastructure demand keeps DRAM supply tight through 2027.* EE Times Asia: https://www.eetasia.com/ai-infrastructure-demand-keeps-dram-supply-tight-through-2027/
 - TrendForce (5 August 2026). *DRAM supply to remain tight in 2027, prompting NVIDIA to lower HBM configurations for Rubin Ultra.* Republished by I-Connect007: https://iconnect007.com/article/151071/dram-supply-to-remain-tight-in-2027-prompting-nvidia-to-lower-hbm-configurations-for-rubin-ultra/151068/design
 - Mann, T. (3 December 2025). *Micron ditches consumer memory brand Crucial to chase AI riches.* The Register, with Micron's statement: https://www.theregister.com/2025/12/03/micron_cuts_crucial/
 
@@ -261,7 +406,35 @@ The scenario, the memory ledger, the five moves and their owners beyond the seed
 - Al Maruf, H., et al. (2023). *TPP: Transparent page placement for CXL-enabled tiered-memory.* ASPLOS '23: https://doi.org/10.1145/3582016.3582063
 - Wang, J., et al. (2024). *Designing cloud servers for lower carbon.* ISCA '24: https://www.pdl.cmu.edu/PDL-FTP/CloudComputing/Wang_ISCA24_abs.shtml
 - Kwon, W., et al. (2023). *Efficient memory management for large language model serving with PagedAttention.* SOSP '23: https://arxiv.org/abs/2309.06180
-- Liu, Z., et al. (2024). *KIVI: A tuning-free asymmetric 2bit quantization for KV cache.* [Preprint] arXiv: https://arxiv.org/abs/2402.02750
+- Liu, Z., et al. (2024). *KIVI: A tuning-free asymmetric 2bit quantization for KV cache.* ICML 2024: https://proceedings.mlr.press/v235/liu24bz.html
 - Frantar, E., et al. (2023). *GPTQ: Accurate post-training quantization for generative pre-trained transformers.* ICLR 2023: https://arxiv.org/abs/2210.17323
+
+*The market, later in 2026:*
+- Micron Technology (30 September 2026). *Fiscal Q4 2026 prepared remarks.* Provider statement: https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf
+- TrendForce (27 November 2026). *Limited demand visibility and growing supply chain caution heighten risk of DRAM contract price declines in 2028.* https://trendforce.com/presscenter/news/20261127-13327.html
+- TrendForce News (20 October 2026). *DRAM prices seen rising 20% QoQ in 4Q26 despite slower gains.* https://trendforce.com/news/2026/10/20/news-dram-prices-seen-rising-20-qoq-in-4q26-despite-slower-gains-ai-demand-tight-supply-support-outlook
+- TrendForce (10 June 2026). *NVIDIA trims Vera CPU memory config amid LPDRAM supply constraints.* Republished by I-Connect007: https://iconnect007.com/article/150354/nvidia-trims-vera-cpu-memory-config-amid-lpdram-supply-constraints/150351/smt
+- TrendForce News (9 April 2026). *From annual deals to 3–5 year LTAs.* Reports from Korean press, unconfirmed: https://www.trendforce.com/news/2026/04/09/news-from-annual-deals-to-3-5-year-ltas-samsung-and-sk-hynix-reportedly-reset-big-tech-memory-contracts/
+- TrendForce News (19 January 2026). *Out with the old: memory giants map their 2025-26 exit strategy amid supply crunch.* https://www.trendforce.com/news/2026/01/19/news-out-with-the-old-memory-giants-map-their-2025-26-exit-strategy-amid-supply-crunch/
+- Jo, H. (12 August 2026). *AI rewrites the rules of memory chip sales.* The Korea Herald: https://www.koreaherald.com/article/10839027
+- James, L. (3 April 2026). *Memory will consume 30% of hyperscaler AI data center spending this year.* Tom's Hardware, reporting a SemiAnalysis estimate: https://www.tomshardware.com/tech-industry/memory-will-consume-30-percent-of-hyperscaler-spending-this-year
+- James, L. (3 March 2026). *AI memory crunch forces DRAM market into 'hourly pricing' model, report claims.* Tom's Hardware, citing DigiTimes: https://www.tomshardware.com/pc-components/ram/memory-prices-now-shifting-hourly-as-smaller-firms-fight-over-scraps
+- Johnson, O. (18 February 2026). *As memory shortage persists, vendor price quotes are not long remembered.* The Register: https://www.theregister.com/2026/02/18/memory_shortage_persists_vendor_change_terms/
+- Bishop, E. (16 March 2026). *Is the AI memory shortage stifling enterprise adoption?* TechTarget: https://www.techtarget.com/searchenterpriseai/feature/Is-the-AI-memory-shortage-stifling-enterprise-adoption
+
+*Freeing memory, more:*
+- Rzadca, K., et al. (2020). *Autopilot: Workload autoscaling at Google scale.* EuroSys '20: https://research.google/pubs/autopilot-workload-autoscaling-at-google-scale/
+- Zhong, Y., et al. (2024). *Managing memory tiers with CXL in virtualized environments.* OSDI '24: https://usenix.org/conference/osdi24/presentation/zhong-yuhong
+- Gholkar, N., et al. (2026). *Vistara: Making CXL real: full path from ASIC design and OS support to hyperscale deployment.* ISCA 2026: https://jovans2.github.io/files/vistara_camera_ready.pdf
+- Schroeder, B., Pinheiro, E., & Weber, W.-D. (2009). *DRAM errors in the wild: a large-scale field study.* SIGMETRICS '09: https://research.google/pubs/dram-errors-in-the-wild-a-large-scale-field-study/
+- Yang, J., Yue, Y., & Rashmi, K. V. (2020). *A large scale analysis of hundreds of in-memory cache clusters at Twitter.* OSDI '20: https://www.usenix.org/conference/osdi20/presentation/yang
+- Lenovo Press (21 August 2025). *Balanced memory configurations with 5th generation AMD EPYC processors.* Vendor document: https://lenovopress.lenovo.com/lp2283-balanced-memory-configurations-with-5th-generation-amd-epyc-processors
+- vLLM Team (10 September 2026). *Tiered KV cache offloading in vLLM.* Project blog, self-reported: https://vllm.ai/blog/2026-09-10-tiered-kv-offloading
+
+*Earlier shortages:*
+- Kunert, P. (22 July 2019). *God DRAM you! Prices to slide more than 40% in 2019 because chip makers can't forecast.* The Register, reporting Gartner: https://www.theregister.com/2019/07/22/dram_averages_price_set_to_slide_more_than_40_per_cent_2019/
+- U.S. Department of Commerce (25 January 2022). *Results from semiconductor supply chain request for information.* https://www.commerce.gov/news/blog/2022/01/results-semiconductor-supply-chain-request-information
+- Romero, J. J. (1 November 2012). *The lessons of Thailand's flood.* IEEE Spectrum: https://spectrum.ieee.org/computing/hardware/the-lessons-of-thailands-flood
+- Nikolsko-Rzhevskyy, A., Talavera, O., & Vu, N. (2023). *The flood that caused a drought.* Economic Inquiry: https://research.birmingham.ac.uk/en/publications/the-flood-that-caused-a-drought
 
 Their application to capacity planning is argued, not measured.
