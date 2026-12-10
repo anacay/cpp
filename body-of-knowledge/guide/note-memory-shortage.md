@@ -29,11 +29,11 @@ Most shortages a planner meets are local: one shape, one site, one quarter. A br
 
 1. **Money stops being the lever.** Above the supplier's allocation, more money buys little: a thin spot market, at prices that move by the hour. The budget can be approved and the memory still not arrive. The question moves from "can we afford it?" to "who gets it?" [argued].
 2. **Memory is in every machine.** A server ships only when all its parts do. A memory shortage stalls services that never thought of themselves as memory-bound, including ones whose binding dimension is CPU [argued].
-3. **AI and general compute draw on the same fabs.** Each high-bandwidth memory (HBM) chip "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). AI demand pulls wafers away from ordinary server memory. Suppliers also serve AI customers first (EE Times). So the general fleet is short even where AI demand is not its own.
+3. **AI and general compute draw on the same fabs.** Each high-bandwidth memory (HBM) chip "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). AI demand pulls wafers away from ordinary server memory. Suppliers also serve AI customers first (EE Times). So the general fleet is short even where AI demand is not its own. Inside a provider that sells cloud and builds AI, the same contest repeats between its own teams.
 4. **It outlasts the plan.** Two years is longer than the annual plan and its commit points. The next order must be placed before the current plan is known to be right (Section 6.5).
 5. **Much of the answer is already installed.** Published studies of large fleets find memory stranded, idle or cold at scale. Pond measured "up to 25% of DRAM" stranded as cores fill [57]. Meta's offloading saved "20-32% of the total memory" across its fleet (Weiner et al., 2022). This is what makes the shortage workable.
 
-**The problem, stated plainly.** For 2027–28, the planner's job is not to buy more memory. It is to grow the products that matter most on the memory already installed, plus a confirmed allocation. And it is to do that without leaving the fleet over-committed when the shortage ends [argued].
+**The problem, stated plainly.** For 2027–28, the planner's job is not to buy more memory. It is to grow the products that matter most on the memory already installed, plus a confirmed allocation. That includes choosing, in the open, between paying customers and the company's own AI. And it is to do that without leaving the fleet over-committed when the shortage ends [argued].
 
 ## What the public record says, as of December 2026
 
@@ -288,6 +288,58 @@ Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through 
 
 **Working if:** you know your supplier's allocation to you by quarter, and every order names the substitutes you accept.
 
+## Inside one company: cloud customers and AI, competing for the same memory
+
+A provider that sells cloud and also builds AI faces the shortage twice. Outside, it competes with other buyers for the suppliers' output. Inside, its own demands compete for what arrives. The section above covers buyers served after the largest. This one is for the largest, where the hardest trade-off happens inside one company [argued].
+
+### Who competes
+
+At least four kinds of demand draw on the same allocation [argued, illustrative grouping]:
+
+| Demand | What it brings | How firm it is | How it can bend |
+|---|---|---|---|
+| Cloud customers under contract | Revenue now, and trust | A contract: firm, with penalties | Hardly at all |
+| Cloud growth on demand | Revenue soon | A forecast, with odds | Can be priced, queued or sent to another region |
+| The company's own AI products, serving users | Users and revenue, often strategic | An internal agreement | Model size, cache retention, launch scope |
+| The company's own AI research and training | The next generation of products | An internal agreement | It can wait in a queue, or run on spare capacity |
+
+Some cloud customers are AI companies themselves. So "cloud against AI" is too simple: AI demand sits on both sides of the wall.
+
+### What companies have said in public
+
+Two of the largest providers have stated their order in public. Alphabet's chief executive puts frontier research first: "that's non-negotiable." He adds that "Our cloud business is at any given moment in time forgoing short-term revenues" (October 2026). Microsoft's chief financial officer calls its cloud guidance "an allocated capacity guide." Its own usage comes first, then research, then cloud customers (January 2026). Earlier, Microsoft said: "We say no to some of the demand that may be something that we could serve, but it's not in our long-term interest" [72].
+
+None publishes the mechanism: who decides, on what data, and how often (Section 13). So what follows is this note's argument, built from the seed paper's mechanisms. It describes no company's practice [argued].
+
+### Seven rules for the trade-off
+
+1. **One ranked list, with floors.** Two pools with two planners pad against each other, and the company outbids itself at its own suppliers. Set a floor for each kind of demand in the annual plan. Rank everything above the floors on one list, in one forum (mechanism 10) [argued].
+2. **Price internal demand at what it displaces.** An internal team that pays cost, while cloud customers pay the market price, sees memory as cheaper than it is. Charge internal demand the shadow price, the revenue it displaces when memory is short (Section 4; [three prices](concept-three-prices.md)) [argued].
+3. **State the cost of the order.** Every order forgoes something. Write down what, in revenue or in time, before choosing. Then the choice is a decision, not a default ([buying accelerator capacity](buying-accelerators.md#who-gets-scarce-accelerators)) [argued].
+4. **Sell only what supply has committed.** An external commitment is a contract; an internal one is an agreement. Sell firm only what supply has answered with a dated commit. The rest is *uncommitted*, "a firmness class of its own" (Section 6.1; [planning capacity you sell](selling-capacity.md)).
+5. **Let the flexible demand bend first.** Training can wait in a queue; a customer's running service can't. Give research a preemptible class that fills idle memory. Borg's design gives "every user has infinite quota at priority zero" [17]. Research then gets every spare GB without displacing a contract [argued].
+6. **Decide at the commit point, not at delivery.** Memory installed in an accelerator host can't serve a cloud customer's virtual machine. Shapes don't cross the wall once built. So the split between AI and cloud is made when orders are placed (mechanism 13), not when machines arrive [argued].
+7. **Buy for the company, not for each side.** The same suppliers make high-bandwidth memory for the company's accelerators and ordinary memory for its servers. One negotiation trades one against the other. One driver, AI demand, moves both, so plan them together (Section 6.6) [argued].
+
+The forum logs every override, and only a named executive moves the cut line (mechanism 10). Revisit the order each quarter, against the exit signposts. The right order in a shortage is rarely the right order after it [argued].
+
+### The example: one quarter, two orders
+
+Invented and illustrative. Provider P confirms 100 TB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 TB:
+
+| Demand | Ask (TB) | Order 1: research before cloud growth | Order 2: cloud growth before research |
+|---|---|---|---|
+| Cloud customers under contract (the floor) | 40 | 40 | 40 |
+| Own AI products, serving | 30 | 30 | 30 |
+| Own AI research and training | 35 | 30 | 5, plus spare capacity |
+| Cloud growth on demand | 25 | 0 | 25 |
+| **Total** | **130** | **100** | **100** |
+
+- **Order 1 forgoes** 25 TB of cloud growth, and 5 TB of research. At an invented $40,000 of revenue per TB per quarter, that is $1 million a quarter, plus customers who may go elsewhere.
+- **Order 2 forgoes** 30 TB of research for a quarter. One training run waits, or runs slowly on spare memory, and the next model is later.
+
+Neither is right in general. The forum writes both costs in its log, the executive chooses, and the choice is revisited next quarter. What goes wrong is choosing without the numbers [argued].
+
 ## The example, through 2027
 
 Invented and illustrative. Service X enters 2027 with 6 TB of installed memory and a 480 GB gap from the second quarter.
@@ -317,6 +369,8 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 ## What goes wrong
 
 - **Padding to the supplier.** Teams inflate forecasts to win allocation. The supplier sees it and discounts all of them.
+- **Internal first, by default.** Cloud customers learn the order from stockouts, not from a stated policy. Trust goes before revenue does.
+- **Two pools, two planners.** Each side pads to protect itself, and the company bids against itself at its own suppliers.
 - **A pro-rata split.** Everyone gets 70%, and the launch that mattered most slips with the rest.
 - **Efficiency booked as savings.** Finance takes the freed memory. Teams stop freeing it.
 - **Compressing the wrong memory.** Hot pages compressed to hit a target slow the service down. Measure coldness first.
@@ -374,7 +428,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -386,7 +440,8 @@ The scenario, the memory ledger, the lever ladder, the five moves and their owne
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
 - Section 7: Service X, and its memory driver.
 - Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11 and 13, shortage rules and the landing rule.
-- References used from the paper: [57] (Pond), [67] (the rationing game), [109] (cloud reservations) and [A5].
+- Section 13: what is unknown, including how providers decide between internal and external demand.
+- References used from the paper: [17] (Borg), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
@@ -398,6 +453,9 @@ The scenario, the memory ledger, the lever ladder, the five moves and their owne
 - Hilson, G. (5 October 2026). *AI infrastructure demand keeps DRAM supply tight through 2027.* EE Times Asia: https://www.eetasia.com/ai-infrastructure-demand-keeps-dram-supply-tight-through-2027/
 - TrendForce (5 August 2026). *DRAM supply to remain tight in 2027, prompting NVIDIA to lower HBM configurations for Rubin Ultra.* Republished by I-Connect007: https://iconnect007.com/article/151071/dram-supply-to-remain-tight-in-2027-prompting-nvidia-to-lower-hbm-configurations-for-rubin-ultra/151068/design
 - Mann, T. (3 December 2025). *Micron ditches consumer memory brand Crucial to chase AI riches.* The Register, with Micron's statement: https://www.theregister.com/2025/12/03/micron_cuts_crucial/
+
+- Kantrowitz, A. Interview with Sundar Pichai, reported by CMSWire, 21 October 2026: https://www.cmswire.com/digital-experience/sundar-pichai-googles-frontier-imperative-compute-scarcity-dilemmas-future-ai-products-and-busin/
+- Microsoft. FY26 second-quarter earnings call, 28 January 2026 (A. Hood): https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
 
 *Freeing memory:*
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23 (reference [57] in the seed paper): https://arxiv.org/abs/2203.00241
