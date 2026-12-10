@@ -21,7 +21,7 @@ reviewers:
 
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
-1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
+1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
 2. **The response.** Re-baselining the plan, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
 3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; and a streaming service from Case 2.
 4. **Running it.** What to watch each week, and what goes wrong.
@@ -164,6 +164,42 @@ The worked example's re-shaped ask, two standard and two high-memory machines, w
 X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB a year, not the spot price. Before compression lands, the bridge sets it at $9. Every dollar figure here is invented to show the method. A rung that offloads to flash would carry the flash it spends, at flash's own shadow price.
 
 **The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5).
+
+### Supply that won't stretch, and won't swap
+
+Two properties of supply decide how a shortage plays out. *Elasticity* is how far supply stretches when price or time allows. *Fungibility* is how freely one unit can serve another need. In this shortage, memory has little of either where it matters [argued].
+
+**Elasticity: only the fleet stretches fast.** New memory can't be ordered into existence. Fabs take years, and the makers' mix is moving toward HBM, not away from it ([above](#the-link-one-wafer-many-markets)). Prices rose 80 to 90% in one quarter of 2026, and volume didn't follow ([the public record](#what-the-public-record-says-as-of-december-2026)). Each source of memory stretches on its own clock:
+
+| Source | How fast it stretches | In this shortage |
+|---|---|---|
+| New memory from the makers | Years for new fabs; quarters for a change of mix | Sold forward under long agreements; the mix moves toward HBM |
+| Spot market and distributors | Days, at a price | Thin, and dearest of all |
+| Rented cloud memory | Minutes | Until the provider rations; on-demand growth has a floor of zero ([is renting insulation?](#is-renting-insulation)) |
+| Memory in retiring servers | Weeks: harvest, test, re-populate | Bounded by technicians and drains ([the floor](#the-work-on-the-floor)) |
+| Efficiency levers | Weeks to quarters | The pipeline ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)) |
+| Demand that can bend | Minutes to days | The preemptible class ([rule 5](#ten-rules-for-the-trade-off)) |
+
+The sources that stretch fastest are all inside the fleet. That is the plain reason efficiency, reuse and re-shaping become the real supply. The seed paper's rule fits: "commit early only to what is slow, defer what is fast" (Section 6.2).
+
+Demand has elasticity too. Inside a company, a higher price rations little while budgets are in money, which is why move 2 budgets memory in GB. Outside, cloud customers do respond to price. They re-shape toward leaner machines when memory-rich ones cost more.
+
+**Fungibility: a GB is a GB only on paper.** Memory looks like the most interchangeable resource in the fleet. It isn't. "Every step down the chain spends some fungibility" (Section 6.2), and memory's chain is long:
+
+1. **Wafer.** HBM, server memory and low-power memory share wafers, but only the maker can swap between them.
+2. **Module.** Generation, type, density and speed tie a module to the platforms that take it. DDR4 doesn't fit a DDR5 server.
+3. **Installed.** A module serves the server it sits in. Memory in an accelerator host can't serve a general-purpose virtual machine ([rule 6](#ten-rules-for-the-trade-off)).
+4. **Granted.** A grant serves one service, in one region. Moving it takes a drain and a migration.
+5. **On the shelf.** Returned memory comes back in slivers. It serves only work that fits the units it can place ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
+
+**Keep fungibility on purpose** [argued]:
+
+- **Postpone the binding decisions.** Fix the HBM and ordinary-memory split at the order, and the split between machine shapes at the build order, as late as each allows.
+- **Keep modules uncommitted until they're needed.** Memory in the parts cage serves any platform of its generation. Memory built into a server serves one.
+- **Write substitutions down.** List which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
+- **Chain, don't universalize.** If each workload can run on two shapes, and the pairs link into a chain, most of the benefit of total flexibility follows. "Limited flexibility (i.e., each plant builds only a few products), configured in the right way, yields most of the benefits of total flexibility" [77]. The seed paper offers the read-across as an analogy, not a fleet result.
+
+There is a catch. A shortage makes fungibility worth more, just when many memory-saving moves spend it. Re-packing onto fixed shapes, custom configurations and CXL tiers all bind memory to one use. So price it: a lever that binds memory to one shape should free more than the flexibility it costs [argued].
 
 ## The response, in five moves
 
@@ -1442,7 +1478,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 5.4: a launch joining the organic baseline.
 - Section 6: netting, and the reclaim that doesn't happen.
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
-- Section 6.2: supplier rationing, buying the base and holding options.
+- Section 6.2: supplier rationing, buying the base and holding options, fungibility spent down the chain, and substitution tables.
 - Section 6.3: buffers, sized and owned.
 - Section 6.4: bridges and clearing.
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
@@ -1456,7 +1492,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 10.3: relabeling, organic growth declared as a launch.
 - Section 10.4: the right of recall.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Case 2](case-popcorn-pajamas.md) is the streaming service worked through in Part 3. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
