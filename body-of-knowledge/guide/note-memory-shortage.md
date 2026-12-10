@@ -22,7 +22,7 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
-2. **The response.** The five moves; making efficiency, reuse and re-shaping the real supply; the work on the floor; what carries over from Case 3; reusing old memory behind a new interface; what each lever risks; and Service X through 2027.
+2. **The response.** The five moves; making efficiency, reuse and re-shaping the real supply; the work on the floor; what carries over from Case 3; reusing old memory behind a new interface; when Case 3 and this shortage run together; what each lever risks; and Service X through 2027.
 3. **Where you sit.** Inside a company that sells cloud and builds AI, and if you are not the largest buyer.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -618,6 +618,97 @@ Each step is a gate with its own rate, as on [the floor](#the-work-on-the-floor)
 
 The risks are in the risk table below: a card is a failure domain, old modules fail more, and some workloads slow down a lot. Each has a guardrail there.
 
+## When Case 3 and this shortage run together
+
+Case 3 and this note can happen in the same fleet in the same year. The public record of 2026 already shows it: IDC tied both DRAM and NAND to AI demand (Section 6.6), and flash was tight alongside memory ([above](#the-link-one-wafer-many-markets)). This section shows how the two programs look when they run side by side. All of it is this note's [argued], and the figures are invented and illustrative.
+
+### Four combinations
+
+Plan for each one, because the signposts for memory and flash don't always move together.
+
+| | Flash short | Flash not short |
+|---|---|---|
+| **Memory short** | Both programs claim the same retirements, crews and dock space. Run one field plan. Don't offload memory to flash without checking flash supply. | This note's scenario. The drive pipeline still runs, sized for what drives are worth. |
+| **Memory not short** | [Case 3](case-kuantillion-cloud.md) as written. Pull the memory anyway while the server is open, and sell it or stock spares. | Neither program is urgent. Keep the pipeline at its normal rate so it can scale. |
+
+The top-left cell is the hard one. The rest of this section is about it.
+
+### One retirement, two harvests
+
+Case 3's harvest is "a byproduct" of retirement, and so is this note's. The same server releases both its memory and its drives, on the same day, from the same rack.
+
+So make one decision per server, not one per part. Case 3 asks keep, redeploy whole or harvest ([P2](case-kuantillion-cloud-practice.md#p2-when-the-host-goes-keep-redeploy-whole-or-harvest)). Ask it once, and price the memory, the drives and the bridge together.
+
+| Choice for a retiring server | Memory | Drives | What it costs the other program |
+|---|---|---|---|
+| Keep it running as a bridge | Stays in service | Stay in service | Both harvests shrink, and the server still needs spares of both |
+| Redeploy it whole | Moves with the server | Move with the server | Nothing is harvested, but the move uses crews and shipping |
+| Harvest it | Modules go to grading, spares, re-population or expanders | Drives go to erasure, grading and their sinks | Nothing, if one visit pulls both |
+
+Case 3 warns that a kept platform "raises its need for spares while cutting the harvest that would feed them." A memory bridge does that for two parts at once. The bridge has to beat both harvests, not just the memory one.
+
+### One visit, not two
+
+If two programs run separately, each drains the server, opens a ticket and sends a technician. The second visit may find the server already gone, and its parts with it.
+
+For example, take the 1,000 retiring servers from [the planner's arithmetic](#the-planners-arithmetic). Each holds eight memory modules and, say, four drives.
+
+| | Memory | Drives | Overhead per visit (drain, walk, ticket) | Per server | 1,000 servers |
+|---|---|---|---|---|---|
+| Two programs, two visits | 15 min | 25 min | 20 min × 2 | 80 min | about 1,333 technician hours |
+| One program, one visit | 15 min | 25 min | 20 min × 1 | 60 min | 1,000 technician hours |
+
+One visit saves a quarter of the hands, and the service gives up each machine once, not twice. Drains are often the tightest rate on [the floor](#the-floor-is-a-supply-layer-with-a-rate).
+
+### Split the flows at the bench
+
+The two parts leave the server together, then follow different rules.
+
+- **Memory moves fast.** It holds no data once powered off and has no wear to grade. A module can be tested and back in service within days.
+- **Drives move slower.** They carry data. Case 3 makes them clear fit, firmware and "provable erasure" before they are supply again, with a custody record.
+
+Don't let the drive gates hold up the memory. And don't let memory's urgency rush the drives past erasure. Split the two flows at the bench, with one record linking them to the server they came from.
+
+### Shared bottlenecks
+
+Both programs draw on the same things:
+
+- **Technicians.** A shortage frees turn-up crews (as [above](#plan-the-floor-work-like-any-supply)). Both programs will want them.
+- **Drains.** Each service can release only so many machines at a time.
+- **Rack positions for burn-in, the parts cage, dock space and shipping.**
+
+Order the work across both by value per technician hour, at each part's own shadow price. When memory binds harder than flash, memory-rich servers go first. When flash binds harder, drive-rich servers go first. Re-rank when the signposts move.
+
+### Where the two meet in the design
+
+Three places connect the programs directly:
+
+- **Offload to flash.** Moving cold memory to compressed memory or flash saves DRAM ([move 4](#4-free-memory-in-the-fleet)). In the top-left cell, it spends flash that is also short. Count it as a trade, not a saving.
+- **Harvested drives as offload devices.** A harvested drive with high remaining endurance could host an offload tier. Offload writes wear drives, so use only drives with high remaining endurance, one of Case 3's five dimensions, and watch wear.
+- **The expander slot and the drive bay compete.** A new server's design fixes how many CXL slots and drive bays it has. Specify both when you order, as one commit point ([decide it early](#decide-it-early)).
+
+### One record, one forum, one sponsor
+
+Run them as one program with two parts.
+
+1. **One record per part.** Case 3 keeps [one record per drive](case-kuantillion-cloud-practice.md#p1-one-record-per-drive). Extend the same record to memory modules, keyed to the same server and retirement.
+2. **One retirement calendar.** Both harvests follow it. Delaying a retirement for a memory bridge also moves the drive harvest. Log it as a change to both.
+3. **One field plan,** booked in the supply plan of record (mechanism 11), with dates for both parts.
+4. **One forum.** When the two claim the same crews, the arbitration forum decides, and the decision log names the claim displaced (mechanism 10; Section 9.2).
+5. **One measure for technicians.** Case 3 notes that technicians "measured on ticket speed" send drives to the shredder. The same measure sends modules to scrap. Change it once, for both: value recovered per visit.
+6. **One sponsor.** Two programs with two sponsors will bid for the same crews. One sponsor funds both until the landing rule pays (mechanism 8).
+
+### A quarter with both
+
+Invented and illustrative. In one quarter of 2027, 1,000 servers retire, memory binds hard and flash binds moderately.
+
+- **Weeks 1–2.** One decision per server. 150 stay as bridges, 100 are redeployed whole and 750 are harvested. The 150 bridges each need spare modules and spare drives.
+- **Weeks 3–10.** One visit per harvested server, memory-rich servers first. Modules go to spares, then re-population, then expanders. Drives queue for erasure.
+- **Weeks 6–12.** Drives clear erasure and grading. The high-endurance grade goes to spares and an offload tier; the rest to workloads or exit.
+- **Each week.** The forum reviews the ranked list across both parts. The dashboard shows GB and TB recovered per technician hour, side by side.
+
+**Working if:** each retiring server gets one decision and one visit, both parts sit in one record, and the forum's log shows which harvest gave way when they collided.
+
 ## What each lever risks
 
 Every lever spends something that isn't memory. Know what, and how to back out, before you book the GB [argued]. The published figures are each author's own.
@@ -934,7 +1025,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the uses of AI and automation, the seven designs built on them and the path from manual to learning, the field plan, the readings of Case 3, the planner's view of reusing old memory behind CXL, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the uses of AI and automation, the seven designs built on them and the path from manual to learning, the field plan, the readings of Case 3, how the two programs run together, the planner's view of reusing old memory behind CXL, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
