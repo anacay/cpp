@@ -269,7 +269,7 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 In a long shortage, the fleet is the nearest memory supply. Order the levers by how fast they deliver. The published results below are each author's own, on their workloads; yours will differ. The times are this note's judgment of orders of magnitude, not sourced figures.
 
 **Weeks: take back what is held but not used.**
-- Reclaim over-held memory: shrink allocations to used plus a stated headroom.
+- Reclaim over-held memory: shrink allocations to used plus a stated headroom. Better still, make it automatic ([tool 9](#9-claw-back-unused-memory-into-a-shared-pool-automatically)).
 - Re-pack servers to release stranded memory [57].
 - Retire idle services and stale caches.
 
@@ -416,11 +416,29 @@ This is the seed paper's brokered trade (Section 6.4), with a date added. It tur
 
 Efficiency work costs engineers. Compare its cost per GB freed with the bridge and the spot market, not with zero. In the lever ladder, compression costs $4 per GB a year against $9 for the bridge and $30 on the spot market. A project that frees 400 GB a year, at $4 per GB, is a $1,600-a-year supply line against $3,600 for the same GB bridged. Staff the cheapest supply first [argued].
 
+### 9. Claw back unused memory into a shared pool, automatically
+
+Asking teams to give memory back works once. A standing rule that returns it on its own works every week. It is both an incentive and a tool: teams release early to keep credit, and returned memory can go to any product at once [argued].
+
+The seed paper already uses a clock for unused claims: "a configured launch's grant lapses if its date passes unconfirmed" (Section 9.3). Apply the same clock to memory already granted [argued]:
+
+- **The trigger.** Memory allocated above used-at-peak plus the stated headroom, for eight weeks in a row, is due back. Measure it against the baseline rules: the peak, over a full cycle.
+- **Notice and recall.** The holder gets two weeks' notice. After return, it can recall the memory within a grace window if a recorded peak arrives.
+- **The pool.** Returned memory goes into one shared pool per shape and site. It stays installed, so it can be granted again in hours, not quarters.
+- **First source.** The forum grants from the pool before it grants new supply. Each grant follows the ranked list.
+- **Credit for early release.** A team that releases before the trigger keeps the half-and-half credit from tool 3. A team whose memory is clawed back doesn't. That is the incentive.
+- **Exemptions, written down.** The failure reserve, launches with a dated declaration, and recorded seasonal peaks are exempt. Everything else is in scope.
+- **Report it weekly.** Pool size, GB returned, GB granted, and how long memory waits in the pool.
+
+For example, in March 2027 Service X's 180 GB over-held passes its eight weeks and returns to the pool. Another product returns 500 GB the same week. The forum grants the 680 GB to the top of the ranked list, before any new supply arrives. All figures are invented.
+
+Two cautions. A claw-back counted as supply must actually happen. The seed paper warns that "A reclaim that doesn't happen, or a decommission that slips, becomes a shortage that looks like a supply failure" (Section 6). And automatic return only redeploys memory across products that share a shape and a site. Across shapes, it still needs the floor work above.
+
 ### Starting in the first 30 days
 
 1. **Week 1.** Build the memory ledger for the ten largest memory users (move 1).
 2. **Week 2.** List every efficiency idea as a pipeline line, with a stage and an owner.
-3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule in the forum.
+3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule and the claw-back rule in the forum.
 4. **Week 4.** Hold the first re-shaping reviews, and size the bridge from what is rolling out.
 
 **Working if:** the efficiency pipeline is reviewed with the supply plan, each line's stage moves or is closed, and the bridge shrinks as levers land.
