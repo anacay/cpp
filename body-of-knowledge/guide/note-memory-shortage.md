@@ -27,7 +27,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
-A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–9 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–G and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
+A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–9 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
 
 ## The seed
 
@@ -1141,7 +1141,7 @@ This section has three parts. First, what public work already shows. Second, the
 
 ### What public work already shows
 
-Eight shifts, each with a published example. The results are each author's own, on their fleets.
+Nine shifts, each with a published example. The results are each author's own, on their fleets.
 
 1. **From a quarterly plan to a continuous one.** Meta's RAS, as published in 2021, used a solver that "continuously optimizes server-to-reservation assignments," across "millions of servers." It re-planned "every few tens of minutes," with "close to 94% of servers" allocated as guaranteed capacity (Newell et al., 2021). The seed paper's heading says "A common unit prices; it doesn't clear" (Section 6.1). A solver can clear, inside floors, ranks and reserves people set. A learning layer can speed it up: one design beat a plain solver "by over 15%" and ran about 100 times faster [Preprint] (Chen et al., 2023).
 2. **From sizing by request to sizing by prediction.** In one fleet, automatically sized jobs carried half the slack of manually sized ones: 23% against 46% (Rzadca et al., 2020, above). Microsoft's Coach predicted how each virtual machine's use rises and falls through the day. It let a platform "host up to ~26% more VMs" with "minimal performance degradation" (Reidys et al., 2025).
@@ -1151,10 +1151,11 @@ Eight shifts, each with a published example. The results are each author's own, 
 6. **From a few forecasts to all of them.** Pretrained forecasting models now give usable forecasts for series they were never trained on. Chronos reported "comparable and occasionally superior zero-shot performance on new datasets" (Ansari et al., 2024). Every service's memory coefficient can have a first forecast. Planners review the exceptions.
 7. **From reacting to failures to predicting them.** Studies test how well memory failures can be predicted from error logs. One used Alibaba Cloud's "more than three millions of records" of error data to compare seven classifiers [Preprint] (Wu et al., 2021). A prediction can help rank which modules to reuse, and which old servers to keep as bridges. Use it to rank, not to pass or fail a module [argued].
 8. **From a committee to a market.** A 2009 paper from Google describes an internal market for quota. Users bid in "a simulated clock auction which determines uniform, fair resource prices that balance supply and demand." It reported, as preliminary results, "an efficient transition of users from more congested resource pools to less congested resources" (Stokely et al., 2009). The seed paper cites a later quota marketplace too [18].
+9. **From an archive nobody reads to one that answers.** Microsoft researchers tested large language models on "more than 40,000 incidents," for "helping engineers root cause and mitigate production incidents" (Ahmed et al., 2023). A later system drew on "a year's worth of incidents" and reached root-cause accuracy "up to 0.766" (Chen et al., 2024). Both read past incidents to help with new ones.
 
 ### The practice's own designs, built on top
 
-The published work covers pieces. The practice's contribution is to join them to the mechanisms above, with people kept at the decisions that matter. Seven designs follow. Each is this note's proposal, untested as a whole [argued].
+The published work covers pieces. The practice's contribution is to join them to the mechanisms above, with people kept at the decisions that matter. Eight designs follow. Each is this note's proposal, untested as a whole [argued].
 
 **A. The agentic intake.** An agent drafts the intake with whoever asks for memory. It fills in the driver forecast, pre-filled by a pretrained model, and the memory coefficient. It proposes a re-shaped ask by tier (tool 5), prices it at the shadow price, and files it with the cost of each order. A person approves.
 *Needs first:* the memory ledger and a coefficient per service (move 1).
@@ -1180,7 +1181,11 @@ The published work covers pieces. The practice's contribution is to join them to
 **G. Bidding agents in an internal market.** Each product's agent bids for memory at what memory is worth to that product, inside floors people set. The market clears often, perhaps hourly. The forum watches prices, not individual asks. A rising price is the earliest sign of where memory binds.
 *Needs first:* the shadow price (the lever ladder), agreed floors, and a budget for each agent. The budgets are the policy: whoever sets them has made the allocation. The one public market of this kind ran periodic auctions with people bidding (Stokely et al., 2009). This is the boldest design. Start it in shadow, beside the ranked list, and compare.
 
-Two cross-cutting rules apply to all seven [argued]:
+**H. The lessons reader.** A shortage brings work most teams have never done: bridges past decommission, re-packs at scale, smaller caches, harvests, new tiers. The fleet has done some of it before, somewhere, and wrote it down in postmortems nobody rereads. An agent reads the whole archive: incident postmortems, planning-miss reviews and change records. Before a risky lever starts, it finds the closest past cases. It lists what went wrong, the actions written then, and whether those actions were ever done [argued].
+*Needs first:* a postmortem archive it is allowed to read, and planning misses written up the same way as outages (Section 10.2). Most archives cover outages, not forecasts. Start writing planning postmortems now.
+*Caution:* an archive reflects what got written down. Use it to ask better questions before a change, not to assign blame after one. A blameless archive stays honest only while it stays blameless.
+
+Two cross-cutting rules apply to all eight [argued]:
 
 - **Every automated decision carries a one-line reason and its cost,** readable by finance and the forum.
 - **Every design starts in shadow:** it proposes, people decide, and the proposals are scored. It acts on its own only after its record is good.
@@ -1192,7 +1197,7 @@ Few fleets can start at the top. A path in five levels, each built on the one be
 | Level | What runs | What people do | What it needs |
 |---|---|---|---|
 | 0. Manual | Spreadsheets and meetings | Everything | Nothing new |
-| 1. Assisted | Agents do the paperwork: intake, ledger reconciliation, stale-grant lists | Decide every grant | A clean ledger |
+| 1. Assisted | Agents do the paperwork: intake, ledger reconciliation, stale-grant lists, lessons from past cases | Decide every grant | A clean ledger |
 | 2. Automated within rules | The claw-back, loans and shelf grants run themselves | Set rules; handle exceptions | Written floors, ranks and exemptions |
 | 3. Optimizing | A solver clears; the twin tests rules before use | Set and test rules; own overrides | A supply plan and a pipeline in data |
 | 4. Learning | Weights, coefficients and heuristics update from results | Approve each update; audit the log | Two quarters of scored records |
@@ -1230,7 +1235,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the seven designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
+Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -1299,6 +1304,8 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Ansari, A. F., et al. (2024). *Chronos: Learning the language of time series.* Transactions on Machine Learning Research: https://arxiv.org/abs/2403.07815
 - Wu, Z., et al. (2021). *DRAM failure prediction in AIOps: Empirical evaluation, challenges and opportunities.* [Preprint] arXiv: https://arxiv.org/abs/2104.15052
 - Stokely, M., Winget, J., Keyes, E., Grimes, C., & Yolken, B. (2009). *Using a market economy to provision compute resources across planet-wide clusters.* IPDPS 2009: https://research.google/pubs/using-a-market-economy-to-provision-compute-resources-across-planet-wide-clusters/
+- Ahmed, T., Ghosh, S., Bansal, C., et al. (2023). *Recommending root-cause and mitigation steps for cloud incidents using large language models.* ICSE 2023: https://arxiv.org/abs/2301.03797
+- Chen, Y., Xie, H., Ma, M., et al. (2024). *Automatic root cause analysis via large language models for cloud incidents.* EuroSys 2024: https://arxiv.org/abs/2305.15778
 
 *Freeing memory:*
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23 (reference [57] in the seed paper): https://arxiv.org/abs/2203.00241
