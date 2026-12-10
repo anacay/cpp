@@ -1059,6 +1059,22 @@ Case 2's shock hit flash, a part the appliances need. A memory shortage reaches 
 
 Region failover makes the second point sharper. The case computes about +33% load on each surviving region when one of four is lost. That headroom is memory too. In a shortage it is the first thing a team is tempted to give back.
 
+### Is renting insulation?
+
+Partly. Renting shields the base and exposes the peaks [argued].
+
+**Where renting shields it:**
+- **The provider carries the inventory risk.** Popcorn Pajamas signs no allocation with memory makers, holds no price floors, and owns no memory bought at the peak.
+- **It can move.** It can switch families, sizes or regions in hours. An owner waits out a lead time of four quarters.
+- **Its appliances are flash-bound.** Memory adds to each box's cost, but doesn't set its design.
+
+**Where renting exposes it:**
+- **It doesn't choose who goes short.** In Provider P's [three orders](#the-example-one-quarter-three-orders), cloud growth on demand has a floor of zero. It is the first class cut when the provider favors its own AI or its contracts. Reserved capacity sits in the protected row, "under contract." Bursts don't.
+- **Live is a burst.** The case's pre-scale from 25 to 300 instances is on-demand growth, on the night everyone else peaks too.
+- **It pays the price without the levers.** Providers raised prices in 2026, for existing customers too ([above](#the-link-one-wafer-many-markets)). An owner can claw back memory, reuse modules or run a bridge. A renter's levers stop at right-sizing, family choice and its own caches.
+
+So move the peaks into the protected row. Put the live calendar's memory into reservations or capacity agreements before the provider's commit point. Leave the quiet hours on demand. A renter's commit point is the provider's, not its own [argued].
+
 ### How each team changes course
 
 The case's planning team recommends; other teams buy, install and host. Each of them moves:
