@@ -1,7 +1,7 @@
 ---
 title: A memory shortage, 2027–28
 seoTitle: Capacity planning through a memory shortage: a 2027–28 scenario
-short: An invented scenario, built on the public record of late 2026. Memory stays short for two years. How a fleet measures what it holds, governs the scarce dimension, secures supply, frees memory and shapes demand.
+short: An invented scenario, built on the public record of late 2026. Memory stays short for two years. How a fleet measures, governs, secures, frees and shapes, and how one company chooses between cloud customers and its own AI.
 description: An invented 2027–28 scenario: memory stays short for two years. How a fleet prepares, adapts and gets more from the memory it already owns.
 kind: note
 order: 6
@@ -27,7 +27,7 @@ This note asks a larger question. What if memory is short for every buyer at onc
 
 Most shortages a planner meets are local: one shape, one site, one quarter. A bridge covers them, and the order that fixes them is already placed. A market-wide memory shortage breaks five of the planner's usual assumptions at once.
 
-1. **Money stops being the lever.** Above the supplier's allocation, more money buys little: a thin spot market, at prices that move by the hour. The budget can be approved and the memory still not arrive. The question moves from "can we afford it?" to "who gets it?" [argued].
+1. **Money stops being the lever.** Above the supplier's allocation, more money buys little: a thin spot market, at prices that move by the hour (Tom's Hardware, citing DigiTimes). The budget can be approved and the memory still not arrive. The question moves from "can we afford it?" to "who gets it?" [argued].
 2. **Memory is in every machine.** A server ships only when all its parts do. A memory shortage stalls services that never thought of themselves as memory-bound, including ones whose binding dimension is CPU [argued].
 3. **AI and general compute draw on the same fabs.** Each high-bandwidth memory (HBM) chip "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). AI demand pulls wafers away from ordinary server memory. Suppliers also serve AI customers first (EE Times). So the general fleet is short even where AI demand is not its own. Inside a provider that sells cloud and builds AI, the same contest repeats between its own teams.
 4. **It outlasts the plan.** Two years is longer than the annual plan and its commit points. The next order must be placed before the current plan is known to be right (Section 6.5).
@@ -37,41 +37,55 @@ Most shortages a planner meets are local: one shape, one site, one quarter. A br
 
 ### Not a GPU shortage
 
-Many planners have just lived through a shortage of accelerators. It is tempting to treat this one the same way. It behaves differently, in seven ways [argued, except where a source is named]:
+Many planners have just lived through a shortage of accelerators. It is tempting to treat this one the same way. It behaves differently, in eleven ways [argued, except where a source is named]:
 
 | | An accelerator (GPU) shortage | A memory shortage |
 |---|---|---|
-| **Who feels it** | The AI fleet and the teams that use it | Every server: AI, general compute, storage, the company's own internal services |
+| **Who feels it** | The AI fleet and the teams that use it | Every server: AI, general compute, storage and the company's own internal services. Network gear, PCs, phones and cars too |
 | **How it shows up** | A named order, approved and visible, is late | A server is late because one part inside it is. The ledger shows "servers late", not "memory short" |
 | **The unit** | Whole devices, allocated whole | GB, spread across every machine, divisible but hard to move between machines |
-| **Substitutes** | Another vendor's accelerator, an older generation, or rented capacity from a GPU cloud | Every server needs the same kind of memory from the same three makers. A substitute part rarely exists, but a substitute use often does: compression, tiering, less held per service |
-| **Slack in the fleet** | Little: idle accelerators are expensive and watched | Often a lot: published studies find memory stranded, over-held or cold at scale [57] |
+| **Who allocates** | Mostly one vendor, which decides who is served | Three makers hold "the vast majority" of the market (IEEE Spectrum). Then come module makers, server makers and distributors. Your allocation may be your server maker's |
+| **Substitutes** | Another vendor's accelerator, an older generation, or rented capacity from a GPU cloud | Server memory, low-power memory and HBM all start as the same wafers. A substitute part rarely exists, but a substitute use often does: compression, tiering, less held per service |
+| **Slack in the fleet** | Watched closely, though studies still find chips held and idle ([accelerators](accelerators.md)) | Often a lot, and seldom watched: published studies find memory stranded, over-held or cold at scale [57] |
+| **How a shortfall fails** | Work queues, or runs slower | A hard edge: out-of-memory kills, or a server that can't be built |
 | **How planning tools see it** | The main cost line, priced and planned on its own | A minor dimension inside the server price, until its weight doubles |
-| **How it ends** | New generations and new supply, with prices that stay high | A cyclical market. Memory is "a highly cyclical industry with huge booms and devastating busts" (IEEE Spectrum) |
+| **The price signal** | Negotiated prices and rental rates, hard to compare | Analysts publish contract and spot prices every quarter |
+| **Second life** | An old generation keeps working, at lower output for its power | A module is a standard part. It can be harvested and reused ([Second lives](note-second-lives.md)) |
+| **How it ends** | New generations and new supply. Rents on older chips rose through 2026 ([buying accelerator capacity](buying-accelerators.md#prices-dont-only-fall)) | A cyclical market. Memory is "a highly cyclical industry with huge booms and devastating busts" (IEEE Spectrum) |
 
 ### The link: one wafer, many markets
 
 The two shortages are linked, and the link spreads the effects across the whole industry.
 
-**The mechanism.** An accelerator's own memory, its HBM, is stacked DRAM: each stack "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). At Hot Chips in August 2026, Micron put HBM at "roughly three times the wafer area of DDR5 for the same capacity." Asked whether newer generations narrow the gap, its speaker said it is "definitely not getting better" (as reported by Tom's Hardware). So a wafer moved to HBM takes about three times its own capacity out of ordinary memory [argued, from that figure].
+**The mechanism.** An accelerator's own memory, its HBM, is stacked DRAM: each stack "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). Reporting Micron's talk at Hot Chips in August 2026, Tom's Hardware put HBM at "roughly three times the wafer area of DDR5 for the same capacity." Asked whether newer generations narrow the gap, Micron's speaker said it is "definitely not getting better." So each GB of HBM uses the wafers of about three GB of ordinary memory [argued, from that figure].
+
+**The size.** In September 2026, a Samsung executive expected HBM to take nearly 30% of the industry's DRAM wafers in 2027. The share then was about 20% (Reuters, via TrendForce News). For example, if HBM takes 30% of the wafers at three to one, it yields about one-eighth of the GB. That arithmetic is this note's, and illustrative.
 
 **How it spreads.** Accelerator demand pulls wafers to HBM. Ordinary memory gets scarce and dear for everyone who buys it. The public record of 2026 shows each link:
 
 - **Cloud servers.** Cloud providers and server makers cut server memory module capacities in the first half of 2026 (TrendForce).
 - **The accelerator makers themselves.** One accelerator maker got about 60% of the low-power memory it wanted for its own processors, and halved the memory on each module (TrendForce, June 2026).
+- **Cloud prices.** One European provider raised cloud server prices by 30 to 37% from April 2026, for existing customers too (Tom's Hardware, February 2026). Another said its memory cost had risen sixfold in a year. It warned of server rental rises of up to 87% (The Register, August 2026).
+- **Reserved accelerator capacity.** One large provider raised its price for reserved accelerator blocks by about 15% in January 2026, and about 20% in July. It said such prices are "updated periodically based on supply and demand" (Computing, June 2026). The link to HBM is the outlet's, not the provider's.
+- **Enterprise servers.** Server makers reportedly sought up to 45% more for systems already under contract, mainly for memory (Financial Times, via TrendForce News, November 2026).
+- **Network and storage gear.** One network equipment maker raised prices. It began "revising contractual terms with channel partners and customers to address evolving component prices" (The Register, February 2026). Storage array makers raised prices too (ITPro, May 2026).
 - **PCs and phones.** IDC forecast 2026 shipments down 11.3% for PCs and 12.9% for smartphones. It expected that "some OEMs will opt to reduce average DRAM and NAND configurations in their products." It named the cause: "surging AI infrastructure demand competing with consumer device needs for the same DRAM and NAND capacity" (IDC, February 2026).
 - **Device makers' costs.** HP said memory had become 35 percent of a PC's materials cost, up from 15 to 18 percent a quarter earlier (The Register, February 2026).
-- **Smaller buyers.** Quotes that move by the hour, as above.
-- **Flash.** IDC's statement covers NAND as well as DRAM. A memory shortage and a flash shortage can arrive together ([Case 3](case-kuantillion-cloud.md)).
+- **Cars.** Automotive low-power memory was "up about 70% year over year" by January 2026. One analyst wrote that carmakers were "crowded out because other markets could pay more and do so at scale" (Mobility Global, May 2026).
+- **Smaller buyers.** Buyers who can't prepay "risk sharply higher quotes within minutes" (Tom's Hardware, citing DigiTimes, March 2026).
+- **Flash and hard drives.** IDC's statement covers NAND as well as DRAM. One drive maker said: "We're pretty much sold out for calendar '26" (The Register, February 2026). That is the same demand, not the same wafers. A memory shortage and a storage shortage can arrive together ([Case 3](case-kuantillion-cloud.md)).
 
-**The loop.** Every accelerator server also needs ordinary memory in its host. So when AI demand drains ordinary memory, it can delay its own servers. Suppliers serve AI buyers first, which pulls more wafers to HBM, which deepens the ordinary shortage [argued]. Part of an accelerator shortage is a memory shortage, and accelerator demand deepens the memory one.
+**The loop, and its brake.** Every accelerator server also needs ordinary memory in its host. So when AI demand drains ordinary memory, it can delay its own servers [argued]. Part of an accelerator shortage is a memory shortage, and accelerator demand deepens the memory one.
 
-Four consequences for the planner follow [argued]:
+The loop has a brake. By March 2026, ordinary memory had become the more profitable product. Micron's chief executive said "non-HBM margins are currently higher than HBM" (via TrendForce News). So makers have a reason to keep wafers in ordinary memory, and buyers have a reason to ask for less HBM per chip. Buyers did ask for less, as the record below shows [argued].
+
+Five consequences for the planner follow [argued]:
 
 1. **Look for memory inside late servers.** Report late deliveries by the part that held them up, or a memory shortage hides inside a "server delay" line.
 2. **Measure the slack before you buy.** An accelerator shortage is mostly solved by buying and renting. A memory shortage is partly solved by measurement, because the fleet holds memory it doesn't use.
 3. **Treat a GPU plan as a memory plan.** Every accelerator order carries HBM and host memory with it. Put both on the commit-point map (mechanism 13), and watch suppliers' HBM announcements as an early sign for ordinary memory [argued].
-4. **Expect the exit to differ.** Accelerator plans assume each generation is faster and dearer. Memory plans must expect prices to fall sharply after the peak. Sign memory agreements with that in view.
+4. **Expect the exit to differ.** Accelerator supply ends a shortage one generation at a time. Memory plans must expect prices to fall sharply after the peak. Sign memory agreements with that in view.
+5. **Watch the mix, not only the total.** A maker's output can grow while its ordinary memory doesn't. Ask your supplier for its split between HBM and ordinary memory, by quarter [argued].
 
 The pages on [planning AI accelerator capacity](accelerators.md) and [buying accelerator capacity](buying-accelerators.md) cover the accelerator side.
 
@@ -84,17 +98,16 @@ These are reported facts and provider statements, each dated. They are the start
 - **Prices rose fast.** Counterpoint Research reported DRAM prices up "80 to 90 percent" within the first quarter of 2026 (via IEEE Spectrum). TrendForce reported contract prices up a further 15 to 18% for the third quarter (via Tom's Hardware).
 - **Supply is sold forward.** EE Times reports that "Long-term supply agreements now cover a significant portion of industry output." An analyst it quotes said next year's new capacity "seems to be fully committed."
 - **Suppliers choose whom to serve.** Micron said in December 2025 that it would leave its consumer business "to improve supply and support for our larger, strategic customers in faster-growing segments" (Micron statement, reported by The Register). EE Times reports that AI customers "will continue receiving preferential treatment as long as supply remains constrained."
-- **Buyers are already re-shaping.** TrendForce reported in August 2026 that several cloud providers are "evaluating lower HBM capacities for their next-gen in-house AI ASICs." It also reported that cloud providers and server makers cut server memory module capacities in the first half of 2026.
+- **Buyers are already re-shaping.** TrendForce reported in August 2026 that several cloud providers are "evaluating lower HBM capacities for their next-gen in-house AI ASICs."
 - **The makers' newest statements still say short.** On 30 September 2026, Micron expected conditions "much tighter in calendar 2027 and 2028 than they were in 2026." It added: "we do not have line of sight to when supply and demand will return to balance" (Micron, prepared remarks).
 - **The newest forecast says the turn is in sight.** On 27 November 2026, TrendForce expected DRAM contract price rises "to narrow progressively throughout 2027." Its base case has "contract prices declining across all product categories beginning in 1Q28." Its bear case has prices starting to fall in the fourth quarter of 2027.
 - **The agreements are long, prepaid and take-or-pay.** Newer agreements "increasingly run for three to five years," with price formulas or floors, prepayments and take-or-pay terms (The Korea Herald, August 2026). Micron reported 26 such agreements and $32 billion of customer financial commitments, mostly cash deposits (Micron, prepared remarks).
 - **Memory now weighs on budgets.** One analyst firm put memory at "roughly 30% of total hyperscaler capex in calendar year 2026," against about 8% two years earlier (SemiAnalysis estimate, via Tom's Hardware).
-- **Smaller buyers are served last.** Server makers shortened how long a quote holds, and kept the right to re-price until shipment (The Register, February 2026). Buyers who can't prepay "risk sharply higher quotes within minutes" (Tom's Hardware, citing DigiTimes, March 2026).
-- **Even the largest buyer was cut.** In June 2026, TrendForce reported that suppliers' early 2027 plans gave one accelerator maker about 60% of the low-power memory it wanted. It halved the memory on each module.
+- **Smaller buyers are served last.** Server makers shortened how long a quote holds, and kept the right to re-price until shipment (The Register, February 2026).
 
 The makers and the forecasters now disagree about 2028. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (Section 6.5).
 
-The last item matters most here. The industry is already doing what the seed paper calls re-shaping: changing the ask instead of only cutting it (Section 6.1).
+One pattern in this record matters most here. Buyers are re-shaping: less HBM per chip, smaller server modules, half the memory on a module. The seed paper calls that changing the ask instead of only cutting it (Section 6.1).
 
 ## The scenario
 
@@ -186,6 +199,8 @@ Three more public figures help you size the ledger before you have your own. In 
 
 **Working if:** every memory decision appears in the forum's log, nobody escalates by volume, and teams that free memory see it land where the rule says.
 
+For a provider that sells cloud and builds AI, the hardest ranking is between the two; see [inside one company](#inside-one-company-cloud-customers-and-ai-competing-for-the-same-memory).
+
 ### 3. Secure what supply you can
 
 *Annual and quarterly. Owner: supply chain, through the supply plan of record (mechanism 11).*
@@ -213,6 +228,8 @@ Three more public figures help you size the ledger before you have your own. In 
 - **Check bandwidth before you remove modules.** Fewer modules per processor can cost more than capacity. One server maker measured 69% of full memory bandwidth with 8 of 12 channels filled (Lenovo Press, vendor, August 2025). Fewer, denser modules keep every channel filled, but dense modules may be the scarcest part [argued].
 - **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026). It took a custom chip and kernel work, so treat it as a multi-year lever [argued].
 - **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
+- **Report late servers by the part that held them.** A server ships only when every part does. Add a blocking-part field to each late delivery, so memory shows up by name (mechanism 11) [argued].
+- **Don't strand the other parts.** For example, if memory covers 70% of an order, the processors, drives and boards for the rest wait in a warehouse. Order them to the memory you are confirmed for [argued].
 
 **Working if:** confirmed allocation is known per quarter, every gap has a date and an owner, and no order is placed after its commit point.
 
@@ -224,7 +241,7 @@ In a long shortage, the fleet is the nearest memory supply. Order the levers by 
 
 **Weeks: take back what is held but not used.**
 - Reclaim over-held memory: shrink allocations to used plus a stated headroom.
-- Re-pack servers to release stranded memory. Pond measured "up to 25% of DRAM" stranded as cores fill [57].
+- Re-pack servers to release stranded memory [57].
 - Retire idle services and stale caches.
 
 **A quarter: store cold memory more cheaply.**
@@ -313,72 +330,12 @@ Three published results set expectations:
 
 **The rule for stacking.** Levers stack badly. A service that is compressed, tiered and packed tight has spent its headroom three times. Add one lever at a time, and re-measure after each [argued].
 
-## If you are not the largest buyer
+**What the shortage does to operations** [argued]:
 
-Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The five moves still hold. Four things change [argued].
-
-1. **Your allocation is someone else's remainder.** Long agreements are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing.
-2. **A quote is not a price.** One server maker cut quote validity from 30 days to 14, and kept the right to adjust prices until shipment (The Register, February 2026). Treat an unshipped order as uncommitted (Section 6.1). Budget a range, not a number.
-3. **Flexibility is your currency.** You can't offer volume. You can offer a firm forecast, early orders and a list of substitutes you accept: densities, speeds, suppliers, even a different server (Section 6.2). Each one makes you easier to fill.
-4. **The fleet you own matters more.** Keep equipment longer, and plan it as a dated bridge. Buy used or refurbished memory only through the gates in [Second lives](note-second-lives.md). One analyst's advice to owners was to stockpile, keep equipment longer or buy used (TechTarget, March 2026).
-
-**If you rent instead of own,** the shortage arrives as a price rise, a quota or a stockout. Reserved cloud capacity has a lead time too. One provider takes future-dated reservations "between 5 and 120 days in advance," and may decline them [109]. Put that date on your commit-point map.
-
-**If you run accelerators,** your memory came with the chip, and you can't change it. Your lever is what you load onto it: the model, its precision and how long caches are kept. See the AI levers in move 4.
-
-**Working if:** you know your supplier's allocation to you by quarter, and every order names the substitutes you accept.
-
-## Inside one company: cloud customers and AI, competing for the same memory
-
-A provider that sells cloud and also builds AI faces the shortage twice. Outside, it competes with other buyers for the suppliers' output. Inside, its own demands compete for what arrives. The section above covers buyers served after the largest. This one is for the largest, where the hardest trade-off happens inside one company [argued].
-
-### Who competes
-
-At least four kinds of demand draw on the same allocation [argued, illustrative grouping]:
-
-| Demand | What it brings | How firm it is | How it can bend |
-|---|---|---|---|
-| Cloud customers under contract | Revenue now, and trust | A contract: firm, with penalties | Hardly at all |
-| Cloud growth on demand | Revenue soon | A forecast, with odds | Can be priced, queued or sent to another region |
-| The company's own AI products, serving users | Users and revenue, often strategic | An internal agreement | Model size, cache retention, launch scope |
-| The company's own AI research and training | The next generation of products | An internal agreement | It can wait in a queue, or run on spare capacity |
-
-Some cloud customers are AI companies themselves. So "cloud against AI" is too simple: AI demand sits on both sides of the wall.
-
-### What companies have said in public
-
-Two of the largest providers have stated their order in public. Alphabet's chief executive puts frontier research first: "that's non-negotiable." He adds that "Our cloud business is at any given moment in time forgoing short-term revenues" (October 2026). Microsoft's chief financial officer calls its cloud guidance "an allocated capacity guide." Its own usage comes first, then research, then cloud customers (January 2026). Earlier, Microsoft said: "We say no to some of the demand that may be something that we could serve, but it's not in our long-term interest" [72].
-
-None publishes the mechanism: who decides, on what data, and how often (Section 13). So what follows is this note's argument, built from the seed paper's mechanisms. It describes no company's practice [argued].
-
-### Seven rules for the trade-off
-
-1. **One ranked list, with floors.** Two pools with two planners pad against each other, and the company outbids itself at its own suppliers. Set a floor for each kind of demand in the annual plan. Rank everything above the floors on one list, in one forum (mechanism 10) [argued].
-2. **Price internal demand at what it displaces.** An internal team that pays cost, while cloud customers pay the market price, sees memory as cheaper than it is. Charge internal demand the shadow price, the revenue it displaces when memory is short (Section 4; [three prices](concept-three-prices.md)) [argued].
-3. **State the cost of the order.** Every order forgoes something. Write down what, in revenue or in time, before choosing. Then the choice is a decision, not a default ([buying accelerator capacity](buying-accelerators.md#who-gets-scarce-accelerators)) [argued].
-4. **Sell only what supply has committed.** An external commitment is a contract; an internal one is an agreement. Sell firm only what supply has answered with a dated commit. The rest is *uncommitted*, "a firmness class of its own" (Section 6.1; [planning capacity you sell](selling-capacity.md)).
-5. **Let the flexible demand bend first.** Training can wait in a queue; a customer's running service can't. Give research a preemptible class that fills idle memory. Borg's design gives "every user has infinite quota at priority zero" [17]. Research then gets every spare GB without displacing a contract [argued].
-6. **Decide at the commit point, not at delivery.** Memory installed in an accelerator host can't serve a cloud customer's virtual machine. Shapes don't cross the wall once built. So the split between AI and cloud is made when orders are placed (mechanism 13), not when machines arrive [argued].
-7. **Buy for the company, not for each side.** The same suppliers make high-bandwidth memory for the company's accelerators and ordinary memory for its servers. One negotiation trades one against the other. One driver, AI demand, moves both, so plan them together (Section 6.6) [argued].
-
-The forum logs every override, and only a named executive moves the cut line (mechanism 10). Revisit the order each quarter, against the exit signposts. The right order in a shortage is rarely the right order after it [argued].
-
-### The example: one quarter, two orders
-
-Invented and illustrative. Provider P confirms 100 TB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 TB:
-
-| Demand | Ask (TB) | Order 1: research before cloud growth | Order 2: cloud growth before research |
-|---|---|---|---|
-| Cloud customers under contract (the floor) | 40 | 40 | 40 |
-| Own AI products, serving | 30 | 30 | 30 |
-| Own AI research and training | 35 | 30 | 5, plus spare capacity |
-| Cloud growth on demand | 25 | 0 | 25 |
-| **Total** | **130** | **100** | **100** |
-
-- **Order 1 forgoes** 25 TB of cloud growth, and 5 TB of research. At an invented $40,000 of revenue per TB per quarter, that is $1 million a quarter, plus customers who may go elsewhere.
-- **Order 2 forgoes** 30 TB of research for a quarter. One training run waits, or runs slowly on spare memory, and the next model is later.
-
-Neither is right in general. The forum writes both costs in its log, the executive chooses, and the choice is revisited next quarter. What goes wrong is choosing without the numbers [argued].
+- **A memory shortfall fails hard.** A service short of CPU slows down. A service short of memory is killed. So keep more margin on memory limits than on CPU limits.
+- **Spares are stock too.** Replacement modules come from the same short supply. Size the spares pool before anyone harvests it, and watch repair times as a signal.
+- **Smaller machines change failure domains.** For example, if new servers carry less memory, a service needs more of them. Re-check how much one failure takes out.
+- **Plan for a stockout.** The SRE chapter says pooled services need "stockout resiliency" [7]. Decide now what each service sheds when memory can't be had.
 
 ## The example, through 2027
 
@@ -395,6 +352,101 @@ Invented and illustrative. Service X enters 2027 with 6 TB of installed memory a
 - In 2028, X's next order is sized on the restated coefficient. It asks for less, and its forecast record with supply improves.
 - Every number here is invented to show the shape. The compression ratio and the eligible share are assumptions to test, not results.
 
+
+## Inside one company: cloud customers and AI, competing for the same memory
+
+A provider that sells cloud and also builds AI faces the shortage twice. Outside, it competes with other buyers for the suppliers' output. Inside, its own demands compete for what arrives. The next section covers buyers served after the largest. This one is for the largest, where the hardest trade-off happens inside one company [argued].
+
+### Who competes
+
+At least four kinds of demand draw on the same allocation [argued, illustrative grouping]:
+
+| Demand | What it brings | How firm it is | How it can bend |
+|---|---|---|---|
+| Cloud customers under contract | Revenue now, and trust | A contract: firm, with penalties | Hardly at all |
+| Cloud growth on demand | Revenue soon | A forecast, with odds | Can be priced, queued or sent to another region |
+| The company's own AI products, serving users | Users and revenue, often strategic | An internal agreement | Model size, cache retention, launch scope |
+| The company's own AI research and training | The next generation of products | An internal agreement | It can wait in a queue, or run on spare capacity |
+
+Some cloud customers are AI companies themselves. So "cloud against AI" is too simple: AI demand sits on both sides.
+
+### What companies have said in public
+
+Everything in this subsection is quoted from public calls and interviews. The statements are about compute in general, not memory alone. The trade-off has the same shape.
+
+- **The order.** Alphabet's chief executive puts compute for the AI frontier first: "that's non-negotiable." He adds: "After that, we plan for all our businesses" (interview, October 2026). Microsoft's chief financial officer gave an order too. Its own applications come first, then "the long-term nature of R&D and product innovation," then cloud customers (January 2026).
+- **The cost.** Alphabet's chief executive: "Our cloud business is at any given moment in time forgoing short-term revenues." Microsoft, earlier: "We say no to some of the demand that may be something that we could serve, but it's not in our long-term interest" [72].
+- **Guidance is an allocation.** Microsoft's chief financial officer calls its cloud guidance "an allocated capacity guide." Had all its new accelerators gone to the cloud, she said, "the KPI would have been over 40" (January 2026). In context, the KPI is the cloud's growth rate.
+- **The timing.** Alphabet's chief executive calls it "a long-range planning process, not a short-term allocation exercise" (earnings call, October 2026).
+- **The bridge.** Alphabet's chief financial officer said: "we started utilizing third-party compute capacity at the end of Q3" (same call).
+- **Cloud growth is limited by supply.** The head of Alphabet's cloud business said: "we could obviously serve a lot more demand with capacity" (same call).
+- **AI companies face the same trade.** One AI developer's finance chief described "things we're not pursuing because we don't have enough compute" (Business Insider, April 2026).
+
+None publishes the mechanism: who decides, on what data, and how often (Section 13). The one published mechanism, a quota marketplace in a preprint, covers internal teams only [18]. So what follows is this note's argument, built from the seed paper's mechanisms. It describes no company's practice [argued].
+
+### Ten rules for the trade-off
+
+1. **One ranked list, with floors.** For example, if two pools have two planners, each pads against the other. The company can then bid against itself at its own suppliers. Set a floor for each kind of demand in the annual plan. Rank everything above the floors on one list, in one forum (mechanism 10) [argued].
+2. **Price internal demand at what it displaces.** For example, if an internal team pays cost while cloud customers pay the market price, memory looks cheaper inside than it is. Charge internal demand the shadow price: the revenue it displaces while memory is short (Section 4; [three prices](concept-three-prices.md)). The seed paper credits Hirshleifer's rule of pricing internal transfers at marginal cost [36]. This is a planning price. Tax and accounting transfer prices do a different job [argued].
+3. **State the cost of the order.** Every order forgoes something. Write down what, in revenue or in time, before choosing. Then the choice is a decision, not a default ([buying accelerator capacity](buying-accelerators.md#who-gets-scarce-accelerators)) [argued].
+4. **Sell only what supply has committed.** An external commitment is a contract; an internal one is an agreement. Sell firm only what supply has answered with a dated commit. The rest is *uncommitted*, "a firmness class of its own" (Section 6.1; [planning capacity you sell](selling-capacity.md)).
+5. **Let the flexible demand bend first, with a date.** Training can wait in a queue; a customer's running service can't. Give research a preemptible class that fills idle memory. In Borg, "every user has infinite quota at priority zero" [17]. Research then gets every spare GB without displacing a contract. But a queue with no date is a cut. Give each deferred run a start date and a shortfall tolerance (Section 6.7) [argued].
+6. **Decide twice: at the order and at the build.** The order to the memory maker fixes the total, and the split between HBM and ordinary memory. That is the commit point (mechanism 13). Ordinary modules stay interchangeable until they are built into a server. After that, memory in an accelerator host can't serve a general-purpose virtual machine. So the split between shapes is made at the build order, not at delivery [argued].
+7. **Buy for the company, not for each side.** The same suppliers make high-bandwidth memory for accelerators and ordinary memory for servers. One negotiation trades one against the other. One driver, AI demand, moves both, so plan them together (Section 6.6) [argued].
+8. **Tie the revenue guide to the allocation.** Revenue from capacity is capacity times price. So a revenue guide is a capacity statement, as one provider says in public. Finance and planning work from one allocation table. For example, if the forum moves 10 TB from cloud growth to research, the guide moves with it [argued].
+9. **Count AI demand on both sides.** Some cloud customers are AI companies. Their asks and the company's own AI asks follow one driver, so they rise together (Section 6.6). Don't plan on one being low when the other is high [argued].
+10. **Rent outside only as a dated bridge.** A provider short of its own capacity can rent another's; one has said so in public. It costs margin, and it draws on the same short market. Give it an end date and an owner (Section 6.4) [argued].
+
+The forum logs every override. Only a named executive overrides the cut line, "logged with the displaced claim" (Section 9.2). Revisit the order each quarter, against the exit signposts. The right order in a shortage is rarely the right order after it [argued].
+
+### The example: one quarter, three orders
+
+Invented and illustrative. Provider P confirms 100 TB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 TB. The annual plan set floors that add up to 65 TB. The forum ranks the other 35 TB.
+
+| Demand | Ask (TB) | Floor (TB) | Order 1: research first | Order 2: cloud growth first | Order 3: everyone bends |
+|---|---|---|---|---|---|
+| Cloud customers under contract | 40 | 40 | 40 | 40 | 40 |
+| Own AI products, serving | 30 | 20 | 30 | 30 | 26 |
+| Own AI research and training | 35 | 5 | 30 | 5, plus spare capacity | 14, plus spare capacity |
+| Cloud growth on demand | 25 | 0 | 0 | 25 | 20 |
+| **Total** | **130** | **65** | **100** | **100** | **100** |
+
+What each order forgoes, at an invented $40,000 of cloud revenue per TB per quarter:
+
+| | Cloud growth forgone | Research forgone | Serving forgone |
+|---|---|---|---|
+| Order 1 | 25 TB, or $1 million a quarter | 5 TB | None |
+| Order 2 | None | 30 TB | None |
+| Order 3 | 5 TB, or $200,000 a quarter | 21 TB | 4 TB, met by a smaller cache |
+
+- **Order 1 costs revenue that recurs.** A customer turned away may sign elsewhere for years. One quarter's figure understates it.
+- **Order 2 costs time.** One training run waits, or runs slowly on spare memory, and the next model is later.
+- **Order 3 asks serving for its own levers first:** cache retention and model size (move 4). Nobody gets all they asked for.
+- **Price both sides the same way.** At the shadow price, 30 TB of research displaces $1.2 million of cloud revenue a quarter (rule 2). Research goes first only if the company judges it worth more.
+
+The dates matter as much as the split. At a four-quarter lead time, the 100 TB was ordered in the third quarter of 2026. The split between accelerator hosts and general servers is fixed at the build order (rule 6).
+
+None of the three is right in general. The forum writes each cost in its log, a named executive chooses, and the choice is revisited next quarter. What goes wrong is choosing without the numbers [argued].
+
+## If you are not the largest buyer
+
+Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The five moves still hold. Six things change [argued].
+
+1. **Your allocation is someone else's remainder.** Long agreements are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing.
+2. **A quote is not a price.** One server maker cut quote validity from 30 days to 14, and kept the right to adjust prices until shipment (The Register, February 2026). Treat an unshipped order as uncommitted (Section 6.1). Budget a range, not a number.
+3. **Flexibility is your currency.** You can't offer volume. You can offer a firm forecast, early orders and a list of substitutes you accept: densities, speeds, suppliers, even a different server (Section 6.2 and Section 9.3). Each one makes you easier to fill.
+4. **The fleet you own matters more.** Keep equipment longer, and plan it as a dated bridge. Buy used or refurbished memory only through the gates in [Second lives](note-second-lives.md). One analyst's advice to owners was to stockpile, keep equipment longer or buy used (TechTarget, March 2026).
+5. **A contract is not a price either.** Server makers reportedly sought up to 45% more for systems already under contract (Financial Times, via TrendForce News, November 2026). One server maker told investors it uses "shorter quote commitment cycles" (ITPro, May 2026). Read the re-pricing clause before you sign, and record it in the commitment register (mechanism 11).
+6. **Budget the whole stack.** Memory moves the price of network gear, storage arrays and drives too. Re-quote every line of a build, not only the servers [argued].
+
+**If you rent instead of own,** the shortage arrives as a price rise, a quota or a stockout. One European provider raised prices for existing customers by up to 37% (Tom's Hardware, February 2026). Reserved cloud capacity has a lead time too. One provider takes future-dated reservations "between 5 and 120 days in advance," and may decline them [109]. Put that date on your commit-point map.
+
+**If you are an AI company renting from a provider,** you may compete with your provider's own AI for the same supply. Read what providers have said in public, above. Ask for your firmness class in writing (Section 6.1). Hold capacity at more than one provider if the work allows ([buying accelerator capacity](buying-accelerators.md)) [argued].
+
+**If you run accelerators,** your memory came with the chip, and you can't change it. Your lever is what you load onto it: the model, its precision and how long caches are kept. See the AI levers in move 4.
+
+**Working if:** you know your supplier's allocation to you by quarter, and every order names the substitutes you accept.
+
 ## What to watch each week
 
 A short dashboard for the forum, while the shortage lasts [argued]:
@@ -405,18 +457,22 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 4. **Open bridges,** each with its retire date and its penalty.
 5. **Over-held, stranded and cold memory,** as shares of installed.
 6. **Memory's shadow price,** and its weight in the common unit.
+7. **Late servers, by blocking part,** so memory shows up by name.
+8. **The split by kind of demand,** against its floors, with each override and what it cost.
 
 ## What goes wrong
 
 - **Padding to the supplier.** Teams inflate forecasts to win allocation. The supplier sees it and discounts all of them.
-- **Internal first, by default.** Cloud customers learn the order from stockouts, not from a stated policy. Trust goes before revenue does.
-- **Two pools, two planners.** Each side pads to protect itself, and the company bids against itself at its own suppliers.
+- **An order nobody stated.** If the order is never written down, cloud customers learn it from stockouts. Trust goes before revenue does.
+- **Two pools, two planners.** If each side pads to protect itself, the company bids against itself at its own suppliers.
+- **A queue with no date.** Training is told to wait, and nobody says until when. The delay becomes a cut that no one decided.
+- **A guide nobody re-cut.** The forum moves memory from cloud growth to research, and the revenue guide stays where it was.
 - **A pro-rata split.** Everyone gets 70%, and the launch that mattered most slips with the rest.
 - **Efficiency booked as savings.** Finance takes the freed memory. Teams stop freeing it.
 - **Compressing the wrong memory.** Hot pages compressed to hit a target slow the service down. Measure coldness first.
 - **Counting a lever twice.** Freed memory booked as supply and also left in the old coefficient inflates both plans.
 - **Bridges that never retire.** Old machines kept "for a quarter" are still running in 2029, failing more often each year.
-- **Buying the high at the top of the cycle.** Memory is "a highly cyclical industry with huge booms and devastating busts" (IEEE Spectrum). Long agreements with price floors become liabilities when prices fall.
+- **Buying the high at the top of the cycle.** Long agreements with price floors become liabilities when prices fall. Memory is a cyclical market, as above.
 
 ## What earlier shortages taught
 
@@ -450,11 +506,12 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 
 **Write the exit triggers now.** For each signpost, write what you will do when it trips. For example: stop signing new floors, let options lapse, and bring the oldest bridge's retire date forward. A trigger written during the shortage is a plan; one written after is hindsight [argued].
 
-**Three finance questions for the exit** [argued]:
+**Four finance questions for the exit** [argued]:
 
 1. **What do the floors cost if prices halve?** Compute it per agreement, per year, from the commitment register (mechanism 11). Report it beside the shortage cost it insured against.
 2. **Who carries memory bought at the peak?** Machines bought in 2027 carry 2027 memory prices for their whole useful life. Decide before the fall whether rates follow book cost or replacement cost. Otherwise teams will avoid the dear machines.
 3. **When does the GB budget retire?** The GB allocation exists because money stopped working. Retire it when the supply plan shows no gap for two quarters, so it doesn't become a second budget.
+4. **How fast does peak-price memory reach the margin?** One provider told investors that "rising memory prices would impact capital expenditures." The effect on margins would "build more gradually," over six years of depreciation (Microsoft, January 2026). So memory bought in 2027 is still on the books in 2033. Show that schedule beside the plan.
 
 ## Where we're unsure
 
@@ -465,10 +522,12 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 3. **How much allocation does a buyer's forecast record earn?** Suppliers say they ration. None publishes how. [unmeasured]
 4. **When does a long agreement stop paying?** At what point in the cycle does a price floor cost more than the security it bought? [unmeasured]
 5. **Does one driver move memory and accelerators together?** AI demand drives both. The paper warns: "Name the driver; don't infer independence from a low measured correlation" (Section 6.6). [argued]
+6. **What is a delayed training run worth?** Cloud revenue has a price per TB. A research delay doesn't. Nobody has published a way to compare them. [unmeasured]
+7. **Does the wafer ratio keep rising?** One maker says the gap between HBM and ordinary memory is widening. No public series shows by how much per generation. [unmeasured]
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -476,12 +535,12 @@ The scenario, the memory ledger, the lever ladder, the five moves and their owne
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
 - Section 6.2: supplier rationing, buying the base and holding options.
 - Section 6.4: bridges and clearing.
-- Section 6.5 and Section 6.7: lead times, commit points and supply stages.
+- Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
 - Section 7: Service X, and its memory driver.
-- Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11 and 13, shortage rules and the landing rule.
+- Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11 and 13, the cut-line override, shortage rules and the landing rule.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [17] (Borg), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
@@ -494,12 +553,26 @@ The scenario, the memory ledger, the lever ladder, the five moves and their owne
 - TrendForce (5 August 2026). *DRAM supply to remain tight in 2027, prompting NVIDIA to lower HBM configurations for Rubin Ultra.* Republished by I-Connect007: https://iconnect007.com/article/151071/dram-supply-to-remain-tight-in-2027-prompting-nvidia-to-lower-hbm-configurations-for-rubin-ultra/151068/design
 - Mann, T. (3 December 2025). *Micron ditches consumer memory brand Crucial to chase AI riches.* The Register, with Micron's statement: https://www.theregister.com/2025/12/03/micron_cuts_crucial/
 
-- Kantrowitz, A. Interview with Sundar Pichai, reported by CMSWire, 21 October 2026: https://www.cmswire.com/digital-experience/sundar-pichai-googles-frontier-imperative-compute-scarcity-dilemmas-future-ai-products-and-busin/
-- Microsoft. FY26 second-quarter earnings call, 28 January 2026 (A. Hood): https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
-
+*The link between accelerators and memory:*
 - James, L. (25 August 2026). *Micron says the silicon gap between HBM and DDR5 is widening with every generation.* Tom's Hardware, reporting Micron at Hot Chips 2026: https://www.tomshardware.com/tech-industry/semiconductors/micron-says-the-silicon-gap-between-hbm-and-ddr5-is-widening-with-every-generation
+- TrendForce News (29 September 2026). *Samsung sees HBM taking nearly 30% of industry DRAM capacity in 2027, up from 20% currently.* Citing Reuters: https://www.trendforce.com/news/2026/09/29/news-samsung-sees-hbm-taking-nearly-30-of-industry-dram-capacity-in-2027-up-from-20-currently/
+- TrendForce News (23 March 2026). *While DDR5 margins reportedly surpass HBM, what's next for memory giants?* Citing Micron's earnings call and Korean press: https://www.trendforce.com/news/2026/03/23/news-while-ddr5-margins-reportedly-surpass-hbm-whats-next-for-memory-giants/
 - Popal, N., Reith, R., Janukowicz, J., et al. (26 February 2026). *Higher ASPs, lower unit volumes: How the memory crisis is reshaping the PC and smartphone outlook.* IDC: https://www.idc.com/resource-center/blog/higher-asps-lower-unit-volumes-how-the-memory-crisis-is-reshaping-the-pc-and-smartphone-outlook
 - Johnson, O. (27 February 2026). *PCs and phones to get more boring and expensive in 2026 thanks to memory drought.* The Register: https://www.theregister.com/2026/02/27/memory_drought_pcs_phones_suck/
+- James, L. (23 February 2026). *Hetzner to raise prices by up to 37 percent from April 1.* Tom's Hardware: https://www.tomshardware.com/tech-industry/hetzner-to-raise-prices-by-up-to-37-percent-from-april-1
+- Sharwood, S. (11 August 2026). *OVH Cloud warns of 87% price hikes to help it cover RAMpocalypse costs.* The Register: https://theregister.com/off-prem/2026/08/11/ovh-cloud-warns-of-87-price-hikes-to-help-it-cover-rampocalypse-costs/5285867
+- Kundaliya, D. (30 June 2026). *AWS raises AI cloud compute prices again as memory shortage deepens.* Computing, with the provider's statement: https://www.computing.co.uk/news/2026/aws-increases-ai-cloud-compute-price
+- TrendForce News (23 November 2026). *AI server prices reportedly rise up to 45% as Dell, HPE and others raise prices after deals.* Citing the Financial Times, unconfirmed: https://trendforce.com/news/2026/11/23/news-ai-server-prices-reportedly-rise-up-to-45-as-dell-hpe-and-others-raise-prices-after-deals
+- Sharwood, S. (12 February 2026). *Cisco hikes prices to cover memory cost rises, says you don't much care.* The Register: https://www.theregister.com/2026/02/12/cisco_q2_2026/
+- McEachran, R. (25 May 2026). *How enterprise storage vendors are responding to the memory crunch.* ITPro: https://www.itpro.com/hardware/how-enterprise-storage-vendors-are-responding-to-the-memory-crunch
+- Robinson, D. (20 February 2026). *Hard drives already sold out for this year – AI to blame.* The Register: https://www.theregister.com/2026/02/20/ai_blamed_again_as_hard_drives_sell_out/
+- Bouchaud, J. (11 May 2026). *What the DRAM chip shortage really means for OEM strategy in 2026.* Mobility Global: https://www.mobilityglobal.com/en-us/automotive-insights/blog/dram-chip-shortage-oem-strategy-2026
+
+*Inside one company (provider statements, quoted for their terms only):*
+- Kantrowitz, A. (21 October 2026). *Is Google really back at the frontier? Sundar Pichai tells us.* CMSWire, from the Big Technology Podcast: https://www.cmswire.com/digital-experience/sundar-pichai-googles-frontier-imperative-compute-scarcity-dilemmas-future-ai-products-and-busin/
+- Microsoft. FY26 second-quarter earnings call, 28 January 2026 (A. Hood): https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
+- Alphabet Inc. Q3 2026 earnings call transcript, 28 October 2026 (S. Pichai, A. Ashkenazi, T. Kurian): https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf
+- Spirlet, T. (2 April 2026). *OpenAI's CFO says the company is passing on opportunities because it does not have enough compute.* Business Insider, republished by AOL: https://www.aol.com/articles/openais-cfo-says-company-passing-112355988.html
 
 *Freeing memory:*
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23 (reference [57] in the seed paper): https://arxiv.org/abs/2203.00241
