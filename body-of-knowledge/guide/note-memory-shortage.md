@@ -251,6 +251,15 @@ The seed paper names six kinds of buffer, "each with its own owner and sizing" (
 
 The first safeguard to break is often not a buffer at all. It is the shared picture. When supply goes uncertain, "the informal channels that planning runs on can stop overnight" (Section 10.2). Rumors start doing the forecasting. The seed paper's answer, from practice, is to replace the channels on purpose and fast: the same briefing for every team, then each team's forecast worked through with it. From practice, in a past shock: that team-by-team briefing, with an existing site refreshed and tenants moved between sites, is what kept launches going.
 
+**What each briefing holds.** Prepare it fresh every week, and take it to each team in turn. Four parts, in this order [argued]:
+
+1. **The situation and its challenges.** Researched that week: the market, supply's answers, what changed and what didn't. The public record and the supply plan of record are the sources (mechanism 11).
+2. **How the company is positioned.** What is confirmed, what is a named gap, what is fixed, and where finance stands. The same for every team.
+3. **What it means for this team.** Its own forecast, grants, launches and risks, against that picture. This part is different for every team, and it is why the meeting is worth having.
+4. **An honest brainstorm of what can be done.** Levers, trades, re-shaping, a later date, a bridge. The team says what it can give and what it can't. Nothing is promised that supply hasn't answered.
+
+The first two parts are the same everywhere, so the picture stays shared. The last two make it the team's own, so the hard trades feel worked out together rather than imposed. Log what each session agrees, and track every workaround until it is reversed. Agents can draft the first two parts each week ([design E](#the-practices-own-designs-built-on-top)). The last two stay with people.
+
 Three rules keep the safeguards honest [argued]:
 
 1. **A draw on a safeguard is a decision, not a leak.** Each draw is logged with an owner, a reason and a date to restore it. The seed paper treats a draw on stock the same way: "a debt with a date" (Section 6.3).
