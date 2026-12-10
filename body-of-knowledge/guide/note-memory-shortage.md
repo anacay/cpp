@@ -460,7 +460,7 @@ Three rules keep these honest [argued]:
 - **Re-shape before you cut.** Ask which part of the working set really needs fast memory. The paper's advice is to question the assumption, not the total (Section 6.1). The industry is doing this at the largest scale, as the TrendForce report shows.
 - **Ask about memory first.** It is the slowest attribute now. "Ask for slow attributes first" (Section 9.3). Every intake asks for the memory coefficient and the driver forecast before cores.
 - **Trade what isn't short for what is.** CPU and network are available, so spend them first: compression and recomputing spend CPU. Offloading spends flash, which is tight too, so it comes after them [argued].
-- **Reopen designs approved when memory was cheap.** Latency targets, cache sizes and "everything in fast memory" were set under other prices. Ask engineering teams to re-test them, and make it pay ([reopen the latency assumption](#reopen-the-latency-assumption)) [argued].
+- **Reopen designs approved when memory was cheap.** Latency targets, cache sizes, redundancy and "everything in fast memory" were set under other prices. Ask engineering teams to re-test them, and make it pay ([reopen the latency assumption](#reopen-the-latency-assumption)) [argued].
 - **Make product choices visible.** Retention periods, cache sizes, replica counts and context windows all set memory. Put their memory cost in front of the product owner who sets them [argued].
 - **Clear trades between teams.** A team with spare memory and short of cores meets one with the opposite. The paper's example is exactly this trade (Section 6.4).
 - **Move work to where memory is.** Shift stateless work across regions or time. Stateful work like Service X moves slowly (Section 6.4).
@@ -649,6 +649,17 @@ Internal service levels hold memory in four ways:
 For example, invented and illustrative: an internal service runs across four failure domains and survives the loss of two. That takes 4 ÷ 2 = 2.0 times its 300 GB peak: 600 GB. Survive the loss of one instead, and it takes 4 ÷ 3 ≈ 1.33 times: 400 GB. That frees 200 GB, a third of what it held.
 
 The public promise still has to hold. Services in a chain multiply their availabilities. Three internal dependencies at 99.99% each give about 99.97%, against a public 99.9%. Relax one of them to 99.95%, and the chain gives about 99.93%. The public promise still holds, but the margin falls from 0.07 points to 0.03. That margin is what you spent.
+
+**Redundancy beyond what the target needs.** Many designs approved in normal years carry more fault tolerance than their own targets require. Nobody chose too much. Each layer added its own safety, and memory was cheap [argued]:
+
+- **It stacks across layers.** Storage replicates, the service replicates on top, and a second region copies both. Hixson and Guliani's storage example multiplies 1.2 for RAID5, 1.3 for overhead and 2 for a second site: 3.12 bytes per byte stored (Section 6.3) [6]. Each factor was reasonable alone. In-memory caches, hot standbys and warm copies in other regions stack the same way.
+- **Hot where warm would do.** A hot standby holds its full memory all day. A warm one holds less and starts in minutes. If the target allows minutes of recovery, the hot copy is more than it needs.
+- **Spares per cell, not pooled.** Each cell keeping its own spare holds more memory than one pooled spare across cells (Section 6.3).
+- **Two losses where repair is now fast.** Surviving two failures often dates from when repair took days. If repair now takes hours, surviving one may meet the same target.
+
+The test is simple to state. For each design, compute the availability its redundancy actually delivers, and compare it with the target it serves. The excess is memory. Then ask who set that target, and when.
+
+For example, invented and illustrative: a cache holds 1 TB of data per region. It keeps three replicas, 3 TB, and a hot standby region with three more: 6 TB for 1 TB of data. Its target allows a ten-minute failover. Two replicas, plus a warm standby that rebuilds from storage in that window, might need about 2.5 TB. That frees about 3.5 TB. Check the rebuild first: a capacity cache rebuilt from storage loads the store underneath it ([what each lever risks](#what-each-lever-risks)).
 
 **Rules for spending it** [argued]:
 
