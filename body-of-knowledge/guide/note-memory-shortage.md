@@ -395,6 +395,19 @@ One maker describes its agreements as "a pricing band that has a floor and a cei
 
 In a long shortage, the fleet is the nearest memory supply. Order the levers by how fast they deliver. The published results below are each author's own, on their workloads; yours will differ. The times are this note's judgment of orders of magnitude, not sourced figures.
 
+**First, tag latency tolerance beside criticality.** Most fleets tag services by how critical they are. In a shortage, a second tag matters as much: how much added latency a service can absorb. They are different axes. A billing pipeline is critical and tolerant. An internal autocomplete is neither critical nor tolerant. Criticality decides who goes short last. Latency tolerance decides which levers can touch a service at all [argued].
+
+| | Tolerates added latency | Doesn't |
+|---|---|---|
+| **Critical** | Settlement pipelines, backups. Compress, tier, offload, move off the peak, but never leave short | Checkout, sign-in, playback start. Keep in fast memory; free memory elsewhere; reclaim only with margin |
+| **Not critical** | Batch analytics, reports, data preparation. First in line for every lever, including the preemptible class and flash | Internal dashboards, developer tools. Keep fast but small: smaller caches, fewer features at the peak |
+
+Three rules make the tag useful [argued]:
+
+- **Measure the tolerance; don't assume it.** Tolerance is the room between what a service promises and what it measures at its high percentile ([which percentile](#which-percentile)). A service that promises 50 ms at p99 and runs at 30 ms has 20 ms of room. One that runs at 48 ms has almost none, however critical it is.
+- **Tag the call path, not only the service.** One service can have a tolerant batch interface and an intolerant interactive one. Tag each.
+- **Re-check the tags with the latency review.** Tolerance changes when a design changes ([reopen the latency assumption](#reopen-the-latency-assumption)). The same two tags route disk reads by priority class ([disk access has service levels too](#disk-access-has-service-levels-too)).
+
 **Weeks: take back what is held but not used.**
 - Reclaim over-held memory: shrink allocations to used plus a stated headroom. Better still, make it automatic ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
 - Re-pack servers to release stranded memory [57].
@@ -648,7 +661,7 @@ The public promise still has to hold. Services in a chain multiply their availab
 
 ### Starting in the first 30 days
 
-1. **Week 1.** Build the memory ledger for the ten largest memory users (move 1).
+1. **Week 1.** Build the memory ledger for the ten largest memory users (move 1). Tag each with its latency tolerance beside its criticality (move 4).
 2. **Week 2.** List every efficiency idea as a pipeline line, with a stage and an owner.
 3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule and the claw-back rule in the forum.
 4. **Week 4.** Hold the first re-shaping reviews, and size the bridge from what is rolling out. Turn on the memory gate for releases (tool 10).
