@@ -743,7 +743,8 @@ Every lever spends something that isn't memory. Know what, and how to back out, 
 | Reclaim over-held memory | Headroom | Out-of-memory kills at the next peak | Shrink to used plus a stated headroom; keep the failure reserve whole (Section 4) | Raise the limit; minutes |
 | Re-pack servers | Migration effort | Noisy neighbors; a fuller failure domain | Hold spread across failure domains as a hard rule | Re-spread; days |
 | Compress cold pages | CPU, and latency on a cold read | Hot pages compressed; stalls at peak | A promotion-rate limit; pressure alerts per service | Turn off per service; minutes |
-| Offload to flash | Flash endurance, and read latency | Worn drives; slow recovery after restart | Cap write rates; TMO notes "SSDs have limited write endurance" | Turn off per service; minutes |
+| Offload to flash | Flash, which is tight too; its endurance; read latency | Worn drives; slow recovery after restart | Cap write rates; TMO notes "SSDs have limited write endurance" | Turn off per service; minutes |
+| Shrink a cache | Hit rate, and the reads below it | Misses fall through to flash and disk; slow cold starts; rebuilds starved | Declare the extra reads; check flash and disk headroom by priority class first | Restore the cache size; minutes |
 | Tier to slower memory | Latency for some workloads | A few workloads slow down a lot | Find the outliers first, and exempt them | Move the workload; hours |
 | Pool across servers | A shared device | One pool failure reaches many servers | Keep pools small; count a pool as a failure domain | Slow: it is hardware |
 | Reuse old modules | Error rate | More memory errors and repairs | Test, track each module, use error correction | Pull the module |
@@ -890,6 +891,8 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 9. **The shelf,** GB in, GB out and days waiting, by shape and site.
 10. **The field plan,** servers reworked per week against plan, and its slowest rate.
 11. **The split by kind of demand,** against its floors, with each override and what it cost.
+12. **Flash and disk headroom.** Free flash by pool, and disk reads per second per TB at peak, by priority class, with rebuild time.
+13. **The joint harvest,** GB of memory and TB of flash recovered per technician hour, side by side.
 
 ## What goes wrong
 
@@ -901,6 +904,8 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 - **A pro-rata split.** Everyone gets 70%, and the launch that mattered most slips with the rest.
 - **Efficiency booked as savings.** Finance takes the freed memory. Teams stop freeing it.
 - **Compressing the wrong memory.** Hot pages compressed to hit a target slow the service down. Measure coldness first.
+- **Freed memory paid for in disk.** A cache shrinks, misses fall to flash and disk, and rebuilds slow at the bottom priority. Nobody connects the two until a second drive fails.
+- **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the drains, and the second crew finds the rack empty.
 - **Counting a lever twice.** Freed memory booked as supply and also left in the old coefficient inflates both plans.
 - **Bridges that never retire.** Old machines kept "for a quarter" are still running in 2029, failing more often each year.
 - **Buying the high at the top of the cycle.** Long agreements with price floors become liabilities when prices fall. Memory is a cyclical market, as above.
