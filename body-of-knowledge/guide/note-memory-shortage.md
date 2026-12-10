@@ -169,6 +169,7 @@ You can't free memory you can't see. Before the shortage bites, build a **memory
 | Cold | Used, but rarely touched | Candidates for compression or a slower tier |
 | Stranded | Installed, but unusable because the server's cores are full | Recoverable only by re-packing or pooling |
 | Reserved | Held for redundancy, maintenance or headroom | Already netted out of practical capacity (Section 4) |
+| On the shelf | Live and installed, but not granted to anyone | The working stock grants come from ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)) |
 
 Allocated minus used is over-held memory. It belongs on the unused line, with an owner (mechanism 4). Stranded memory is physical, so it keeps its own line in this ledger. Its cost sits on the pool's unused line [argued]. The seed paper's unallocated line is a cost term, not a physical one.
 
@@ -430,12 +431,24 @@ The seed paper already uses a clock for unused claims: "a configured launch's gr
 - **Exemptions, written down.** The failure reserve, launches with a dated declaration, and recorded seasonal peaks are exempt. Everything else is in scope.
 - **Report it weekly.** GB on the shelf, GB returned, GB granted, and how long memory waits on the shelf.
 
-**How the shelf fits what the practice already has.** It is new to this guide as a named place, but it plugs into two existing ideas [argued]:
+**The shelf is a working stock, and it is busy.** It isn't only where claw-backs land. Every grant flows through it [argued]:
 
-- **It is "on hand" when supply nets a need.** Each cycle, "supply planners take approved demand, subtract what's on hand, on the way, on order or due back from reclaim, and add back what's scheduled to retire" (Section 6). Memory on the shelf is on hand. Memory due back under the claw-back rule is "due back from reclaim", with its date.
-- **It is not a buffer.** A buffer is held on purpose against forecast error, with an owner and a size ([buffers and reserves](concept-buffers-and-reserves.md)). The shelf is memory between holders. Keep the two on separate lines, or the buffer quietly empties into grants.
+| Into the shelf | Out of the shelf |
+|---|---|
+| New capacity, once turn-up is complete and it is live but not yet granted | Grants, in ranked-list order |
+| Claw-backs under the rule above | Loans, with a recall date (tool 7) |
+| Voluntary releases | Trades the forum brokers |
+| Harvested memory, once accepted and live | |
 
-A healthy shelf is small and turns over fast. Memory that sits on it for weeks is either in the wrong shape or the wrong site, or nobody needs it. Each of those is a finding for the forum.
+In inventory terms, the shelf is working stock, not safety stock. Three things are not on it, and each keeps its own line [argued]:
+
+- **Capacity still in turn-up.** Until it is live, it is supply on the way, not stock (see [the work on the floor](#the-work-on-the-floor)).
+- **Reserves.** The failure reserve is held back by design (Section 4). It is never granted from the shelf.
+- **Buffers.** A buffer is held on purpose against forecast error, with an owner and a size ([buffers and reserves](concept-buffers-and-reserves.md)). Keep it apart, or it quietly empties into grants.
+
+In netting, the shelf is what's "on hand". Each cycle, "supply planners take approved demand, subtract what's on hand, on the way, on order or due back from reclaim, and add back what's scheduled to retire" (Section 6). Memory due back under the claw-back rule is "due back from reclaim", with its date.
+
+**Measure the flow, not only the level.** A busy shelf can look empty at any moment and still move a lot of memory. Track GB in, GB out and how long memory waits, by shape and site. Memory that waits for weeks is in the wrong shape or site, or nobody needs it. Each of those is a finding for the forum [argued].
 
 For example, in March 2027 Service X's 180 GB over-held passes its eight weeks and goes back on the shelf. Another product returns 500 GB the same week. The forum grants the 680 GB to the top of the ranked list, before any new supply arrives. All figures are invented.
 
@@ -673,8 +686,9 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 6. **Memory's shadow price,** and its weight in the common unit.
 7. **Late servers, by blocking part,** so memory shows up by name.
 8. **The efficiency pipeline,** GB by stage, weighted and landed.
-9. **The field plan,** servers reworked per week against plan, and its slowest rate.
-10. **The split by kind of demand,** against its floors, with each override and what it cost.
+9. **The shelf,** GB in, GB out and days waiting, by shape and site.
+10. **The field plan,** servers reworked per week against plan, and its slowest rate.
+11. **The split by kind of demand,** against its floors, with each override and what it cost.
 
 ## What goes wrong
 
