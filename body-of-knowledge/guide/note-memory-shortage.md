@@ -172,6 +172,35 @@ You can't free memory you can't see. Before the shortage bites, build a **memory
 
 Allocated minus used is over-held memory. It belongs on the unused line, with an owner (mechanism 4). Stranded memory is physical, so it keeps its own line in this ledger. Its cost sits on the pool's unused line [argued]. The seed paper's unallocated line is a cost term, not a physical one.
 
+**Set the baseline before any lever moves.** When new supply stops, the use of what you own is the first lever. You can only show it moved against a baseline taken before it did. Take a dated snapshot of five ratios, by shape, site and service [argued]:
+
+| Ratio | Formula | What it tells you |
+|---|---|---|
+| Allocation rate | Allocated ÷ installed | How much of the fleet is granted |
+| Use rate | Used at peak ÷ allocated | How much of what is granted is touched |
+| Utilization | Used at peak ÷ installed | The two together: the fleet's real use |
+| Stranded share | Stranded ÷ installed | What packing, not demand, is wasting |
+| Cold share | Cold ÷ installed | What could live in a cheaper tier |
+
+Three rules make the baseline hold [argued]:
+
+1. **Use the peak, not the average.** A memory shortfall kills a process; it doesn't just slow it. So measure used memory at a high percentile over a full business cycle, with month-end and failover in it.
+2. **Normalize by the driver.** Growth hides savings. Compare memory per unit of driver, not raw totals, or a lever that worked will look like it didn't.
+3. **Freeze it, and date it.** Every lever's landed GB is measured against the frozen baseline. Re-baseline only at a split (Section 5.3).
+
+For Service X in January 2027, invented and illustrative:
+
+| | GB | Share |
+|---|---|---|
+| Installed | 6,000 | 100% |
+| Allocated | 5,700 | Allocation rate 95% |
+| Used at peak | 5,520 | Use rate 97%; utilization 92% |
+| Over-held (allocated − used) | 180 | 3% of installed |
+| Cold | 1,200 | 20% of installed |
+| Not allocated: failure reserve and headroom | 300 | Kept; not a target (Section 4) |
+
+The 180 GB over-held and the 1,200 GB cold are the numbers the 2027 timeline starts from. The 300 GB not allocated stays where it is: it is the reserve, not slack.
+
 Then **measure the coefficient** for every memory-heavy service: memory per unit of its driver. For Service X, that is memory per GB stored, the second driver the seed paper's re-fit adds (Section 7). A service with no memory coefficient can't say what its growth costs in the scarce dimension.
 
 **Measure cold memory before you act on it.** "Cold" needs a definition, a threshold and a safety limit. The published practice gives all three.
@@ -184,7 +213,7 @@ Then **measure the coefficient** for every memory-heavy service: memory per unit
 
 Three more public figures help you size the ledger before you have your own. In one cloud, "∼50% of all VMs touch less than 50% of their rented memory" (Li et al., 2023). In one fleet, automatically sized jobs carried "a slack of just 23%, compared with 46% for manually-managed jobs" (Rzadca et al., 2020). In another, about 40% of servers were "memory-capacity bound" (Gholkar et al., 2026). These are each operator's own numbers. They show the range, not your answer.
 
-**Working if:** every service over a set size reports used, cold and over-held memory monthly, and the fleet totals reconcile with installed memory.
+**Working if:** a dated baseline exists for every pool, every service over a set size reports used, cold and over-held memory monthly against it, and the fleet totals reconcile with installed memory.
 
 ### 2. Govern the scarce dimension
 
@@ -615,7 +644,7 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 2. **Allocation confirmed against ordered,** by supplier and quarter.
 3. **GB freed by lever,** planned against landed.
 4. **Open bridges,** each with its retire date and its penalty.
-5. **Over-held, stranded and cold memory,** as shares of installed.
+5. **Utilization against the baseline,** with over-held, stranded and cold memory as shares of installed.
 6. **Memory's shadow price,** and its weight in the common unit.
 7. **Late servers, by blocking part,** so memory shows up by name.
 8. **The efficiency pipeline,** GB by stage, weighted and landed.
