@@ -49,13 +49,29 @@ Many planners have just lived through a shortage of accelerators. It is tempting
 | **How planning tools see it** | The main cost line, priced and planned on its own | A minor dimension inside the server price, until its weight doubles |
 | **How it ends** | New generations and new supply, with prices that stay high | A cyclical market. Memory is "a highly cyclical industry with huge booms and devastating busts" (IEEE Spectrum) |
 
-The two are linked, not separate. An accelerator's own memory, its HBM, is stacked DRAM: each stack "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). So part of an accelerator shortage is a memory shortage, and accelerator demand deepens the memory one.
+### The link: one wafer, many markets
 
-Three consequences for the planner follow [argued]:
+The two shortages are linked, and the link spreads the effects across the whole industry.
+
+**The mechanism.** An accelerator's own memory, its HBM, is stacked DRAM: each stack "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). At Hot Chips in August 2026, Micron put HBM at "roughly three times the wafer area of DDR5 for the same capacity." Asked whether newer generations narrow the gap, its speaker said it is "definitely not getting better" (as reported by Tom's Hardware). So a wafer moved to HBM takes about three times its own capacity out of ordinary memory [argued, from that figure].
+
+**How it spreads.** Accelerator demand pulls wafers to HBM. Ordinary memory gets scarce and dear for everyone who buys it. The public record of 2026 shows each link:
+
+- **Cloud servers.** Cloud providers and server makers cut server memory module capacities in the first half of 2026 (TrendForce).
+- **The accelerator makers themselves.** One accelerator maker got about 60% of the low-power memory it wanted for its own processors, and halved the memory on each module (TrendForce, June 2026).
+- **PCs and phones.** IDC forecast 2026 shipments down 11.3% for PCs and 12.9% for smartphones. It expected that "some OEMs will opt to reduce average DRAM and NAND configurations in their products." It named the cause: "surging AI infrastructure demand competing with consumer device needs for the same DRAM and NAND capacity" (IDC, February 2026).
+- **Device makers' costs.** HP said memory had become 35 percent of a PC's materials cost, up from 15 to 18 percent a quarter earlier (The Register, February 2026).
+- **Smaller buyers.** Quotes that move by the hour, as above.
+- **Flash.** IDC's statement covers NAND as well as DRAM. A memory shortage and a flash shortage can arrive together ([Case 3](case-kuantillion-cloud.md)).
+
+**The loop.** Every accelerator server also needs ordinary memory in its host. So when AI demand drains ordinary memory, it can delay its own servers. Suppliers serve AI buyers first, which pulls more wafers to HBM, which deepens the ordinary shortage [argued]. Part of an accelerator shortage is a memory shortage, and accelerator demand deepens the memory one.
+
+Four consequences for the planner follow [argued]:
 
 1. **Look for memory inside late servers.** Report late deliveries by the part that held them up, or a memory shortage hides inside a "server delay" line.
 2. **Measure the slack before you buy.** An accelerator shortage is mostly solved by buying and renting. A memory shortage is partly solved by measurement, because the fleet holds memory it doesn't use.
-3. **Expect the exit to differ.** Accelerator plans assume each generation is faster and dearer. Memory plans must expect prices to fall sharply after the peak. Sign memory agreements with that in view.
+3. **Treat a GPU plan as a memory plan.** Every accelerator order carries HBM and host memory with it. Put both on the commit-point map (mechanism 13), and watch suppliers' HBM announcements as an early sign for ordinary memory [argued].
+4. **Expect the exit to differ.** Accelerator plans assume each generation is faster and dearer. Memory plans must expect prices to fall sharply after the peak. Sign memory agreements with that in view.
 
 The pages on [planning AI accelerator capacity](accelerators.md) and [buying accelerator capacity](buying-accelerators.md) cover the accelerator side.
 
@@ -480,6 +496,10 @@ The scenario, the memory ledger, the lever ladder, the five moves and their owne
 
 - Kantrowitz, A. Interview with Sundar Pichai, reported by CMSWire, 21 October 2026: https://www.cmswire.com/digital-experience/sundar-pichai-googles-frontier-imperative-compute-scarcity-dilemmas-future-ai-products-and-busin/
 - Microsoft. FY26 second-quarter earnings call, 28 January 2026 (A. Hood): https://microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q2
+
+- James, L. (25 August 2026). *Micron says the silicon gap between HBM and DDR5 is widening with every generation.* Tom's Hardware, reporting Micron at Hot Chips 2026: https://www.tomshardware.com/tech-industry/semiconductors/micron-says-the-silicon-gap-between-hbm-and-ddr5-is-widening-with-every-generation
+- Popal, N., Reith, R., Janukowicz, J., et al. (26 February 2026). *Higher ASPs, lower unit volumes: How the memory crisis is reshaping the PC and smartphone outlook.* IDC: https://www.idc.com/resource-center/blog/higher-asps-lower-unit-volumes-how-the-memory-crisis-is-reshaping-the-pc-and-smartphone-outlook
+- Johnson, O. (27 February 2026). *PCs and phones to get more boring and expensive in 2026 thanks to memory drought.* The Register: https://www.theregister.com/2026/02/27/memory_drought_pcs_phones_suck/
 
 *Freeing memory:*
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23 (reference [57] in the seed paper): https://arxiv.org/abs/2203.00241
