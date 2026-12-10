@@ -159,9 +159,9 @@ The worked example's re-shaped ask, two standard and two high-memory machines, w
 | Reclaim over-held memory | 180 | $1 | Effort, and friction with the holder |
 | Compress cold memory | 400 | $4 | CPU, engineering, a latency test |
 | Defer a decommission (bridge) | 300 | $9 | Power, failures, floor space |
-| Buy on the spot market | as found | $30 | The price, if any is offered |
+| Buy on the spot market | as found | $30 a GB once; about $10 a year over three years | The price, if any is offered |
 
-X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB, not the $30 spot price. Before compression lands, the bridge sets it at $9. Every dollar figure here is invented to show the method. A rung that offloads to flash would carry the flash it spends, at flash's own shadow price.
+X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB a year, not the spot price. Before compression lands, the bridge sets it at $9. Every dollar figure here is invented to show the method. A rung that offloads to flash would carry the flash it spends, at flash's own shadow price.
 
 **The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5).
 
@@ -275,7 +275,7 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 
 One maker describes its agreements as "a pricing band that has a floor and a ceiling price," with payment up front (Micron, reported by The Register, June 2026). Record both ends of the band, not only the floor.
 
-- **Size the floor against the forecast range.** For example, if you commit to 1,000 TB a year for five years at a floor of $3 per GB, the floor is $3 million a year. If the market falls to $2 in year three, the floor costs $1 million a year for three years. All of these numbers are invented and illustrative. Compare that with what a year without the memory would have cost.
+- **Size the floor against the forecast range.** For example, if you commit to 1,000 TB a year for five years at a floor of $15 per GB, the floor is $15 million a year. If the market falls to $10 in year three, the floor costs $5 million a year more than the market for three years. All of these numbers are invented and illustrative. Compare that with what a year without the memory would have cost.
 - **Don't count on the older generation.** Public reports put DDR4, the server memory generation before today's DDR5, near the end of its life at two of the three large makers (TrendForce News, January 2026). It is a bridge for platforms you already run, not a second source for new ones [argued].
 - **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL (Compute Express Link, a standard for attaching memory over a server's expansion lanes). It took a custom chip and kernel work, so treat it as a multi-year lever [argued]. [Reusing old memory behind a new interface](#reusing-old-memory-behind-a-new-interface) works it through.
 - **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
@@ -959,9 +959,9 @@ The forum logs every override. Only a named executive overrides the cut line, "l
 
 ### The example: one quarter, three orders
 
-Invented and illustrative. Provider P confirms 100 TB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 TB. The annual plan set floors that add up to 65 TB. The forum ranks the other 35 TB.
+Invented and illustrative. Provider P is a large provider. It confirms 100 PB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 PB. The annual plan set floors that add up to 65 PB. The forum ranks the other 35 PB. A smaller fleet can read TB for PB; the shape holds.
 
-| Demand | Ask (TB) | Floor (TB) | Order 1: research first | Order 2: cloud growth first | Order 3: everyone bends |
+| Demand | Ask (PB) | Floor (PB) | Order 1: research first | Order 2: cloud growth first | Order 3: everyone bends |
 |---|---|---|---|---|---|
 | Cloud customers under contract | 40 | 40 | 40 | 40 | 40 |
 | Own AI products, serving | 30 | 20 | 30 | 30 | 26 |
@@ -969,20 +969,20 @@ Invented and illustrative. Provider P confirms 100 TB of new server memory for t
 | Cloud growth on demand | 25 | 0 | 0 | 25 | 20 |
 | **Total** | **130** | **65** | **100** | **100** | **100** |
 
-What each order forgoes, at an invented $40,000 of cloud revenue per TB per quarter:
+What each order forgoes, at an invented $40 million of cloud revenue per PB per quarter:
 
 | | Cloud growth forgone | Research forgone | Serving forgone |
 |---|---|---|---|
-| Order 1 | 25 TB, or $1 million a quarter | 5 TB | None |
-| Order 2 | None | 30 TB | None |
-| Order 3 | 5 TB, or $200,000 a quarter | 21 TB | 4 TB, met by a smaller cache |
+| Order 1 | 25 PB, or $1 billion a quarter | 5 PB | None |
+| Order 2 | None | 30 PB | None |
+| Order 3 | 5 PB, or $200 million a quarter | 21 PB | 4 PB, met by smaller caches |
 
 - **Order 1 costs revenue that recurs.** A customer turned away may sign elsewhere for years. One quarter's figure understates it.
 - **Order 2 costs time.** One training run waits, or runs slowly on spare memory, and the next model is later.
 - **Order 3 asks serving for its own levers first:** cache retention and model size (move 4). Nobody gets all they asked for.
-- **Price both sides the same way.** At the shadow price, 30 TB of research displaces $1.2 million of cloud revenue a quarter (rule 2). Research goes first only if the company judges it worth more.
+- **Price both sides the same way.** At the shadow price, 30 PB of research displaces $1.2 billion of cloud revenue a quarter (rule 2). Research goes first only if the company judges it worth more.
 
-The dates matter as much as the split. At a four-quarter lead time, the 100 TB was ordered in the third quarter of 2026. The split between accelerator hosts and general servers is fixed at the build order (rule 6).
+The dates matter as much as the split. At a four-quarter lead time, the 100 PB was ordered in the third quarter of 2026. The split between accelerator hosts and general servers is fixed at the build order (rule 6).
 
 None of the three is right in general. The forum writes each cost in its log, a named executive chooses, and the choice is revisited next quarter. What goes wrong is choosing without the numbers [argued].
 
