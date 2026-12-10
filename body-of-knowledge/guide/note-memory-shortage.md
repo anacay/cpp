@@ -35,6 +35,30 @@ Most shortages a planner meets are local: one shape, one site, one quarter. A br
 
 **The problem, stated plainly.** For 2027–28, the planner's job is not to buy more memory. It is to grow the products that matter most on the memory already installed, plus a confirmed allocation. That includes choosing, in the open, between paying customers and the company's own AI. And it is to do that without leaving the fleet over-committed when the shortage ends [argued].
 
+### Not a GPU shortage
+
+Many planners have just lived through a shortage of accelerators. It is tempting to treat this one the same way. It behaves differently, in seven ways [argued, except where a source is named]:
+
+| | An accelerator (GPU) shortage | A memory shortage |
+|---|---|---|
+| **Who feels it** | The AI fleet and the teams that use it | Every server: AI, general compute, storage, the company's own internal services |
+| **How it shows up** | A named order, approved and visible, is late | A server is late because one part inside it is. The ledger shows "servers late", not "memory short" |
+| **The unit** | Whole devices, allocated whole | GB, spread across every machine, divisible but hard to move between machines |
+| **Substitutes** | Another vendor's accelerator, an older generation, or rented capacity from a GPU cloud | Every server needs the same kind of memory from the same three makers. A substitute part rarely exists, but a substitute use often does: compression, tiering, less held per service |
+| **Slack in the fleet** | Little: idle accelerators are expensive and watched | Often a lot: published studies find memory stranded, over-held or cold at scale [57] |
+| **How planning tools see it** | The main cost line, priced and planned on its own | A minor dimension inside the server price, until its weight doubles |
+| **How it ends** | New generations and new supply, with prices that stay high | A cyclical market. Memory is "a highly cyclical industry with huge booms and devastating busts" (IEEE Spectrum) |
+
+The two are linked, not separate. An accelerator's own memory, its HBM, is stacked DRAM: each stack "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). So part of an accelerator shortage is a memory shortage, and accelerator demand deepens the memory one.
+
+Three consequences for the planner follow [argued]:
+
+1. **Look for memory inside late servers.** Report late deliveries by the part that held them up, or a memory shortage hides inside a "server delay" line.
+2. **Measure the slack before you buy.** An accelerator shortage is mostly solved by buying and renting. A memory shortage is partly solved by measurement, because the fleet holds memory it doesn't use.
+3. **Expect the exit to differ.** Accelerator plans assume each generation is faster and dearer. Memory plans must expect prices to fall sharply after the peak. Sign memory agreements with that in view.
+
+The pages on [planning AI accelerator capacity](accelerators.md) and [buying accelerator capacity](buying-accelerators.md) cover the accelerator side.
+
 ## What the public record says, as of December 2026
 
 These are reported facts and provider statements, each dated. They are the starting line, not a forecast, and they don't all agree.
