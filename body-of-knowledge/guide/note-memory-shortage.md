@@ -770,6 +770,29 @@ Four readings:
 
 A 4% error sounds small. On 100 TB it is 4 TB, eight times Service X's 480 GB gap. In a shortage that is memory either not ordered in time, or ordered and stranded.
 
+### A young service: one quarter of history
+
+Everything above assumes years of history. A service launched last quarter has three months of it, all ramp [argued]:
+
+- **No season.** Seasonal methods need two to three years. One quarter holds no December.
+- **No steady ratio.** Its memory per unit of driver is still moving. Users are still arriving, caches are still warming, and the team is still tuning.
+- **No grant record.** In a shortage, it has no history to defend. It can be cut first, or over-granted on enthusiasm.
+
+The seed paper's answer to thin history is to borrow it. "One team's handful of launches is too few to estimate from," so the planner starts from a reference class and "weights a team's own record more as it builds up," the way car insurance prices a new driver (Section 5.4) [9, 10]. For a young service [argued]:
+
+1. **Keep it a declaration until the ramp is done.** It joins the organic baseline only when its ramp is complete (Section 5.4). Until then it is ranked by its stage and its evidence, not by a trend.
+2. **Borrow the shape of the ramp.** Take services of the same kind that launched before it. Use how their users grew after month three, and when their growth bent.
+3. **Blend the coefficient.** Start from the reference class's memory per unit of driver. Move toward the service's own figure as months accumulate.
+4. **Forecast simply, with wide ranges.** A drift forecast with honest intervals beats a fitted model on three points [56]. Pretrained models can help, since they need no history of the series itself ([shift 6](#what-public-work-already-shows)).
+5. **Commit the base; hold the range as options.** Firm up memory for the base case only. Hold the high case as options, with dated triggers, until two quarters of measured ratio exist.
+6. **Instrument it now.** The driver, memory at peak and the ratio, from this week, so next year's planner has a history to fit (Section 5.2).
+
+For example, invented and illustrative: a service launched in September 2026. Its own memory per million users fell from 4.0 TB in October to 3.1 TB in December, as the team tuned it. Similar services settled near 2.8 TB.
+
+- **Blend the coefficient.** Count the reference class as nine months and the service's own as three: (9 × 2.8 + 3 × 3.1) ÷ 12 ≈ 2.9 TB per million users. Each new month moves the blend toward the service's own figure.
+- **Size the range.** Its analogs suggest 6 million users by December 2027 as a base, 10 million as a high case. At 2.8 to 3.4 TB per million, that is about 17 to 34 TB.
+- **Commit the base.** Firm 17 TB. Hold the other 17 as options, triggered by user counts at dated checkpoints.
+
 ### Longer lead times, wider errors
 
 A slower supply chain changes what accuracy means. When the lead time doubles, the forecast has to reach twice as far, and its error grows faster than the distance [argued].
@@ -1560,7 +1583,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 5: the variance decomposition, volume against coefficient.
 - Section 5.2: re-baselining as a routine.
 - Section 5.3: restating a coefficient after a split, and the organic baseline.
-- Section 5.4: a launch joining the organic baseline.
+- Section 5.4: a launch joining the organic baseline, and a reference class weighted toward a team's own record as it builds.
 - Section 6: netting, and the reclaim that doesn't happen.
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
 - Section 6.2: supplier rationing, buying the base and holding options, fungibility spent down the chain, and substitution tables.
@@ -1577,7 +1600,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 10.3: relabeling, organic growth declared as a launch.
 - Section 10.4: the right of recall.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [9] and [10] (reference class forecasting), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Case 2](case-popcorn-pajamas.md) is the streaming service worked through in Part 3. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
