@@ -215,7 +215,7 @@ The 2027 plan was built in 2026, and it is already behind. Its curves were fitte
 
 The seed paper's advice comes from practice: "patching it line by line rarely converges. It works better to pick a date, take a snapshot of actuals, and make that the new baseline" (Section 10.2). In memory terms:
 
-1. **Brief everyone the same way.** Give every team one short picture: the fleet, the shortage this week, where supply stands, where finance stands. In the seed paper's words, the same picture for everyone "keeps rumors from turning into forecasts" (Section 10.2).
+1. **Brief everyone the same way, team by team.** Give each team one short picture: the fleet, the shortage this week, where supply stands, where finance stands. In the seed paper's words, the same picture for everyone "keeps rumors from turning into forecasts" (Section 10.2).
 2. **Hold while you re-baseline.** Everyone stays at current memory plus approved growth and buffers. Everything else goes through a stricter review. Say when the hold ends (Section 10.2).
 3. **Pick the date, and snapshot actuals.** The snapshot is move 1's memory ledger: installed, allocated, used at peak, cold and over-held, by service. That is the new baseline, not the annual plan.
 4. **Re-fit the curves from the snapshot.** Fit the trends to used memory, restated at the break (Section 5.3; [question the organic plan](#question-the-organic-plan)). Old fits stay on file, marked as superseded, so misses can still be traced.
@@ -237,6 +237,7 @@ The seed paper names six kinds of buffer, "each with its own owner and sizing" (
 
 | Safeguard | What it protects in a normal year | What the shortage does to it | Early action |
 |---|---|---|---|
+| The informal channels | Every team knowing what capacity exists, and when | Often the first to break: they "can stop overnight" (Section 10.2) | Replace them on purpose: the same brief for every team, then its own forecast worked through with it (step 1 of the re-baseline) |
 | Redundancy (N+k) | Service through the loss of a failure domain | Looks like idle memory, so it gets raided; new shapes change the domains | Keep it whole. Re-check *k* when machine shapes change ([what each lever risks](#what-each-lever-risks)) |
 | Maintenance reserve | Room for repairs and upgrades | Bridges and reused modules raise the repair load | Size it up for an older fleet |
 | Queueing headroom | Latency at the peak | Smaller caches and tighter limits eat it | Keep it per service; name who may spend it |
@@ -247,6 +248,8 @@ The seed paper names six kinds of buffer, "each with its own owner and sizing" (
 | Base and high scenarios | The range the plan buys against | The high case may no longer be buyable | Add a supply-short case beside them |
 | Options and release clauses | Flexibility on long-lead layers | Converted early, or lapsing unnoticed | List every option with its trigger and expiry date (Section 6.2) |
 | The risk register | Named risks, with owners | The headline risk has happened | Move it into the plan; write the shortage rule now (Section 9.3) |
+
+The first safeguard to break is often not a buffer at all. It is the shared picture. When supply goes uncertain, "the informal channels that planning runs on can stop overnight" (Section 10.2). Rumors start doing the forecasting. The seed paper's answer, from practice, is to replace the channels on purpose and fast: the same briefing for every team, then each team's forecast worked through with it. From practice, in a past shock: that team-by-team briefing, with an existing site refreshed and tenants moved between sites, is what kept launches going.
 
 Three rules keep the safeguards honest [argued]:
 
