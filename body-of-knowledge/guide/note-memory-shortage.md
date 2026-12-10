@@ -27,7 +27,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
-A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–10 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
+A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–11 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
 
 ## The seed
 
@@ -620,6 +620,32 @@ What to do [argued]:
 
 For example, Service X's compression lands 400 GB in the third quarter. Then a library update adds 6% to memory per GB stored. On 5,520 GB used at peak, that is about 330 GB: most of what compression freed, and over two-thirds of X's 480 GB gap. Nobody notices until the next peak. All figures are invented.
 
+### 11. Re-set internal service levels, inside the public promise
+
+Most services promise more to each other than the company promises its customers. That gap is deliberate. The SRE book's advice: "Using a tighter internal SLO than the SLO advertised to users gives you room to respond to chronic problems" (Jones et al., 2017). A two-year shortage is a chronic problem. Some of that room can be spent for memory, without touching the public promise [argued].
+
+Internal service levels hold memory in four ways:
+
+| Internal target | How it holds memory | Relaxed, it frees |
+|---|---|---|
+| Availability, through redundancy | Surviving the loss of *k* of *n* domains takes *n*/(*n*−*k*) times peak (Section 5.2) | The extra copies |
+| Latency | Fast targets keep everything in fast memory | Room to compress, tier or shrink caches |
+| Freshness | Short staleness limits need more replicas and larger caches | Replicas and cache |
+| Batch deadlines | Tight deadlines run work at the peak | Room to move work off the peak, onto spare memory |
+
+For example, invented and illustrative: an internal service runs across four failure domains and survives the loss of two. That takes 4 ÷ 2 = 2.0 times its 300 GB peak: 600 GB. Survive the loss of one instead, and it takes 4 ÷ 3 ≈ 1.33 times: 400 GB. That frees 200 GB, a third of what it held.
+
+The public promise still has to hold. Services in a chain multiply their availabilities. Three internal dependencies at 99.99% each give about 99.97%, against a public 99.9%. Relax one of them to 99.95%, and the chain gives about 99.93%. The public promise still holds, but the margin falls from 0.07 points to 0.03. That margin is what you spent.
+
+**Rules for spending it** [argued]:
+
+1. **Do the chain arithmetic first.** Relax only where the composed internal levels still meet the public promise, with margin left.
+2. **Start with what over-achieves.** "Users build on the reality of what you offer, rather than what you say you'll supply" (Jones et al., 2017). A service far above its target holds memory for reliability nobody asked for.
+3. **Agree it with the internal consumers.** An internal target is a promise too. Someone may have built on it.
+4. **Never relax durability or security.** Lost data and breaches don't come back when the shortage ends.
+5. **Date it, and watch the public signal.** Each relaxed target is a workaround with a restore date, tracked until it is reversed. If the public error budget starts to burn, restore first and ask later.
+6. **Log it as a decision.** The forum records what was relaxed, the GB it freed and the margin it spent. The business sets availability targets, not the planner: "The business or the product must establish the system's availability target" (Section 10.2) [79].
+
 ### Starting in the first 30 days
 
 1. **Week 1.** Build the memory ledger for the ten largest memory users (move 1).
@@ -885,6 +911,7 @@ Every lever spends something that isn't memory. Know what, and how to back out, 
 | Tier to slower memory | Latency for some workloads | A few workloads slow down a lot | Find the outliers first, and exempt them | Move the workload; hours |
 | Pool across servers | A shared device | One pool failure reaches many servers | Keep pools small; count a pool as a failure domain | Slow: it is hardware |
 | Reuse old modules | Error rate | More memory errors and repairs | Test, track each module, use error correction | Pull the module |
+| Relax an internal service level | Margin between internal and public promises | The public promise breaks; an internal consumer had built on the old level | Chain arithmetic first; agree it with consumers; never durability or security | Restore the level; minutes to days |
 | Bridge past decommission | Power, space, repair effort | Failures rise; the bridge never retires | A retire date and an owner before it starts (Section 6.4) | Retire on the date |
 
 Three published results set expectations:
@@ -1654,11 +1681,11 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 10: the planner who owns no capacity and no budget.
 - Section 9.1: a cadence that commits only what each lead time forces.
 - Section 9.2 and Section 9.3: mechanisms 3, 4, 5, 6, 8, 10, 11, 12 and 13, the cut-line override, shortage rules, the landing rule and the rules for an automated sweep.
-- Section 10.2: shocks, the same briefing for every team, and re-baselining the plan.
+- Section 10.2: availability targets set by the business; shocks, the same briefing for every team, and re-baselining the plan.
 - Section 10.3: relabeling, organic growth declared as a launch.
 - Section 10.4: the right of recall.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [9] and [10] (reference class forecasting), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [9] and [10] (reference class forecasting), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [79] (availability targets set by the business), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Case 2](case-popcorn-pajamas.md) is the streaming service worked through in Part 3. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
@@ -1743,6 +1770,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 
 *Reusing old memory, more:*
 - Cloudforce One (11 August 2026). *Cloudflare DDoS threat report H1 2026.* Cloudflare blog, provider's account: https://blog.cloudflare.com/ddos-threat-report-2026-h1/
+- Jones, C., Wilkes, J., Murphy, N., & Smith, C. (2017). *Service level objectives.* Chapter 4 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/service-level-objectives/
 - Yoon, D. Y., Wang, Y., Yu, M., et al. (2024). *FBDetect: Catching tiny performance regressions at hyperscale through in-production monitoring.* SOSP '24: https://tangchq74.github.io/FBDetect-SOSP24.pdf
 - Tran, T., & Zetune, M. (16 April 2026). *Capacity efficiency at Meta: How unified AI agents optimize performance at hyperscale.* Engineering at Meta, provider's account: https://engineering.fb.com/2026/04/16/developer-tools/capacity-efficiency-at-meta-how-unified-ai-agents-optimize-performance-at-hyperscale/
 - Patel, D., & Eliahou Ontiveros, J. (16 March 2024). *CXL is dead in the AI era.* SemiAnalysis, analyst newsletter: https://newsletter.semianalysis.com/p/cxl-is-dead-in-the-ai-era
