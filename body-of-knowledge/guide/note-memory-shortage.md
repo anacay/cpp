@@ -687,6 +687,31 @@ Three places connect the programs directly:
 - **Harvested drives as offload devices.** A harvested drive with high remaining endurance could host an offload tier. Offload writes wear drives, so use only drives with high remaining endurance, one of Case 3's five dimensions, and watch wear.
 - **The expander slot and the drive bay compete.** A new server's design fixes how many CXL slots and drive bays it has. Specify both when you order, as one commit point ([decide it early](#decide-it-early)).
 
+### Spinning disk, the last step down
+
+Memory caches what flash holds, and flash caches what disk holds. Push data down one step and the step below takes the load. With flash tight too, more of that load lands on spinning disk [argued].
+
+- **Disk runs out of reads, not space.** A drive serves only a small, nearly fixed number of random reads a second, set by its arm and its spin. Capacity per drive keeps growing; reads per drive don't. So a disk pool runs out of reads per second long before it runs out of TB.
+- **Smaller caches send more reads down.** Shrinking a memory cache lets more requests miss. Normally flash catches them. When flash is short, more reach the spindles.
+- **Cold starts hit hardest.** After a restart or a failover, caches are empty and every read goes down at once. A service that shrank its cache leans on disk hardest at exactly that moment.
+- **More spindles aren't free.** Buying disks only for their reads buys space you don't need. And one drive maker said in February 2026 it was "pretty much sold out for calendar '26" (The Register).
+
+For example, invented and illustrative: a service serves 20,000 reads a second. It frees 200 GB by shrinking its cache, and its hit rate falls from 95% to 90%. Misses double, from 1,000 to 2,000 reads a second. If flash can't absorb them, the disk pool must.
+
+### Disk access has service levels too
+
+Reads on a disk pool are not equal. Linux alone has three I/O priority classes: "real-time", "best-effort" and "idle" (Linux ioprio_set(2) manual page, below). Fleets add their own on top: serving reads first, then batch, then background work such as rebuilds, scrubbing and backups [argued].
+
+So disk reads per second are a scarce dimension with a priority order, like memory. Five rules follow [argued]:
+
+1. **Extra reads arrive at the priority of the service that caused them.** When a serving tier shrinks its cache, its misses land in the top class. They crowd out the lower classes first: batch slows, then rebuilds.
+2. **Grant disk reads like memory.** Each service holds a grant of reads per second at a priority. A service that frees memory by shrinking a cache declares the extra reads (mechanism 12). It gets them granted, rather than borrowing them silently from lower classes.
+3. **Protect a floor for background work.** Rebuilds and scrubbing protect data. Reserve them a share that serving reads can't take. Old drives kept longer fail more, so rebuilds rise just when that share is squeezed.
+4. **Settle collisions at the cut line.** If the pool can't serve every granted read, the forum's ranked list decides which services keep their caches (mechanism 10). The lever ladder then carries a disk price as well as a flash price.
+5. **Measure by class.** Watch reads per second per TB at peak, queue time in each class, and rebuild time. A rising rebuild time is often the first sign that freed memory was paid for in disk.
+
+Retired hard drives from the joint harvest can add reads per second to a pool that is short of them, if space and power allow. Weigh that against selling them, as Case 3 does for flash.
+
 ### One record, one forum, one sponsor
 
 Run them as one program with two parts.
@@ -1025,7 +1050,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the uses of AI and automation, the seven designs built on them and the path from manual to learning, the field plan, the readings of Case 3, how the two programs run together, the planner's view of reusing old memory behind CXL, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the uses of AI and automation, the seven designs built on them and the path from manual to learning, the field plan, the readings of Case 3, how the two programs run together, the disk tier and its priorities, the planner's view of reusing old memory behind CXL, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -1092,6 +1117,7 @@ The scenario, the memory ledger, the lever ladder, the efficiency pipeline and t
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23 (reference [57] in the seed paper): https://arxiv.org/abs/2203.00241
 - Lagar-Cavilla, A., et al. (2019). *Software-defined far memory in warehouse-scale computers.* ASPLOS '19: https://research.google/pubs/software-defined-far-memory-in-warehouse-scale-computers/
 - Weiner, J., et al. (2022). *TMO: Transparent memory offloading in datacenters.* ASPLOS '22: https://www.pdl.cmu.edu/PDL-FTP/NVM/tmo_asplos22_abs.shtml
+- Linux man-pages project. *ioprio_set(2): get/set I/O scheduling class and priority.* https://man7.org/linux/man-pages/man2/ioprio_set.2.html
 - Al Maruf, H., et al. (2023). *TPP: Transparent page placement for CXL-enabled tiered-memory.* ASPLOS '23: https://doi.org/10.1145/3582016.3582063
 - Wang, J., et al. (2024). *Designing cloud servers for lower carbon.* ISCA '24: https://www.pdl.cmu.edu/PDL-FTP/CloudComputing/Wang_ISCA24_abs.shtml
 - Kwon, W., et al. (2023). *Efficient memory management for large language model serving with PagedAttention.* SOSP '23: https://arxiv.org/abs/2309.06180
