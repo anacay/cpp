@@ -107,7 +107,7 @@ These are reported facts and provider statements, each dated. They are the start
 
 The makers and the forecasters now disagree about 2028. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (Section 6.5).
 
-One pattern in this record matters most here. Buyers are re-shaping: less HBM per chip, smaller server modules, half the memory on a module. The seed paper calls that changing the ask instead of only cutting it (Section 6.1).
+One pattern in this record, and in the link above, matters most here. Buyers are re-shaping: less HBM per chip, smaller server modules, half the memory on a module. The seed paper calls that changing the ask instead of only cutting it (Section 6.1).
 
 ## The scenario
 
@@ -136,7 +136,7 @@ The worked example's re-shaped ask, two standard and two high-memory machines, w
 
 **The re-weighted unit is no longer normalized.** A standard machine is now 1.2, not 1. Leave it so while the shortage lasts: the drift is the signal. Re-base the unit once, when you re-weight it back down [argued].
 
-**The shadow price climbs further than the price.** The seed paper's point is that a scarce dimension can be "worth more than its cost share" (Section 6.1). Here memory can't be bought at any price beyond the allocation. So its shadow price is set by the cheapest remaining way to free a GB, not by the price list [argued]. That makes efficiency, reuse and re-shaping the real supply.
+**The shadow price climbs further than the price.** The seed paper's point is that a scarce dimension can be "worth more than its cost share" (Section 6.1). Here little memory can be bought beyond the allocation, and only at spot prices. So its shadow price is set by the cheapest remaining way to free a GB, not by the price list [argued]. That makes efficiency, reuse and re-shaping the real supply.
 
 **A lever ladder gives the shadow price a number.** List each way to free a GB, with its cost and its size. Sort by cost. The shadow price is the cost of the last lever you need to close the gap [argued]. For Service X, invented and illustrative:
 
@@ -191,7 +191,7 @@ Three more public figures help you size the ledger before you have your own. In 
 *Quarterly, with weekly decisions. Owner: the standing arbitration forum (mechanism 10), run by planning.*
 
 - **Publish memory's price and its shadow price.** Re-weight the common unit each quarter while the shortage lasts. The seed paper calls re-weighting "a partial fix; a shadow price is the full one" (Section 6.1). Publish both, so asks heavy in memory stop looking cheap.
-- **Budget memory in GB, not only in money.** While money can't buy more, a budget in dollars no longer limits anything. Give each organization a memory allocation in GB, by quarter, alongside its money budget [argued].
+- **Budget memory in GB, not only in money.** While money buys little more memory, a budget in dollars no longer limits much. Give each organization a memory allocation in GB, by quarter, alongside its money budget [argued].
 - **Rank the demand before cutting it.** The forum keeps a "Ranked list, cut line, decision log with overrides and brokered trades" (mechanism 10). Rank by class, for example: contractual and safety-critical first, then revenue-critical, then growth, then internal tools and batch [argued, illustrative classes].
 - **Write the shortage rule now.** "Shortage rules come before the shortage" (Section 9.3). Decide who goes short first. Don't split it pro rata: rules that reward bigger orders make buyers "order more than they need to gain a more favorable allocation" [A5].
 - **Label memory approvals honestly.** An approval that supply hasn't answered is *uncommitted*, "a firmness class of its own" (Section 6.1). Most new memory asks start there. Say so, so holders know their odds.
@@ -253,7 +253,7 @@ In a long shortage, the fleet is the nearest memory supply. Order the levers by 
 - **Pool memory across servers.** Pond cut DRAM costs "by 7% with performance within 1-5%" (Li et al., 2023). It needs new hardware (CXL), which has its own lead time.
 - **Reuse memory from retired servers.** GreenSKU "reused old DRAM via CXL, and reused old SSDs" (Wang et al., 2024).
 
-**For AI serving: shrink the working set.** Two memories are short here, and they trade; see below.
+**For AI serving: shrink the working set.**
 - **Page the KV cache**, the memory a model uses to keep track of a conversation. vLLM reached "2-4×" throughput at the same latency by managing it like virtual memory (Kwon et al., 2023).
 - **Quantize the KV cache.** KIVI reported "2.6× less peak memory (including model weight)" (Liu et al., 2024).
 - **Quantize the weights.** GPTQ reduced weights to "3 or 4 bits per weight" with "negligible accuracy degradation" (Frantar et al., 2023). Accuracy must be checked per model and task.
@@ -284,6 +284,8 @@ Three rules keep these honest [argued]:
 - **Ask about memory first.** It is the slowest attribute now. "Ask for slow attributes first" (Section 9.3). Every intake asks for the memory coefficient and the driver forecast before cores.
 - **Trade what isn't short for what is.** CPU, flash and network are available. Spend them to save memory: compression spends CPU, offloading spends flash, recomputing spends CPU instead of caching [argued].
 - **Make product choices visible.** Retention periods, cache sizes, replica counts and context windows all set memory. Put their memory cost in front of the product owner who sets them [argued].
+- **Clear trades between teams.** A team with spare memory and short of cores meets one with the opposite. The paper's example is exactly this trade (Section 6.4).
+- **Move work to where memory is.** Shift stateless work across regions or time. Stateful work like Service X moves slowly (Section 6.4).
 
 The product dials, and the question to ask at intake [argued, illustrative]:
 
@@ -300,8 +302,6 @@ The product dials, and the question to ask at intake [argued, illustrative]:
 A study of one company's caches found that "TTL is an important and sometimes defining parameter of cache working sets" (Yang et al., 2020). So a time-to-live is a memory decision, and it has an owner.
 
 Show each owner the dial's cost in GB and in the common unit, at the shadow price. A product owner who sees that one more year of retention costs a launch can choose [argued].
-- **Clear trades between teams.** A team with spare memory and short of cores meets one with the opposite. The paper's example is exactly this trade (Section 6.4).
-- **Move work to where memory is.** Shift stateless work across regions or time. Stateful work like Service X moves slowly (Section 6.4).
 
 **Working if:** intake asks arrive with a memory coefficient, and the ranked list, not the loudest team, decides who waits.
 
@@ -351,7 +351,6 @@ Invented and illustrative. Service X enters 2027 with 6 TB of installed memory a
 - The bridge is costed and dated before it starts. Its power and reliability penalty sits on X's line.
 - In 2028, X's next order is sized on the restated coefficient. It asks for less, and its forecast record with supply improves.
 - Every number here is invented to show the shape. The compression ratio and the eligible share are assumptions to test, not results.
-
 
 ## Inside one company: cloud customers and AI, competing for the same memory
 
@@ -492,9 +491,9 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 - **Keep the efficiency.** Freed memory is cheaper than bought memory even after prices fall. Keep the levers running and the coefficient restated.
 - **Retire the bridges on their dates.** The deferred machines go first.
 - **Re-weight the common unit back down.** Memory's weight follows its price. Its shadow price falls to its weight once nothing is stranded (Section 6.1).
-- **Expect prices to fall slowly.** IEEE Spectrum notes that "prices come down much more slowly and reluctantly than they go up."
+- **Expect an uneven fall.** IEEE Spectrum notes that "prices come down much more slowly and reluctantly than they go up." Yet the 2019 fall was steep once it came (see above). Plan for both: a slow start, then a sharp drop [argued].
 
-**Signposts to watch monthly** [argued]. Each one is public:
+**Signposts to watch monthly** [argued]. Most are public:
 
 | Signpost | Where to see it | What it suggests |
 |---|---|---|
