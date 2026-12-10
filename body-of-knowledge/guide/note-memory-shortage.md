@@ -129,7 +129,7 @@ It is January 2027. Service X, the seed paper's shared document store, plans its
 - **Allocation.** In January, supply confirms only 70% of X's order. The agreement has a price floor. The 70% is invented. Public reports in 2026 put some buyers' fill near 60%.
 - **Price.** Memory costs twice what it did per GB. Cores cost the same.
 
-Nothing else is short. Power, buildings, cores and flash are fine. So memory is the binding dimension, fleet-wide, for as long as the shortage lasts.
+Flash is tight too, as it was in 2026, but less tight than memory. Power, buildings and cores are fine. So memory is the binding dimension, fleet-wide, and flash is the next one. Any lever that spends flash has a price.
 
 ## What changes in the numbers
 
@@ -157,7 +157,7 @@ The worked example's re-shaped ask, two standard and two high-memory machines, w
 | Defer a decommission (bridge) | 300 | $9 | Power, failures, floor space |
 | Buy on the spot market | as found | $30 | The price, if any is offered |
 
-X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB, not the $30 spot price. Before compression lands, the bridge sets it at $9. Every dollar figure here is invented to show the method.
+X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB, not the $30 spot price. Before compression lands, the bridge sets it at $9. Every dollar figure here is invented to show the method. A rung that offloads to flash would carry the flash it spends, at flash's own shadow price.
 
 **The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5).
 
@@ -286,7 +286,7 @@ In a long shortage, the fleet is the nearest memory supply. Order the levers by 
 
 **A quarter: store cold memory more cheaply.**
 - **Compress cold pages.** Google's far-memory system found about a third of memory cold. It kept about 20% of that cold data in a compressed tier, "significantly cheaper (67% or higher memory cost reduction)" (Lagar-Cavilla et al., 2019). The fleet-wide result was "a 4–5% reduction in DRAM TCO."
-- **Offload cold memory** to compressed memory or flash. Meta's TMO "has saved between 20-32% of the total memory across millions of servers" (Weiner et al., 2022). Flash isn't short in this scenario. In the 2026 market it was tight too, so check before you lean on it ([Case 3](case-kuantillion-cloud.md)).
+- **Offload cold memory** to compressed memory or flash. Meta's TMO "has saved between 20-32% of the total memory across millions of servers" (Weiner et al., 2022). In this scenario flash is tight too, as it was in 2026. So offloading trades one short part for another; price the flash it spends ([Case 3](case-kuantillion-cloud.md); [both at once](#when-case-3-and-this-shortage-run-together)).
 
 **Quarters: add tiers and pools.**
 - **Place pages across tiers.** Meta's TPP ran within "<1%" of all-local memory, and "18% better than today's Linux" (Al Maruf et al., 2023). It needs a slower tier to place into.
@@ -322,7 +322,7 @@ Three rules keep these honest [argued]:
 
 - **Re-shape before you cut.** Ask which part of the working set really needs fast memory. The paper's advice is to question the assumption, not the total (Section 6.1). The industry is doing this at the largest scale, as the TrendForce report shows.
 - **Ask about memory first.** It is the slowest attribute now. "Ask for slow attributes first" (Section 9.3). Every intake asks for the memory coefficient and the driver forecast before cores.
-- **Trade what isn't short for what is.** CPU, flash and network are available. Spend them to save memory: compression spends CPU, offloading spends flash, recomputing spends CPU instead of caching [argued].
+- **Trade what isn't short for what is.** CPU and network are available, so spend them first: compression and recomputing spend CPU. Offloading spends flash, which is tight too, so it comes after them [argued].
 - **Reopen designs approved when memory was cheap.** Latency targets, cache sizes and "everything in fast memory" were set under other prices. Ask engineering teams to re-test them, and make it pay ([reopen the latency assumption](#reopen-the-latency-assumption)) [argued].
 - **Make product choices visible.** Retention periods, cache sizes, replica counts and context windows all set memory. Put their memory cost in front of the product owner who sets them [argued].
 - **Clear trades between teams.** A team with spare memory and short of cores meets one with the opposite. The paper's example is exactly this trade (Section 6.4).
@@ -401,7 +401,7 @@ Re-shaping means asking which part of a working set needs fast memory. Make that
 |---|---|---|
 | Is this data read in every request? | Keep it in fast memory | Ordinary memory |
 | Is it read rarely, but must answer quickly? | Compress it | A compressed tier |
-| Is it read rarely, and can wait? | Move it off memory | Flash, or a slower memory tier |
+| Is it read rarely, and can wait? | Move it off memory | A slower memory tier, or flash, priced at flash's shadow price |
 | Can it be recomputed more cheaply than held? | Recompute | CPU, which isn't short |
 | Is it held for a user who has gone idle? | Drop it after a set time | Nowhere: free it |
 | Is the same data held more than once? | Share one copy | Fewer replicas or a shared cache |
@@ -624,14 +624,14 @@ Case 3 and this note can happen in the same fleet in the same year. The public r
 
 ### Four combinations
 
-Plan for each one, because the signposts for memory and flash don't always move together.
+The same AI demand pulls on both, so they usually move together. Plan for each cell anyway, because they can come apart.
 
 | | Flash short | Flash not short |
 |---|---|---|
-| **Memory short** | Both programs claim the same retirements, crews and dock space. Run one field plan. Don't offload memory to flash without checking flash supply. | This note's scenario. The drive pipeline still runs, sized for what drives are worth. |
+| **Memory short** | This note's scenario, and the 2026 record. Both programs claim the same retirements, crews and dock space. Run one field plan. Offloading memory to flash spends a short part. | Rarer than it looks: the same AI demand pulls on both. The drive pipeline still runs, sized for what drives are worth. |
 | **Memory not short** | [Case 3](case-kuantillion-cloud.md) as written. Pull the memory anyway while the server is open, and sell it or stock spares. | Neither program is urgent. Keep the pipeline at its normal rate so it can scale. |
 
-The top-left cell is the hard one. The rest of this section is about it.
+The top-left cell is the hard one, and the likely one. The rest of this section is about it.
 
 ### One retirement, two harvests
 
@@ -683,7 +683,7 @@ Order the work across both by value per technician hour, at each part's own shad
 
 Three places connect the programs directly:
 
-- **Offload to flash.** Moving cold memory to compressed memory or flash saves DRAM ([move 4](#4-free-memory-in-the-fleet)). In the top-left cell, it spends flash that is also short. Count it as a trade, not a saving.
+- **Offload to flash.** Moving cold memory to compressed memory or flash saves DRAM ([move 4](#4-free-memory-in-the-fleet)). In practice it spends flash that is also short. Count it as a trade, not a saving: GB of memory freed against TB of flash spent, each at its own shadow price.
 - **Harvested drives as offload devices.** A harvested drive with high remaining endurance could host an offload tier. Offload writes wear drives, so use only drives with high remaining endurance, one of Case 3's five dimensions, and watch wear.
 - **The expander slot and the drive bay compete.** A new server's design fixes how many CXL slots and drive bays it has. Specify both when you order, as one commit point ([decide it early](#decide-it-early)).
 
