@@ -8,7 +8,7 @@ order: 6
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region, portfolio, unit
 levels: practicing, leading, capital, supply
-seed: 3, 4, 5, 5.2, 5.3, 5.4, 6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 10.2, 10.3, 10.4, 12, 13
+seed: 3, 4, 5, 5.2, 5.3, 5.4, 6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7, 9.1, 9.2, 9.3, 10, 10.2, 10.3, 10.4, 12, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -672,6 +672,32 @@ Four readings:
 - **A lucky month proves nothing.** Regression on all history won 13 runs, usually because two errors cancelled: a coefficient too high against a users forecast too low. The seed paper calls offsetting errors "luck, not a plan working" (Section 7).
 
 A 4% error sounds small. On 100 TB it is 4 TB, eight times Service X's 480 GB gap. In a shortage that is memory either not ordered in time, or ordered and stranded.
+
+### Longer lead times, wider errors
+
+A slower supply chain changes what accuracy means. When the lead time doubles, the forecast has to reach twice as far, and its error grows faster than the distance [argued].
+
+The same invented service shows it. Let its growth rate wander a little each month, as real growth does, and forecast users with Holt–Winters from the end of 2026. Over 200 runs:
+
+| How far ahead | Median error | One run in ten is worse than |
+|---|---|---|
+| One quarter | 1.6% | 3.8% |
+| Two quarters | 2.7% | 6.3% |
+| Four quarters | 5.3% | 12.1% |
+| Six quarters | 9.3% | 20.7% |
+
+Going from a two-quarter to a four-quarter lead time doubles the typical error, and the bad tail with it. The seed paper explains why it compounds: capacity forecast errors run in one direction, "like a ship one degree off course" (Section 6.3).
+
+So at these lead times, accuracy is out of reach. Stop chasing the point, and plan the range [argued]:
+
+1. **Commit the base; hold the rest as options.** Buy the base case firm. Hold the high case as rights to add or push out, priced in the agreement (Section 6.2).
+2. **Decide as late as each layer allows.** "Each cycle commits only what its lead time forces" (Section 9.1). The commit-point map says when that is, layer by layer (mechanism 13).
+3. **Re-forecast more often, not more finely.** A monthly re-forecast narrows the range as each commit point nears. A finer model a year out doesn't.
+4. **Size the forecast-error buffer at today's lead time.** Use the error at four quarters, not last year's error at two (Section 6.3).
+5. **Lean on the fast levers.** Claw-back, compression and cache sizing act in weeks. They cover the miss that a long lead time made unavoidable. In a shortage, efficiency is also the hedge against forecast error.
+6. **Score forecasts at the horizon that matters.** Next month's error flatters every method. Report the error at the lead time you order at.
+
+Being on the right side of a miss matters more than its size. The seed paper has finance and product sign a shortage-to-idle ratio for each layer in advance (Section 10.2). In this scenario, that ratio says which way to lean when the range is wide.
 
 ### Practice rules
 
@@ -1424,6 +1450,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 7: Service X, and its memory driver.
 - Section 12: a sales pipeline weighted by win rates by stage.
 - Section 10: the planner who owns no capacity and no budget.
+- Section 9.1: a cadence that commits only what each lead time forces.
 - Section 9.2 and Section 9.3: mechanisms 3, 4, 5, 6, 8, 10, 11, 12 and 13, the cut-line override, shortage rules, the landing rule and the rules for an automated sweep.
 - Section 10.2: shocks, the same briefing for every team, and re-baselining the plan.
 - Section 10.3: relabeling, organic growth declared as a launch.
