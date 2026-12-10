@@ -8,7 +8,7 @@ order: 6
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region, portfolio, unit
 levels: practicing, leading, capital, supply
-seed: 4, 5.3, 5.4, 6, 6.1, 6.3, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 10.3, 10.4, 12, 13
+seed: 4, 5.2, 5.3, 5.4, 6, 6.1, 6.3, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 10.2, 10.3, 10.4, 12, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -22,7 +22,7 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; and what changes in the numbers.
-2. **The response.** The five moves, making efficiency the real supply, and questioning the organic plan. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
+2. **The response.** Re-baselining the plan, the five moves, making efficiency the real supply, and questioning the organic plan. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
 3. **Where you sit.** Inside a company that sells cloud and builds AI, and if you are not the largest buyer.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -169,7 +169,27 @@ X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X need
 
 *Part 2 of 5: the response.*
 
-The response has five moves. They run in parallel, at different cadences, with different owners. Each one below says what to do, who owns it, and how you know it is working. Owners follow the seed paper's mechanisms where it names one; the rest are [argued].
+The response has five moves. They run in parallel, at different cadences, with different owners. Each one below says what to do, who owns it, and how you know it is working. Owners follow the seed paper's mechanisms where it names one; the rest are [argued]. One step comes before all five: the plan they run on has to be re-baselined.
+
+### First, re-baseline the plan
+
+*Once, in the first month. Owner: planning, with finance and each organization.*
+
+The 2027 plan was built in 2026, and it is already behind. Its curves were fitted, its floors signed and its orders placed on a world where memory was cheap and arrived on time. A shortage of this size is a shock. The plan stops being a useful baseline. Do this before the five moves run on it [argued].
+
+The seed paper's advice comes from practice: "patching it line by line rarely converges. It works better to pick a date, take a snapshot of actuals, and make that the new baseline" (Section 10.2). In memory terms:
+
+1. **Brief everyone the same way.** Give every team one short picture: the fleet, the shortage this week, where supply stands, where finance stands. In the seed paper's words, the same picture for everyone "keeps rumors from turning into forecasts" (Section 10.2).
+2. **Hold while you re-baseline.** Everyone stays at current memory plus approved growth and buffers. Everything else goes through a stricter review. Say when the hold ends (Section 10.2).
+3. **Pick the date, and snapshot actuals.** The snapshot is move 1's memory ledger: installed, allocated, used at peak, cold and over-held, by service. That is the new baseline, not the annual plan.
+4. **Re-fit the curves from the snapshot.** Fit the trends to used memory, restated at the break (Section 5.3; [question the organic plan](#question-the-organic-plan)). Old fits stay on file, marked as superseded, so misses can still be traced.
+5. **Mark what can't move.** Orders past their commit point, signed floors and long agreements are fixed inputs, not choices. List them first, with their dates (Section 6.5; mechanism 13).
+6. **Work through the teams one by one.** Broker trades between teams holding excess and teams running short (Section 6.4). Memory that keeps a team below the agreed utilization floor goes back to the shelf, under the landing rule (mechanism 8; [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
+7. **Restart the forecast,** from the new baseline, with every declaration refreshed (mechanism 12). Re-sign the floors and the ratios that finance and product signed at the annual cycle (Section 10.2).
+
+Then make it routine. The seed paper suggests running it on a set cadence, or whenever the gap between plan and actual passes a threshold set in money (Section 5.2). In this scenario, re-baseline again when a signpost trips, and once more at the exit ([when it ends](#when-it-ends)) [argued].
+
+**Working if:** within a month, every team plans from the same dated snapshot. The superseded plan is on file. No team is still forecasting from 2026's curves.
 
 ### 1. Measure the memory you hold
 
@@ -1073,6 +1093,7 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 - **Watch the agreements, not just the price.** A floor price outlives the shortage that justified it. Know each agreement's term and release clauses before you sign it (Section 6.2).
 - **Keep the efficiency.** Freed memory is cheaper than bought memory even after prices fall. Keep the levers running and the coefficient restated.
 - **Retire the bridges on their dates.** The deferred machines go first.
+- **Re-baseline on the way out, too.** The shortage-era plan is as wrong for the recovery as the 2026 plan was for the shortage. Pick a date, snapshot, and restart the forecast ([first, re-baseline the plan](#first-re-baseline-the-plan)).
 - **Re-weight the common unit back down.** Memory's weight follows its price. Its shadow price falls to its weight once nothing is stranded (Section 6.1).
 - **Expect an uneven fall.** IEEE Spectrum notes that "prices come down much more slowly and reluctantly than they go up." Yet the 2019 fall was steep once it came (see above). Plan for both: a slow start, then a sharp drop [argued].
 
@@ -1213,6 +1234,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 
 **Seed paper:**
 - Section 4: practical capacity.
+- Section 5.2: re-baselining as a routine.
 - Section 5.3: restating a coefficient after a split, and the organic baseline.
 - Section 5.4: a launch joining the organic baseline.
 - Section 6: netting, and the reclaim that doesn't happen.
@@ -1226,6 +1248,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 12: a sales pipeline weighted by win rates by stage.
 - Section 10: the planner who owns no capacity and no budget.
 - Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11, 12 and 13, the cut-line override, shortage rules, the landing rule and the rules for an automated sweep.
+- Section 10.2: shocks, the same briefing for every team, and re-baselining the plan.
 - Section 10.3: relabeling, organic growth declared as a launch.
 - Section 10.4: the right of recall.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
