@@ -547,16 +547,20 @@ In a shortage, it becomes the largest claim nobody has looked at [argued]. Five 
 
 ### For example
 
-Invented and illustrative. Suppose X's 1.6 TB ask came from rolling its allocation growth forward: about 28% on 5,700 GB allocated.
+Service X is the wrong place to look. Most of its 1.6 TB is Product A's launch, which already went through the forum. The organic path is where memory goes unreviewed, so the example is a different one.
 
-| Basis | Next year's need | Ask beyond 6,000 GB installed |
+Invented and illustrative. An internal platform hosts 400 services. Together they hold 200 TB of granted memory. Each year, every grant renews at last year's size plus 25%.
+
+| Basis | Next year's grants | Change from today's 200 TB |
 |---|---|---|
-| Allocation trend: 5,700 × 1.28 ≈ 7,300, with the 300 GB reserve kept | about 7,600 GB | about 1.6 TB |
-| Use trend: used at peak 5,520 × 1.21 ≈ 6,680, plus 3% headroom ≈ 6,880, plus the 300 GB reserve | about 7,180 GB | about 1.18 TB |
+| The renewal rule: 200 × 1.25 | 250 TB | 50 TB more |
+| From use: used at peak 150 TB × 1.15 trend of use = 172.5 TB, plus a stated 10% buffer | about 190 TB | about 10 TB less |
 
-Re-sized from use, the ask falls by about 420 GB. That is most of X's 480 GB gap, before any lever runs. Part of it is the same 180 GB that reclaim frees, since both come from memory granted and not used. Count it once.
+The rule asks for 50 TB of new memory. Sized from use, the platform needs none, and about 10 TB goes back to the shelf at renewal. The difference is about 60 TB. At the lever ladder's invented spot price of $30 per GB, that is about $1.8 million of memory nobody asked for by name.
 
-The 2027 timeline below keeps the original ask, so that each lever shows. In practice, re-run the organic forecast first. It is the cheapest lever on the ladder: it costs a spreadsheet, not a migration [argued].
+Review by exception. Say the 20 largest services hold 140 TB, 70% of the grants. Review those 20 by hand. Put the other 380 on the use-based rule, with a shortage setting and an owner for the rule. All figures are invented.
+
+It is the cheapest lever on the ladder: it costs a spreadsheet and a rule change, not a migration [argued].
 
 **Working if:** every automatic rule that grants memory has an owner and a shortage setting. Organic forecasts are fitted to use, not grants. Organic growth sits on the ranked list in tranches.
 
