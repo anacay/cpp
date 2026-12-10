@@ -642,7 +642,7 @@ A capacity trend "can't tell a one-time jump from a change in direction" (Sectio
 
 ### Forecast the driver; decide the coefficient
 
-In a shortage, split the forecast in two [argued]:
+In a shortage, forecast in three steps [argued]:
 
 1. **Forecast the driver statistically.** Users, GB stored or keys follow the product, not the shortage. Holt–Winters or ARIMA does this well.
 2. **Decide the coefficient.** Memory per unit of driver is no longer a trend. It is what the team commits to ([tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to)), restated each time a lever lands (Section 5.3).
