@@ -1271,6 +1271,35 @@ None publishes the mechanism: who decides, on what data, and how often (Section 
 
 The forum logs every override. Only a named executive overrides the cut line, "logged with the displaced claim" (Section 9.2). Revisit the order each quarter, against the exit signposts. The right order in a shortage is rarely the right order after it [argued].
 
+### How customers adjust, and the strain it puts on the provider
+
+Customers don't sit still in a shortage. Each one adjusts to protect itself. Each adjustment is rational for that customer, and together they strain the provider. Most of them make the shortage look worse than it is [argued].
+
+| What customers do | Why it makes sense to them | What it does to the provider |
+|---|---|---|
+| Hold instances they aren't using | Released capacity may not come back | Utilization falls while the region sells out. Memory sits reserved and idle |
+| Convert on-demand to reservations and commitments | A reservation sits in the protected row ([is renting insulation?](#is-renting-insulation)) | The floor grows, and less is left to rank. Some of it is padding |
+| Ask several regions, or several providers, at once | Whichever fills first wins | The same demand is counted two or three times. Orders cancel when one fills |
+| Move together to the next instance family or region | It's the obvious fallback | One stockout cascades into the next family, and the next region |
+| Let autoscalers retry on capacity errors, and hold on scale-in | Automation does what it was told | Bursts of provisioning calls; capacity that never comes back down |
+| Buy ahead of an announced price rise | A cheaper month | A spike before the effective date, then a lull |
+| Re-shape to leaner machines, or compress | Memory got dear | Relief. This one helps |
+| Leave, or arrive from a rival's shortage | The other side looked better | Revenue swings, and demand nobody forecast |
+
+The seed paper names the root pattern. Padded asks are "a rational response to expected rationing," and they get amplified up the chain: the rationing game, "one of the four causes of the bullwhip effect" (Section 6.2) [67]. When supply loosens, the padding comes off, and orders "drop as sharply."
+
+**What the provider can do** [argued]:
+
+1. **Read demand net of the adjustments.** Track reserved against used for each customer, and flag the same request seen in several regions. Discount a buyer whose orders run high, as a supplier would (Section 6.2).
+2. **Don't reward the big ask.** Rules that split shortfalls in proportion to orders make buyers "order more than they need" [A5]. Allocate on history and use instead.
+3. **Make releasing safe.** Easy access "reduces the incentive for teams to hoard" (Section 6.3) [7]. Offer a right to return capacity with priority to get it back, like a loan with recall ([tool 7](#7-lend-memory-with-a-recall-date)).
+4. **Spread the fallbacks.** Publish alternatives in tiers, matched by memory per core. Don't let every customer's next choice be the same family.
+5. **Design capacity errors for a crowd.** Return a clear error, when to retry and where else to go. Rate-limit provisioning retries so one region's stockout doesn't become an API storm.
+6. **Use price and shape.** Price memory-rich shapes toward their shadow price, and make lean shapes easy to choose. Re-shaping is the one adjustment that frees memory.
+7. **Watch the leading signs.** Reservation conversions, the idle share of reserved capacity, the capacity-error rate and requests shifting between regions all move before revenue does ([what to watch](#what-to-watch-each-week)).
+
+For example, invented and illustrative: one region's memory-rich family runs out at noon. By evening, requests for the same family in the next region are up 40%. That region runs out too. Half the new requests come from customers who already hold capacity in the first region. Tiered fallbacks and a retry limit would have spread the 40% across three families and two regions.
+
 ### The example: one quarter, three orders
 
 Invented and illustrative. Provider P is a large provider. It confirms 100 PB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 PB. The annual plan set floors that add up to 65 PB. The forum ranks the other 35 PB. A smaller fleet can read TB for PB; the shape holds.
@@ -1361,6 +1390,8 @@ Partly. Renting shields the base and exposes the peaks [argued].
 - **Live is a burst.** The case's pre-scale from 25 to 300 instances is on-demand growth, on the night everyone else peaks too.
 - **It pays the price without the levers.** Providers raised prices in 2026, for existing customers too ([above](#the-link-one-wafer-many-markets)). An owner can claw back memory, reuse modules or run a bridge. A renter's levers stop at right-sizing, family choice and its own caches.
 
+Its own adjustments add to the provider's strain too ([how customers adjust](#how-customers-adjust-and-the-strain-it-puts-on-the-provider)).
+
 So move the peaks into the protected row. Put the live calendar's memory into reservations or capacity agreements before the provider's commit point. Leave the quiet hours on demand. A renter's commit point is the provider's, not its own [argued].
 
 ### How each team changes course
@@ -1416,8 +1447,9 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 9. **The shelf,** GB in, GB out and days waiting, by shape and site.
 10. **The field plan,** servers reworked per week against plan, and its slowest rate.
 11. **The split by kind of demand,** against its floors, with each override and what it cost.
-12. **Flash and disk headroom.** Free flash by pool, and disk reads per second per TB at peak, by priority class, with rebuild time.
-13. **The joint harvest,** GB of memory and TB of flash recovered per technician hour, side by side.
+12. **How customers are adjusting.** Reservation conversions, the idle share of reserved capacity, capacity errors, and requests moving between regions.
+13. **Flash and disk headroom.** Free flash by pool, and disk reads per second per TB at peak, by priority class, with rebuild time.
+14. **The joint harvest,** GB of memory and TB of flash recovered per technician hour, side by side.
 
 ## What goes wrong
 
@@ -1612,7 +1644,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 5.4: a launch joining the organic baseline, and a reference class weighted toward a team's own record as it builds.
 - Section 6: netting, and the reclaim that doesn't happen.
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
-- Section 6.2: supplier rationing, buying the base and holding options, fungibility spent down the chain, and substitution tables.
+- Section 6.2: supplier rationing, padding as the rationing game, buying the base and holding options, fungibility spent down the chain, and substitution tables.
 - Section 6.3: buffers, sized and owned; six kinds; a draw on stock as a debt with a date.
 - Section 6.4: bridges and clearing.
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
