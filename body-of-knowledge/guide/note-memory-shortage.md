@@ -22,7 +22,7 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
-2. **The response.** Re-baselining the plan, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
+2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
 3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; and a streaming service from Case 2.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -205,7 +205,7 @@ There is a catch. A shortage makes fungibility worth more, just when many memory
 
 *Part 2 of 5: the response.*
 
-The response has five moves. They run in parallel, at different cadences, with different owners. Each one below says what to do, who owns it, and how you know it is working. Owners follow the seed paper's mechanisms where it names one; the rest are [argued]. One step comes before all five: the plan they run on has to be re-baselined.
+The response has five moves. They run in parallel, at different cadences, with different owners. Each one below says what to do, who owns it, and how you know it is working. Owners follow the seed paper's mechanisms where it names one; the rest are [argued]. Two steps come before all five: re-baseline the plan they run on, and re-check its safeguards.
 
 ### First, re-baseline the plan
 
@@ -226,6 +226,35 @@ The seed paper's advice comes from practice: "patching it line by line rarely co
 Then make it routine. The seed paper suggests running it on a set cadence, or whenever the gap between plan and actual passes a threshold set in money (Section 5.2). In this scenario, re-baseline again when a signpost trips, and once more at the exit ([when it ends](#when-it-ends)) [argued].
 
 **Working if:** within a month, every team plans from the same dated snapshot. The superseded plan is on file. No team is still forecasting from 2026's curves.
+
+### Then, re-check the safeguards
+
+*In the first month, beside the re-baseline. Owner: planning, with reliability engineering, supply and finance.*
+
+A normal annual cycle builds safeguards into the plan: buffers, signed risk ratios, scenarios, options, a risk register. A shortage tests all of them at once. In its first weeks, they are also the first memory anyone reaches for. So check them early, before they are spent [argued].
+
+The seed paper names six kinds of buffer, "each with its own owner and sizing" (Section 6.3). Add the plan's other safeguards, and ask of each what the shortage does to it:
+
+| Safeguard | What it protects in a normal year | What the shortage does to it | Early action |
+|---|---|---|---|
+| Redundancy (N+k) | Service through the loss of a failure domain | Looks like idle memory, so it gets raided; new shapes change the domains | Keep it whole. Re-check *k* when machine shapes change ([what each lever risks](#what-each-lever-risks)) |
+| Maintenance reserve | Room for repairs and upgrades | Bridges and reused modules raise the repair load | Size it up for an older fleet |
+| Queueing headroom | Latency at the peak | Smaller caches and tighter limits eat it | Keep it per service; name who may spend it |
+| Forecast-error buffer | Forecast misses | Sized at last year's lead time | Re-size at the error for today's lead time ([longer lead times](#longer-lead-times-wider-errors)) |
+| Launch reserve | Declared high scenarios, pooled | Launches tied to one driver land or slip together | Re-check the correlation before pooling (Section 6.6) |
+| Inventory buffer (spares, the parts cage) | Failures and quick adds | Bridges draw it down; harvests refill it | Count it by grade, with a floor ([tool 6](#6-count-retired-memory-as-inventory-by-grade)) |
+| The signed shortage-to-idle ratio | Which way to err when the range is wide | Both sides got dearer: idle memory costs twice as much, shortage far more | Re-sign it with finance and product (Section 10.2) |
+| Base and high scenarios | The range the plan buys against | The high case may no longer be buyable | Add a supply-short case beside them |
+| Options and release clauses | Flexibility on long-lead layers | Converted early, or lapsing unnoticed | List every option with its trigger and expiry date (Section 6.2) |
+| The risk register | Named risks, with owners | The headline risk has happened | Move it into the plan; write the shortage rule now (Section 9.3) |
+
+Three rules keep the safeguards honest [argued]:
+
+1. **A draw on a safeguard is a decision, not a leak.** Each draw is logged with an owner, a reason and a date to restore it. The seed paper treats a draw on stock the same way: "a debt with a date" (Section 6.3).
+2. **Safeguards are not slack.** The failure reserve stays off every reclaim and claw-back list (Section 4). Move 1's ledger keeps it on its own line for that reason.
+3. **Stress the plan before it meets the shortage.** Run one hard case through it: fill at 60% of orders, a four-quarter lead time, and one region lost at the peak. See which safeguard breaks first. A memory twin can run this each night once it exists ([design D](#the-practices-own-designs-built-on-top)).
+
+**Working if:** every safeguard has an owner and a size re-checked against the shortage, and every draw on one is in the log with a restore date.
 
 ### 1. Measure the memory you hold
 
@@ -1479,7 +1508,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 6: netting, and the reclaim that doesn't happen.
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
 - Section 6.2: supplier rationing, buying the base and holding options, fungibility spent down the chain, and substitution tables.
-- Section 6.3: buffers, sized and owned.
+- Section 6.3: buffers, sized and owned; six kinds; a draw on stock as a debt with a date.
 - Section 6.4: bridges and clearing.
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
