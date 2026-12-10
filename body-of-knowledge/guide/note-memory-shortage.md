@@ -244,8 +244,14 @@ Three more public figures help you size the ledger before you have your own. In 
 - **Write the shortage rule now.** "Shortage rules come before the shortage" (Section 9.3). Decide who goes short first. Don't split it pro rata: rules that reward bigger orders make buyers "order more than they need to gain a more favorable allocation" [A5].
 - **Label memory approvals honestly.** An approval that supply hasn't answered is *uncommitted*, "a firmness class of its own" (Section 6.1). Most new memory asks start there. Say so, so holders know their odds.
 - **Write the landing rule for freed memory.** "Efficiency is a funding source" (Section 9.3). In this scenario it is the main one. Agree where freed memory lands before anyone frees any (mechanism 8). "A rule agreed in advance is a contract; one proposed after the savings appear is a request" (Section 9.3).
+- **Govern optimization and efficiency work as supply.** In this scenario, efficiency is the largest source of new memory. So the forum runs it like supply, not like housekeeping [argued]:
+  - one pipeline of levers by stage, counted only as they land ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage));
+  - engineering time ranked by GB freed per engineer-week, on the same list as the demand it would serve;
+  - the work funded at the price it beats ([tool 8](#8-fund-efficiency-work-from-the-price-it-beats));
+  - growth approved at the coefficient a team commits to ([tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to)).
+- **Put the automatic rules on the agenda.** Renewals, top-ups and default shapes grant memory with nobody in the room. Review each once, and give it a shortage setting ([question the organic plan](#question-the-organic-plan)) [argued].
 
-**Working if:** every memory decision appears in the forum's log, nobody escalates by volume, and teams that free memory see it land where the rule says.
+**Working if:** every memory decision appears in the forum's log, and nobody escalates by volume. Teams that free memory see it land where the rule says. Landed efficiency is reported beside new supply, in the same GB.
 
 For a provider that sells cloud and builds AI, the hardest ranking is between the two; see [inside one company](#inside-one-company-cloud-customers-and-ai-competing-for-the-same-memory).
 
