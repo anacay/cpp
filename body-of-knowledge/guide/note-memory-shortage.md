@@ -8,7 +8,7 @@ order: 6
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region, portfolio, unit
 levels: practicing, leading, capital, supply
-seed: 4, 5.3, 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 12, 13
+seed: 4, 5.3, 6.1, 6.2, 6.4, 6.5, 6.6, 6.7, 7, 9.2, 9.3, 10, 12, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -451,6 +451,21 @@ The seed paper's ledger gives the site team ownership of *live* (mechanism 5). S
 
 **Working if:** servers reworked per week and GB added per technician hour are on the dashboard, and no reworked server counts as supply until it is accepted and live.
 
+## What carries over from Case 3
+
+[Case 3](case-kuantillion-cloud.md) is the practice's worked case on reusing flash drives from retiring servers. Its stance fits this note: capacity coming back out of service is "the paper's problem run backwards" ([its strategy](case-kuantillion-cloud-practice.md)). Eight of its moves carry over to memory. The readings below are this note's [argued].
+
+1. **Find out what already exists.** Case 3's first test is whether a program already runs, before anyone designs one ([days 1–5](case-kuantillion-cloud-plan.md#days-1-5-does-a-program-already-exist)). Ask the same of memory. Someone may already reclaim, harvest or sell retired modules, under another name.
+2. **Read the agreements before you price freed memory.** Case 3's central fork is whether a reused part avoids a purchase or adds capacity ([what a reused drive is worth](case-kuantillion-cloud-practice.md#what-a-reused-drive-is-worth)). The memory agreements settle it. Under take-or-pay terms, freed memory doesn't cut spend; it adds capacity, so price it at the shadow price. Where volume can move, it avoids a purchase. Read the push-out terms too: "the right to push out is often worth more than the right to walk away" (Section 6.2).
+3. **Free memory where it binds.** Case 3 gives a reused part only its share of a short shape's value. A GB freed in a pool where cores bind fills nothing. So weight the efficiency pipeline toward the pools and sites where memory is the binding dimension, and count the rest lower.
+4. **Measure against selling, not against zero.** A harvested part can be sold, and in a shortage memory sells well. Case 3 measures a reused part's value as its margin over exit: what reuse is worth, minus the pipeline's cost, minus the resale given up. Check any resale or recycling contract for retired modules, and hold modules back while you decide ([days 1–5](case-kuantillion-cloud-plan.md#days-1-5-stand-up-the-program)).
+5. **Decide, for each retiring server: keep, redeploy whole, or harvest.** Case 3 makes this one decision with three answers ([P2](case-kuantillion-cloud-practice.md#p2-when-the-host-goes-keep-redeploy-whole-or-harvest)). It matters more for memory, because the bridge and the harvest compete for the same machine. Keeping a server as a bridge keeps its memory in service, but takes it out of the harvest. Price each choice at its avoidable carrying cost, not its book value.
+6. **Prove it with spares, then extend.** Case 3 sends its harvest to spares first, the most predictable claim, and to workloads only once trust exists ([P6](case-kuantillion-cloud-practice.md#p6-allocate-the-harvest-across-sinks)). Do the same with harvested memory: spares first, then servers being re-populated, then new builds.
+7. **Make reuse something teams choose.** Teams avoid parts they don't trust. Case 3 asks how to make reused parts a choice, not a mandate ([P8](case-kuantillion-cloud-practice.md#p8-make-reuse-something-teams-choose)). For memory: publish each grade's test record, and keep a fast swap-back if a reused module fails.
+8. **Give the work a sponsor.** The seed paper places the planner in the middle, "usually owning no capacity and no budget" (Section 10). Case 3 names a sponsor who chairs the forum and funds the pipeline until the landing rule pays. A memory program spans planning, site operations, supply chain and finance, and it needs the same.
+
+For a smaller fleet, Case 3 also scales its plan down ([if your fleet is a thousand hosts](case-kuantillion-cloud-practice.md#if-your-fleet-is-a-thousand-hosts-not-millions)). The same scaling applies here: fewer gates, the same order.
+
 ## What each lever risks
 
 Every lever spends something that isn't memory. Know what, and how to back out, before you book the GB [argued]. The published figures are each author's own.
@@ -674,7 +689,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the field plan, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
+The scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools for making efficiency the real supply, the field plan, the readings of Case 3, the five moves and their owners beyond the seed's mechanisms are the practice's own. So are the rules for trading cloud against AI inside one company, the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes [argued].
 
 **Seed paper:**
 - Section 4: practical capacity.
@@ -686,6 +701,7 @@ The scenario, the memory ledger, the lever ladder, the efficiency pipeline and t
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
 - Section 7: Service X, and its memory driver.
 - Section 12: a sales pipeline weighted by win rates by stage.
+- Section 10: the planner who owns no capacity and no budget.
 - Section 9.2 and Section 9.3: mechanisms 4, 5, 6, 8, 10, 11 and 13, the cut-line override, shortage rules and the landing rule.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
 - References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [57] (Pond), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
