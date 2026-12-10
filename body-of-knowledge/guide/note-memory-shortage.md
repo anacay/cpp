@@ -464,11 +464,11 @@ The seed paper already uses a clock for unused claims: "a configured launch's gr
 - **First source.** The forum grants from the shelf before it grants new supply. Each grant follows the ranked list.
 - **Credit for early release.** A team that releases before the trigger keeps the half from tool 3. A team whose memory is clawed back keeps less, for example a quarter. That gap is the incentive.
 - **Exemptions, written down.** The failure reserve, launches with a dated declaration, and recorded seasonal peaks are exempt. Everything else is in scope.
-- **Report it weekly.** GB on the shelf, GB returned, GB granted, and how long memory waits on the shelf.
 - **Trigger on need, not on touch.** A cache or a managed heap fills whatever it is given, so its used memory equals its grant. For those services, add a second trigger: a cold share above a set level for eight weeks (move 1). Otherwise the rule never fires where the most memory sits [argued].
 - **Lend during the grace window.** A recall can't be honored from memory already granted away. Until the window closes, shelf memory is lent with a recall date (tool 7), or runs work that can be stopped. Grant it firm only afterwards [argued].
 - **Count what can be placed.** Returned memory comes back in slivers across many machines. Count the shelf in the largest units it can place, by shape and site. Leave the slivers on the stranded line until a re-pack joins them [argued].
-- **Keep it working while it waits.** Shelf memory is installed and powered. Let lower-priority work use it until it is granted, as the preemptible class does (rule 5).
+- **Keep it working while it waits.** Shelf memory is installed and powered. Let lower-priority work use it until it is granted, as the preemptible class does ([rule 5](#ten-rules-for-the-trade-off) of the trade-off).
+- **Report it weekly.** GB on the shelf, GB returned, GB granted, and how long memory waits on the shelf.
 
 The shelf moves a grant, which is a claim on memory. It doesn't move bytes. Reclaiming idle pages inside a grant is move 4's job.
 
@@ -565,7 +565,7 @@ Some levers are software. Others need people with carts, screwdrivers and test b
 
 Everything in this section is this note's argument. The figures are invented and illustrative.
 
-[Case 3](case-kuantillion-cloud.md) works the same physical pipeline in depth for flash drives: pulling, testing, erasing, grading and shipping, with crews sized as a commit point. See its [reverse pipeline](case-kuantillion-cloud-practice.md#p7-run-the-reverse-pipeline-at-the-needed-rate) and the plan's [spares and pipeline first](case-kuantillion-cloud-plan.md#days-61-90-spares-and-the-pipeline-first). Most of it carries over to memory. Two things are lighter: memory holds no data once powered off, and it has no wear to grade.
+[Case 3](case-kuantillion-cloud.md) works the same physical pipeline in depth for flash drives: pulling, testing, erasing, grading and shipping, with crews sized as a commit point. See its [reverse pipeline](case-kuantillion-cloud-practice.md#p7-run-the-reverse-pipeline-at-the-needed-rate) and the plan's [spares and pipeline first](case-kuantillion-cloud-plan.md#days-61-90-spares-and-the-pipeline-first). Most of it carries over to memory. Two things are lighter: ordinary memory holds no data once powered off, and it has no wear to grade. Non-volatile modules are the exception ([one visit, not two](#one-visit-not-two)).
 
 ### Which levers need hands
 
@@ -606,7 +606,7 @@ Memory is worth more in a shortage than it was. Treat harvested modules as inven
 - **Test before reuse.** Run each module through the same acceptance test as a new one. Field error rates are higher than lab figures suggest (Schroeder et al., 2009, above).
 - **Mix carefully.** Servers usually expect matched modules in each channel. Qualify every mix of size, speed and maker before it goes into service, and record which mixes are allowed.
 - **Store and ship safely.** Use antistatic packaging. Count the parts cage weekly, and reconcile it with the ledger.
-- **Keep the data chain intact.** Memory loses its contents when power is off, but the server's drives don't. A harvest must not skip the steps that wipe or destroy drives on retirement.
+- **Keep the data chain intact.** Ordinary memory loses its contents when power is off, but the server's drives don't. A harvest must not skip the steps that wipe or destroy drives on retirement. Memory waits at the rack until they are done ([one visit, not two](#one-visit-not-two)).
 
 ### Who owns it
 
@@ -778,7 +778,7 @@ Drains bind elsewhere. A retirement slips when tenants can't move off in time, a
 
 The two parts leave the server together, then follow different rules.
 
-- **Memory moves fast.** It holds no data once powered off and has no wear to grade. A module can be tested and back in service within days.
+- **Memory moves fast.** Ordinary memory holds no data once powered off and has no wear to grade. A module can be tested and back in service within days.
 - **Drives move slower.** They carry data. Case 3 makes them clear fit, firmware and "provable erasure" before they are supply again, with a custody record.
 
 At the rack, memory waits for the drives' sanitization. At the bench, it shouldn't wait for anything. Split the two flows there, with one record linking them to the server they came from. And don't let memory's urgency rush the drives past erasure.
@@ -798,7 +798,7 @@ Order the work across both by value per technician hour, at each part's own shad
 Three places connect the programs directly:
 
 - **Offload to flash.** Moving cold memory to compressed memory or flash saves DRAM ([move 4](#4-free-memory-in-the-fleet)). In practice it spends flash that is also short. Count it as a trade, not a saving: GB of memory freed against TB of flash spent, each at its own shadow price.
-- **Harvested drives as offload devices.** A harvested drive with high remaining endurance could host an offload tier. Offload writes wear drives, so use only drives with high remaining endurance, one of Case 3's five dimensions, and watch wear.
+- **Harvested drives as offload devices.** A harvested drive could host an offload tier. Offload writes wear drives, so use only drives with high remaining endurance, one of Case 3's five dimensions, and watch wear.
 - **The expander slot and the drive bay compete.** A new server's design fixes how many CXL slots and drive bays it has. Specify both when you order, as one commit point ([decide it early](#decide-it-early)).
 
 ### Spinning disk, the last step down
@@ -845,8 +845,8 @@ Run them as one program with two parts.
 Invented and illustrative, and a different set of retirements from the planner's arithmetic. In one quarter of 2027, 1,000 servers retire, memory binds hard and flash binds moderately.
 
 - **Weeks 1–2.** One decision per server. 150 stay as bridges, 100 are redeployed whole and 750 are harvested. The 150 bridges each need spare modules and spare drives.
-- **Weeks 3–10.** One visit per harvested server, memory-rich servers first. Modules go to spares, then re-population, then expanders. Drives queue for erasure.
-- **Weeks 6–12.** Drives clear erasure and grading. The high-endurance grade goes to spares and an offload tier; the rest to workloads or exit.
+- **Weeks 3–10.** Drives are sanitized in place and verified. Then one visit per harvested server pulls both parts, memory-rich servers first. Modules go to spares, then re-population, then expanders.
+- **Weeks 6–12.** Drives clear grading and custody. Any that failed sanitization go to destruction. The high-endurance grade goes to spares and an offload tier; the rest to workloads or exit.
 - **Each week.** The forum reviews the ranked list across both parts. The dashboard shows GB and TB recovered per technician hour, side by side.
 
 **Working if:** each retiring server gets one decision and one visit, both parts sit in one record, and the forum's log shows which harvest gave way when they collided.
@@ -981,7 +981,7 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 - **Efficiency booked as savings.** Finance takes the freed memory. Teams stop freeing it.
 - **Compressing the wrong memory.** Hot pages compressed to hit a target slow the service down. Measure coldness first.
 - **Freed memory paid for in disk.** A cache shrinks, misses fall to flash and disk, and rebuilds slow at the bottom priority. Nobody connects the two until a second drive fails.
-- **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the drains, and the second crew finds the rack empty.
+- **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the tickets and visits, and the second crew finds the rack empty.
 - **A claw-back that teaches hoarding.** The sweep takes memory and gives nothing back at the next peak. Teams learn to touch memory to keep it.
 - **A tier sized to the harvest.** Expanders are built for every module that passed its test. Half the hosts have too little cold memory to fill them.
 - **Memory pulled before the drives are clean.** The urgent part leaves first, and the server can no longer run its own sanitization.
@@ -1139,6 +1139,8 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 5. **Does one driver move memory and accelerators together?** AI demand drives both. The paper warns: "Name the driver; don't infer independence from a low measured correlation" (Section 6.6). [argued]
 6. **What is a delayed training run worth?** Cloud revenue has a price per TB. A research delay doesn't. Nobody has published a way to compare them. [unmeasured]
 7. **Does the wafer ratio keep rising?** One maker says the gap between HBM and ordinary memory is widening. No public series shows by how much per generation. [unmeasured]
+8. **How do harvested modules behave in a second life?** The published CXL design reports no error rates for its reused modules. Case 3 asks the same of drives. [unmeasured]
+9. **What does a smaller cache cost in disk?** No public study links memory freed by shrinking caches to the read load it adds below. [unmeasured]
 
 ## Where this comes from
 
