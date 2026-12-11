@@ -22,8 +22,8 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
-2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
-3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; a streaming service from Case 2; and APIs in a shortage, on both sides of the interface.
+2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
+3. **Where you sit.** Inside a company that sells cloud and builds AI, and if you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
@@ -167,7 +167,7 @@ X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X need
 
 **The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5).
 
-### Supply that won't stretch, and won't swap
+## Supply that won't stretch, and won't swap
 
 Two properties of supply decide how a shortage plays out. *Elasticity* is how far supply stretches when price or time allows. *Fungibility* is how freely one unit can serve another need. In this shortage, memory has little of either where it matters [argued].
 
@@ -194,13 +194,6 @@ Demand has elasticity too. Inside a company, a higher price rations little while
 4. **Granted.** A grant serves one service, in one region. Moving it takes a drain and a migration.
 5. **On the shelf.** Returned memory comes back in slivers. It serves only work that fits the units it can place ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
 
-**Keep fungibility on purpose** [argued]:
-
-- **Postpone the binding decisions.** Fix the HBM and ordinary-memory split at the order, and the split between machine shapes at the build order, as late as each allows.
-- **Keep modules uncommitted until they're needed.** Memory in the parts cage serves any platform of its generation. Memory built into a server serves one.
-- **Write substitutions down.** List which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
-- **Chain, don't universalize.** If each workload can run on two shapes, and the pairs link into a chain, most of the benefit of total flexibility follows. "Limited flexibility (i.e., each plant builds only a few products), configured in the right way, yields most of the benefits of total flexibility," in Jordan and Graves' words [77]. The seed paper offers the read-across as an analogy, not a fleet result.
-
 **The same point, at fleet scale.** The second edition of the SRE book frames fungibility as placement, not just quantity. It is "about making that capacity available to the right consumer, in the right location, at the right time." It adds that "this is not a standard multidimensional bin-packing problem, because you can actively influence the size and shape of the bin and its contents." And: "When growth hits physical limits, you must solve demand shaping and supply shaping together." Its levers are "architecting services to tolerate constraints, time-shifting workloads, and improving network connectivity" (Gordon, Kirby, Hixson et al., 2026) [7].
 
 The chapter draws this as a grid of regions against resource families, with some cells stranded and others overloaded. Here is the same shape in this scenario. The fill figures are invented and illustrative:
@@ -219,7 +212,7 @@ Read the grid by column, then by row [argued]:
 - **Time-shifting still works within a region.** Batch that needs memory can wait for the overnight trough ([move 5](#5-shape-demand); [time zones are a pool too](#13-pool-quota-and-know-when-pooling-breaks)).
 - **Connectivity moves the stateless work.** A region with lower memory fill can take stateless work if the network is there. Stateful work like Service X moves slowly.
 
-There is a catch. A shortage makes fungibility worth more, just when many memory-saving moves spend it. Re-packing onto fixed shapes, custom configurations and CXL tiers all bind memory to one use. So price it: a lever that binds memory to one shape should free more than the flexibility it costs [argued].
+Move 3 keeps fungibility on purpose. There is a catch. A shortage makes fungibility worth more, just when many memory-saving moves spend it. Re-packing onto fixed shapes, custom configurations and CXL tiers all bind memory to one use. So price it: a lever that binds memory to one shape should free more than the flexibility it costs [argued].
 
 ## The response, in five moves
 
@@ -255,7 +248,7 @@ Then make it routine. The seed paper suggests running it on a set cadence, or wh
 
 A normal annual cycle builds safeguards into the plan: buffers, signed risk ratios, scenarios, options, a risk register. A shortage tests all of them at once. In its first weeks, they are also the first memory anyone reaches for. So check them early, before they are spent [argued].
 
-The same chapter draws the parallel with error budgets: "Just as 100% uptime is the wrong target for reliability, provisioning for every statistical edge case is the wrong target for capacity; you must make deliberate choices based on your explicit risk tolerance." Without a clear target, "a business assumes unclear risks and may be surprised by its actual exposure during an incident" (Gordon, Kirby, Hixson et al., 2026) [7]. The safeguards are where that tolerance is written down. Re-checking them in a shortage is re-stating it, in GB [argued].
+The same chapter draws the parallel with error budgets. "Just as 100% uptime is the wrong target for reliability, provisioning for every statistical edge case is the wrong target for capacity; you must make deliberate choices based on your explicit risk tolerance." Without a clear target, "a business assumes unclear risks and may be surprised by its actual exposure during an incident" (Gordon, Kirby, Hixson et al., 2026) [7]. The safeguards are where that tolerance is written down. Re-checking them in a shortage is re-stating it, in GB [argued].
 
 The seed paper names six kinds of buffer, "each with its own owner and sizing" (Section 6.3). Add the plan's other safeguards, and ask of each what the shortage does to it:
 
@@ -289,7 +282,7 @@ Three rules keep the safeguards honest [argued]:
 
 1. **A draw on a safeguard is a decision, not a leak.** Each draw is logged with an owner, a reason and a date to restore it. The seed paper treats a draw on stock the same way: "a debt with a date" (Section 6.3).
 2. **Safeguards are not slack.** The failure reserve stays off every reclaim and claw-back list (Section 4). Move 1's ledger keeps it on its own line for that reason.
-3. **Stress the plan before it meets the shortage.** Run one hard case through it: fill at 60% of orders (the low end of the public reports, below the scenario's 70%), a four-quarter lead time, and one region lost at the peak. Then add an attack on the same night. See which safeguard breaks first. A memory twin can run this each night once it exists ([design D](#the-practices-own-designs-built-on-top)).
+3. **Stress the plan before it meets the shortage.** Run one hard case through it. Take fill at 60% of orders, the low end of the public reports and below the scenario's 70%. Add a four-quarter lead time, and one region lost at the peak. Then add an attack on the same night. See which safeguard breaks first. A memory twin can run this each night once it exists ([design D](#the-practices-own-designs-built-on-top)).
 
 **Working if:** every safeguard has an owner and a size re-checked against the shortage, and every draw on one is in the log with a restore date.
 
@@ -385,7 +378,9 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 - **Buy forward, but only the base.** Long-term agreements are the slow layer now. The seed paper's rule fits: "send a vendor the base, hold the high as options, and keep internal padding from reaching it" (Section 6.2).
 - **Forecast honestly to suppliers.** Suppliers that ration also score your forecasts. A buyer whose orders run high gets discounted [argued, after the seed paper's reading of the rationing game in Section 6.2].
 - **Move the commit points.** A longer cautious lead time moves each memory commit point earlier (Section 6.5). In this scenario it moves two quarters. Put every memory order and agreement date on the commit-point map (mechanism 13).
-- **Widen what you can accept.** Qualify more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued].
+- **Widen what you can accept.** Qualify more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued]. Write the substitutions down: which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
+- **Keep modules uncommitted until they're needed.** Memory in the parts cage serves any platform of its generation. Memory built into a server serves one.
+- **Chain, don't universalize.** If each workload can run on two shapes, and the pairs link into a chain, most of the benefit of total flexibility follows. "Limited flexibility (i.e., each plant builds only a few products), configured in the right way, yields most of the benefits of total flexibility," in Jordan and Graves' words [77]. The seed paper offers the read-across as an analogy, not a fleet result.
 - **Re-shape the server, not only the ask.** A lower memory-per-core ratio for new standard machines saves memory across the whole fleet. Keep a separate, smaller pool of high-memory machines for the work that needs them [argued].
 - **Check bandwidth before you remove modules.** Fewer modules per processor can cost more than capacity. One server maker measured 69% of full memory bandwidth with 8 of 12 channels filled (Lenovo Press, vendor, August 2025). Fewer, denser modules keep every channel filled, but dense modules may be the scarcest part [argued].
 - **Take supply early, in phases, for tolerant work.** The SRE book's second edition describes a phased delivery model, used "to bring basic compute, power, and networking online months ahead of the traditional baseline schedule." That early capacity "carries a higher risk of localized instability or stockouts." The authors route "workloads that are latency-tolerant or resilient to transient capacity shortfalls" to it (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory shortage, the reading is direct [argued]. A server that lands partly populated, waiting for its full memory, is early-phase supply. Give it to work tagged as tolerant ([move 4](#4-free-memory-in-the-fleet)), and not to anything with a floor. Two costs come with it. A server with empty channels has less memory bandwidth, as the bullet above shows. And filling it later takes a second drain and a second visit ([the floor](#the-work-on-the-floor)). Book both before taking the early phase [argued].
@@ -407,7 +402,7 @@ One maker describes its agreements as "a pricing band that has a floor and a cei
 
 - **Size the floor against the forecast range.** For example, if you commit to 1,000 TB a year for five years at a floor of $15 per GB, the floor is $15 million a year. If the market falls to $10 in year three, the floor costs $5 million a year more than the market for three years. All of these numbers are invented and illustrative. Compare that with what a year without the memory would have cost.
 - **Don't count on the older generation.** Public reports put DDR4, the server memory generation before today's DDR5, near the end of its life at two of the three large makers (TrendForce News, January 2026). It is a bridge for platforms you already run, not a second source for new ones [argued].
-- **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL (Compute Express Link, a standard for attaching memory over a server's expansion lanes). It took a custom chip and kernel work, so treat it as a multi-year lever [argued]. [Reusing old memory behind a new interface](#reusing-old-memory-behind-a-new-interface) works it through.
+- **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL. CXL (Compute Express Link) is a standard for attaching memory over a server's expansion lanes. It took a custom chip and kernel work, so treat it as a multi-year lever [argued]. [Reusing old memory behind a new interface](#reusing-old-memory-behind-a-new-interface) works it through.
 - **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
 - **Report late servers by the part that held them.** A server ships only when every part does. Add a blocking-part field to each late delivery, so memory shows up by name (mechanism 11) [argued].
 - **Don't strand the other parts.** For example, if memory covers 70% of an order, the processors, drives and boards for the rest wait in a warehouse. Order them to the memory you are confirmed for [argued].
@@ -514,9 +509,51 @@ Show each owner the dial's cost in GB and in the common unit, at the shadow pric
 
 **Working if:** intake asks arrive with a memory coefficient, and the ranked list, not the loudest team, decides who waits.
 
+### Dissect the traffic
+
+*Extends move 5: shape demand class by class.*
+
+A service's traffic isn't one stream. It is a mix of classes with different memory costs and different tolerances, and an average hides all of them. Split it, measure memory per request in each class, and the levers stop being general [argued].
+
+The mix is often not what owners assume. On one large network on 2 December 2025, people generated 47% of HTML requests and non-AI bots 44%; AI bots averaged 4.2% over the year (Cloudflare, provider's account, December 2025). A service's own share will differ. The point is to measure it.
+
+Split along these axes:
+
+| Axis | The question | What it can reveal |
+|---|---|---|
+| Caller | Who sent it: a product, an internal service, a partner, a crawler, a health check, a retry? | Traffic nobody would pay for at the peak. The seed paper's grain problem asks the same: who caused the load (Section 5.1) |
+| Interactivity | Is a person waiting for the answer? | Batch-like work riding an interactive path. Move it to a batch tier or off the peak |
+| Latency tolerance | How much slower could it be? | See the tags in [move 4](#4-free-memory-in-the-fleet) |
+| Criticality | What happens if it fails? | See the tags in [move 4](#4-free-memory-in-the-fleet); the SRE book carries it on every request ([overload and retries](#overload-and-retries)) |
+| Freshness | How stale may the answer be? | Answers that can come from a cheaper, slower store, or be recomputed instead of kept |
+| Reuse | How often is the same data asked for? | A hot head worth keeping in memory, and a cold tail worth tiering. Web requests have long been found to follow a Zipf-like popularity curve (Breslau et al., 1999) |
+| Size and time in system | How much memory does one request hold, and for how long? | A few large or slow requests holding most of the memory in flight: long contexts, big uploads, slow clients |
+| Time and place | When and where does it peak? | Work that could move off the coincident peak, or to another region |
+
+**How to do it** [argued]:
+
+1. **Sample requests with their labels.** Caller, interface, size, duration and result. A small sample at the peak is enough to start.
+2. **Price each class in memory.** Use the four parts ([pick the driver](#pick-the-driver-memory-actually-follows)): in-flight memory is rate times time in system, plus each class's share of the cache.
+3. **Rank the classes by memory at the peak,** not by request count. A class with few requests can hold the most memory.
+4. **Tag each class** with its latency tolerance and criticality ([move 4](#4-free-memory-in-the-fleet)).
+5. **Match each class to a lever,** and give the lever an owner.
+6. **Measure again** after the lever lands, against the baseline (move 1).
+
+For example, invented and illustrative: Service X's peak traffic splits like this.
+
+| Class | Share of requests | Share of peak memory | Tolerance | Lever |
+|---|---|---|---|---|
+| Product reads, a person waiting | 60% | 55% | Low | Keep in fast memory |
+| Internal analytics scans | 8% | 20% | High; batch-like | Move to a replica, off the peak |
+| Retries | 10% | 8% | None needed | Retry budget at one layer |
+| Partner polling | 12% | 7% | High; freshness of minutes | Longer interval, or push instead of poll |
+| Crawlers and health checks | 10% | 10% | High | Serve from a cheaper tier, or rate-limit at the peak |
+
+The scans are 8% of requests but 20% of peak memory: they sweep data through the cache and evict what product reads need. Moving them off the peak, budgeting retries and slowing the polling touch 35% of peak memory without touching a single person's request. How much of that is freed depends on each lever, and is measured after it lands.
+
 ## Making efficiency the real supply
 
-*Extends moves 2 and 4: govern the scarce dimension, and free memory in the fleet.*
+*Part 2, continued: the tools behind the moves. Extends moves 2 and 4: govern the scarce dimension, and free memory in the fleet.*
 
 If efficiency, reuse and re-shaping are the real supply, run them like supply. A supplier has a pipeline, commitments, a price and a scorecard. Efficiency work usually has none of these. It lives in engineering backlogs, and it is counted only after it lands. In a long shortage, that is too late to plan with [argued].
 
@@ -649,7 +686,7 @@ In a normal year, a release that needs 5% more memory per unit of work is absorb
 
 Unexpected circumstances make it worse. Failovers, cold starts, month-end and a live peak run code paths that ordinary days don't. A regression that hides on a normal Tuesday shows up as out-of-memory kills on the worst night.
 
-Small regressions matter at scale. Meta's FBDetect catches "regressions as small as 0.005% in noisy production environments," and its authors say it catches each year "regressions that would have wasted millions of servers if left undetected" (Yoon et al., 2024). In 2026 Meta described agents that produce "a pull request to fix forward the regression automatically" (Meta, provider's account, April 2026). Both are about compute and power more than memory, but the method carries over.
+Small regressions matter at scale. Meta's FBDetect, as published in 2024, caught "regressions as small as 0.005% in noisy production environments." Its authors say it catches, each year, "regressions that would have wasted millions of servers if left undetected" (Yoon et al., 2024). In 2026 Meta described agents that produce "a pull request to fix forward the regression automatically" (Meta, provider's account, April 2026). Both are about compute and power more than memory, but the method carries over.
 
 What to do [argued]:
 
@@ -813,10 +850,10 @@ In normal years these are tuned for use. In a shortage, they are tuned for the s
 | Oversubscription ratio | From last year's history | Set for memory apart from CPU, from history that includes shared-driver days |
 | Reclaim | Preempt the lowest priority | Preempt only borrowers tagged as tolerant, with notice; never a floor |
 
-**Where a shortage presses on it.** The chapter names the risk itself: "if every product or service tries to use all of its capacity at the same time, there may not be enough physical capacity to meet the demand." That is a stockout, and pooling "requires services to have *stockout resiliency*, meaning they can withstand short periods without enough physical capacity" [7]. A shortage raises that risk in four ways:
+**Where a shortage presses on it.** The chapter names the risk itself. If "every product or service tries to use all of its capacity at the same time, there may not be enough physical capacity to meet the demand." That is a stockout, and pooling "requires services to have *stockout resiliency*, meaning they can withstand short periods without enough physical capacity" [7]. A shortage raises that risk in four ways:
 
 1. **Correlated peaks undo the pooling gain.** The peak of sums is lower only while peaks don't coincide. A shared driver, such as one AI launch, a live event or a region's failover, makes them coincide. Then the peak of sums climbs back toward the sum of peaks (Section 6.6).
-2. **Memory stockouts fail harder.** For CPU, a stockout is a scheduling delay. For memory, it can be a process killed. So oversubscribe memory less than CPU, and test which services really have stockout resiliency.
+2. **Memory stockouts fail harder** ([which percentile](#which-percentile)). So oversubscribe memory less than CPU, and test which services really have stockout resiliency.
 3. **The grace window becomes a lever.** A shorter hold frees memory sooner, but brings back the cold starts and spikes the window was there to absorb. Set it per service class, not fleet-wide.
 4. **The halt-and-alert moments multiply.** When foundational layers run near their buffers, every limit reached is a trade-off between throttling and finding more. Decide in advance, on the ranked list, which services may still grow (move 2).
 
@@ -856,283 +893,6 @@ One calendar, for the steps before the moves, the moves and the tools:
 2. **Week 2.** Take the dated snapshot. List what can't move. Name an owner and a size for every safeguard ([the safeguards](#then-re-check-the-safeguards)). List every efficiency idea as a pipeline line, with a stage and an owner.
 3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule, the shortage rule and the claw-back rule in the forum. List every rule that grants memory without a person ([the organic plan](#question-the-organic-plan)).
 4. **Week 4.** Restart the forecast from the snapshot. Hold the first re-shaping reviews, and size the bridge from what is rolling out. Turn on the memory gate for releases (tool 10). Run the stress case once.
-
-## Question the organic plan
-
-*Extends moves 1 and 2: the growth nobody declares.*
-
-Most memory isn't granted through a declaration. It arrives on the organic path: a trend rolled forward, a standing growth rule, an automatic top-up, a default machine shape, a renewal at last year's grant plus growth. Organic growth is the kind that comes from "the natural adoption and usage of your product by customers" (Hixson and Guliani, via the seed paper [6]).
-
-The seed paper aims its discipline at step changes. Organic demand goes to a statistical baseline: "smooth the organic baseline statistically, keep a register of discontinuities, and declare launches" (Section 5.3). A launch joins that baseline once its ramp is complete (Section 5.4). In a normal year, that is right. The organic path is cheap on purpose, and nobody reviews every trend line.
-
-Not every trend line earns a review. The SRE chapter's first decision applies: "Is your service large enough, growing quickly enough, or critical enough to warrant it?" (Gordon, Kirby, Hixson et al., 2026) [7]. A shortage adds a fourth question: does it hold enough memory to matter? Review the services that do, and leave the long tail on its rules [argued].
-
-In a shortage, it becomes the largest claim nobody has looked at [argued]. Five reasons:
-
-1. **Nobody asks for it.** It arrives by formula, so no one defends it at the forum, and no one is asked to.
-2. **The trend was set when memory was cheap.** It carries the habits of that time: generous headroom, large default shapes, caches never trimmed.
-3. **It is often a trend of grants, not of use.** A forecast fitted to allocated memory grows the over-held line along with the work.
-4. **It can't see the break.** The seed paper warns that a capacity trend "can't tell a one-time jump from a change in direction" (Section 5.3). A price that doubles is a break. So is every efficiency lever that lands.
-5. **Steps hide in it.** The seed paper names the game of declaring organic growth as a launch to jump the queue (Section 10.3). In a shortage, the reverse pays: a launch that rides the trend never meets the forum.
-
-### What to question
-
-**Forecast from use, not from grants.** Fit the organic trend to used memory at peak, normalized by the driver, from the move 1 baseline. Then add a stated buffer, sized and owned like any other (Section 6.3). A trend of grants is a trend of hoarding.
-
-**Restate the trend at the break.** Treat the shortage as a split. Restate the series from the frozen baseline, and let each landed lever lower it. Don't let a trend from 2025 extend into 2027.
-
-**List every rule that grants memory without a person.** Each one gets an owner, a trigger, a cap and a shortage setting [argued]:
-
-| Rule | What it does in a normal year | The shortage setting to consider |
-|---|---|---|
-| Renewal at last year's grant plus growth | Rolls the old grant forward | Renew at used at peak, plus the trend of use, plus a stated buffer |
-| Top-up at a utilization trigger | Grants more when use reaches, say, 80% of a grant | Raise the trigger for services that can wait, and keep it for those that can't |
-| Autoscaler maximums | Let a service grow on its own up to a ceiling | Check that each ceiling still fits the confirmed supply |
-| Default machine shape | Hands every new service a memory-rich shape | Default to the leanest shape that fits; ask for a reason to go larger |
-| Default container or VM memory size | Sizes new work by template | Size from measured use after a short trial ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically) catches the rest) |
-| Headroom percentage | Adds a fixed share to every grant | Size headroom per service, by kind (Section 6.3) |
-
-**Give organic growth a place on the ranked list.** Organic growth isn't free because it is expected. Split it into tranches: growth already sold to customers, internal services' trend, and speculative growth. Rank each tranche with everything else. The cut line applies to all three (Section 9.2) [argued].
-
-**Pull the steps out.** Any jump in a trend larger than a set size goes to the discontinuity register (mechanism 6). If it is a launch, it becomes a declaration (mechanism 12). Then it is ranked like one.
-
-**Keep it light.** The organic path is cheap because it isn't reviewed line by line. Review by exception: the largest services, the fastest trends, and every automatic rule once. Leave the rest on the formula [argued]. One published trace supports it: "the top 1% of jobs consume over 99% of resources" (Tirmazi et al., 2020). A few reviews cover most of the memory.
-
-### For example
-
-Service X is the wrong place to look. Most of its 1.6 TB is Product A's launch, which already went through the forum. The organic path is where memory goes unreviewed, so the example is a different one.
-
-Invented and illustrative. An internal platform hosts 400 services. Together they hold 200 TB of granted memory. Each year, every grant renews at last year's size plus 25%.
-
-| Basis | Next year's grants | Change from today's 200 TB |
-|---|---|---|
-| The renewal rule: 200 × 1.25 | 250 TB | 50 TB more |
-| From use: used at peak 150 TB × 1.15 trend of use = 172.5 TB, plus a stated 10% buffer | about 190 TB | about 10 TB less |
-
-The rule asks for 50 TB of new memory. Sized from use, the platform needs none, and about 10 TB goes back to the shelf at renewal. The difference is about 60 TB. At the lever ladder's invented spot price of $30 per GB, that is about $1.8 million of memory nobody asked for by name.
-
-Review by exception. Say the 20 largest services hold 140 TB, 70% of the grants. Review those 20 by hand. Put the other 380 on the use-based rule, with a shortage setting and an owner for the rule. All figures are invented.
-
-It is the cheapest lever on the ladder: it costs a spreadsheet and a rule change, not a migration [argued].
-
-**Working if:** every automatic rule that grants memory has an owner and a shortage setting. Organic forecasts are fitted to use, not grants. Organic growth sits on the ranked list in tranches.
-
-## Forecasting organic memory: drivers and methods
-
-*Extends move 1 and the organic review: how to fit the curve.*
-
-To forecast a service, understand it in terms of what it consumes. Find a metric such as daily active users or queries per second that tracks its resource use closely. Then forecast the organic part from past use, with statistical methods such as linear regression, Holt–Winters smoothing or ARIMA. This is the method the SRE book's second edition sets out (Gordon, Kirby, Hixson et al., 2026) [7]. The methods themselves are older: exponential smoothing with trend and season from Holt (1957) and Winters (1960), and ARIMA from Box and Jenkins (1970). Hyndman and Athanasopoulos teach all three [56].
-
-That advice holds for memory, with two twists. Memory follows a different driver from CPU. And in a shortage, the past stops describing the future at exactly the point you need it [argued].
-
-### Pick the driver memory actually follows
-
-CPU is a flow: it tracks the work arriving each second. Memory is mostly a stock: it tracks what the service holds. So the driver that fits CPU often fits memory poorly [argued].
-
-Split a service's memory into four parts, each with its own driver:
-
-| Part | What it holds | Its driver |
-|---|---|---|
-| Fixed | Binaries, runtimes, indexes loaded at start | None: a step per instance or per release |
-| Per stock | Sessions, profiles, keys, data in memory, model weights | Users, stored GB, keys, models served |
-| Per flow | Requests in flight and their buffers | Requests per second × time in system × bytes per request |
-| Cache | Whatever the service chose to keep | A choice, sized by its hit-rate curve |
-
-The per-flow part follows Little's law (Little, 1961): what is in flight equals the arrival rate times the time each request stays. So queries per second drive memory only through latency. Double the latency and the same traffic holds twice the memory in flight.
-
-The cache isn't driven at all. It is a decision ([what each lever risks](#what-each-lever-risks)). Forecast it as the size the owner chose, not as a trend.
-
-So for most memory-heavy services, a stock driver beats queries per second: daily active users, GB stored, keys or models served. The seed paper's sources pick a business driver the same way, such as daily active users [7]. One fleet regressed each service on its most-correlated business metric (Section 3) [13].
-
-### Dissect the traffic
-
-A service's traffic isn't one stream. It is a mix of classes with different memory costs and different tolerances, and an average hides all of them. Split it, measure memory per request in each class, and the levers stop being general [argued].
-
-The mix is often not what owners assume. On one large network on 2 December 2025, people generated 47% of HTML requests and non-AI bots 44%; AI bots averaged 4.2% over the year (Cloudflare, provider's account, December 2025). A service's own share will differ. The point is to measure it.
-
-Split along these axes:
-
-| Axis | The question | What it can reveal |
-|---|---|---|
-| Caller | Who sent it: a product, an internal service, a partner, a crawler, a health check, a retry? | Traffic nobody would pay for at the peak. The seed paper's grain problem asks the same: who caused the load (Section 5.1) |
-| Interactivity | Is a person waiting for the answer? | Batch-like work riding an interactive path. Move it to a batch tier or off the peak |
-| Latency tolerance | How much slower could it be, measured at its high percentile? | Room to compress, tier or shrink caches ([move 4](#4-free-memory-in-the-fleet)) |
-| Criticality | What happens if it fails? | What sheds first. The SRE book carries this on every request ([overload and retries](#overload-and-retries)) |
-| Freshness | How stale may the answer be? | Answers that can come from a cheaper, slower store, or be recomputed instead of kept |
-| Reuse | How often is the same data asked for? | A hot head worth keeping in memory, and a cold tail worth tiering. Web requests have long been found to follow a Zipf-like popularity curve (Breslau et al., 1999) |
-| Size and time in system | How much memory does one request hold, and for how long? | A few large or slow requests holding most of the memory in flight: long contexts, big uploads, slow clients |
-| Time and place | When and where does it peak? | Work that could move off the coincident peak, or to another region |
-
-**How to do it** [argued]:
-
-1. **Sample requests with their labels.** Caller, interface, size, duration and result. A small sample at the peak is enough to start.
-2. **Price each class in memory.** Use the four parts ([pick the driver](#pick-the-driver-memory-actually-follows)): in-flight memory is rate times time in system, plus each class's share of the cache.
-3. **Rank the classes by memory at the peak,** not by request count. A class with few requests can hold the most memory.
-4. **Tag each class** with its latency tolerance and criticality ([move 4](#4-free-memory-in-the-fleet)).
-5. **Match each class to a lever,** and give the lever an owner.
-6. **Measure again** after the lever lands, against the baseline (move 1).
-
-For example, invented and illustrative: Service X's peak traffic splits like this.
-
-| Class | Share of requests | Share of peak memory | Tolerance | Lever |
-|---|---|---|---|---|
-| Product reads, a person waiting | 60% | 55% | Low | Keep in fast memory |
-| Internal analytics scans | 8% | 20% | High; batch-like | Move to a replica, off the peak |
-| Retries | 10% | 8% | None needed | Retry budget at one layer |
-| Partner polling | 12% | 7% | High; freshness of minutes | Longer interval, or push instead of poll |
-| Crawlers and health checks | 10% | 10% | High | Serve from a cheaper tier, or rate-limit at the peak |
-
-The scans are 8% of requests but 20% of peak memory: they sweep data through the cache and evict what product reads need. Moving them off the peak, budgeting retries and slowing the polling touch 35% of peak memory without touching a single person's request. How much of that is freed depends on each lever, and is measured after it lands.
-
-### Test the correlation honestly
-
-Two series that both grow will correlate, whether one drives the other or not. A high correlation of levels proves little [argued].
-
-- **Correlate the changes, not the levels.** Compare month-over-month changes in memory with changes in the driver. A real driver moves with memory in the short run too. Forecasters call the trap spurious regression [56]. Take out the season first, and leave out the month a lever landed, or both will blur the test.
-- **Watch the ratio.** Memory per unit of driver should hold steady, or move only when something changed. A ratio that drifts every month is a sign of the wrong driver.
-- **Use the peak.** Fit used memory at a high percentile, not the average. Memory that runs short at the peak kills processes (move 1; [which percentile](#which-percentile)).
-- **Check the residuals by season.** A driver that explains the year but misses every December misses the month that matters.
-
-### Which percentile
-
-"Use the peak" needs a number. Two different percentiles are at work, and they answer different questions [argued]:
-
-1. **A percentile of use: what the service needs.** Take used memory over a window and read a high percentile, such as the 95th or 99th.
-2. **A percentile of the forecast: what you buy against.** A forecast is a range. The SRE chapter asks for percentile forecasts, backtested, to choose a "target confidence level" (Section 3) [7].
-
-Both are the chapter's "explicit risk tolerance" turned into a number. Name the percentile, and you have named the risk you accept [argued].
-
-**For use, memory needs a higher percentile than CPU.** A p95 of five-minute samples means memory runs above that line 5% of the time: over an hour a day. For CPU, that hour is slow requests. For memory, it is out-of-memory kills, unless the service can shed load gracefully. So size memory grants at p99 or the maximum over a full business cycle, with month-end, failover and the peak event in the window. Keep p95 for work that degrades rather than dies.
-
-Why the tail, not the average? Dean and Barroso showed that in large fleets, rare slow responses on a few machines set the experience of many requests (Dean and Barroso, 2013). Memory has its own tail, and its cost is a kill, not a delay [argued].
-
-**The window matters as much as the percentile.** A p99 over a quiet week understates a p99 over a quarter with a launch in it. Name the window with the number, every time.
-
-**Per instance and in total are different numbers.** Each instance's p99 sizes its own limit. The fleet total is smaller, because instances don't all peak together. Size the pool to the coincident peak, as the seed paper prices capacity (Section 5.2), and each instance's limit to its own.
-
-**For the forecast, the signed ratio picks the percentile.** The seed paper's example: "a 4 : 1 ratio covers the eighth of ten outcomes" (Section 10.2). Shortage costs four times idle, so buy to about the 80th percentile. In this shortage, running short costs more than ever, so the target percentile rises. Supply may not reach it. The distance between the target percentile and confirmed supply is the named gap (mechanism 11).
-
-For example, Service X's used memory over the first quarter of 2027, invented and illustrative:
-
-| Reading | GB | What sizing to it would mean |
-|---|---|---|
-| Average | 4,900 | Short most afternoons |
-| p95 of five-minute samples | 5,350 | Above it over an hour a day: kills at every daily peak |
-| p99 over the quarter | 5,520 | Above it about 22 hours in the quarter, all of them failover: two drills and one real loss. The baseline's "used at peak" |
-| Maximum over the quarter | 5,600 | The worst failover hour; covered by the failure reserve, not the grant |
-
-The baseline in move 1 uses p99 over the quarter. That works for X because every hour above its p99 was a failure event, and the 300 GB reserve line covers those. X's headroom sits in that line, not inside its grant. So grants above p99 are over-held (move 1). If ordinary peaks such as month-end sit above p99, the line is too low. Use the highest ordinary peak, or add a stated headroom, and count only grants above that.
-
-### What the methods assume, and how each fails here
-
-Simple statistical methods are often "surprisingly effective" (Section 5.3) [56]. Each one still assumes the past continues:
-
-| Method | What it assumes | Good for | How it fails in a shortage |
-|---|---|---|---|
-| Linear regression on a driver | Memory = a + b × driver, with a steady b | An attributable forecast: each term has an owner | When a lever changes b, it averages the old and new regimes |
-| Quantile regression | The same, for a high percentile | Forecasting the peak directly; one published fleet used the 99th percentile [13] | Same as above |
-| Holt–Winters smoothing | A level, a trend and a season, each updated as data arrives | Seasonal organic series | It reads a one-time drop as slower growth |
-| ARIMA, with seasonal terms | The series' own past values and errors predict the next | Short horizons with stable patterns | Needs several seasons of history; misreads the break the same way |
-| Pretrained forecasting models | Patterns learned from many other series | Many series at once ([shift 6](#what-public-work-already-shows)) | Has never seen this break either |
-
-A capacity trend "can't tell a one-time jump from a change in direction" (Section 5.3). Every method in the table shares that blind spot. The fix isn't a better method. It is restating the series at the break.
-
-### Forecast the driver; decide the coefficient
-
-In a shortage, forecast in three steps [argued]:
-
-1. **Forecast the driver statistically.** Users, GB stored or keys follow the product, not the shortage. Holt–Winters or ARIMA does this well.
-2. **Decide the coefficient.** Memory per unit of driver is no longer a trend. It is what the team commits to ([tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to)), restated each time a lever lands (Section 5.3).
-3. **Add the parts back.** Memory = fixed + driver forecast × committed coefficient + per-flow memory + the cache the owner chose.
-
-The split also gives each error an owner. A miss in the driver belongs to the product. A miss in the coefficient belongs to the service. That is the seed paper's variance decomposition, volume against coefficient (Section 5).
-
-### A worked comparison
-
-Invented and illustrative. A service's memory at peak grows with its daily active users, about 2% a month, with a December peak. Each million users holds 3 TB, plus a fixed 20 TB. In July 2026 a compression lever lands, and each million users now holds 2.55 TB. Queries per user drift up 1.2% a month as features grow, so queries per second grow faster than users.
-
-Each method is fitted on 2023–2026 and forecasts 2027. A short script generated the series 100 times with different noise. The table shows the median result. The split forecast was given the break date, which is the point: the discontinuity register supplies it.
-
-| Method | Average error in 2027 | Direction |
-|---|---|---|
-| Holt–Winters on memory itself | 4.5% | Under: it read the drop as slower growth |
-| Seasonal ARIMA on memory itself | 4.5% | Under, for the same reason |
-| Regression on users, all history | 4.4% | Over: it averaged the two coefficients |
-| Regression on queries per second | 7.7% | Over: queries grew faster than memory |
-| Users forecast by Holt–Winters × the restated coefficient | 1.9% | Slightly under: the users forecast ran low |
-
-Four readings:
-
-- **Levels fooled both drivers.** Memory correlated 0.97 with users and 0.95 with queries per second, in levels. In monthly changes, users scored 0.62 and queries 0.46. The changes picked the right driver; the levels didn't.
-- **Methods fitted through the break erred in opposite directions.** Smoothing undershot; regression overshot. Neither is a safe default.
-- **The split forecast won 86 runs of 100.** Its remaining error sat in the users forecast, where the product team can own it.
-- **A lucky month proves nothing.** Regression on all history won 13 runs, usually because two errors cancelled: a coefficient too high against a users forecast too low. The seed paper calls offsetting errors "luck, not a plan working" (Section 7).
-
-Two further runs sharpen the lesson. Holt–Winters on memory, restated at the break, missed by 2.1%: restating helps any method. And the split forecast leaned low because its users forecast used a straight-line trend on growth that compounds. Fitted on a compounding trend, it missed by 1.4%, with no lean. About half of the 4.5% miss in the first row is the same straight-line trend, not the break.
-
-A 4% error sounds small. On 100 TB it is 4 TB, eight times Service X's 480 GB gap. In a shortage that is memory either not ordered in time, or ordered and stranded.
-
-### A young service: one quarter of history
-
-Everything above assumes years of history. A service launched last quarter has three months of it, all ramp [argued]:
-
-- **No season.** Seasonal methods need two to three years. One quarter holds no December.
-- **No steady ratio.** Its memory per unit of driver is still moving. Users are still arriving, caches are still warming, and the team is still tuning.
-- **No grant record.** In a shortage, it has no history to defend. It can be cut first, or over-granted on enthusiasm.
-
-The seed paper's answer to thin history is to borrow it. "One team's handful of launches is too few to estimate from," so the planner starts from a reference class and "weights a team's own record more as it builds up," the way car insurance prices a new driver (Section 5.4). Reference class forecasting comes from Kahneman and Lovallo's "outside view" and Flyvbjerg's practice of it [9, 10]. For a young service [argued]:
-
-1. **Keep it a declaration until the ramp is done.** It joins the organic baseline only when its ramp is complete (Section 5.4). Until then it is ranked by its stage and its evidence, not by a trend.
-2. **Borrow the shape of the ramp.** Take services of the same kind that launched before it. Use how their users grew after month three, and when their growth bent.
-3. **Blend the coefficient.** Start from the reference class's memory per unit of driver. Move toward the service's own figure as months accumulate.
-4. **Forecast simply, with wide ranges.** On three points, a drift forecast with honest intervals is safer than a fitted model [argued]; [56] sets out the simple methods. Pretrained models need no training on the series, but they still read its short history ([shift 6](#what-public-work-already-shows)).
-5. **Commit the base; hold the range as options.** Firm up memory for the base case only. Hold the high case as options, with dated triggers, until two quarters of measured ratio exist.
-6. **Instrument it now.** The driver, memory at peak and the ratio, from this week, so next year's planner has a history to fit (Section 5.2).
-
-For example, invented and illustrative: a service launched in September 2026. Its own memory per million users fell from 4.0 TB in October to 3.1 TB in December, as the team tuned it. Similar services settled near 2.8 TB.
-
-- **Blend the coefficient.** Count the reference class as nine months and the service's own as three: (9 × 2.8 + 3 × 3.1) ÷ 12 ≈ 2.9 TB per million users. Each new month moves the blend toward the service's own figure.
-- **Size the range.** Its analogs suggest 6 million users by December 2027 as a base, 10 million as a high case. At the blended 2.9 TB the base is about 17 TB; at 3.4 TB the high case is 34 TB.
-- **Commit the base.** Firm 17 TB. Hold the other 17 as options, triggered by user counts at dated checkpoints.
-
-### Longer lead times, wider errors
-
-A slower supply chain changes what accuracy means. When the lead time doubles, the forecast has to reach twice as far, and its error grows nearly as fast as the distance [argued].
-
-The same invented service shows it. Let its growth rate wander a little each month. Forecast users from the end of 2026 with Holt–Winters on a compounding trend. Over 200 runs:
-
-| How far ahead | Median error | One run in ten is worse than |
-|---|---|---|
-| One quarter | 1.5% | 3.6% |
-| Two quarters | 2.4% | 5.6% |
-| Four quarters | 4.2% | 10.6% |
-| Six quarters | 6.6% | 16.2% |
-
-Going from a two-quarter to a four-quarter lead time raises the typical error by three-quarters, and nearly doubles the bad tail. Errors that cancelled month to month would grow with the square root of the distance: about 1.4 times. These grow faster because a growth-rate error persists, "like a ship one degree off course" (Section 6.3).
-
-**The trend form can cost more than the noise.** The same forecast on a straight-line trend ran low: 9.3% at six quarters, 20.7% in the bad tail. With no wander at all, it still missed by 7.4%. A straight line fitted to growth that compounds falls further behind each month. Check the trend form in the back-test before you blame the service [argued].
-
-So at these lead times, accuracy is out of reach. Stop chasing the point, and plan the range [argued]:
-
-1. **Commit the base; hold the rest as options.** Buy the base case firm. Hold the high case as rights to add or push out, priced in the agreement (Section 6.2).
-2. **Decide as late as each layer allows.** "Each cycle commits only what its lead time forces" (Section 9.1). The commit-point map says when that is, layer by layer (mechanism 13).
-3. **Re-forecast more often, not more finely.** A monthly re-forecast narrows the range as each commit point nears. A finer model a year out doesn't.
-4. **Size the forecast-error buffer at today's lead time.** Use the error at four quarters, not last year's error at two (Section 6.3).
-5. **Lean on the fast levers.** Claw-back, compression and cache sizing act in weeks. They cover the miss that a long lead time made unavoidable. In a shortage, efficiency is also the hedge against forecast error.
-6. **Score forecasts at the horizon that matters.** Next month's error flatters every method. Report the error at the lead time you order at.
-
-Being on the right side of a miss matters more than its size. The seed paper has finance and product sign a shortage-to-idle ratio for each layer in advance (Section 10.2). In this scenario, that ratio says which way to lean when the range is wide.
-
-### Practice rules
-
-- **Forecast the peak, at a high percentile,** not the average (move 1).
-- **Keep two to three years of history** before trusting a seasonal method. Fewer seasons and the seasonal terms are guesses.
-- **Size the forecast-error buffer from the method's intervals** (Section 6.3). Errors in capacity forecasts tend to run in one direction for cycles at a time, so they don't cancel. Widen the intervals for that.
-- **Back-test before you trust a method.** Fit on older data, forecast the next year, and score it, rolling forward one period at a time.
-- **Version every fit.** A fit is a coefficient. Record it, with its date and its range, in the coefficient register (mechanism 3). Re-fit when the drift costs more than a set sum of money (Section 5.2).
-
-**Working if:** every memory-heavy service names its driver and shows the changes correlate, forecasts the driver and commits the coefficient, and back-tests its method each year.
-- **Match the trend to the growth.** Compounding growth needs a compounding trend, or a fit on the logarithm. A straight line runs low, and the miss grows with the lead time.
 
 ## The example, through 2027
 
@@ -1184,7 +944,6 @@ Three published results set expectations:
 
 **What the shortage does to operations** [argued]:
 
-- **A memory shortfall fails hard.** A service short of CPU slows down. A service short of memory is killed. So keep more margin on memory limits than on CPU limits.
 - **Count kills.** Out-of-memory kills per service per week are the plainest sign a lever went too far. Put them beside latency in every lever's back-out test [argued].
 - **Spares are stock too.** Replacement modules come from the same short supply. Size the spares pool before anyone harvests it, and watch repair times as a signal.
 - **Smaller machines change failure domains.** For example, if new servers carry less memory, a service needs more of them. Re-check how much one failure takes out.
@@ -1318,9 +1077,247 @@ Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count 
 
 **Working if:** every large service has tested knobs for each stage. Contingency is booked at tested TB. The eviction order matches the ranked list. No stage has stayed on for a quarter without a re-baseline.
 
+## Question the organic plan
+
+*Extends moves 1 and 2: the growth nobody declares.*
+
+Most memory isn't granted through a declaration. It arrives on the organic path: a trend rolled forward, a standing growth rule, an automatic top-up, a default machine shape, a renewal at last year's grant plus growth. Organic growth is the kind that comes from "the natural adoption and usage of your product by customers" (Hixson and Guliani, via the seed paper [6]).
+
+The seed paper aims its discipline at step changes. Organic demand goes to a statistical baseline: "smooth the organic baseline statistically, keep a register of discontinuities, and declare launches" (Section 5.3). A launch joins that baseline once its ramp is complete (Section 5.4). In a normal year, that is right. The organic path is cheap on purpose, and nobody reviews every trend line.
+
+Not every trend line earns a review. The SRE chapter's first decision applies: "Is your service large enough, growing quickly enough, or critical enough to warrant it?" (Gordon, Kirby, Hixson et al., 2026) [7]. A shortage adds a fourth question: does it hold enough memory to matter? Review the services that do, and leave the long tail on its rules [argued].
+
+In a shortage, it becomes the largest claim nobody has looked at [argued]. Five reasons:
+
+1. **Nobody asks for it.** It arrives by formula, so no one defends it at the forum, and no one is asked to.
+2. **The trend was set when memory was cheap.** It carries the habits of that time: generous headroom, large default shapes, caches never trimmed.
+3. **It is often a trend of grants, not of use.** A forecast fitted to allocated memory grows the over-held line along with the work.
+4. **It can't see the break.** The seed paper warns that a capacity trend "can't tell a one-time jump from a change in direction" (Section 5.3). A price that doubles is a break. So is every efficiency lever that lands.
+5. **Steps hide in it.** The seed paper names the game of declaring organic growth as a launch to jump the queue (Section 10.3). In a shortage, the reverse pays: a launch that rides the trend never meets the forum.
+
+### What to question
+
+**Forecast from use, not from grants.** Fit the organic trend to used memory at peak, normalized by the driver, from the move 1 baseline. Then add a stated buffer, sized and owned like any other (Section 6.3). A trend of grants is a trend of hoarding.
+
+**Restate the trend at the break.** Treat the shortage as a split. Restate the series from the frozen baseline, and let each landed lever lower it. Don't let a trend from 2025 extend into 2027.
+
+**List every rule that grants memory without a person.** Each one gets an owner, a trigger, a cap and a shortage setting [argued]:
+
+| Rule | What it does in a normal year | The shortage setting to consider |
+|---|---|---|
+| Renewal at last year's grant plus growth | Rolls the old grant forward | Renew at used at peak, plus the trend of use, plus a stated buffer |
+| Top-up at a utilization trigger | Grants more when use reaches, say, 80% of a grant | Raise the trigger for services that can wait, and keep it for those that can't |
+| Autoscaler maximums | Let a service grow on its own up to a ceiling | Check that each ceiling still fits the confirmed supply |
+| Default machine shape | Hands every new service a memory-rich shape | Default to the leanest shape that fits; ask for a reason to go larger |
+| Default container or VM memory size | Sizes new work by template | Size from measured use after a short trial ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically) catches the rest) |
+| Headroom percentage | Adds a fixed share to every grant | Size headroom per service, by kind (Section 6.3) |
+
+**Give organic growth a place on the ranked list.** Organic growth isn't free because it is expected. Split it into tranches: growth already sold to customers, internal services' trend, and speculative growth. Rank each tranche with everything else. The cut line applies to all three (Section 9.2) [argued].
+
+**Pull the steps out.** Any jump in a trend larger than a set size goes to the discontinuity register (mechanism 6). If it is a launch, it becomes a declaration (mechanism 12). Then it is ranked like one.
+
+**Keep it light.** The organic path is cheap because it isn't reviewed line by line. Review by exception: the largest services, the fastest trends, and every automatic rule once. Leave the rest on the formula [argued]. One published trace supports it: "the top 1% of jobs consume over 99% of resources" (Tirmazi et al., 2020). A few reviews cover most of the memory.
+
+### For example
+
+Service X is the wrong place to look. Most of its 1.6 TB is Product A's launch, which already went through the forum. The organic path is where memory goes unreviewed, so the example is a different one.
+
+Invented and illustrative. An internal platform hosts 400 services. Together they hold 200 TB of granted memory. Each year, every grant renews at last year's size plus 25%.
+
+| Basis | Next year's grants | Change from today's 200 TB |
+|---|---|---|
+| The renewal rule: 200 × 1.25 | 250 TB | 50 TB more |
+| From use: used at peak 150 TB × 1.15 trend of use = 172.5 TB, plus a stated 10% buffer | about 190 TB | about 10 TB less |
+
+The rule asks for 50 TB of new memory. Sized from use, the platform needs none, and about 10 TB goes back to the shelf at renewal. The difference is about 60 TB. At the lever ladder's invented spot price of $30 per GB, that is about $1.8 million of memory nobody asked for by name.
+
+Review by exception. Say the 20 largest services hold 140 TB, 70% of the grants. Review those 20 by hand. Put the other 380 on the use-based rule, with a shortage setting and an owner for the rule. All figures are invented.
+
+It is the cheapest lever on the ladder: it costs a spreadsheet and a rule change, not a migration [argued].
+
+**Working if:** every automatic rule that grants memory has an owner and a shortage setting. Organic forecasts are fitted to use, not grants. Organic growth sits on the ranked list in tranches.
+
+## Forecasting organic memory: drivers and methods
+
+*Extends move 1 and the organic review: how to fit the curve.*
+
+To forecast a service, understand it in terms of what it consumes. Find a metric such as daily active users or queries per second that tracks its resource use closely. Then forecast the organic part from past use, with statistical methods such as linear regression, Holt–Winters smoothing or ARIMA. This is the method the SRE book's second edition sets out (Gordon, Kirby, Hixson et al., 2026) [7]. The methods themselves are older: exponential smoothing with trend and season from Holt (1957) and Winters (1960), and ARIMA from Box and Jenkins (1970). Hyndman and Athanasopoulos teach all three [56].
+
+That advice holds for memory, with two twists. Memory follows a different driver from CPU. And in a shortage, the past stops describing the future at exactly the point you need it [argued].
+
+### Pick the driver memory actually follows
+
+CPU is a flow: it tracks the work arriving each second. Memory is mostly a stock: it tracks what the service holds. So the driver that fits CPU often fits memory poorly [argued].
+
+Split a service's memory into four parts, each with its own driver:
+
+| Part | What it holds | Its driver |
+|---|---|---|
+| Fixed | Binaries, runtimes, indexes loaded at start | None: a step per instance or per release |
+| Per stock | Sessions, profiles, keys, data in memory, model weights | Users, stored GB, keys, models served |
+| Per flow | Requests in flight and their buffers | Requests per second × time in system × bytes per request |
+| Cache | Whatever the service chose to keep | A choice, sized by its hit-rate curve |
+
+The per-flow part follows Little's law (Little, 1961): what is in flight equals the arrival rate times the time each request stays. So queries per second drive memory only through latency. Double the latency and the same traffic holds twice the memory in flight.
+
+The cache isn't driven at all. It is a decision ([what each lever risks](#what-each-lever-risks)). Forecast it as the size the owner chose, not as a trend.
+
+So for most memory-heavy services, a stock driver beats queries per second: daily active users, GB stored, keys or models served. The seed paper's sources pick a business driver the same way, such as daily active users [7]. One fleet regressed each service on its most-correlated business metric (Section 3) [13].
+
+Split the traffic before you fit it ([dissect the traffic](#dissect-the-traffic), in move 5).
+
+### Test the correlation honestly
+
+Two series that both grow will correlate, whether one drives the other or not. A high correlation of levels proves little [argued].
+
+- **Correlate the changes, not the levels.** Compare month-over-month changes in memory with changes in the driver. A real driver moves with memory in the short run too. Forecasters call the trap spurious regression [56]. Take out the season first, and leave out the month a lever landed, or both will blur the test.
+- **Watch the ratio.** Memory per unit of driver should hold steady, or move only when something changed. A ratio that drifts every month is a sign of the wrong driver.
+- **Check the residuals by season.** A driver that explains the year but misses every December misses the month that matters.
+
+### Which percentile
+
+"Use the peak" needs a number. Two different percentiles are at work, and they answer different questions [argued]:
+
+1. **A percentile of use: what the service needs.** Take used memory over a window and read a high percentile, such as the 95th or 99th.
+2. **A percentile of the forecast: what you buy against.** A forecast is a range. The SRE chapter asks for percentile forecasts, backtested, to choose a "target confidence level" (Section 3) [7].
+
+Both are the chapter's "explicit risk tolerance" turned into a number. Name the percentile, and you have named the risk you accept [argued].
+
+**For use, memory needs a higher percentile than CPU.** A p95 of five-minute samples means memory runs above that line 5% of the time: over an hour a day. For CPU, that hour is slow requests. For memory, it is out-of-memory kills, unless the service can shed load gracefully. So size memory grants at p99 or the maximum over a full business cycle, with month-end, failover and the peak event in the window. Keep p95 for work that degrades rather than dies.
+
+Why the tail, not the average? Dean and Barroso showed that in large fleets, rare slow responses on a few machines set the experience of many requests (Dean and Barroso, 2013). Memory has its own tail, and its cost is a kill, not a delay [argued].
+
+**The window matters as much as the percentile.** A p99 over a quiet week understates a p99 over a quarter with a launch in it. Name the window with the number, every time.
+
+**Per instance and in total are different numbers.** Each instance's p99 sizes its own limit. The fleet total is smaller, because instances don't all peak together. Size the pool to the coincident peak, as the seed paper prices capacity (Section 5.2), and each instance's limit to its own.
+
+**For the forecast, the signed ratio picks the percentile.** The seed paper's example: "a 4 : 1 ratio covers the eighth of ten outcomes" (Section 10.2). Shortage costs four times idle, so buy to about the 80th percentile. In this shortage, running short costs more than ever, so the target percentile rises. Supply may not reach it. The distance between the target percentile and confirmed supply is the named gap (mechanism 11).
+
+For example, Service X's used memory over the first quarter of 2027, invented and illustrative:
+
+| Reading | GB | What sizing to it would mean |
+|---|---|---|
+| Average | 4,900 | Short most afternoons |
+| p95 of five-minute samples | 5,350 | Above it over an hour a day: kills at every daily peak |
+| p99 over the quarter | 5,520 | Above it about 22 hours in the quarter, all of them failover: two drills and one real loss. The baseline's "used at peak" |
+| Maximum over the quarter | 5,600 | The worst failover hour; covered by the failure reserve, not the grant |
+
+The baseline in move 1 uses p99 over the quarter. That works for X because every hour above its p99 was a failure event, and the 300 GB reserve line covers those. X's headroom sits in that line, not inside its grant. So grants above p99 are over-held (move 1). If ordinary peaks such as month-end sit above p99, the line is too low. Use the highest ordinary peak, or add a stated headroom, and count only grants above that.
+
+### What the methods assume, and how each fails here
+
+Simple statistical methods are often "surprisingly effective" (Section 5.3) [56]. Each one still assumes the past continues:
+
+| Method | What it assumes | Good for | How it fails in a shortage |
+|---|---|---|---|
+| Linear regression on a driver | Memory = a + b × driver, with a steady b | An attributable forecast: each term has an owner | When a lever changes b, it averages the old and new regimes |
+| Quantile regression | The same, for a high percentile | Forecasting the peak directly; one published fleet used the 99th percentile [13] | Same as above |
+| Holt–Winters smoothing | A level, a trend and a season, each updated as data arrives | Seasonal organic series | It reads a one-time drop as slower growth |
+| ARIMA, with seasonal terms | The series' own past values and errors predict the next | Short horizons with stable patterns | Needs several seasons of history; misreads the break the same way |
+| Pretrained forecasting models | Patterns learned from many other series | Many series at once ([shift 6](#what-public-work-already-shows)) | Has never seen this break either |
+
+A capacity trend "can't tell a one-time jump from a change in direction" (Section 5.3). Every method in the table shares that blind spot. The fix isn't a better method. It is restating the series at the break.
+
+### Forecast the driver; decide the coefficient
+
+In a shortage, forecast in three steps [argued]:
+
+1. **Forecast the driver statistically.** Users, GB stored or keys follow the product, not the shortage. Holt–Winters or ARIMA does this well.
+2. **Decide the coefficient.** Memory per unit of driver is no longer a trend. It is what the team commits to ([tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to)), restated each time a lever lands (Section 5.3).
+3. **Add the parts back.** Memory = fixed + driver forecast × committed coefficient + per-flow memory + the cache the owner chose.
+
+The split also gives each error an owner. A miss in the driver belongs to the product. A miss in the coefficient belongs to the service. That is the seed paper's variance decomposition, volume against coefficient (Section 5).
+
+### A worked comparison
+
+Invented and illustrative. A service's memory at peak grows with its daily active users, about 2% a month, with a December peak. Each million users holds 3 TB, plus a fixed 20 TB. In July 2026 a compression lever lands, and each million users now holds 2.55 TB. Queries per user drift up 1.2% a month as features grow, so queries per second grow faster than users.
+
+Each method is fitted on 2023–2026 and forecasts 2027. A short script generated the series 100 times with different noise. The table shows the median result. The split forecast was given the break date, which is the point: the discontinuity register supplies it.
+
+| Method | Average error in 2027 | Direction |
+|---|---|---|
+| Holt–Winters on memory itself | 4.5% | Under: it read the drop as slower growth |
+| Seasonal ARIMA on memory itself | 4.5% | Under, for the same reason |
+| Regression on users, all history | 4.4% | Over: it averaged the two coefficients |
+| Regression on queries per second | 7.7% | Over: queries grew faster than memory |
+| Users forecast by Holt–Winters × the restated coefficient | 1.9% | Slightly under: the users forecast ran low |
+
+Four readings:
+
+- **Levels fooled both drivers.** Memory correlated 0.97 with users and 0.95 with queries per second, in levels. In monthly changes, users scored 0.62 and queries 0.46. The changes picked the right driver; the levels didn't.
+- **Methods fitted through the break erred in opposite directions.** Smoothing undershot; regression overshot. Neither is a safe default.
+- **The split forecast won 86 runs of 100.** Its remaining error sat in the users forecast, where the product team can own it.
+- **A lucky month proves nothing.** Regression on all history won 13 runs, usually because two errors cancelled: a coefficient too high against a users forecast too low. The seed paper calls offsetting errors "luck, not a plan working" (Section 7).
+
+Two further runs sharpen the lesson. Holt–Winters on memory, restated at the break, missed by 2.1%: restating helps any method. And the split forecast leaned low because its users forecast used a straight-line trend on growth that compounds. Fitted on a compounding trend, it missed by 1.4%, with no lean. About half of the 4.5% miss in the first row is the same straight-line trend, not the break.
+
+A 4% error sounds small. On 100 TB it is 4 TB, eight times Service X's 480 GB gap. In a shortage that is memory either not ordered in time, or ordered and stranded.
+
+### A young service: one quarter of history
+
+Everything above assumes years of history. A service launched last quarter has three months of it, all ramp [argued]:
+
+- **No season.** Seasonal methods need two to three years. One quarter holds no December.
+- **No steady ratio.** Its memory per unit of driver is still moving. Users are still arriving, caches are still warming, and the team is still tuning.
+- **No grant record.** In a shortage, it has no history to defend. It can be cut first, or over-granted on enthusiasm.
+
+The seed paper's answer to thin history is to borrow it. "One team's handful of launches is too few to estimate from." So the planner starts from a reference class and "weights a team's own record more as it builds up" (Section 5.4). Car insurance prices a new driver the same way. Reference class forecasting comes from Kahneman and Lovallo's "outside view" and Flyvbjerg's practice of it [9, 10]. For a young service [argued]:
+
+1. **Keep it a declaration until the ramp is done.** It joins the organic baseline only when its ramp is complete (Section 5.4). Until then it is ranked by its stage and its evidence, not by a trend.
+2. **Borrow the shape of the ramp.** Take services of the same kind that launched before it. Use how their users grew after month three, and when their growth bent.
+3. **Blend the coefficient.** Start from the reference class's memory per unit of driver. Move toward the service's own figure as months accumulate.
+4. **Forecast simply, with wide ranges.** On three points, a drift forecast with honest intervals is safer than a fitted model [argued]; [56] sets out the simple methods. Pretrained models need no training on the series, but they still read its short history ([shift 6](#what-public-work-already-shows)).
+5. **Commit the base; hold the range as options.** Firm up memory for the base case only. Hold the high case as options, with dated triggers, until two quarters of measured ratio exist.
+6. **Instrument it now.** The driver, memory at peak and the ratio, from this week, so next year's planner has a history to fit (Section 5.2).
+
+For example, invented and illustrative: a service launched in September 2026. Its own memory per million users fell from 4.0 TB in October to 3.1 TB in December, as the team tuned it. Similar services settled near 2.8 TB.
+
+- **Blend the coefficient.** Count the reference class as nine months and the service's own as three: (9 × 2.8 + 3 × 3.1) ÷ 12 ≈ 2.9 TB per million users. Each new month moves the blend toward the service's own figure.
+- **Size the range.** Its analogs suggest 6 million users by December 2027 as a base, 10 million as a high case. At the blended 2.9 TB the base is about 17 TB; at 3.4 TB the high case is 34 TB.
+- **Commit the base.** Firm 17 TB. Hold the other 17 as options, triggered by user counts at dated checkpoints.
+
+### Longer lead times, wider errors
+
+A slower supply chain changes what accuracy means. When the lead time doubles, the forecast has to reach twice as far, and its error grows nearly as fast as the distance [argued].
+
+The same invented service shows it. Let its growth rate wander a little each month. Forecast users from the end of 2026 with Holt–Winters on a compounding trend. Over 200 runs:
+
+| How far ahead | Median error | One run in ten is worse than |
+|---|---|---|
+| One quarter | 1.5% | 3.6% |
+| Two quarters | 2.4% | 5.6% |
+| Four quarters | 4.2% | 10.6% |
+| Six quarters | 6.6% | 16.2% |
+
+Going from a two-quarter to a four-quarter lead time raises the typical error by three-quarters, and nearly doubles the bad tail. Errors that cancelled month to month would grow with the square root of the distance: about 1.4 times. These grow faster because a growth-rate error persists, "like a ship one degree off course" (Section 6.3).
+
+**The trend form can cost more than the noise.** The same forecast on a straight-line trend ran low: 9.3% at six quarters, 20.7% in the bad tail. With no wander at all, it still missed by 7.4%. A straight line fitted to growth that compounds falls further behind each month. Check the trend form in the back-test before you blame the service [argued].
+
+So at these lead times, accuracy is out of reach. Stop chasing the point, and plan the range [argued]:
+
+1. **Commit the base; hold the rest as options,** as in move 3, priced in the agreement (Section 6.2).
+2. **Decide as late as each layer allows.** "Each cycle commits only what its lead time forces" (Section 9.1). The commit-point map says when that is, layer by layer (mechanism 13).
+3. **Re-forecast more often, not more finely.** A monthly re-forecast narrows the range as each commit point nears. A finer model a year out doesn't.
+4. **Size the forecast-error buffer at today's lead time.** Use the error at four quarters, not last year's error at two (Section 6.3).
+5. **Lean on the fast levers.** Claw-back, compression and cache sizing act in weeks. They cover the miss that a long lead time made unavoidable. In a shortage, efficiency is also the hedge against forecast error.
+6. **Score forecasts at the horizon that matters.** Next month's error flatters every method. Report the error at the lead time you order at.
+
+Being on the right side of a miss matters more than its size. The seed paper has finance and product sign a shortage-to-idle ratio for each layer in advance (Section 10.2). In this scenario, that ratio says which way to lean when the range is wide.
+
+### Practice rules
+
+- **Forecast the peak, at a high percentile,** not the average (move 1).
+- **Keep two to three years of history** before trusting a seasonal method. Fewer seasons and the seasonal terms are guesses.
+- **Size the forecast-error buffer from the method's intervals** (Section 6.3). Errors in capacity forecasts tend to run in one direction for cycles at a time, so they don't cancel. Widen the intervals for that.
+- **Back-test before you trust a method.** Fit on older data, forecast the next year, and score it, rolling forward one period at a time.
+- **Version every fit.** A fit is a coefficient. Record it, with its date and its range, in the coefficient register (mechanism 3). Re-fit when the drift costs more than a set sum of money (Section 5.2).
+
+**Working if:** every memory-heavy service names its driver and shows the changes correlate, forecasts the driver and commits the coefficient, and back-tests its method each year.
+- **Match the trend to the growth.** Compounding growth needs a compounding trend, or a fit on the logarithm. A straight line runs low, and the miss grows with the lead time.
+
 ## The work on the floor
 
-*Extends moves 3 and 4: the hands behind retiring servers, re-population and expanders.*
+*Part 2, continued: the physical work. Extends moves 3 and 4: the hands behind retiring servers, re-population and expanders.*
 
 Some levers are software. Others need people with carts, screwdrivers and test benches in the data center. A plan that books the hardware levers without the field work behind them will miss its dates [argued].
 
@@ -1728,7 +1725,7 @@ None of the three is right in general. The forum writes each cost in its log, a 
 
 *Where you sit, if you buy after the largest.*
 
-Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The SRE chapter's examples come from a hyperscaler, but it says its principles "apply across all deployment environments (on-premises, hybrid, cloud, or hyperscaler), and you'll need to translate them to fit your specific scale" (Gordon, Kirby, Hixson et al., 2026) [7]. This section is that translation, for a memory shortage. The five moves still hold. Ten things change [argued].
+Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The SRE chapter's examples come from a hyperscaler. It says its principles "apply across all deployment environments (on-premises, hybrid, cloud, or hyperscaler), and you'll need to translate them to fit your specific scale" (Gordon, Kirby, Hixson et al., 2026) [7]. This section is that translation, for a memory shortage. The five moves still hold. Ten things change [argued].
 
 1. **Your allocation is someone else's remainder.** Long agreements are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing.
 2. **A quote is not a price.** One server maker cut quote validity from 30 days to 14, and kept the right to adjust prices until shipment (The Register, February 2026). Treat an unshipped order as uncommitted (Section 6.1). Budget a range, not a number.
@@ -1769,7 +1766,7 @@ Four facts from the case set the stage ([the full case](case-popcorn-pajamas-ful
 Case 2's shock hit flash, a part the appliances need. A memory shortage reaches the service from three directions at once.
 
 1. **Through its cloud bill and its cloud stock.** The provider's own shortage shows up as memory-rich instance families that are scarce, repriced or both. Cloud prices rose in 2026 ([above](#the-link-one-wafer-many-markets)). The fallback families that saved the 10,000-instance shortfall may carry less memory per core.
-2. **On the request path, at the peak.** Manifests and playback starts run on caches and stores in the cloud. Those caches are capacity caches: the service "cannot sustain its expected load under an empty cache" (Ulrich, 2016). A live event is the worst time to find a cache was trimmed.
+2. **On the request path, at the peak.** Manifests and playback starts run on caches and stores in the cloud. Those caches are capacity caches, in the SRE book's sense ([what each lever risks](#what-each-lever-risks)). A live event is the worst time to find a cache was trimmed.
 3. **In every new appliance.** Each box carries memory as well as flash. The case's bill of materials rose about 2.7 times, driven by flash. It does not break out the box's memory.
 
 Region failover makes the second point sharper. The case computes about +33% load on each surviving region when one of four is lost. That headroom is memory too. In a shortage it is the first thing a team is tempted to give back.
@@ -1845,7 +1842,7 @@ Quota is permission. Capacity is hardware. All three large clouds document the d
 
 - **AWS** returns `InsufficientInstanceCapacity` when it "does not currently have enough available On-Demand capacity to fulfill your request." Its advice is to wait, ask for fewer instances, drop the zone, or try "a different instance type" (AWS documentation).
 - **Google Cloud** returns codes such as `ZONE_RESOURCE_POOL_EXHAUSTED` when a zone lacks the hardware. It says more quota won't fix them. Some errors list other zones to try (Google Cloud documentation).
-- **Azure** returns `AllocationFailed`: "We do not have sufficient capacity for the requested VM size in this region." It warns that "When an allocation has a large number of restrictions, there's a higher chance of failing to find free resources since the available resource pool is smaller" (Microsoft documentation).
+- **Azure** returns `AllocationFailed`: "We do not have sufficient capacity for the requested VM size in this region." It adds a warning: "When an allocation has a large number of restrictions, there's a higher chance of failing to find free resources since the available resource pool is smaller" (Microsoft documentation).
 
 So a granted quota is an *uncommitted* approval in the seed paper's sense, "a firmness class of its own" (Section 6.1). The memory-rich shapes fail first in this scenario. And every constraint a customer adds narrows the pool: fungibility spent on the customer's side ([supply that won't swap](#supply-that-wont-stretch-and-wont-swap)).
 
@@ -1897,7 +1894,7 @@ In this scenario, expect three moves from inference providers [argued]:
 | Release reservations you no longer need, and say so early | Make release safe: priority to get it back ([how customers adjust](#how-customers-adjust-and-the-strain-it-puts-on-the-provider)) |
 | For AI APIs, budget context length and cache retention like memory, because they are | Price long contexts and cache retention at memory's shadow price |
 
-**Signals to watch,** for both sides: the capacity-error rate by shape and region, the interruption rate of interruptible capacity, the idle share of reservations, overload and rate-limit errors, and the retry ratio ([what to watch](#what-to-watch-each-week)).
+**Signals to watch,** for both sides: the capacity-error rate by shape and region, and the interruption rate of interruptible capacity. Add the idle share of reservations, overload and rate-limit errors, and the retry ratio ([what to watch](#what-to-watch-each-week)).
 
 **Working if:** capacity errors are counted as supply data, every client retries on a budget, and work that can wait runs on the tiers built for waiting.
 
