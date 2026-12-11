@@ -101,6 +101,15 @@ Kuantillion Cloud runs one of the largest computing fleets in the world. It reti
 - [How the practice solves it](case-kuantillion-cloud-practice.md): the answer, with every judgment that goes past the paper marked.
 - [The execution plan](case-kuantillion-cloud-plan.md): the answer as a plan a program lead can run, with owners, gates, rules to sign and measures.
 
+## Case 4: Kuantillion Cloud in a memory shortage
+
+*A problem-space case with a full answer beside it. Kuantillion Cloud is a fictional company, as in Case 3.*
+
+Kuantillion Cloud, one year on. Memory stays short for every buyer through 2027–28, and money can't buy more of it. The company sells cloud and builds its own AI, so the two compete for the same modules. The companion page works it through: a re-baseline, the safeguards, five moves, thirteen tools, planned degradation, and how to choose between cloud customers and the company's own AI.
+
+- [The case page](case-kuantillion-memory.md): the situation in brief.
+- [How the practice solves it](case-kuantillion-memory-practice.md): the answer, with every judgment that goes past the paper marked.
+
 ## How to write a case
 
 Your own cases are how this body of knowledge grows. Use the same five headings:
