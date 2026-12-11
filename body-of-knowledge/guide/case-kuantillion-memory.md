@@ -56,7 +56,7 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 2. **Measure the memory you hold,** service by service, at the peak that matters. See [move 1](case-kuantillion-memory-practice.md#1-measure-the-memory-you-hold).
 3. **Govern the scarce dimension.** One ranked list and one forum decide who gets memory, and efficiency counts as supply. See [move 2](case-kuantillion-memory-practice.md#2-govern-the-scarce-dimension).
 4. **Secure what supply you can,** including the memory inside retiring servers. See [move 3](case-kuantillion-memory-practice.md#3-secure-what-supply-you-can).
-5. **Free memory in the fleet,** and make efficiency the real supply, with thirteen tools. See [move 4](case-kuantillion-memory-practice.md#4-free-memory-in-the-fleet) and [the tools](case-kuantillion-memory-practice.md#making-efficiency-the-real-supply).
+5. **Free memory in the fleet,** and make efficiency the real supply, with thirteen tools. See [move 4](case-kuantillion-memory-practice.md#4-free-memory-in-the-fleet) and [the tools](case-kuantillion-memory-practice.md#making-efficiency-the-real-supply). Engineering closes part of the gap, on a date: see [engineering out of it, by quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter).
 6. **Shape demand, and degrade on purpose.** Decide in advance what gives when memory can't be had. See [move 5](case-kuantillion-memory-practice.md#5-shape-demand) and [degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose).
 7. **Choose between cloud customers and the company's own AI** with floors set in the annual plan, not on the night. See [inside Kuantillion](case-kuantillion-memory-practice.md#inside-kuantillion-cloud-customers-and-ai-competing-for-the-same-memory).
 8. **From the lab's seat, plan on the range, not the contract date.** See [Velloran's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract), and [the lab's seat](case-kuantillion-memory-lab.md) for its planner, finance lead and engineers.
@@ -78,7 +78,7 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 2. **The response:** the re-baseline and safeguards, the five moves and thirteen tools, and Service X through 2027. Then what each lever risks, degrading on purpose, and the organic plan and its forecast. Then the work on the floor, and what carries over from Case 3. Then flash in 2027–28.
 3. **Where you sit:** inside Kuantillion, and Velloran's side of the contract; smaller buyers; a streaming service from [Case 2](case-popcorn-pajamas.md); and APIs in a shortage.
 4. **Running it:** a weekly dashboard, and what goes wrong.
-5. **Looking ahead:** earlier shortages, how it ends, and what AI and automation can change.
+5. **Looking ahead:** earlier shortages, what engineering can land by quarter, how it ends, and what AI and automation can change.
 
 [The lab's seat](case-kuantillion-memory-lab.md) is a second answer page. It reads the case from three chairs inside Velloran: the capacity planner, the finance lead and the engineers.
 

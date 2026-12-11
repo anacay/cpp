@@ -234,6 +234,8 @@ The published levers don't all pull the same way. Each result below is its autho
 
 Order the levers by what they spend, as the strategy page does for flash [argued]. First come the levers that save memory and cost little. Then come the ones that cost quality, each behind a test. The ones that spend memory to save compute go last, while memory on the chip is the short part. That order flips when the count of chips binds. A lever that halves compute frees whole accelerators, and each carries its memory. In the 70% row above, the count binds. So check which binds before you order the levers [argued].
 
+**Order them by date as well.** First check which binds, as above. When the count of chips binds, the levers that spend memory to save compute come first, and most are settings. Other settings land this quarter too: cache retention, context caps and checkpoint intervals. Quantization and cache compression land by mid-year, each behind a quality test. A distilled model lands later, and spends training accelerators first. A lab can overshoot too: a model family shaped for scarce memory, in the year memory comes back. The strategy page dates the levers and gives the tests ([engineering out of it, by quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter)) [argued].
+
 Agree the degraded modes with product owners in advance, in stages ([degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose)). A public usage limit is a degradation mode too. One lab loosened its limits when new capacity arrived (Axios, May 2026).
 
 ### Research: the queue, and who decides

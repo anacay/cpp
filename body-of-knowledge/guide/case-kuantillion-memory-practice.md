@@ -25,7 +25,7 @@ This page runs in five parts, and it is long: about four hours end to end. Read 
 2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together. Then flash in 2027–28, on its own.
 3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract; [the lab's seat](case-kuantillion-memory-lab.md) has its own page. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
 4. **Running it.** What to watch each week, and what goes wrong.
-5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
+5. **Looking ahead.** What earlier shortages taught, what engineering can land by quarter, how this one ends, and what AI and automation can change.
 
 **If you read for the money,** five places carry it. They are [what changes in the numbers](#what-changes-in-the-numbers), the agreement table in [move 3](#3-secure-what-supply-you-can), [tool 8](#8-fund-efficiency-work-from-the-price-it-beats), [one quarter, three orders](#the-example-one-quarter-three-orders) and the finance questions in [when it ends](#when-it-ends).
 
@@ -37,7 +37,7 @@ This page runs in five parts, and it is long: about four hours end to end. Read 
 
 **If you work in supply or procurement,** four sections carry most of it: [move 3](#3-secure-what-supply-you-can), [flash supply](#supply-agreements-second-sources-and-qualification), [where the seats collide](#the-other-seat-velloran-labs-side-of-the-contract) and [when it ends](#when-it-ends).
 
-**If you came for the engineering,** start at [move 1](#1-measure-the-memory-you-hold). Then read [move 4](#4-free-memory-in-the-fleet), [what each lever risks](#what-each-lever-risks), [degrade on purpose](#degrade-on-purpose) and [flash in 2027–28](#flash-in-2027-28-the-same-problems-harder).
+**If you came for the engineering,** start at [move 1](#1-measure-the-memory-you-hold). Then read [move 4](#4-free-memory-in-the-fleet), [what each lever risks](#what-each-lever-risks), [degrade on purpose](#degrade-on-purpose) and [flash in 2027–28](#flash-in-2027-28-the-same-problems-harder). Finish with [engineering out of it, by quarter](#engineering-out-of-it-by-quarter).
 
 A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–13 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rule 1* to *rule 10*, cited by number, are always the ten rules for one company trading cloud against AI. Other numbered rules stay inside their own section. *Shifts* 1–10, *designs* A–H and *levels* 0–4 are in [what AI and automation can change](#what-ai-and-automation-can-change). The *stages* Light, Region and Stress are in [degrade on purpose](#degrade-on-purpose). *Mechanisms* 1–13 are the seed paper's.
 
@@ -143,7 +143,7 @@ The makers and the forecasters now disagree about 2028. Weigh the dates and the 
 | Pays less | Bridges, harvest and re-population. Stop each on its date |
 | A cost | Long agreements with floors, tier hardware ordered for 2028, capacity funded for 2029 |
 
-Start the first row at once. Size the last row as a bet.
+Start the first row at once. Size the last row as a bet. Engineering projects sit in all three rows, by their landing date: see [engineering out of it, by quarter](#engineering-out-of-it-by-quarter).
 
 One pattern in this record, and in the link above, matters most here. Buyers are re-shaping: less HBM per chip, smaller server modules, half the memory on a module. The seed paper calls that changing the ask instead of only cutting it (Section 6.1).
 
@@ -2341,12 +2341,173 @@ Three public cases, and what a planner can take from each. The readings are this
 
 One pattern runs through all three. A shortage teaches buyers to over-order, and the glut that follows is made of those orders [67]. The planner's defense is the same each time: send the base, hold the high as options, and know the cancel dates (Section 6.2).
 
+## Engineering out of it, by quarter
+
+*Extends move 4 and the regret table: what engineering can land by when, and what you'd regret if the shortage ends early.*
+
+An engineer who reads this far asks one question last: can we engineer ourselves out of this? The SRE book's second edition uses the phrase for elastic services: "engineer ourselves out of capacity planning altogether" [7]. In a memory shortage, the answer has a date on it [argued]. Engineering frees memory in quarters, and the shortage is measured in quarters too. A lever that lands after the peak frees memory nobody is short of.
+
+So sort engineering by when it lands, before you sort it by how much it frees [argued]. The horizons below are this page's judgment. Yours depend on your release trains and your order book.
+
+| Horizon | What can land | What it can't do |
+|---|---|---|
+| The first quarter of 2027 | Settings and policy, on the hardware and software you already run | Close the gap alone |
+| The second and third quarters | Software that needs engineering: a new kernel, a new runtime, a changed AI model. Orders not yet built, re-specified | Add a tier you haven't ordered |
+| The fourth quarter and after | New tiers, new server designs, re-architecture | Help with the 2027 peak |
+
+### The first quarter: settings, not projects
+
+Nothing new gets built in three months. What lands is a setting, on a system that already has the switch [argued]. A setting is still a lever. Lend the GB it frees with a recall date until it has held through one full peak. Grant it firm only afterwards ([the rule for back-out](#what-each-lever-risks)). Four examples, the riskiest at the peak first:
+
+- **Sizes and limits.** Reclaim and claw-back are settings ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)). Kubernetes made in-place resize stable in December 2025, so a limit can change without a restart. When a memory limit falls, the kubelet makes "a best-effort attempt to prevent oom-kills" (Kubernetes documentation). Best effort is not a guarantee. A limit set too low fails as out-of-memory kills at the next peak.
+- **Runtime targets.** A garbage-collected runtime holds headroom by design. Go's guide says: "doubling GOGC will double heap memory overheads and roughly halve GC CPU cost, and vice versa" (Go documentation). A lower target buys memory with CPU, which isn't short here. Set it too low, and a program can stall in "constant GC cycles." That shows as latency, not as kills, so watch collector time beside kills.
+- **Cold-page compression, where the kernel already has it.** Cap the pool first ([where the memory plan lands on flash](#where-the-memory-plan-lands-on-flash)).
+- **Product and serving dials.** A time-to-live, a retention period, a replica count, a context cap, or a quantized variant that already passed its tests ([move 5](#5-shape-demand)).
+
+### The second and third quarters: releases
+
+These levers arrive as a release, through the regression gate ([tool 10](#10-catch-memory-regressions-before-they-spend-the-supply)).
+
+- **Allocators.** Google redesigned its allocator and measured "a 3.4% reduction in RAM usage for the entire fleet" (Zhou et al., 2024). An earlier change reduced RAM use by 2.4% across eight applications (Hunter et al., 2021). Both took years to build. Adopting a released allocator takes a release [argued].
+- **Runtimes.** Java 25 made compact object headers a product feature. In one setting, a benchmark used "22% less heap space and 8% less CPU time" (OpenJDK, JEP 519). That is a benchmark, not a fleet. Measure your own.
+- **Offload under a cap, and automatic sizing** (move 4; [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
+- **KV-cache compression.** One research system cut the cache's size "by 3.5-4.3x" for storing and sending it (Liu, Li et al., 2024) [Preprint]. Quality is tested per task.
+- **Training memory.** Recomputing activations cut one network's memory "from 48G to 7G," for "30 percent additional running time" (Chen et al., 2016) [Preprint]. Splitting optimizer state across accelerators is a second such lever (Rajbhandari et al., 2019) [Preprint]. Many training stacks already use both. Check before you book either [argued].
+- **Orders not yet built.** TrendForce reported that providers and server makers "reduced RDIMM capacities for server configurations during the first half of 2026." So a configuration can change inside two quarters. A new design can't [argued].
+
+### The fourth quarter and after: hardware and designs
+
+- **A CXL tier.** By one estimate, almost no servers used CXL in early 2025 ([reusing old memory](#reusing-old-memory-behind-a-new-interface)). In 2026, engineers at one provider described adoption in phases: expansion first, then small pools, then selective sharing (Berger et al., 2026). A tier started in January 2027 is a 2028 tier [argued].
+- **Low-power memory in servers.** One processor maker plans to support it in a server chip "available in 2027." It says the memory's error handling "may initially constrain" where it fits (AMD, vendor, April 2026). It comes from the same wafers. It moves the shortage; it doesn't leave it [argued].
+- **A smaller AI model, by distillation.** One early result cut a model's size "by 40%, while retaining 97%" of its measured ability (Sanh et al., 2019) [Preprint]. Distilling spends training accelerators now, to save serving memory later.
+- **Re-architecture.** Moving a store from memory to flash, or changing a data format, is a year's work and often one-way [argued].
+
+### How far it gets Kuantillion
+
+Invented and illustrative, in PB, and sized to no fleet. The quarter in [one quarter, three orders](#the-example-one-quarter-three-orders) is 30 PB short: 130 asked, 100 confirmed. For example, if that 30 PB recurs each quarter of 2027, the gap builds to 120 PB. The recurrence is an assumption. The fleet's installed base is an invented 1,000 PB. The table counts memory landed and placed, cumulative to each quarter's end.
+
+| Lever | Q1 | Q2 | Q3 | Q4 |
+|---|---|---|---|---|
+| Reclaim, then automatic sizing | 6 | 14 | 20 | 24 |
+| Runtime and allocator settings, then upgrades | 2 | 5 | 9 | 12 |
+| Product dials: time-to-live, retention, replicas | 2 | 6 | 9 | 10 |
+| Compress cold pages | 1 | 8 | 18 | 26 |
+| Offload under a flash cap | 0 | 0 | 3 | 8 |
+| AI serving, host memory | 2 | 4 | 6 | 7 |
+| A tier of harvested memory | 0 | 0 | 0 | 2 |
+| Less: the same GB counted twice | −1 | −3 | −6 | −9 |
+| **Freed, cumulative** | **12** | **34** | **59** | **80** |
+| The gap, cumulative | 30 | 60 | 90 | 120 |
+| **Left to rank, bridge or degrade** | **18** | **26** | **31** | **40** |
+
+Read it five ways [argued]:
+
+- **In the first quarter you operate through.** Engineering frees 12 of the 30 PB. The ranked list, the bridges and the degradation stages carry the other 18.
+- **The rate peaks in the third quarter.** Engineering frees 12, 22, 25 and then 21 PB a quarter, against 30 PB of new gap each time.
+- **It closes two-thirds, not all.** By year end it has freed 80 PB, 8% of the installed base, against 120.
+- **The last additions are the exposed ones.** Seven of the fourth quarter's 21 PB lean on flash and new hardware. Those land into the forecaster's bear case.
+- **A smaller gap moves the answer.** For example, if the gap halves from the third quarter, the year's gap is 90 PB. The same 80 PB nearly closes it, and the fourth quarter's additions are the overshoot.
+
+The double-count row is the stacking rule in numbers ([what each lever risks](#what-each-lever-risks)). Heap slack shows up as over-held memory and again as a runtime saving. A shrunk cache held cold pages that compression had counted. A cold page can be compressed, offloaded or tiered, but only once.
+
+Service X shows the same shape, smaller. Nothing here adds to X's ladder: its reclaim, its compression and its two dials are already in its pipeline ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). It closes its own 480 GB gap by the third quarter, with settings, CPU and one dated bridge ([the example, through 2027](#the-example-through-2027)). It buys no hardware, so it has nothing to unwind but the bridge. For example, if X had ordered a tier in January, the tier would land after X's gap had closed.
+
+### Overshoot: what earlier shortages left behind
+
+Engineering started for a shortage can land after it. If prices fall from the fourth quarter of 2027, three things can be left behind [argued]:
+
+- **Hardware bought at the peak:** tier cards, controllers, and flash bought for offload.
+- **A stranded design:** a server configuration, a tier or a data format shaped for scarce memory.
+- **Complexity debt:** kernel settings, exemptions per service, a second code path, and more load on the people on call.
+
+The public record has one clear case. Intel's persistent memory modules shipped in early 2019, the year DRAM prices fell ([above](#what-earlier-shortages-taught)). One analyst wrote that they "had to be sold at lower-than-DRAM prices" (Handy, 2022, opinion). Intel wound the business down in July 2022, with "a $559 million inventory impairment" (Tom's Hardware). The reading is this page's [argued]. A tier is worth the price of memory, less a discount. When memory gets cheap, the tier's margin goes first.
+
+Three more cases show the other outcomes:
+
+- **Software levers outlasted the price fall.** Meta's offloading paper, published in 2022, said its system "has been running in production for more than a year" (Weiner et al., 2022). It needed no special part.
+- **Operating through left nothing behind.** In the 2011 hard-drive shortage, one storage provider pulled drives out of retail enclosures. It "farmed 5.5PB" in about three months, then stopped when prices eased (Backblaze, provider's account, 2012).
+- **Substitution by software was fast.** In the 2021 chip shortage, one carmaker kept building by "writing new firmware" for alternative chips (Supply Chain Dive, July 2021). The work took weeks, by its chief executive's account.
+
+The glut that follows lands on stock, too. In March 2023, one memory maker wrote down $1.43 billion of inventory (Micron, provider statement).
+
+### Two tests: start and keep
+
+Split every lever's cost in two: what it costs to build, and what it costs to run [argued].
+
+- **The start test.** Build plus run, against the price of memory over the lever's life. Use two prices: the shortage's shadow price, and the price you expect after it.
+- **The keep test.** Run cost only. The build cost is spent.
+- **The regret.** Build cost not earned back before prices fall.
+
+For example, take Service X's ladder, per GB freed, per year. Build costs are spread over three years. The $1, $4 and $9 are the ladder's. The split into build and run is invented. So are the tier's $6 and the $18 below. For example, if new memory falls to $18 a GB, that is $3 a year over a six-year book life.
+
+| Lever | Build | Run | Start it? | If prices fall from late 2027 |
+|---|---|---|---|---|
+| Reclaim | $0 | $1 | Yes, in any market | Keep: $1 beats $3 |
+| Compress cold pages | $2.50 | $1.50 | Yes: $4 beats the $9 bridge | Keep: $1.50 beats $3 |
+| Bridge past decommission | $0 | $9 | Yes, with a retire date | Stop on its date |
+| A tier of harvested memory | $4 | $2 | Only as a bet: it lands in 2028 | Keep if built: $2 beats $3. The $4 is the regret |
+
+At fleet scale the regret has a size. For example, a 20 PB tier at $4 a GB is $80 million a year of build cost, for three years. Size that like any bet (Section 6.5).
+
+**The engineers can be the overshoot too** [argued]. A team pulled off product work for two quarters is a cost, even if every GB lands. Count it in the build column, at what the product work was worth ([tool 8](#8-fund-efficiency-work-from-the-price-it-beats)). Two things limit it. Most mid-year levers belong to platform teams, and land once for many services. And each passes the keep test, so the work still pays if prices fall. A lever that holds a product team past the turn date is a bet.
+
+**Capability or crutch** [argued]. A capability helps the fleet measure or move memory in any market: the ledger, automatic sizing, the regression gate, pressure signals, quality tests for quantized models, a tested rollback. A crutch exists only because memory is dear: a bridge, a harvested tier, a cache cut below its knee, a degradation stage held for a quarter. Build capabilities to last. Build crutches with a removal date.
+
+### Rules: start, stop, unwind
+
+**When to start** [argued]:
+
+1. **Date the landing honestly.** Use the date the lever is landed, not rolling out ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). Add one full peak, for the back-out rule.
+2. **Set the turn date from the signposts** ([when it ends](#when-it-ends)). With none tripped, use the earliest dated forecast. Today that is the bear case: the fourth quarter of 2027. When contract price rises stop, or spot falls below contract, set the turn two quarters out.
+3. **Two quarters clear of the turn: start.** Build plus run must be below the shadow price. For Service X that is $9 until compression lands, and $4 after.
+4. **Closer than that, or after: start only on the second price.** Build plus run must be below what new memory will cost per GB a year, over its book life. Otherwise it is a bet.
+5. **Stage a bet's spending.** Fund design and qualification first. Order hardware at its commit point, not before (mechanism 13).
+
+The rule cuts both ways. If the makers are right, and memory stays short through 2028, a tier that lands in 2028 pays. That is why it is a bet and not a mistake [argued].
+
+**When to stop** [argued]:
+
+1. Your supplier offers volume above allocation, or released allocation finds no taker. You are no longer rationed. Stop starting bets, and run the keep test on every lever.
+2. A lever fails the keep test: its run cost is above what new memory costs per GB a year.
+3. The landing date slips past the turn.
+4. The lever lands under half its promise for two quarters (tool 1).
+5. It causes out-of-memory kills, or burns a service's error budget.
+6. The part it spends reaches zero: a flash class, a spares pool, technician hours.
+
+**Write the unwind at the start** [argued]. One page per project, signed before any spending:
+
+- **The switch,** and who may throw it.
+- **The memory a back-out needs,** and where it comes from ([tool 7](#7-lend-memory-with-a-recall-date)).
+- **The hardware.** What happens to cards, controllers and drives: redeployed, resold or left in place. The cancel date on every order.
+- **The one-way doors.** A changed data format or a retired AI model can't be switched back. Keep the old path for a stated time.
+- **The debt.** Every setting, exemption and code path the project adds, with a date to review each.
+- **The coefficient.** An unwind changes memory per unit again. Log it and restate (mechanism 6).
+
+### Reliability: engineering out, or operating through
+
+The chapter opens with the parallel: "Capacity planning heavily parallels the concept of error budgets" [7]. Take it literally here [argued].
+
+- **A lever is a change, and it spends error budget.** A service that has burned its budget takes no new lever this quarter. The forum moves that lever to the next service, and logs it.
+- **Test a lever where its risk peaks.** That is the quarter-end peak, a failover and a restart, not an ordinary Tuesday ([what each lever risks](#what-each-lever-risks)).
+- **Count the toil.** In the chapter's Meet case, "Pausing to build automation wasn't an option when traffic was doubling daily." Then, "after a month, the toil became unsustainable" [7]. A lever run by hand is a crutch. Give it hours, an owner and an end date.
+- **Heroics are not a plan.** The chapter's words: "While heroics may be an option during a crisis, they are not a plan" [7].
+
+Operating through and engineering out are different work. Operating through is the ranked list, the bridges and the degradation stages. The chapter says quick mitigations aren't "a viable long-term strategy," but they buy "breathing room" [7]. Engineering out removes the need. In the first quarter you mostly operate through. Spend the time it buys on the levers that land by mid-year [argued].
+
+### From the lab's seat, and from a smaller buyer's
+
+**The lab.** Velloran's short memory is on the chip, and its chips are short too ([the lab's seat](case-kuantillion-memory-lab.md)). Check which binds first. When the count of chips binds, levers that spend memory to save compute come first, and most are settings. Its other first-quarter settings are cache retention, context caps and checkpoint intervals. Its middle quarters are quantization and cache compression, each behind a quality test. Distillation and designs for less memory per chip land in 2028. Its overshoot is different: a model family shaped for scarce memory, in the year memory comes back [argued].
+
+**A smaller buyer.** Your short input is engineering time. The chapter says that for small workloads, compute is "remarkably cheap compared to engineering time" [7]. A shortage narrows that gap. It doesn't close it [argued]. Stay in the first horizon: sizes, runtime targets, upgrades and data structures. The maintainers of one open-source store say a newer release is "up to 20% more efficient" than the one before (IT Brief, interview with a maintainer, March 2026). Don't build a tier.
+
+**Working if:** every engineering project shows a landing date, a build cost and a run cost. Every bet has staged spending and an unwind page. No lever is rolling out on a service that has burned its error budget.
+
 ## When it ends
 
 Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 
 - **Watch the agreements, not just the price.** A floor price outlives the shortage that justified it. Know each agreement's term and release clauses before you sign it (Section 6.2).
-- **Keep the efficiency.** Freed memory is cheaper than bought memory even after prices fall. Keep the levers running and the coefficient restated.
+- **Keep the efficiency that passes the keep test.** A lever whose running cost beats the new price stays on. That covers reclaim, sizing and compression. A hardware tier may not pass ([two tests](#two-tests-start-and-keep)). Keep the coefficient restated.
 - **Retire the bridges on their dates.** The deferred machines go first.
 - **Re-baseline on the way out, too.** The shortage-era plan is as wrong for the recovery as the 2026 plan was for the shortage. Pick a date, snapshot, and restart the forecast ([first, re-baseline the plan](#first-re-baseline-the-plan)).
 - **Re-weight the common unit back down.** Memory's weight follows its price. Its shadow price falls to its weight once nothing is stranded (Section 6.1).
@@ -2500,7 +2661,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 
 ## Where this comes from
 
-Most of this page is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers flash in 2027–28: the two classes, the three budgets, the flash ledger and its ladder. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic. Each of these applies ideas others published, credited where it is used. What is this page's own is the application to a memory shortage.
+Most of this page is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers flash in 2027–28: the two classes, the three budgets, the flash ledger and its ladder. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic. So are the three engineering horizons, the worked year, the start and keep tests, and the rules for starting, stopping and unwinding a project. Each of these applies ideas others published, credited where it is used. What is this page's own is the application to a memory shortage.
 
 **On whose work this builds.** This page stands on the work of others, and names them where it uses them. Its debts run widest to:
 
@@ -2709,6 +2870,25 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - U.S. Department of Commerce (25 January 2022). *Results from semiconductor supply chain request for information.* https://www.commerce.gov/news/blog/2022/01/results-semiconductor-supply-chain-request-information
 - Romero, J. J. (1 November 2012). *The lessons of Thailand's flood.* IEEE Spectrum: https://spectrum.ieee.org/computing/hardware/the-lessons-of-thailands-flood
 - Nikolsko-Rzhevskyy, A., Talavera, O., & Vu, N. (2023). *The flood that caused a drought.* Economic Inquiry: https://research.birmingham.ac.uk/en/publications/the-flood-that-caused-a-drought
+
+*Engineering out, by quarter:*
+- Kubernetes. *Resize CPU and memory resources assigned to containers.* Project documentation; in-place resize stable since v1.35, December 2025: https://kubernetes.io/docs/tasks/configure-pod-container/resize-container-resources/
+- The Go Authors. *A guide to the Go garbage collector.* Project documentation: https://go.dev/doc/gc-guide
+- Zhou, Z., Gogte, V., Vaish, N., et al. (2024). *Characterizing a memory allocator at warehouse scale.* ASPLOS '24: https://research.google/pubs/characterizing-a-memory-allocator-at-warehouse-scale/
+- Hunter, A. H., Kennelly, C., Turner, P., Gove, D., Moseley, T., & Ranganathan, P. (2021). *Beyond malloc efficiency to fleet efficiency: a hugepage-aware memory allocator.* OSDI '21: https://www.usenix.org/conference/osdi21/presentation/hunter
+- OpenJDK. *JEP 519: Compact object headers.* Delivered in JDK 25; project document, updated 24 August 2025: https://openjdk.org/jeps/519
+- Liu, Y., Li, H., Cheng, Y., et al. (2024). *CacheGen: KV cache compression and streaming for fast large language model serving.* [Preprint] arXiv: https://arxiv.org/abs/2310.07240
+- Chen, T., Xu, B., Zhang, C., & Guestrin, C. (2016). *Training deep nets with sublinear memory cost.* [Preprint] arXiv: https://arxiv.org/abs/1604.06174
+- Rajbhandari, S., Rasley, J., Ruwase, O., & He, Y. (2019). *ZeRO: Memory optimizations toward training trillion parameter models.* [Preprint] arXiv: https://arxiv.org/abs/1910.02054
+- Sanh, V., Debut, L., Chaumond, J., & Wolf, T. (2019). *DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter.* [Preprint] arXiv: https://arxiv.org/abs/1910.01108
+- Berger, D. S., Kumar, K., Vuppalapati, M., et al. (April 2026). *CXL in cloud practice: practical lessons for incrementally scaling deployment.* IEEE Transactions on Computers 75: https://www.microsoft.com/en-us/research/publication/cxl-in-cloud-practice-practical-lessons-for-incrementally-scaling-deployment/
+- Rangarajan, M. (6 April 2026). *A look ahead: extending server energy efficiency with LPDDR5X memory.* AMD, vendor blog: https://www.amd.com/en/blogs/2026/a-look-ahead--extending-server-energy-efficiency-with-lpddr5x-me.html
+- Handy, J. (18 August 2022). *Understand the Intel Optane shutdown.* TechTarget, opinion: https://www.techtarget.com/searchstorage/opinion/Understand-the-Intel-Optane-shutdown
+- Alcorn, P. (28 July 2022). *Intel kills Optane memory business, pays $559 million inventory write-off.* Tom's Hardware: https://www.tomshardware.com/news/intel-kills-optane-memory-business-for-good
+- Klein, A. (9 October 2012). *Farming hard drives: how Backblaze weathered the Thailand drive crisis.* Backblaze blog, provider's account: https://www.backblaze.com/blog/backblaze_drive_farming/
+- Garland, M. (28 July 2021). Report on a carmaker writing new firmware for alternative chips. Supply Chain Dive, reporting an earnings call: https://www.supplychaindive.com/news/tesla-earnings-elon-musk-semiconductor-chips-shortage/604011/
+- Micron Technology (28 March 2023). *Results for the second quarter of fiscal 2023.* Provider statement, filed with the SEC: https://www.sec.gov/Archives/edgar/data/723125/000072312523000018/a2023q2ex991-pressrelease.htm
+- IT Brief (12 March 2026). *Valkey's lean memory tactics amid global DRAM crunch.* Interview with maintainers at a vendor: https://itbrief.news/story/valkey-s-lean-memory-tactics-amid-global-dram-crunch
 
 *Pools:*
 - Kueue. *Cluster Queue.* Kubernetes project documentation: https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/

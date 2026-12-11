@@ -49,7 +49,7 @@ Every judgment is marked [argued]. Tell the practice where it gets your fleet wr
 
 - **Capacity planners** at cloud providers, AI labs, and any company that buys servers: the moves, the ledgers and the forum.
 - **Finance leads:** what a slipped tranche costs, where the prepayment sits, and why cost per token misleads in a shortfall. For a provider: what a price floor costs at the exit.
-- **Infrastructure and ML engineers:** which levers free memory, and what each spends instead.
+- **Infrastructure and ML engineers:** which levers free memory, what each spends instead, and [what can land by which quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter).
 - **Service and product owners:** what you will be asked to give back, what you keep, and what stays off limits.
 - **Data center operations:** which levers need hands, and why drives are sanitized before memory is pulled. See [the work on the floor](case-kuantillion-memory-practice.md#the-work-on-the-floor).
 - **Leaders:** the [five decisions](#10-what-to-do-first) to sign before the shortage peaks.
@@ -75,7 +75,7 @@ By December 2026 the record agrees on 2027 for memory. It splits on 2028, and on
 - **Forecast: prices down.** On 19 November 2026, TrendForce forecast flash contract prices down "0–5% QoQ in 1Q27," with bit supply up 25–30% in 2027.
 - **Makers: supply constrained.** Micron expected flash to "remain supply constrained in both years," 2027 and 2028. Another maker reported over half of its 2028 production under long agreements (Blocks & Files, November 2026).
 - **Large flash drives: long waits.** In October 2026, one distributor quoted 26 to 36 weeks or more for large enterprise flash drives, with supply reportedly allocated to the largest providers.
-- **Disk: no way out.** In July 2026, one hard-drive maker said "the vast majority of our nearline exabytes are now allocated into calendar 2028" (via Tom's Hardware). Nearline drives are the bulk hard drives that data centers buy. Nearline drives are the bulk hard drives that data centers buy.
+- **Disk: no way out.** In July 2026, one hard-drive maker said "the vast majority of our nearline exabytes are now allocated into calendar 2028" (via Tom's Hardware). Nearline drives are the bulk hard drives that data centers buy.
 
 **The labs.**
 
@@ -276,6 +276,10 @@ The makers and the forecasters disagree about 2028. Weigh the dates and the scop
 
 Start the first row at once. Size the last row as a bet. To size it, cost each price floor if prices halve, per agreement and per year. The strategy page lists [six finance questions for the exit](case-kuantillion-memory-practice.md#when-it-ends) [argued].
 
+**Can engineering get you out?** Partly, and on a date [argued]. Settings land this quarter. Releases land by mid-year. New tiers and server designs land in 2028. In the strategy page's worked year (invented), engineering frees 12 PB of the first quarter's 30 PB gap. By year end it has closed two-thirds. So in early 2027 you mostly operate through: the ranked list, bridges and planned degradation.
+
+Engineering can also overshoot. A project started for the shortage can land after it, and leave hardware bought at the peak. Start a project only if it lands, and pays back, before the earliest dated turn. Otherwise size it as a bet, stage its spending, and write its unwind first. See [engineering out of it, by quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter).
+
 **Write the exit triggers now.** Watch the signposts: contract price rises stopping, server shipment growth slowing, makers' inventory days rising, and released allocation finding no taker. Narrowing alone is not the signal: the forecaster's base case has rises narrowing all through 2027. For each, write what you will do when it trips, such as stopping new price floors. A trigger written during the shortage is a plan; one written after is hindsight [argued]. The strategy page's [weekly dashboard](case-kuantillion-memory-practice.md#what-to-watch-each-week) lists fifteen lines to watch.
 
 ## 10. What to do first
@@ -329,7 +333,7 @@ The full list is in [where we're unsure](case-kuantillion-memory-practice.md#whe
 
 This publication condenses Case 4 of The Capacity Planning Practice: the [case page](case-kuantillion-memory.md), and its two answer pages, [the strategy](case-kuantillion-memory-practice.md) and [the lab's seat](case-kuantillion-memory-lab.md). Those pages carry the full argument, every source, and the worked examples in detail. Where they differ from this summary, they govern; where they differ from the seed paper, the seed paper governs.
 
-Case 4 was written from the seed paper and public sources in December 2026. It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh read all four pages end to end, as AI readers in four seats. An eleventh pass read all four pages in order, with readers in eleven seats. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
+Case 4 was written from the seed paper and public sources in December 2026. It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
 
 Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are rounded and adjusted for illustration, and the case makes no claim about how any real company plans or allocates.
 
