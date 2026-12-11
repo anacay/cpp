@@ -696,9 +696,18 @@ The published evidence is old but plain. Borg's authors found that "segregating 
 
 ### 13. Pool quota, and know when pooling breaks
 
-The second edition of the SRE book describes the resource pooling system Google runs for its own services (Gordon, Kirby, Hixson et al., 2026) [7]. It is the clearest public account of pooling at scale, and it bears directly on a shortage. What follows credits the chapter for its design and figures. The reading for a memory shortage is this note's [argued].
+The second edition of the SRE book describes the resource pooling system Google runs for its own services (Gordon, Kirby, Hixson et al., 2026) [7]. It is the clearest public account of pooling at scale, and it bears directly on a shortage. This tool credits the chapter for its design and figures. It then sets the chapter beside the older theory and other published pools. The reading for a memory shortage is this note's [argued].
 
 **Why pooling is the cheapest memory there is.** The chapter's starting point: "it is vastly more efficient to run a shared system with many users and plan based on their aggregate behavior than to provision fully isolated systems for each user's absolute peak demand." Consumers peak at different times, so "a provider can provision for the peak of the summed demands, rather than the sum of their individual peaks." In its worked example, three services promised 20 units each need 60 if provisioned apart, but only 48 pooled. In the authors' systems, provisioning for the peak of sums "saves substantial resources (in our systems, approximately 5–20%)" [7].
+
+**The idea is old, and so is its condition.** Pooling is the same economy as a shared warehouse:
+
+- **Inventory theory.** Eppen showed in 1979 that centralizing stock cuts expected cost when demands are not perfectly correlated [81]. For *n* identical, uncorrelated demands, pooled safety stock grows with √*n*, not *n* (seed, Section 6.3).
+- **The condition.** Joe Weinman, whose work the SRE chapter cites for this math, puts it plainly: "the assumption of workload independence is a key one" [83].
+- **The tails.** Correlation and heavy tails erode the gain [82]. A pool sized on calm years is sized on the wrong tail.
+- **Power, too.** Google studied power in warehouse-sized fleets (Fan, Weber and Barroso, 2007) [86]. Achieved peak fell 7–16% short of the theoretical peak per cluster, and almost 40% for whole datacenters. The bigger the aggregate, the more the peaks cancel.
+
+The rule for a shortage follows from the condition [argued]. Pooling pays in proportion to how independent the tenants are. A shortage is a time when that independence is tested.
 
 **The design, mapped to this note.** The chapter's pool hands quota to service accounts as their use grows:
 
@@ -713,6 +722,42 @@ The second edition of the SRE book describes the resource pooling system Google 
 
 The chapter also explains the hoarding point quoted earlier: "easy access to capacity when it's needed reduces the incentive for teams to hoard resources they are not currently using" [7].
 
+**Other public pools, and what they share.** The chapter's system is one of several published designs. Each is the same idea with different knobs:
+
+| System | What is pooled | Guarantee | How others borrow | How it is taken back |
+|---|---|---|---|---|
+| Borg, Google (Verma et al., 2015) [17] | Machines in a cell | Each task's limit, for production work | The Borgmaster estimates each task's use and reclaims "the rest for work that can tolerate lower-quality resources." About 20% of the workload "runs in reclaimed resources in a median cell" | Lower-priority tasks are killed or throttled |
+| Overcommit by peak prediction, Google (Bashir et al., 2021) [85] | Each machine's capacity, beyond the sum of limits | Tasks' limits, as predicted peaks | Overcommit "where the sum of resources allocated to the tasks on a machine exceeds its physical capacity," because "tasks generally do not peak at the same time." It raised usable CPU "by 10-16%" | Predicted peaks keep it rare; errors are counted |
+| Twine, Meta (Tang et al., 2020) | Machines across a region | Per-entitlement capacity | It converted "siloed pools of customized machines" into "a large-scale shared infrastructure with fungible hardware." One control plane manages "one million machines" in a region | The control plane moves work between machines |
+| Kueue, Kubernetes project | Quota among queues in a cohort | Each queue's nominal quota | Queues in a cohort "can borrow unused quota from each other," up to a `borrowingLimit`. A `lendingLimit` caps what each queue lends | `reclaimWithinCohort` lets a pending workload preempt borrowers |
+| YARN Capacity Scheduler, Apache Hadoop | Cluster capacity among queues | Each queue's capacity | "Free resources can be allocated to any queue beyond its capacity." A maximum capacity "limits the elasticity" | Preemption of containers from queues over their guaranteed share |
+| Harvest VMs, Microsoft Azure (Ambati et al., 2020) | Unallocated resources on each server | A minimum size | A Harvest VM "grows and shrinks according to the amount of unallocated resources at its underlying server." It reached regular VMs' compute "at 91% lower cost" | It shrinks as the server fills; "65% of the Harvest VMs will survive more than a week" |
+| Coach, Microsoft Azure (Reidys et al., 2025) | Each VM's memory, split in two | The guaranteed part | The rest is oversubscribed from predicted use in windows through the day ([move 4](#4-free-memory-in-the-fleet)) | The oversubscribed part is trimmed on contention |
+
+The figures are each team's own, in their own fleets. They are not a forecast for anyone else's.
+
+**Seven knobs every pool has.** Read across the table, the same settings recur [argued]:
+
+1. **Floor.** What a tenant is guaranteed, whatever others do.
+2. **Ceiling.** The most a tenant may hold, borrowed or not.
+3. **Lending limit.** How much of its unused floor a tenant lets others use.
+4. **Borrowing limit.** How far past its floor a tenant may go.
+5. **Hold before release.** How long unused quota stays committed before it returns to the pool.
+6. **Oversubscription ratio.** How much more is sold than exists, set from history.
+7. **Reclaim.** Who gives memory back when the pool runs short, how fast and with what notice.
+
+In normal years these are tuned for use. In a shortage, they are tuned for the stockout [argued]:
+
+| Knob | Normal years | A memory shortage [argued] |
+|---|---|---|
+| Floor | Many services hold one | Only the top rows of the ranked list; the rest borrow |
+| Ceiling | Generous | Tied to the grant cap, and lowered down the ranked list |
+| Lending limit | Open | Foundational layers never lend their buffer |
+| Borrowing limit | Open | Capped for memory, because borrowed memory comes back by killing processes |
+| Hold before release | One setting for the fleet | Short for batch, long for latency-sensitive work (move 4's tags) |
+| Oversubscription ratio | From last year's history | Set for memory apart from CPU, from history that includes shared-driver days |
+| Reclaim | Preempt the lowest priority | Preempt only borrowers tagged as tolerant, with notice; never a floor |
+
 **Where a shortage presses on it.** The chapter names the risk itself: "if every product or service tries to use all of its capacity at the same time, there may not be enough physical capacity to meet the demand." That is a stockout, and pooling "requires services to have *stockout resiliency*, meaning they can withstand short periods without enough physical capacity" [7]. A shortage raises that risk in four ways:
 
 1. **Correlated peaks undo the pooling gain.** The peak of sums is lower only while peaks don't coincide. A shared driver, such as one AI launch, a live event or a region's failover, makes them coincide. Then the peak of sums climbs back toward the sum of peaks (Section 6.6).
@@ -720,9 +765,33 @@ The chapter also explains the hoarding point quoted earlier: "easy access to cap
 3. **The grace window becomes a lever.** A shorter hold frees memory sooner, but brings back the cold starts and spikes the window was there to absorb. Set it per service class, not fleet-wide.
 4. **The halt-and-alert moments multiply.** When foundational layers run near their buffers, every limit reached is a trade-off between throttling and finding more. Decide in advance, on the ranked list, which services may still grow (move 2).
 
+**A worked example.** The numbers are illustrative. Five services share a memory pool. Each is promised a peak of 200 TB.
+
+| | TB |
+|---|---|
+| Sum of the promised peaks, if provisioned apart | 1,000 |
+| Peak of the summed demand, last year | 850 |
+| Pool size: that peak plus a 50 TB buffer | 900 |
+| A shared driver: three services at their peaks together (3 × 200) | 600 |
+| The other two, pulled up by the same driver (2 × 170) | 340 |
+| Demand on that day | 940 |
+| Short | 40 |
+
+Last year pooling saved 15% (850 against 1,000), inside the chapter's range. On the shared-driver day, the peak of sums was 94% of the sum of peaks. The buffer was sized for a 0.85 world.
+
+Three responses, in order [argued]:
+
+1. **Before the day: size on the shared-driver case.** Model the coinciding peak, not last year's. Here that is 940 TB plus a buffer, or a decision to accept a known stockout.
+2. **On the day: reclaim from the tolerant first.** If 40 TB of the pool is lent to batch tagged as tolerant, reclaim it within the hold window. The floors of the top rows are not touched.
+3. **After the day: re-set the knobs.** Lower the borrowing limits of the services that drove the peak. Record the new ratio as a fact about the pool.
+
+**Watch the pooling ratio.** Divide the peak of summed demand by the sum of individual peaks, each week [argued]. Near 0.8, pooling is paying. A climb toward 1 means tenants are moving together, and the buffer is thinner than it looks. Add two more signals: the TB lent out that would have to come back in a stockout, and the hours of stockout in the week. They belong on line 9 of the weekly dashboard, beside the shelf.
+
 **Time zones are a pool too.** The chapter shows usage by continent following local time, so "the sum of individual continental peaks is much higher than the maximum simultaneous global demand" [7]. In a shortage, work that can move between regions should follow the night ([move 5](#5-shape-demand)). Stateful work, and work tied to where users are, can't.
 
-**Working if:** pooled memory is oversubscribed at a ratio set for memory, not borrowed from CPU; floors exist only for high-priority work; and every service that relies on the pool has shown it can ride out a short stockout.
+**Where pooling should stop.** Pooling and isolation pull against each other ([tool 12](#12-question-isolation-that-strands-memory)). Some public accounts move the other way under pressure. Meta has described moving AI training "from a model of scheduling globally fungible resources to pre-regionalized capacity contracts" (Rai, Ho and Huang, 2024) [31]. The reading here [argued]: pool what is independent, and contract what moves together. A training fleet that peaks with one launch gains little from a pool, and can drain it.
+
+**Working if:** pooled memory is oversubscribed at a ratio set for memory, not borrowed from CPU; floors exist only for high-priority work; the pooling ratio is watched weekly; and every service that relies on the pool has shown it can ride out a short stockout.
 
 ### Starting in the first 30 days
 
@@ -1664,7 +1733,7 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 6. **Memory's shadow price,** and its weight in the common unit.
 7. **Late servers, by blocking part,** so memory shows up by name.
 8. **The efficiency pipeline,** GB by stage, weighted and landed.
-9. **The shelf,** GB in, GB out and days waiting, by shape and site.
+9. **The shelf and the pool,** GB in, GB out and days waiting, by shape and site; the pooling ratio, TB lent out and hours of stockout ([tool 13](#13-pool-quota-and-know-when-pooling-breaks)).
 10. **The field plan,** servers reworked per week against plan, and its slowest rate.
 11. **The split by kind of demand,** against its floors, with each override and what it cost.
 12. **How customers are adjusting.** Reservation conversions, the idle share of reserved capacity, capacity errors, interruption rates, overload errors, the retry ratio, and requests moving between regions.
@@ -1866,7 +1935,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 6: netting, and the reclaim that doesn't happen.
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
 - Section 6.2: supplier rationing, padding as the rationing game, buying the base and holding options, fungibility spent down the chain, and substitution tables.
-- Section 6.3: buffers, sized and owned; pooling by the square root; six kinds; a draw on stock as a debt with a date.
+- Section 6.3: buffers, sized and owned; pooling by the square root, and the condition of independence; six kinds; a draw on stock as a debt with a date.
 - Section 6.4: bridges and clearing.
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
@@ -1879,7 +1948,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 10.3: relabeling, organic growth declared as a launch.
 - Section 10.4: the right of recall.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [9] and [10] (reference class forecasting), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [79] (availability targets set by the business), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [9] and [10] (reference class forecasting), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [79] (availability targets set by the business), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations), [31] (Meta's regional contracts), [81] (Eppen), [82] (pooling under heavy tails), [83] (Weinman), [85] (overcommit by peak prediction), [86] (power provisioning) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Case 2](case-popcorn-pajamas.md) is the streaming service worked through in Part 3. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
@@ -2009,5 +2078,12 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - U.S. Department of Commerce (25 January 2022). *Results from semiconductor supply chain request for information.* https://www.commerce.gov/news/blog/2022/01/results-semiconductor-supply-chain-request-information
 - Romero, J. J. (1 November 2012). *The lessons of Thailand's flood.* IEEE Spectrum: https://spectrum.ieee.org/computing/hardware/the-lessons-of-thailands-flood
 - Nikolsko-Rzhevskyy, A., Talavera, O., & Vu, N. (2023). *The flood that caused a drought.* Economic Inquiry: https://research.birmingham.ac.uk/en/publications/the-flood-that-caused-a-drought
+
+*Pools:*
+- Kueue. *Cluster Queue.* Kubernetes project documentation: https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/
+- Apache Hadoop. *Hadoop: Capacity Scheduler.* Project documentation: https://hadoop.apache.org/docs/stable/hadoop-yarn/hadoop-yarn-site/CapacityScheduler.html
+- Ambati, P., Goiri, Í., Frujeri, F., et al. (2020). *Providing SLOs for resource-harvesting VMs in cloud platforms.* OSDI '20: https://www.usenix.org/conference/osdi20/presentation/ambati
+- Tang, C., Yu, K., Veeraraghavan, K., et al. (2020). *Twine: A unified cluster management system for shared infrastructure.* OSDI '20: https://www.usenix.org/conference/osdi20/presentation/tang
+- Verma, A., Pedrosa, L., Korupolu, M., Oppenheimer, D., Tune, E., & Wilkes, J. (2015). *Large-scale cluster management at Google with Borg.* EuroSys '15 (reference [17] in the seed paper): https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/
 
 Their application to capacity planning is argued, not measured.
