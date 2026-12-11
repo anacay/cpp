@@ -446,6 +446,8 @@ blockquote.pull footer a { color: var(--ink-muted); }
 .where__map th { width: auto; font-size: 0.6875rem; }
 .where__map tr:first-child th { width: 18px; }
 .hero__paper { margin: 1rem 0 0; font-size: 0.9375rem; }
+.hero__pub { margin: 1rem 0 0.5rem; padding: 0.6rem 0.8rem; border-left: 3px solid var(--gold); background: var(--water-raised); font-size: 1rem; }
+.hero__pub-tag { display: inline-block; margin-right: 0.4rem; color: var(--gold); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .paper-first { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin: 0 0 1.5rem; }
 .paper-first span { color: var(--ink-muted); }
 

@@ -1,0 +1,75 @@
+---
+// Publications (R21): the practice's own reports, a step above a case. Each one
+// condenses work already on the site into a single read meant for sharing, with
+// its own share card, a PDF copy when one is built, and a citation.
+import fs from 'node:fs';
+import path from 'node:path';
+import Base from '../../layouts/Base.astro';
+import Byline from '../../components/Byline.astro';
+import { guide, renderGuide, seedLinks } from '../../lib/guide.mjs';
+import { load, renderInline } from '../../lib/paper.mjs';
+import { guideDates } from '../../lib/dates.mjs';
+import { pubMeta } from '../../data/publications.mjs';
+
+export function getStaticPaths() {
+  return guide().pages.filter((p) => p.kind === 'publication').map((p) => ({ params: { slug: p.url.replace(/^\/publications\/|\/$/g, '') }, props: { file: p.file } }));
+}
+const g = guide();
+const page = g.byFile.get(Astro.props.file);
+const { html, toc } = renderGuide(page);
+const seeds = seedLinks(page);
+const ctx = load();
+const site = ctx.config.site;
+const meta = pubMeta(page.file);
+const url = new URL(page.url, site.url).href;
+const words = page.body.split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 230));
+// The PDF copy is linked only once it exists in public/downloads.
+const pdfOk = meta.pdf && fs.existsSync(path.join(process.cwd(), 'public', meta.pdf));
+const share = {
+  linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
+  email: `mailto:?subject=${encodeURIComponent(page.title)}&body=${encodeURIComponent(`${page.short}\n\n${url}`)}`,
+};
+const dates = guideDates(page.file);
+---
+<Base seoTitle={page.seoTitle} title={page.title} description={page.description} nav="publications"
+  ogImage={meta.card} ogImageAlt={meta.cardAlt}
+  article={dates ? { published: dates.first, modified: dates.last } : undefined}
+  ld={[{ "@context": "https://schema.org", "@type": "Report", headline: page.title, name: page.title, description: page.description || page.short, url, mainEntityOfPage: url, inLanguage: "en", license: "https://creativecommons.org/licenses/by-sa/4.0/", image: new URL(meta.card, site.url).href, reportNumber: String(meta.number), isAccessibleForFree: true, author: { "@type": "Person", "@id": "https://cpp.anacay.org/#founder", name: "Guillermo Martinez" }, ...(dates ? { datePublished: dates.first, dateModified: dates.last } : {}), isPartOf: { "@id": "https://cpp.anacay.org/#website" }, publisher: { "@id": "https://cpp.anacay.org/#practice" } }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [["Publications", "/publications/"], [page.title, page.url]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: new URL(u, "https://cpp.anacay.org").href })) }]}>
+  <div class="wrap wrap--reading">
+    <div class="page-head pub-head">
+      <p class="crumbs"><a href="/publications/">Publications</a></p>
+      <p class="pub-badge">CPP Publication {meta.number} · {meta.month}</p>
+      <h1>{page.title}</h1>
+      <p class="in-short guide-short pub-standfirst"><em set:html={renderInline(page.short, ctx.targets)} /></p>
+      <Byline page={page} />
+      <ul class="pub-actions" aria-label="Read, share and cite">
+        <li>{minutes}-minute read</li>
+        {pdfOk && <li><a href={meta.pdf} download>Download the PDF</a></li>}
+        <li><a href={share.linkedin} rel="noopener" target="_blank">Share on LinkedIn</a></li>
+        <li><a href={share.email}>Share by email</a></li>
+        <li><a href="#cite">Cite it</a></li>
+      </ul>
+    </div>
+    {toc.length > 2 && (
+      <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">Contents</h2><ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>
+    )}
+    <article class="prose reading-wrap guide-body pub-body" set:html={html} />
+    {seeds.length > 0 && (
+      <p class="seed-from">Drawn from the seed paper: {seeds.map((s, i) => <>{i > 0 && ', '}{s.url ? <a href={s.url}>{s.label}</a> : s.label}</>)}.</p>
+    )}
+    <section class="pub-foot" aria-labelledby="pub-foot-h">
+      <h2 id="pub-foot-h">Share it, challenge it</h2>
+      <p>This publication is open and non-commercial, licensed CC BY-SA 4.0. Share the link freely. To challenge a number or add a source, open a thread in <a href="/commons/">The Commons</a>, or read the full <a href={meta.caseUrl}>case it condenses</a>.</p>
+      <p id="cite" class="muted">The citation below gives the author, title, date and link in one line.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .pub-badge { display: inline-block; margin: 0.25rem 0 0.75rem; padding: 0.2rem 0.55rem; border-radius: var(--radius); background: var(--gold); color: var(--water-deep); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+  .pub-standfirst { font-size: 1.125rem; }
+  .pub-actions { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; padding: 0; margin: 0.5rem 0 1.5rem; font-size: 0.9375rem; color: var(--ink-muted); }
+  .pub-actions li { margin: 0; }
+  .pub-foot { margin: 2.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--water-line); }
+</style>

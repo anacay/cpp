@@ -93,5 +93,6 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 
 - [How the practice solves it](case-kuantillion-memory-practice.md)
 - [The lab's seat](case-kuantillion-memory-lab.md)
+- [The short version: CPP Publication 1](pub-short-for-everyone.md)
 - [Case 3: Kuantillion Cloud](case-kuantillion-cloud.md)
 - [Discuss it on GitHub](https://github.com/anacay/cpp/discussions)

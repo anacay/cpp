@@ -110,6 +110,7 @@ Kuantillion Cloud, a few months on. Memory stays short for every buyer through 2
 - [The case page](case-kuantillion-memory.md): the situation in brief.
 - [How the practice solves it](case-kuantillion-memory-practice.md): the answer, with every judgment that goes past the paper marked.
 - [The lab's seat](case-kuantillion-memory-lab.md): the same case from inside Velloran Labs, for its planner, finance lead and engineers.
+- [Short for everyone](pub-short-for-everyone.md): the case condensed into CPP Publication 1, one read meant for sharing.
 
 ## How to write a case
 

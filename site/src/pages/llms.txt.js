@@ -73,6 +73,7 @@ ${doorPages().map((d) => `  - [Start here: ${d.name}](${abs(`/start/${d.id}/`)})
 - [Body of knowledge](${abs('/body-of-knowledge/')}): the hub for the guide, on one map of cadence and altitude.
 - [Case studies](${abs('/cases/')}): the fictional cases, each with a full case, a strategy and a plan.
 - [Emerging topics](${abs('/notes/')}): working notes on open topics, each with its discussion.
+- [Publications](${abs('/publications/')}): the practice's own reports, each one read meant for sharing.
 ${guide().pages.map((p) => `- [${p.title}](${abs(p.url)}): ${p.short}`).join('\n')}
 
 ## Layers

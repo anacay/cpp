@@ -31,6 +31,7 @@ export const KINDS = {
   foundation: { label: 'Foundations', order: 0 },
   case: { label: 'Case studies', order: 4 },
   note: { label: 'Emerging topics', order: 5 },
+  publication: { label: 'Publications', order: 6 },
   stage: { label: 'Through the cycle', order: 1 },
   across: { label: 'Across the cycle', order: 2 },
   concept: { label: 'Concepts', order: 3 },
@@ -43,6 +44,7 @@ export function urlFor(file) {
   const stem = file.replace(/\.md$/, '');
   if (stem.startsWith('case-')) return `/cases/${stem.slice(5)}/`;
   if (stem.startsWith('note-')) return `/notes/${stem.slice(5)}/`;
+  if (stem.startsWith('pub-')) return `/publications/${stem.slice(4)}/`;
   if (stem.startsWith('stage-')) return `/guide/${stem.slice(6)}/`;
   if (stem.startsWith('concept-')) return `/guide/concepts/${stem.slice(8)}/`;
   return `/guide/${stem}/`;
