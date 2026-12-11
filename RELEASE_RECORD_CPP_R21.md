@@ -1,6 +1,6 @@
 # Release record: CPP R21
 
-A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hyperscaler of Case 3, modeled on one public cloud provider's 2025–26 statements, faces two years of memory shortage, 2027–28, with a frontier lab, Velloran Labs, as its largest AI customer. A case page sets out the situation; a strategy page shows how the practice solves it from both seats. Two guide pages and the Cases page link to it.
+A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hyperscaler of Case 3, built as a composite from public provider statements of 2025–26, faces two years of memory shortage, 2027–28, with a frontier lab, Velloran Labs, as its largest AI customer. A case page sets out the situation; a strategy page shows how the practice solves it from both seats. Two guide pages and the Cases page link to it.
 
 | | |
 |---|---|
@@ -11,10 +11,10 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 | Rollback | `npx wrangler versions deploy ede9c122-cf3f-41d5-b60b-596c4da27fb3@100%` |
 
 ## How it was made
-- **Step 1, 9–10 December 2026:** drafted from the seed paper (v7.9.1) and public sources, at the founder's direction, section by section. Every idea of the note's own is marked [argued]; invented figures are labelled illustrative.
+- **Step 1, 9–10 December 2026:** drafted from the seed paper (v7.9.1) and public sources, at the founder's direction, section by section. Every idea of the page's own is marked [argued]; invented figures are labelled illustrative.
 - **Step 2, 10 December 2026:** three independent end-to-end reviews by a second model. All blockers fixed.
 - **Step 3, 10–11 December 2026:** the founder steered further sections (forecasting, safeguards, regressions, internal service levels, isolation, pooling, degradation, APIs, Case 2) and a credit pass, including the full text of the SRE book's second edition, chapter 15, read by the founder and checked quote by quote.
-- **Step 4, 11 December 2026:** a fourth review (4 blockers, 31 should-fix), a fifth, pre-lock review (2 blockers, 22 should-fix), and a sixth, final review (2 blockers, 11 should-fix). All blockers and should-fix items applied, except two left on purpose and recorded in the reviews. Most nice-to-have items were taken; regrouping the sources list was left for later.
+- **Step 4, 11 December 2026:** a fourth review (4 blockers, 31 should-fix), a fifth, pre-lock review (2 blockers, 22 should-fix), a sixth, final review of the note (2 blockers, 11 should-fix), and a seventh review of the Case 4 recast with fresh research (3 blockers, 14 should-fix, 5 additions taken now: the lab's worked numbers, where the two seats collide, what paying more buys, budgets raised for memory, and moves sorted by regret). All blockers and should-fix items applied, except two left on purpose and recorded in the reviews. Most nice-to-have items were taken; regrouping the sources list was left for later.
 - **Step 5:** founder approval of Case 4 — (fill in date when given).
 
 ## New authored content (from the seed paper and public sources)
@@ -35,8 +35,9 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 ## Rules kept
 - Public sources only; company practices are described only as published, in the past tense where the source is a paper.
 - The resource pooling system in the SRE chapter is credited, not named. No internal program, exercise or chip names.
+- The case page paraphrases; it quotes no single company's material.
 - No employer named as the author's. No confidential figures. Case 3 and "Second lives" unchanged; Case 2 quoted only.
 
 ## Checks
-- **Before deploy (cloud session, branch `r21`):** 106 HTML pages, all checks passed; phone width 390 and desktop 1280 with no horizontal scroll and no console errors.
+- **Before deploy (cloud session, branch `r21`):** 107 HTML pages, all checks passed; phone width 390 and desktop 1280 with no horizontal scroll and no console errors.
 - **Results:** (fill in: build on `r21` and on `main` after merge; live checks; IndexNow.)

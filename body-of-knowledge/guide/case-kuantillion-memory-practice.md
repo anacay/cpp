@@ -13,17 +13,17 @@ author: Guillermo Martinez
 reviewers:
 ---
 
-*Case 4, the practice's answer. The [case page](case-kuantillion-memory.md) sets out the situation in brief. The question: what does the practice do when the binding resource is short for everyone, for years, and money can't buy more of it? Related: Section 6.1, Section 6.2, Section 6.4, Section 9.3. Discussion: open a thread under Proposals.*
+*Case 4, the practice's answer. The [case page](case-kuantillion-memory.md) sets out the situation in brief. The question: what does the practice do when the binding resource is short for everyone, for years, and more money buys a place in line, not more supply? Related: Section 6.1, Section 6.2, Section 6.4, Section 9.3. Discussion: open a thread under Proposals.*
 
-*Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Kuantillion Cloud is a fictional name, as in Case 3. The scenario is invented; the market facts it starts from are public and dated. It uses no confidential information. Where it describes a company's practice, it quotes what that company or its engineers have published. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
+*Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Kuantillion Cloud and Velloran Labs are fictional names. The case page says what each is shaped on. The scenario is invented; the market facts it starts from are public and dated. It uses no confidential information. Where it describes a company's practice, it quotes what that company or its engineers have published. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
 
 ## How this page is organized
 
-The note runs in five parts. Read it in order the first time; come back to any part on its own after.
+This page runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
 2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
-3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI, and if you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
+3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
@@ -123,13 +123,23 @@ These are reported facts and provider statements, each dated. They are the start
 
 The makers and the forecasters now disagree about 2028. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (Section 6.5).
 
+**Sort the moves by regret.** If the forecasters' bear case comes, some moves still pay and some don't [argued]:
+
+| If prices fall from late 2027 | Moves |
+|---|---|
+| Still pays | The fulfillment ledger, the re-baseline, reclaim, claw-back, the [regression gate](#10-catch-memory-regressions-before-they-spend-the-supply), [questioning the organic plan](#question-the-organic-plan) |
+| Pays less | Bridges, harvest and re-population. Stop each on its date |
+| A cost | Long agreements with floors, tier hardware ordered for 2028, capacity funded for 2029 |
+
+Start the first row at once. Size the last row as a bet.
+
 One pattern in this record, and in the link above, matters most here. Buyers are re-shaping: less HBM per chip, smaller server modules, half the memory on a module. The seed paper calls that changing the ask instead of only cutting it (Section 6.1).
 
 ## The scenario
 
 Everything in this section is invented and illustrative.
 
-Kuantillion Cloud is the fictional hyperscaler of [Case 3](case-kuantillion-cloud.md). It sells cloud, designs its own chips and builds its own AI. Its largest AI customer is Velloran Labs, a fictional frontier lab on a multi-year contract for hundreds of thousands of accelerators. The [case page](case-kuantillion-memory.md) sets out the company, with its sources labeled. In 2026 it stretched its older flash drives through a flash shortage. Now memory is short too.
+Kuantillion Cloud is the fictional hyperscaler of [Case 3](case-kuantillion-cloud.md). It sells cloud, designs its own chips and builds its own AI. Its largest AI customer is Velloran Labs, a fictional frontier lab on a multi-year contract for hundreds of thousands of accelerators, part delivered and part still to come. The [case page](case-kuantillion-memory.md) sets out the company, with its sources labeled. In late 2026 it set out to stretch its older flash drives through a flash shortage. Now memory is short too.
 
 It is January 2027. Service X, Kuantillion's shared document store and the seed paper's worked example, plans its next growth step. Product A's data keeps growing, and X needs another 1.6 TB of memory by the second quarter. X ordered it in early 2026, under a long-term agreement. Three things have changed since the worked example:
 
@@ -171,7 +181,7 @@ X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X need
 
 ## Supply that won't stretch, and won't swap
 
-The capacity planning chapter of the SRE book's second edition asks three questions of any supply (Gordon, Kirby, Hixson et al., 2026) [7]. They are its fungibility, its lead time and its elasticity: "How much can your supply adjust both upward and downward?" Lead time runs through this whole note. The other two decide how a shortage plays out. *Elasticity* is how far supply stretches when price or time allows. *Fungibility* is how freely one unit can serve another need. In this shortage, memory has little of either where it matters [argued].
+The capacity planning chapter of the SRE book's second edition asks three questions of any supply (Gordon, Kirby, Hixson et al., 2026) [7]. They are its fungibility, its lead time and its elasticity: "How much can your supply adjust both upward and downward?" Lead time runs through this whole page. The other two decide how a shortage plays out. *Elasticity* is how far supply stretches when price or time allows. *Fungibility* is how freely one unit can serve another need. In this shortage, memory has little of either where it matters [argued].
 
 **Elasticity: only the fleet stretches fast.** New memory can't be ordered into existence. Fabs take years, and the makers' mix is moving toward HBM, not away from it ([above](#the-link-one-wafer-many-markets)). Prices rose 80 to 90% in one quarter of 2026, and volume didn't follow ([the public record](#what-the-public-record-says-as-of-december-2026)). Each source of memory stretches on its own clock:
 
@@ -405,9 +415,11 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 
 One maker describes its agreements as "a pricing band that has a floor and a ceiling price," with payment up front (Micron, reported by The Register, June 2026). Record both ends of the band, not only the floor.
 
+- **Know what paying more buys.** In 2026, customers reportedly offered to fund a maker's production lines and its lithography tools. A source said available capacity was "essentially zero right now" (Tom's Hardware, citing Reuters, May 2026). So more money moves share between buyers this year. It adds supply only years out, when prices may be falling. Size funded capacity as a bet (Section 6.5) [argued].
+
 - **Size the price floor against the forecast range.** For example, if you commit to 1,000 TB a year for five years at a floor of $15 per GB, the floor is $15 million a year. If the market falls to $10 in year three, the floor costs $5 million a year more than the market for three years. All of these numbers are invented and illustrative. Compare that with what a year without the memory would have cost.
 - **Don't count on the older generation.** Public reports put DDR4, the server memory generation before today's DDR5, near the end of its life at two of the three large makers (TrendForce News, January 2026). It is a bridge for platforms you already run, not a second source for new ones [argued].
-- **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL. CXL (Compute Express Link) is a standard for attaching memory over a server's expansion lanes. It took a custom chip and kernel work, so treat it as a multi-year lever [argued]. [Reusing old memory behind a new interface](#reusing-old-memory-behind-a-new-interface) works it through.
+- **Reuse old memory behind a new interface.** In 2026 Meta published a design that moves DDR4 modules from retired servers into new ones over CXL. CXL (Compute Express Link) is a standard for attaching memory over a server's expansion lanes. It took a custom chip and kernel work, so treat it as a multi-year lever [argued]. Kuantillion has started too. Case 3 records that it began moving older memory from retired servers into AI servers in September 2026, and that it wasn't enough ([the full case](case-kuantillion-cloud-full.md)). [Reusing old memory behind a new interface](#reusing-old-memory-behind-a-new-interface) works it through.
 - **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
 - **Report late servers by the part that held them.** A server ships only when every part does. Add a blocking-part field to each late delivery, so memory shows up by name (mechanism 11) [argued].
 - **Don't strand the other parts.** For example, if memory covers 70% of an order, the processors, drives and boards for the rest wait in a warehouse. Order them to the memory you are confirmed for [argued].
@@ -1481,7 +1493,7 @@ The risks are in the [risk table](#what-each-lever-risks) above: a card is a fai
 
 [Case 3](case-kuantillion-cloud.md) is Kuantillion's own flash program: reusing flash drives from retiring servers. Its stance fits this case: capacity coming back out of service is "the paper's problem run backwards" ([its strategy](case-kuantillion-cloud-practice.md)). Eight of its moves carry over to memory. The readings below are this page's [argued].
 
-1. **Find out what already exists.** Case 3's first test is whether a program already runs, before anyone designs one ([days 1–5](case-kuantillion-cloud-plan.md#days-1-5-does-a-program-already-exist)). Ask the same of memory. Someone may already reclaim, harvest or sell retired modules, under another name.
+1. **Find out what already exists.** Case 3's first test is whether a program already runs, before anyone designs one ([days 1–5](case-kuantillion-cloud-plan.md#days-1-5-does-a-program-already-exist)). Ask the same of memory. Someone may already reclaim, harvest or sell retired modules, under another name. Case 3 already records one: older memory going into AI servers since September 2026.
 2. **Read the agreements before you price freed memory.** Case 3's central fork is whether a reused part avoids a purchase or adds capacity ([what a reused drive is worth](case-kuantillion-cloud-practice.md#what-a-reused-drive-is-worth)). The memory agreements settle it. Under take-or-pay terms, freed memory doesn't cut spend; it adds capacity, so price it at the shadow price. Where volume can move, it avoids a purchase. Read the push-out terms too: "the right to push out is often worth more than the right to walk away" (Section 6.2).
 3. **Free memory where it binds.** Case 3 gives a reused part only its share of a short shape's value. A GB freed in a pool where cores bind fills nothing. So weight the efficiency pipeline toward the pools and sites where memory is the binding dimension, and count the rest lower.
 4. **Measure against selling, not against zero.** A harvested part can be sold, and in a shortage memory sells well. Case 3 measures a reused part's value as its margin over exit: what reuse is worth, minus the pipeline's cost, minus the resale given up. Check any resale or recycling contract for retired modules, and hold modules back while you decide ([days 1–5](case-kuantillion-cloud-plan.md#days-1-5-stand-up-the-program)).
@@ -1645,11 +1657,11 @@ Some cloud customers are AI companies themselves. So "cloud against AI" is too s
 
 ### What companies have said in public
 
-Everything in this subsection is quoted from public calls and interviews. The statements are about compute in general, not memory alone. The trade-off has the same shape.
+Everything in this subsection is quoted or paraphrased from public calls and interviews. The statements are about compute in general, not memory alone. The trade-off has the same shape.
 
 - **The order.** Alphabet's chief executive puts compute for the AI frontier first: "that's non-negotiable." He adds: "After that, we plan for all our businesses" (interview, October 2026). Microsoft's chief financial officer gave an order too. Its own applications come first, then "the long-term nature of R&D and product innovation," then cloud customers (January 2026).
 - **The cost.** Alphabet's chief executive: "Our cloud business is at any given moment in time forgoing short-term revenues." Microsoft, earlier: "We say no to some of the demand that may be something that we could serve, but it's not in our long-term interest" [72].
-- **Memory, by name.** Amazon's chief executive: "There's only so much memory, and I don't think that that shortage ends in 2027." He called 2026 capacity sold out and 2027 "largely sold out" (podcast, 23 October 2026, as reported by Hans India).
+- **Memory, by name.** Amazon's chief executive said there is only so much memory, and that he doesn't expect the shortage to end in 2027. He called 2026 capacity sold out, 2027 largely sold out, and a good part of 2028 sold (podcast, 23 October 2026, as reported by Hans India).
 - **Guidance is an allocation.** Microsoft's chief financial officer calls its cloud guidance "an allocated capacity guide." Had all its new accelerators gone to the cloud, she said, "the KPI would have been over 40" (January 2026). In context, the KPI is the cloud's growth rate.
 - **The timing.** Alphabet's chief executive calls it "a long-range planning process, not a short-term allocation exercise" (earnings call, October 2026).
 - **The bridge.** Alphabet's chief financial officer said: "we started utilizing third-party compute capacity at the end of Q3" (same call).
@@ -1669,7 +1681,7 @@ None publishes the mechanism: who decides, on what data, and how often (Section 
 7. **Buy for the company, not for each side.** The same suppliers make high-bandwidth memory for accelerators and ordinary memory for servers. One negotiation trades one against the other. One driver, AI demand, moves both, so plan them together (Section 6.6) [argued].
 8. **Tie the revenue guide to the allocation.** Revenue from capacity is capacity times price. So a revenue guide is a capacity statement, as one provider says in public. Finance and planning work from one allocation table. For example, if the forum moves 10 TB from cloud growth to research, the guide moves with it [argued].
 9. **Count AI demand on both sides.** Some cloud customers are AI companies. Their asks and the company's own AI asks follow one driver, so they rise together (Section 6.6). Don't plan on one being low when the other is high [argued].
-10. **Rent outside only as a dated bridge.** A provider short of its own capacity can rent another's; one has said so in public. It costs margin, and it draws on the same short market. Give it an end date and an owner (Section 6.4) [argued].
+10. **Rent outside only as a dated bridge.** A provider short of its own capacity can rent another's; one has said so in public. Kuantillion already does: Case 3 records third-party compute from the third quarter of 2026. It costs margin, and it draws on the same short market. Give it an end date and an owner (Section 6.4) [argued].
 
 The forum logs every override. Only a named executive overrides the cut line, "logged with the displaced claim" (Section 9.2). Revisit the order each quarter, against the exit signposts. The right order in a shortage is rarely the right order after it [argued].
 
@@ -1706,7 +1718,7 @@ Customers feel all of this first through the provider's APIs. [APIs in a shortag
 
 ### The example: one quarter, three orders
 
-Invented and illustrative. Kuantillion confirms 100 PB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 PB. The annual plan set floors that add up to 65 PB. The forum ranks the other 35 PB. A smaller fleet can read TB for PB; the shape holds.
+Invented and illustrative. Kuantillion confirms 100 PB of new server memory for the third quarter of 2027. The numbers are invented, not sized to any fleet. Its four kinds of demand ask for 130 PB. The annual plan set floors that add up to 65 PB. The forum ranks the other 35 PB. A smaller fleet can read TB for PB; the shape holds.
 
 | Demand | Ask (PB) | Floor (PB) | Order 1: research first | Order 2: cloud growth first | Order 3: everyone bends |
 |---|---|---|---|---|---|
@@ -1735,9 +1747,9 @@ None of the three is right in general. The forum writes each cost in its log, a 
 
 ### The other seat: Velloran Labs' side of the contract
 
-*The lab's planner, reading the same shortage from the other side.* Everything here is invented and illustrative, and this page's [argued] reading. Its shape follows deals labs announced in 2025: multi-year, multi-billion-dollar contracts for hundreds of thousands of accelerators, due within about a year (OpenAI, 2025; Amazon, 2025).
+*The lab's planner, reading the same shortage from the other side.* Everything here is invented and illustrative, and this page's [argued] reading. Its shape follows deals labs announced in 2025: multi-year, multi-billion-dollar contracts for hundreds of thousands of accelerators, with a first tranche due within about a year and room to expand after (the lab's and the provider's announcements, November 2025).
 
-**What Velloran holds.** A firm contract, with Kuantillion's largest floor beside it (15 PB of the 40 above). A firm contract is not a firm date. Each accelerator arrives with its HBM already stacked on it, and each host needs DRAM of its own. When memory is short, the delivery slips, even though the contract holds.
+**What Velloran holds.** A firm contract, inside Kuantillion's protected row: 15 PB of the 40 above. A firm contract is not a firm date. Each accelerator arrives with its HBM already stacked on it, and each host needs DRAM of its own. When memory is short, the delivery slips, even though the contract holds.
 
 **What Velloran needs memory for.** Three things, with different tolerances:
 
@@ -1752,8 +1764,30 @@ None of the three is right in general. The forum writes each cost in its log, a 
 1. **Plan on the delivery range, not the contract date.** Ask Kuantillion for deliveries by quarter with a fill rate, the way Kuantillion's own forum plans its supply ([longer lead times](#longer-lead-times-wider-errors)). A training run scheduled on the contract date is a bet.
 2. **Split the asks by firmness.** Serving is firm; training is a commitment with a date; research is a hope. Tell the supplier which is which. A lab that asks for everything as firm gets cut in the supplier's ranking with no say in what goes ([rule 1](#ten-rules-for-the-trade-off)).
 3. **Free your own memory first.** The same levers work on the lab's side: KV cache compression, smaller context windows, quantized serving models, longer checkpoint intervals priced against the interruption rate ([move 4](#4-free-memory-in-the-fleet)).
-4. **Spread the risk, and count its cost.** Renting from more than one cloud hedges one supplier's slip. Every move between clouds costs engineering time and data transfer, and some contracts reward concentration. Signing memory letters of its own, as labs did in 2025, buys a place in line but no machines ([buying accelerators](buying-accelerators.md)).
+4. **Spread the risk, and count its cost.** Renting from more than one cloud hedges one supplier's slip. Every move between clouds costs engineering time and data transfer, and some contracts reward concentration. A supply agreement with a memory maker, as one lab signed in 2026, buys a place in line but no machines (The Next Web, June 2026) ([buying accelerators](buying-accelerators.md)).
 5. **Agree the recall rules before the crunch.** If Velloran runs on Kuantillion's spare capacity, what comes back, how fast and with what notice? Write it into the contract, not the incident ([tool 7](#7-lend-memory-with-a-recall-date)).
+
+**For example,** invented and illustrative. Velloran's plan counts on 400,000 accelerators by mid-2027: its first tranche and part of its expansion. Its plan gives 200,000 to serving, 150,000 to training and 50,000 to research.
+
+| Delivered | Serving | Training | Research | What gives |
+|---|---|---|---|---|
+| 400,000: the date holds | 200,000 | 150,000 | 50,000 | Nothing |
+| 340,000: 85% | 200,000 | 130,000 | 10,000 | Research moves to spare capacity. The training run takes about 15% longer |
+| 280,000: 70%, Kuantillion's own fill | 190,000 | 90,000 | 0 | Serving frees 5% with its own levers. The run takes two-thirds longer |
+
+The run times assume training time scales with accelerators, which a real run may not. Plan the model's date on the 85% row. Write the 70% row's choices down before it happens [argued].
+
+**Where the seats collide.** Each row is a term to write into the contract, not to settle in an incident [argued]:
+
+| Collision | Kuantillion wants | Velloran wants | A term that settles it |
+|---|---|---|---|
+| Delivery | A range | A date | A schedule by quarter with a fill rate, and a remedy below a stated fill |
+| Who goes short | Freedom to rank | No worse than Kuantillion's own AI | A written floor, and a sharing rule above it |
+| The specification | Leaner hosts, less HBM per chip | The memory it sized its caches on | Notice of any change, and a price step |
+| Length | Customer minimums that match what it owes memory makers | Room to leave if demand moves | Minimums that mirror the supplier terms, with a push-out right |
+| Options | Orders placed four quarters ahead | To decide late | Options that expire at Kuantillion's commit point (mechanism 13) |
+| The forecast | Velloran's numbers, early | A rival's planners not reading them | The forecast goes to planning only, behind a wall |
+| A bridge | To offer older or in-house chips | The chips it contracted for | A dated substitute at an adjusted price |
 
 **Where the two seats meet.** Kuantillion wants Velloran's asks split by firmness and its levers pulled first. Velloran wants dated deliveries with fill rates, and recall rules written down. Both are one agreement seen from two sides. The seed paper's claim that a coefficient is an agreement (Section 5) applies here between a supplier and its largest customer [argued].
 
@@ -1874,7 +1908,7 @@ Customers meet a shortage through APIs before any planner calls them. Nearly eve
 
 ### Capacity is not quota
 
-Quota is permission. Capacity is hardware. For more on stockouts, the SRE book's second edition points to two public guides, by Lauren van der Vaart for Google Cloud (2022) and Pappu Yadav for Microsoft Learn (2025) [7]. All three large clouds document the difference:
+Quota is permission. Capacity is hardware. For more on stockouts, the SRE book's second edition points to two public guides. They are by Lauren van der Vaart for Google Cloud (2022) and Pappu Yadav for Microsoft Learn (2025) [7]. All three large clouds document the difference:
 
 - **AWS** returns `InsufficientInstanceCapacity` when it "does not currently have enough available On-Demand capacity to fulfill your request." Its advice is to wait, ask for fewer instances, drop the zone, or try "a different instance type" (AWS documentation).
 - **Google Cloud** returns codes such as `ZONE_RESOURCE_POOL_EXHAUSTED` when a zone lacks the hardware. It says more quota won't fix them. Some errors list other zones to try (Google Cloud documentation).
@@ -1886,7 +1920,7 @@ So a granted quota is an *uncommitted* approval, in the seed paper's sense (Sect
 
 Providers already sell the page's mechanisms as products:
 
-| Product | What the provider says it is | The note's mechanism | In a memory shortage |
+| Product | What the provider says it is | This page's mechanism | In a memory shortage |
 |---|---|---|---|
 | On-demand capacity | Whatever is free now | The row with no floor ([three orders](#the-example-one-quarter-three-orders)) | Fails first, on memory-rich shapes, at the peak |
 | Capacity reservations | Azure: "On-demand capacity reservation enables you to reserve compute capacity in an Azure region or an availability zone for any duration of time" | A floor, the protected row | Sold out early; reserved-but-idle capacity grows as customers hold on |
@@ -2222,12 +2256,15 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Robinson, D. (20 February 2026). *Hard drives already sold out for this year – AI to blame.* The Register: https://www.theregister.com/2026/02/20/ai_blamed_again_as_hard_drives_sell_out/
 - Bouchaud, J. (11 May 2026). *What the DRAM chip shortage really means for OEM strategy in 2026.* Mobility Global: https://www.mobilityglobal.com/en-us/automotive-insights/blog/dram-chip-shortage-oem-strategy-2026
 
-*The case company's model, and the lab's contract (provider statements; the case uses them rounded, under fictional names):*
+*Provider and lab statements behind the case page's Reported lines (rounded there, under fictional names):*
 - Hans India (24 October 2026). *AWS capacity sold out for 2026, much of 2027 already booked: Andy Jassy.* Reporting an a16z podcast of 23 October 2026: https://www.thehansindia.com/tech/aws-capacity-sold-out-for-2026-much-of-2027-already-booked-andy-jassy-1135371
 - Constellation Research (29 October 2026). *AWS Q3 revenue growth surges 39%, capex stings Amazon's cash flow:* https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow
 - Amazon (3 November 2025). *AWS and OpenAI announce multi-year strategic partnership.* Provider's account: https://www.aboutamazon.com/news/aws/aws-open-ai-workloads-compute-infrastructure
 - OpenAI (3 November 2025). *AWS and OpenAI partnership:* https://openai.com/index/aws-and-openai-partnership/
-- Amazon (2025). *Project Rainier.* Provider's account: https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster
+- BigGo Finance (7 August 2026). On a provider raising its 2026 capital budget to about $220 billion, citing memory cost (secondary): https://finance.biggo.com/news/a261e4bb-83c8-4a34-8f83-bc5906b495fa
+- James, L. (1 May 2026). *Microsoft attributed $25 billion of its record AI budget to memory chip costs.* Tom's Hardware: https://www.tomshardware.com/tech-industry/big-tech/microsoft-attributed-25-billion-of-its-record-ai-budget-to-memory-chip-costs
+- The Next Web (23 June 2026). *Micron and Anthropic sign a multi-year AI memory supply deal:* https://thenextweb.com/news/micron-and-anthropic-sign-a-multi-year-ai-memory-supply-deal
+- James, L. (8 May 2026). *SK hynix customers offer to buy its EUV machines and fund new fab lines as memory capacity hits zero.* Tom's Hardware, citing Reuters: https://www.tomshardware.com/tech-industry/sk-hynix-customers-offer-to-buy-its-euv-machines-and-fund-new-fab-lines-as-memory-capacity-hits-zero
 
 *Inside a company that sells cloud and builds AI (provider statements, quoted for their terms only):*
 - Kantrowitz, A. (21 October 2026). *Is Google really back at the frontier? Sundar Pichai tells us.* CMSWire, from the Big Technology Podcast: https://www.cmswire.com/digital-experience/sundar-pichai-googles-frontier-imperative-compute-scarcity-dilemmas-future-ai-products-and-busin/
