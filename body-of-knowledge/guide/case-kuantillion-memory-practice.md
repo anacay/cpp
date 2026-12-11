@@ -22,7 +22,7 @@ reviewers:
 This page runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
-2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
+2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together. Then flash in 2027–28, on its own.
 3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -119,6 +119,7 @@ These are reported facts and provider statements, each dated. They are the start
 - **Memory now weighs on budgets.** One analyst firm put memory at "roughly 30% of total hyperscaler capex in calendar year 2026," against about 8% two years earlier (SemiAnalysis estimate, via Tom's Hardware).
 - **Smaller buyers are served last.** Server makers shortened how long a quote holds, and kept the right to re-price until shipment (The Register, February 2026).
 - **Flash may part ways with memory.** On 25 November 2026, TrendForce expected "DRAM supply to remain tight throughout 2027." For flash it expected the reverse: "NAND Flash supply is expected to grow significantly in 2027, reinforcing an oversupplied market." It said Chinese cloud providers "began scaling back their enterprise SSD procurement plans for 2027 in mid-4Q26." Some had also cut server DRAM orders outside their long agreements. That memory went straight back out: "North American CSPs quickly absorbed the resulting supply availability" (TrendForce, republished by I-Connect007). CSPs are cloud service providers.
+- **For flash, the makers and the forecaster disagree as well.** On 19 November 2026, TrendForce forecast flash contract prices falling from the first quarter of 2027. Micron had expected flash to "remain supply constrained in both years," 2027 and 2028 (prepared remarks, 30 September 2026). [Flash in 2027–28](#flash-in-2027-28-the-same-problems-harder) sets the two side by side.
 - **One consultancy sees it lasting longer.** A Deloitte report, as summarized by GamesBeat in August 2026, said tightness "may persist until 2029 or even 2030."
 
 The makers and the forecasters now disagree about 2028. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (Section 6.5).
@@ -147,7 +148,7 @@ It is January 2027. Service X, Kuantillion's shared document store and the seed 
 - **Allocation.** In January, supply confirms only 70% of X's order. The agreement has a price floor. The 70% is invented. Public reports in 2026 put some buyers' fill near 60%.
 - **Price.** Memory costs twice what it did per GB. Cores cost the same.
 
-Flash is tight too, as it was in 2026, but less tight than memory. Power, buildings and cores are fine. So memory is the binding dimension, fleet-wide, and flash is the next one. Any lever that spends flash has a price. Hard drives are on allocation too, as they were in 2026. A lever that sends reads to disk has a price as well. The scenario keeps flash tight, to show the harder case. The newest public forecast has flash loosening in 2027 ([the public record](#what-the-public-record-says-as-of-december-2026)). If it does, offload to flash gets cheaper and moves earlier in the lever ladder. Price it again each quarter.
+Flash is tight too, as it was in 2026, but less tight than memory. Power, buildings and cores are fine. So memory is the binding dimension, fleet-wide, and flash is the next one. Any lever that spends flash has a price. Hard drives are on allocation too, as they were in 2026. A lever that sends reads to disk has a price as well. The scenario keeps flash tight, to show the harder case. The newest public forecast has flash loosening in 2027 ([the public record](#what-the-public-record-says-as-of-december-2026)). If it does, offload to flash gets cheaper and moves earlier in the lever ladder. Price it again each quarter. [Flash in 2027–28](#flash-in-2027-28-the-same-problems-harder) works flash through on its own: its ledger, its levers and what the memory plan spends on it.
 
 ## What changes in the numbers
 
@@ -423,7 +424,7 @@ One maker describes its agreements as "a pricing band that has a floor and a cei
 - **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
 - **Report late servers by the part that held them.** A server ships only when every part does. Add a blocking-part field to each late delivery, so memory shows up by name (mechanism 11) [argued].
 - **Don't strand the other parts.** For example, if memory covers 70% of an order, the processors, drives and boards for the rest wait in a warehouse. Order them to the memory you are confirmed for [argued].
-- **Confirm flash and disk before a lever spends them.** Both are sold forward. One flash maker reportedly locked over a third of its next year's output in long agreements, the longest running "up to five years" (TrendForce News, May 2026). One drive maker had agreements "for calendar year '27 and one of them for calendar year '28" (The Register, February 2026). TrendForce had reported drive lead times "over 52 weeks" in September 2025. So an offload tier or a larger disk pool needs its own confirmed allocation. Put both on the commit-point map (mechanism 13).
+- **Confirm flash and disk before a lever spends them.** Both are sold forward. One flash maker reportedly locked over a third of its next year's output in long agreements, the longest running "up to five years" (TrendForce News, May 2026). One drive maker had agreements "for calendar year '27 and one of them for calendar year '28" (The Register, February 2026). By July, another drive maker had "the vast majority of our nearline exabytes" allocated into 2028 (via Tom's Hardware). TrendForce had reported drive lead times "over 52 weeks" in September 2025. So an offload tier or a larger disk pool needs its own confirmed allocation. Put both on the commit-point map (mechanism 13). Confirm flash by class, not only in TB ([three budgets](#three-budgets-not-one)).
 
 **Working if:** confirmed allocation is known per quarter, every gap has a date and an owner, and no order is placed after its commit point.
 
@@ -487,11 +488,12 @@ An accelerator holds weights and cache in its own high-bandwidth memory. The ser
 - **Know every tier a cache can land on.** One vendor names accelerator memory, "system RAM", "local SSDs" and shared storage. In 2026 it added "an Ethernet-attached flash tier optimized specifically for KV cache" (NVIDIA, vendor, March 2026). Every tier below the first spends host memory or flash. Both are short here.
 - **Price a dropped cache in accelerator time.** When accelerator memory runs out, "the system must discard KV cache and rerun prefill computation" (TrendForce, July 2026). So cache memory trades against compute. Put both sides in the retention rule [argued].
 
-Three rules keep these honest [argued]:
+Four rules keep these honest [argued]:
 
 1. **Book each lever as supply, in stages.** A lever planned isn't memory delivered. Book it by stage: candidate, qualified, rolling out, landed ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). The stages are this page's, after the seed paper's supply stages (Section 6.7). Score it promised against actual, like any supplier (Section 6.7 and Section 9.2, mechanism 11).
 2. **Record it and restate the coefficient when it lands.** Compression or tiering changes memory per GB stored. Log it in the discontinuity register (mechanism 6). Then "restate the coefficient series on the new basis" (Section 5.3). Otherwise next year's forecast counts the saving twice, or not at all. Reclaim is different. It changes supply, not the coefficient, so log it but don't restate for it (Section 5.3).
 3. **Pay the owner.** Freed memory lands where the landing rule says (mechanism 8). If the team that freed it sees nothing, the next lever doesn't get built.
+4. **Book the flash each lever spends.** Record its space, its reads and its endurance beside the GB it frees. Price them at flash's own shadow price ([flash in 2027–28](#flash-in-2027-28-the-same-problems-harder)).
 
 **Working if:** GB freed per lever, planned against landed, is reported monthly, and landed memory shows up in the allocation.
 
@@ -908,7 +910,7 @@ Three responses, in order [argued]:
 One calendar, for the steps before the moves, the moves and the tools:
 
 1. **Week 1.** Brief every team the same way, and announce the hold ([re-baseline](#first-re-baseline-the-plan)). Build the memory ledger for the ten largest memory users (move 1). Tag each with its latency tolerance beside its criticality (move 4).
-2. **Week 2.** Take the dated snapshot. List what can't move. Name an owner and a size for every safeguard ([the safeguards](#then-re-check-the-safeguards)). List every efficiency idea as a pipeline line, with a stage and an owner.
+2. **Week 2.** Take the dated snapshot. List what can't move. Name an owner and a size for every safeguard ([the safeguards](#then-re-check-the-safeguards)). List every efficiency idea as a pipeline line, with a stage and an owner. Build the flash ledger by class beside the memory one ([flash in 2027–28](#flash-in-2027-28-the-same-problems-harder)).
 3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule, the shortage rule and the claw-back rule in the forum. List every rule that grants memory without a person ([the organic plan](#question-the-organic-plan)).
 4. **Week 4.** Restart the forecast from the snapshot. Hold the first re-shaping reviews, and size the bridge from what is rolling out. Turn on the memory gate for releases (tool 10). Run the stress case once.
 
@@ -928,6 +930,7 @@ Invented and illustrative. Service X enters 2027 with 6 TB of installed memory a
 - The bridge is costed and dated before it starts. Its power and reliability penalty sits on X's line.
 - In 2028, X's next order is sized on the restated coefficient. It asks for less, and its forecast record with supply improves.
 - Every number here is invented to show the shape. The compression ratio and the eligible share are assumptions to test, not results.
+- X's levers here spend CPU and a bridge, not flash. Had X offloaded instead, its flash ask would be three lines ([who runs out first](#who-runs-out-first)).
 
 ## What each lever risks
 
@@ -941,7 +944,9 @@ Every lever spends something that isn't memory. Know what, and how to back out, 
 | Claw back onto the shelf | The holder's headroom, and its trust | A peak arrives after the memory is granted away; teams touch memory to keep it | Lend during the grace window; trigger on cold share too; honor recall | Recall from the shelf; hours |
 | Re-pack servers | Migration effort | Noisy neighbors; a fuller failure domain | Hold spread across failure domains as a hard rule | Re-spread; days |
 | Compress cold pages | CPU, and latency on a cold read | Hot pages compressed; stalls at peak | A promotion-rate limit; pressure alerts per service | Turn off per service; minutes |
-| Offload to flash | Flash, which is tight too; its endurance; read latency | Worn drives; slow recovery after restart | Cap write rates; TMO notes "SSDs have limited write endurance" | Turn off per service; minutes |
+| Offload to flash | Flash, which is tight too; its endurance; read latency | Worn drives; slow recovery after restart | Cap write rates; TMO notes "SSDs have limited write endurance," and found about 1 MB a second safe for its drives | Turn off per service; minutes |
+| Move an AI cache to a flash tier | Write-class flash, and its endurance fastest of all | Drives worn out in months; a tier sized on space alone | An endurance budget per drive; stripe only what is disposable | Shorten retention; minutes |
+| Stretch drives past their plan | Failure margin, spares and repair hours | A cohort fails together; a firmware fault strikes at a fixed age | Firmware baseline first; Case 3's cohort cap | Replace on the original date |
 | Shrink a cache | Hit rate, and the reads below it | Misses fall through to flash and disk; slow cold starts; rebuilds starved | Declare the extra reads; check flash and disk headroom by priority class first | Restore the cache size; minutes |
 | Tier to slower memory | Latency for some workloads | A few workloads slow down a lot | Find the outliers first, and exempt them | Move the workload; hours |
 | Pool memory across servers (a CXL memory pool) | A shared device | One pool failure reaches many servers | Keep pools small; count a pool as a failure domain | Slow: it is hardware |
@@ -1519,7 +1524,7 @@ The same AI demand pulls on both, so they usually move together. Plan for each c
 | **Memory short** | This page's scenario, and the 2026 record. Both programs claim the same retirements, crews and dock space. Run one field plan. Offloading memory to flash spends a short part. | TrendForce's forecast for 2027, as of November 2026. Offload to flash gets cheaper, so it moves earlier in the lever order. The drive pipeline still runs, sized for what drives are worth. |
 | **Memory not short** | [Case 3](case-kuantillion-cloud.md) as written. Pull the memory anyway while the server is open, and sell it or stock spares. | Neither program is urgent. Keep the pipeline at its normal rate so it can scale. |
 
-The top-left cell is the hard one, and the likely one. The rest of this section is about it.
+The top-left cell is the hard one. The makers expect it; one forecaster expects the cell beside it. The rest of this section is about it.
 
 ### One retirement, two harvests
 
@@ -1593,7 +1598,7 @@ Memory caches what flash holds, and flash caches what disk holds. Push data down
 - **Disk runs out of reads, not space.** A drive serves a small, nearly fixed number of random reads a second, set by its arm and its spin [argued]. Capacity per drive keeps growing; reads per drive don't. One published file system says its blob storage requests are "typically small and bound by IOPS" (Pan et al., 2021). So a disk pool runs out of reads per second long before it runs out of TB.
 - **Smaller caches send more reads down.** Shrinking a memory cache lets more requests miss. Normally flash catches them. When flash is short, more reach the spindles.
 - **Cold starts hit hardest.** After a restart or a failover, caches are empty and every read goes down at once. A service that shrank its cache leans on disk hardest at exactly that moment.
-- **More spindles aren't free.** Buying disks only for their reads buys space you don't need. And drives were on allocation in 2026 ([above](#the-link-one-wafer-many-markets)).
+- **More spindles aren't free.** Buying disks only for their reads buys space you don't need. And drives were on allocation in 2026, and are now allocated into 2028 ([what the record says about flash](#what-the-record-says-about-flash)).
 - **Each step down is slower, by a lot.** A read that falls from memory to disk waits on a moving arm. The service's latency promise can break before the pool's read budget does. Test it against the promise, as for a slower memory tier ([reopen the latency assumption](#reopen-the-latency-assumption)) [argued].
 
 For example, invented and illustrative: a service serves 20,000 reads a second. It frees 200 GB by shrinking its cache, and its hit rate falls from 95% to 90%. Misses double, from 1,000 to 2,000 reads a second. If flash can't absorb them, the disk pool must. An extra 1,000 reads a second is the whole read budget of many drives, not a rounding error [argued].
@@ -1635,6 +1640,262 @@ Invented and illustrative, and a different set of retirements from the planner's
 - **Each week.** The forum reviews the ranked list across both parts. The dashboard shows GB and TB recovered per technician hour, side by side.
 
 **Working if:** each retiring server gets one decision and one visit, both parts sit in one record, and the forum's log shows which harvest gave way when they collided.
+
+## Flash in 2027–28: the same problems, harder
+
+*Extends all five moves to the second short part. This section covers flash only. Its judgments are this page's [argued], and every figure in an example is invented and illustrative.*
+
+[Case 3](case-kuantillion-cloud.md) stretched Kuantillion's older flash through 2026. This section follows flash into 2027–28, with memory short beside it. The problems are Case 3's. Three things make them harder [argued]:
+
+1. **The memory plan now spends flash.** Each lever that moves cold memory down lands on flash. Each lever that shrinks a cache sends its misses there.
+2. **The record splits.** One forecaster sees flash prices falling through 2027. The makers say they are sold out. The plan has to hold under both.
+3. **Each lever falls just short.** Supply confirms 90%, not 60%. No single gap forces a decision. Together they leave a customer waiting.
+
+Picture that customer in front of you, and a flash pool that reads zero. Nothing above you helps this quarter: the agreements are signed and the allocation is set. What is left is below you. It is the fleet, the contracts already held, and the levers not yet spent [argued].
+
+### What the record says about flash
+
+These add to [the public record](#what-the-public-record-says-as-of-december-2026) above. Each is dated, and they don't agree.
+
+- **The forecaster expects prices to fall.** On 19 November 2026, TrendForce forecast flash contract prices down "0–5% QoQ in 1Q27." It saw "all product categories entering a downward cycle from 2Q27." It expects bit supply to grow "somewhere between 25–30% YoY in 2027."
+- **One region's demand drives it.** TrendForce said Chinese providers cut 2027 enterprise drive orders "by an amount that exceeds the additional demand" from American ones. It added that "U.S.-based CSPs have recently raised their 2027 demand forecasts again."
+- **The makers say sold out.** On 30 September 2026, Micron expected flash to "remain supply constrained in both years," meaning 2027 and 2028. In November, another maker reported over half of 2028 under long agreements (Blocks & Files).
+- **Prices had begun to turn.** One storage vendor's price index showed drives down 5 to 15% by November 2026. It was the first real fall since mid-2025 (Blocks & Files, reporting the vendor).
+- **Lead times had not.** In October 2026, one distributor quoted 26 to 36 weeks or more for large enterprise drives. It reported supply allocated to the largest providers, and small boot drives running short (Fusion Worldwide, distributor's report).
+- **Disk is no way out.** In July 2026, one drive maker said "the vast majority of our nearline exabytes are now allocated into calendar 2028" (via Tom's Hardware). Nearline drives are the bulk hard drives that data centers buy.
+- **AI serving is a new buyer.** One flash maker expects cache storage for AI serving to reach about a third of AI data-center flash by 2030 (vendor forecast, via Blocks & Files). One accelerator vendor plans "petabytes of shared capacity per GPU pod" for it (NVIDIA, vendor, March 2026).
+
+**Read the two sides together** [argued]. They measure different things. The forecast is about price and total bits. The makers' statements are about who holds the allocation. Both can be true in one quarter: cheap flash on the spot market, and none in the drive you qualified.
+
+| | Looser, by this record | Tighter, by this record |
+|---|---|---|
+| **Buyer** | Chinese providers; PC and phone makers | The largest American providers |
+| **Channel** | Spot prices, down about 20% in two weeks of November 2026 (TechSpot, citing TrendForce) | Output under long agreements |
+| **Product** | Consumer drives | Large enterprise drives; small boot drives |
+| **The tier below** | None | Hard drives, allocated into 2028 |
+
+Kuantillion sits in the right-hand column on every row. A falling price list may change what its flash costs. It doesn't change what arrives this quarter [argued].
+
+### Three budgets, not one
+
+Case 3 gives a drive five dimensions: capacity, performance, remaining endurance, fit and condition history. The memory levers spend three of them, and each needs its own line [argued]. The seed paper already splits two: "storage capacity *and* access rate (IOPS), which are separate resources" (Section 6.1).
+
+| Budget | Unit | What spends it in a memory shortage |
+|---|---|---|
+| Space | TB | Offload space, cache tiers for AI serving, cold data that can't get disk |
+| Reads and writes | Operations a second, by priority class | Misses from smaller caches, pages read back, caches reloaded after a restart |
+| Endurance | Drive writes, against the rating | Offload writes, cache churn, flash caches in front of disk |
+
+A pool can show free TB and have no endurance left to spend. Published numbers show how the three differ:
+
+- **Offload is gentle only when capped.** Meta's offload paper found about 1 MB a second of swap writes safe for its drives (Weiner et al., 2022). For example, 1 MB a second is 86.4 GB a day. On a 2 TB drive that is about 0.04 drive writes a day. The cap protects the drive, and it limits how fast memory can move down.
+- **The step down is steep.** The same paper puts a read from compressed memory at about 40 microseconds, at the 90th percentile. Its drives ranged from 470 microseconds to 9.3 milliseconds.
+- **Cache tiers for AI serving write hard.** One vendor-sponsored test measured "roughly 3.2 drive writes per day per drive" on a mirrored array. That was above the drive's rating of 3 (StorageReview, sponsored by Solidigm, July 2026).
+- **A worn cache drive costs compute, not data.** The same test notes: "The cache is disposable by design, and the failure mode of a worn drive is recompute, not data loss."
+- **Capacity drives can't take that load.** Case 3 records large QLC drives rated near 0.6 drive writes a day ([its scenario S7](case-kuantillion-cloud-full.md#s7-low-endurance-flash-meets-write-heavy-work)). QLC stores four bits in a cell, and TLC three.
+
+So plan flash in at least two classes [argued]. The *capacity class* is cheap per TB and low in endurance. The *write class* is rated for churn. The memory levers mostly need the second. If flash eases, Case 3 expects large capacity drives to get cheaper first ([its two futures](case-kuantillion-cloud-full.md#8-two-futures-and-the-signposts-between-them)).
+
+### Where the memory plan lands on flash
+
+Each memory lever in [move 4](#4-free-memory-in-the-fleet) has a flash side [argued]:
+
+| Memory lever | Space | Reads and writes | Endurance |
+|---|---|---|---|
+| Compress cold pages in memory | None | None | None |
+| Offload cold memory to flash | About a TB per TB moved | Pages read back, at the service's priority | Low if capped, high if not |
+| Shrink a cache | None | Every new miss is a read | Little |
+| Move an AI cache to a flash tier | Large, and sized per accelerator | Heavy both ways | The heaviest of all |
+| Run training on preemptible memory | Checkpoint space | Bursts of writes | More, as checkpoints get closer |
+| Keep a server as a memory bridge | Its drives stay in service | None | Uses up drives the harvest wanted |
+
+Two things stand out [argued]. Compression in memory spends no flash at all, so it goes first. And offload spends little space, because a fleet holds far more flash than memory. What offload spends is writes and reads.
+
+### Kuantillion's flash ledger, one quarter
+
+Invented and illustrative, in PB, and not sized to any fleet. It is the second quarter of 2027. The annual plan set flash demand before the memory response began. The order of 4,100 PB was placed against that plan of 3,900.
+
+| Line | Capacity class | Write class | Total |
+|---|---|---|---|
+| *Demand in the annual plan* | | | |
+| A. Cloud block and object storage | 1,800 | 600 | 2,400 |
+| B. Cloud machines with local flash | 0 | 500 | 500 |
+| C. Own AI, and Velloran's hosts: checkpoints and data | 600 | 300 | 900 |
+| D. Spares and replacements | 50 | 50 | 100 |
+| **Plan subtotal** | **2,450** | **1,450** | **3,900** |
+| *Demand added since the plan* | | | |
+| E. Cold data that couldn't get disk | 300 | 0 | 300 |
+| F. Cache tiers for AI serving, mirrored | 0 | 240 | 240 |
+| G. Offload space for cold memory | 0 | 40 | 40 |
+| H. Larger flash caches under shrunk memory caches | 0 | 120 | 120 |
+| **Added subtotal** | **300** | **400** | **700** |
+| **Total demand** | **2,750** | **1,850** | **4,600** |
+| *Supply confirmed* | | | |
+| I. Agreements: 95% of 2,600, and 90% of 1,500 | 2,470 | 1,350 | 3,820 |
+| J. Case 3's harvest, cleared for reuse | 40 | 60 | 100 |
+| K. Stranded flash reclaimed by pooling | 60 | 40 | 100 |
+| L. Retirements deferred a quarter | 80 | 60 | 140 |
+| **Total supply** | **2,650** | **1,510** | **4,160** |
+| **Shortfall** | **100** | **340** | **440** |
+
+Four things to read in it [argued]:
+
+1. **The plan looked covered.** Agreements confirm 3,820 PB against a plan of 3,900. That is 98%. The shortage is in the 700 PB the plan never saw.
+2. **It is a write-class shortage.** The write class is short 340 of 1,850 PB, or 18%. The capacity class is short 100 of 2,750, under 4%.
+3. **The memory response caused it.** Lines F to H come from the memory shortage, and add 400 PB to the write class. Without them, that class would be 60 PB over.
+4. **Two supply lines are borrowed.** Line L keeps drives that Case 3's harvest was counting on. Line J is that harvest. Next quarter can't book both.
+
+### The levers, each just short
+
+The lever ladder works for flash as it does for memory ([what changes in the numbers](#what-changes-in-the-numbers)). Here it is for the write class, short 340 PB. Invented and illustrative:
+
+| Lever | PB freed | Cost per TB freed, per year (illustrative) | What it spends |
+|---|---|---|---|
+| Reclaim more stranded flash by pooling | 50 | $10 | Effort, and a shared failure domain |
+| Stripe the disposable cache tiers of line F; don't mirror them | 120 | $25 | Accelerator time, when a drive fails |
+| Shorten how long idle AI caches are kept | 60 | $40 | Accelerator time, on every dropped cache |
+| Keep worn drives on read-mostly work, past plan | 70 | $60 | Failures, spares and repair hours |
+| Buy a second source on the spot market | As found | Two quarters to qualify | Test slots, and a firmware risk if rushed |
+
+The first four free 50 + 120 + 60 + 70 = 300 PB. The class is short 340. So 40 PB stays short this quarter, whatever is spent.
+
+- **The shadow price is $60 per TB a year,** the cost of the last lever used. It holds only up to 300 PB.
+- **Past that, flash has no price this quarter.** The 40 PB goes on the fulfillment ledger with an owner and a date (mechanism 5). The forum's ranked list decides which line waits (mechanism 10).
+- **The fifth lever is next quarter's supply.** Start it now, or it stays two quarters away.
+- **The capacity class closes more easily.** If flash eases, its 100 PB is the kind Case 3 expects to ease first. It still has to be a drive Kuantillion has qualified.
+
+### Endurance is a stock you spend
+
+A drive's rated writes are a stock, like fuel. Case 3 found most drives use under 1% of it a year, so wear rarely binds. The memory levers change that for the drives they land on [argued].
+
+For example, invented and illustrative: a drive is rated for five years at one drive write a day. A cache tier writes it three times a day. It wears out in 5 ÷ 3 years, which is 20 months. So line F's 240 PB needs replacing at 240 × 3 ÷ 5 = 144 PB a year, not 240 ÷ 5 = 48. The extra 96 PB a year is demand that no forecast in TB will show.
+
+- **Give every lever an endurance budget.** State the writes a lever may spend per drive per day. Meter the writes that reach the flash, not the writes the host sent. A drive's own housekeeping adds to them [argued].
+- **Put write-heavy work on drives built for it.** Case 3 notes older write-intensive drives rated at 10 to 17 drive writes a day. Some of its harvest suits offload better than a new capacity drive does.
+- **Tell finance the two clocks differ.** A drive on a six-year schedule that wears out in 20 months leaves 52 of 72 months on the books. Ask how write-heavy tiers should be depreciated. That is a question for accountants, not a ruling [argued].
+- **Feed it back to Case 3.** Its wear sub-decision asks how hard to run a drive in its first life ([P2a](case-kuantillion-cloud-practice.md#p2a-the-wear-sub-decision)). The memory levers are now the hardest users. Report endurance used by lever at the same review.
+
+### The first hour, the first week, the first quarter
+
+A customer is waiting and a flash pool reads zero. In order [argued]:
+
+**The first hour: find which zero it is.**
+
+- Name the class, the site and the budget: space, reads or endurance. Zero is nearly always one of them, in one place.
+- Look down, not up. Check the parts cage, the harvest in grading, stranded flash in the same site, and capacity out on loan.
+- Stop what is still spending. Pause new offload and cache-shrink rollouts into that pool.
+- Leave three things alone: the rebuild floor, the spares pool and redundancy for durable data.
+- Give the customer a true answer: a substitute now, a date, or a no.
+
+**The first week: make it a line with an owner.**
+
+- Put the gap on the fulfillment ledger by class, with a date (mechanism 5).
+- Ask supply for confirmed deliveries by class and week, not by quarter.
+- Run the flash ladder, and take the remainder to the forum (mechanism 10).
+
+**The first quarter: stop it recurring.**
+
+- Add flash by class to the commit-point map (mechanism 13).
+- Start qualifying a second source for the class that ran out.
+- Make every memory lever declare its flash before it is booked (mechanism 12).
+
+### Who runs out first
+
+**Cloud customers.** Three products draw on flash, and they fail in a known order [argued]:
+
+| Product | What runs out | Why it goes in this order | The lever, and where it stops |
+|---|---|---|---|
+| Machines with local flash | Whole drives, in one zone | The flash is fixed in the host. It can't be pooled or lent | Offer a networked volume instead; it is slower |
+| Block storage | Writes and reads, before space | It is pooled and thinly provisioned, so space stretches | Thin provisioning is flash sold twice; cap it per pool |
+| Object storage | The tier below it | Cold data meant for disk lands on flash | Erasure coding and compression spend CPU, which isn't short |
+
+Case 3 records capacity errors that name local flash, beside CPUs and accelerators. That shape goes first.
+
+**Kuantillion's own AI.** Training writes checkpoints in bursts, and reads data lakes that mostly want disk. Serving wants the write class for its cache tiers. One trade hides here. Preemptible memory raises interruptions, so checkpoints get closer ([move 4](#4-free-memory-in-the-fleet)). Each one is a burst of flash writes. Longer intervals save flash and redo more work. Set the interval once, with both costs in it [argued].
+
+**Velloran Labs.** The lab's contract counts accelerators. Its flash rides inside the hosts, as its memory does. In this scenario, a host that ships with fewer drives still counts as delivered; that detail is invented. So Velloran should ask for flash per accelerator in writing, by class ([where the seats collide](#the-other-seat-velloran-labs-side-of-the-contract)). One lab's supply agreement with a memory maker reportedly covers drives too (The Next Web, June 2026).
+
+**Service X.** X is a document store, so its data already lives on flash and disk. In [the example](#the-example-through-2027), X frees 400 GB by compressing in memory. That spends no flash. Suppose compression slips a quarter, and X offloads instead. The 400 GB needs about 400 GB of flash, which is small. What X must declare is the rest: its write rate under the cap, and its page reads at serving priority. X's flash ask is three lines, and space is the least of them [argued].
+
+### Supply: agreements, second sources and qualification
+
+Move 3's rules hold for flash. Five things differ [argued]:
+
+1. **Buy by class.** An agreement for bits is not an agreement for endurance. Write the class, the capacity point and the form factor into each line.
+2. **Write the substitutions in.** Say which class can stand in for which, and at what ratio. A capacity drive can replace a write drive only for work that writes little.
+3. **Qualification is the lead time.** For hard drives, large providers "usually qualify them for six to 12 months" (Tom's Hardware, July 2026). Case 3 records drive qualification as slow, at a cost nobody publishes. A cheap drive you haven't qualified is two quarters away.
+4. **Keep a second source warm.** Qualify it before you need it, and buy a little from it each quarter. A rushed qualification skips burn-in, and Case 3's firmware faults struck at fixed ages.
+5. **Read the floor twice.** If prices fall in 2027, a flash floor binds before a memory floor does.
+
+Smaller buyers are signing too. In August 2026, one GPU cloud announced a multi-year agreement for priority access to enterprise drives (StorageReview). Priority is a place in line, not a delivery date.
+
+### Drives kept longer
+
+Case 3 covers the harvest. Three things change when memory is short too [argued]:
+
+- **Stretching is cheap for most drives, and dear for a few.** Most drives have endurance to spare. The ones under offload and cache churn don't. Track wear by lever, not by fleet average.
+- **Age isn't the main risk.** In Case 3's field studies, firmware, model and error history predict failure better than age. Failures cluster, and two firmware faults struck at fixed power-on ages. A longer life crosses more of those ages.
+- **The harvest is too small to close the gap.** Case 3 puts it at a few percent of a year's flash, in its central, illustrative case. In the ledger above it supplies 100 of 4,600 PB. It matters most as spares for the drives kept past plan.
+
+Nobody has published failure rates for drives run past plan under offload writes [unmeasured].
+
+### How flash fails in a memory shortage
+
+| Failure | How the memory plan causes it | Guardrail |
+|---|---|---|
+| A cohort wears out together | One lever writes the same drives at the same rate | Case 3's cohort cap for each redundancy group; stagger the rollout |
+| A firmware fault at a fixed age | Lives stretch past the age anyone tested | Enforce the firmware baseline before extending any cohort |
+| Writes multiply inside the drive | Short-lived and long-lived data share a block | Meter the writes that reach the flash; keep cache data apart |
+| A restart storm | Offloaded pages and dropped caches all come back at once | Ramp load after a restart; keep read headroom by class |
+| Durable data on spent redundancy | Rebuilds lose their share of reads | A floor for rebuilds that serving can't take ([disk access has service levels too](#disk-access-has-service-levels-too)) |
+| A disposable tier that wasn't | Durable data lands on a striped cache tier | Name each tier disposable or durable, and check what is written there |
+
+### When both are short: which levers cancel
+
+Some memory levers and flash levers undo each other [argued]:
+
+| Memory lever | Flash lever it fights | Why |
+|---|---|---|
+| Offload cold memory | Stretch drive lives | Offload writes use up the life being stretched |
+| Move AI caches to flash | Shorten cache retention | One fills the tier the other empties |
+| Shrink memory caches | Pool flash with less headroom | Misses need the read headroom that pooling removed |
+| Preemptible memory for training | Longer checkpoint intervals | More interruptions call for closer checkpoints |
+| Keep a server as a memory bridge | Harvest its drives | The server can't both stay and be taken apart |
+
+Order the levers by what they spend [argued]:
+
+1. **Spend what isn't short.** CPU is available. Compress in memory before you offload. Compress and erasure-code on flash before you buy.
+2. **Spend the looser class.** Space on capacity drives comes before anything on write drives.
+3. **Spend reads, by class.** Grant them, and keep the rebuild floor.
+4. **Spend endurance last, and capped.** Writes on the write class are the scarcest thing in both plans.
+
+Then price each memory lever in flash. On price alone, offload nearly always wins. For example, at the invented figures above, a TB of memory is worth $4,000 a year. The TB of write-class flash it spends costs $60. Offload fails on quantity, not price: the class is at zero, in that site, this quarter. So check the flash ledger before the memory ladder, not after [argued].
+
+### If flash loosens
+
+Take the forecaster's case seriously: prices fall through 2027, and any buyer can buy. Case 3 called this Path B, and stress-tested an early turn ([its scenario S1](case-kuantillion-cloud-full.md#s1-the-shortage-ends-early)). The November forecast is close to that scenario. Sort the flash moves by regret, as for memory [argued]:
+
+| If flash prices fall through 2027 | Moves |
+|---|---|
+| Still pays | The flash ledger by class; endurance budgets; write caps; reads granted by class; a second source qualified; Case 3's record for each drive |
+| Pays less | Drives stretched past plan; the harvest sent to workloads; flash held in the cage. Case 3 expects the workload sink to shrink first |
+| A cost | New long agreements with floors; prepayments; cache tiers sized at 2026 prices |
+
+Three things stay true in the loose case [argued]. A cheap drive still has to be qualified. A write-heavy lever still wears out whatever it lands on. And disk stays allocated into 2028, so cold data keeps arriving.
+
+**Signposts for flash,** all public, to read each quarter [argued]:
+
+| Signpost | Points to tight | Points to loose |
+|---|---|---|
+| Enterprise drive contract prices | Flat or rising into 2027 | Falling two quarters running |
+| Lead times for large enterprise drives | Still over 26 weeks | Back to stock |
+| Makers' share of output under agreements | Rising | Agreements reopened |
+| American providers' 2027 forecasts | Raised again | Cut, as Chinese providers' were |
+| Hard-drive allocation | Extends past 2028 | Drives offered above allocation |
+
+Case 3 keeps a longer list ([its signposts](case-kuantillion-cloud-plan.md#signposts)). Use one list for both programs.
+
+**Working if:** flash has a ledger by class and site, every memory lever declares its flash before it is booked, and no pool reaches zero unseen.
 
 ## Inside Kuantillion: cloud customers and AI, competing for the same memory
 
@@ -1759,6 +2020,8 @@ None of the three is right in general. The forum writes each cost in its log, a 
 | Serving the chat product | HBM for weights and the KV cache; host DRAM when the cache spills | Shorter context, smaller batches, a smaller or quantized model ([degrade on purpose](#degrade-on-purpose)) |
 | Research and evaluation | Whatever is left | It can run on spare capacity, preemptibly |
 
+Each of the three needs flash as well: checkpoints, data and cache tiers ([who runs out first](#who-runs-out-first)).
+
 **Five things the lab's planner does differently in a shortage:**
 
 1. **Plan on the delivery range, not the contract date.** Ask Kuantillion for deliveries by quarter with a fill rate, the way Kuantillion's own forum plans its supply ([longer lead times](#longer-lead-times-wider-errors)). A training run scheduled on the contract date is a bet.
@@ -1784,6 +2047,7 @@ The run times assume training time scales with accelerators, which a real run ma
 | Delivery | A range | A date | A schedule by quarter with a fill rate, and a remedy below a stated fill |
 | Who goes short | Freedom to rank | No worse than Kuantillion's own AI | A written floor, and a sharing rule above it |
 | The specification | Leaner hosts, less HBM per chip | The memory it sized its caches on | Notice of any change, and a price step |
+| Storage | To count accelerators delivered | The flash it sized checkpoints and caches on | Flash per accelerator in writing, by class, with notice of any change |
 | Length | Customer minimums that match what it owes memory makers | Room to leave if demand moves | Minimums that mirror the supplier terms, with a push-out right |
 | Options | Orders placed four quarters ahead | To decide late | Options that expire at Kuantillion's commit point (mechanism 13) |
 | The forecast | Velloran's numbers, early | A rival's planners not reading them | The forecast goes to planning only, behind a wall |
@@ -1982,7 +2246,7 @@ A dashboard for the forum, while the shortage lasts [argued]. Fifteen lines, in 
 *The fleet*
 4. **Utilization against the baseline,** with over-held, stranded and cold memory as shares of installed.
 5. **Memory's shadow price,** and its weight in the common unit.
-6. **Flash and disk headroom.** Free flash by pool, and disk reads per second per TB at peak, by priority class, with rebuild time.
+6. **Flash and disk headroom.** Free flash by class and pool, with confirmed deliveries beside it. Endurance used by lever, against its budget. Disk reads per second per TB at peak, by priority class, with rebuild time.
 
 *Efficiency as supply*
 7. **GB freed by lever,** planned against landed, less the regressions that shipped (tool 10).
@@ -2010,6 +2274,10 @@ A dashboard for the forum, while the shortage lasts [argued]. Fifteen lines, in 
 - **Efficiency booked as savings.** Finance takes the freed memory. Teams stop freeing it.
 - **Compressing the wrong memory.** Hot pages compressed to hit a target slow the service down. Measure coldness first.
 - **Freed memory paid for in disk.** A cache shrinks, misses fall to flash and disk, and rebuilds slow at the bottom priority. Nobody connects the two until a second drive fails.
+- **Freed memory paid for in endurance.** Offload and cache tiers write the same drives every day. The pool shows free TB until a cohort wears out together.
+- **Flash planned in TB only.** The ledger balances, and the class that takes writes is at zero.
+- **A price forecast read as a delivery.** Flash is said to be getting cheaper, so nobody confirms the allocation. The cheap drive isn't a qualified one.
+- **A second source started on the day it was needed.** Qualification takes two quarters, so the gap lasts two quarters.
 - **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the tickets and visits, and the second crew finds the rack empty.
 - **A trend nobody owns.** The forum fights over every declared launch, while renewals and top-ups roll last year's grants forward untouched. The organic path quietly takes the supply.
 - **A claw-back that teaches hoarding.** The sweep takes memory and gives nothing back at the next peak. Teams learn to touch memory to keep it.
@@ -2190,10 +2458,12 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 9. **What does a smaller cache cost in disk?** No public study links memory freed by shrinking caches to the read load it adds below. [unmeasured]
 10. **How independent are a pool's tenants in a shortage?** The published pooling savings come from normal years. Nobody has published how the peak of sums moves when one driver lifts many services at once. [unmeasured]
 11. **How much memory do degradation knobs really free?** Defcon's published savings are for resources in general, and came in below target. No public study measures memory freed by feature knobs alone. [unmeasured]
+12. **What do memory levers cost in drive life?** One fleet published a safe write rate for offload. Nobody has published wear by lever, or failure rates for drives stretched past plan under those writes. [unmeasured]
+13. **Which flash is short when flash is called oversupplied?** Forecasts give prices and total bits. None publishes availability by class, capacity point and buyer. [unmeasured]
 
 ## Where this comes from
 
-Most of this page is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic. Each of these applies ideas others published, credited where it is used. What is this page's own is the application to a memory shortage.
+Most of this page is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers flash in 2027–28: the two classes, the three budgets, the flash ledger and its ladder. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic. Each of these applies ideas others published, credited where it is used. What is this page's own is the application to a memory shortage.
 
 **On whose work this builds.** This page stands on the work of others, and names them where it uses them. Its debts run widest to:
 
@@ -2366,6 +2636,17 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Heo, T., et al. (2022). *IOCost: Block IO control for containers in datacenters.* ASPLOS '22; the quoted line is from the authors' IEEE Micro Top Picks summary: https://tangchq74.github.io/IOCost_IEEE_TopPicks_23.pdf
 - TrendForce (15 September 2025). *Soaring inference AI demand triggers severe nearline HDD shortages.* https://www.trendforce.com/presscenter/news/20250915-12714.html
 - TrendForce News (5 May 2026). *SanDisk long-term deals gain scale.* Citing the earnings call and Korean press: https://www.trendforce.com/news/2026/05/05/news-sandisk-long-term-deals-gain-scale-over-one-third-of-fy27-bits-reportedly-locked-50-in-sight-hbf-advances/
+
+*Flash in 2027–28:*
+- TrendForce (19 November 2026). *NAND Flash prices set to decline in 2027 as Chinese CSP order cuts outweigh North American demand growth.* https://www.trendforce.com/presscenter/news/20261119-13314.html
+- Kundu, K. (19 November 2026). Report that flash spot prices fell about 20% in two weeks. TechSpot, citing TrendForce: https://techspot.com/news/114630-nand-flash-prices-fell-20-last-two-weeks.html
+- Mellor, C. (20 November 2026). *Flash prices start to fall.* Blocks & Files, reporting a storage vendor's price index: https://www.blocksandfiles.com/flash/2026/11/20/flash-prices-start-to-fall/5311258
+- Mellor, C. (2 November 2026). *Kioxia's SSD revenues explode.* Blocks & Files: https://www.blocksandfiles.com/flash/2026/11/02/kioxias-ssd-revenues-explode/5306907
+- Mellor, C. (30 October 2026). *Sandisk's flash revenue rocket accelerates some more.* Blocks & Files, with the vendor's forecast: https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734
+- Fusion Worldwide (29 October 2026). Monthly market report for October 2026. Distributor's report: https://info.fusionww.com/blog/the-greensheet-october-2026
+- Shilov, A. (29 July 2026). *Seagate to start qualifying record-setting 50TB HDDs in 2027 – most drives are sold out through 2028.* Tom's Hardware: https://www.tomshardware.com/pc-components/hdds/seagate-to-start-qualifying-record-setting-50tb-hdds-in-2027-most-drives-are-sold-out-through-2028
+- Jain, D. (22 July 2026). *The token-efficient path for long-context inference: KV cache offload to flash.* StorageReview, sponsored by Solidigm: https://www.storagereview.com/review/the-token-efficient-path-for-long-context-inference-kv-cache-offload-to-flash
+- Beeler, B. (7 August 2026). *CoreWeave locks in Solidigm SSD supply as flash allocation becomes an AI cloud problem.* StorageReview: https://www.storagereview.com/news/coreweave-locks-in-solidigm-ssd-supply-as-flash-allocation-becomes-an-ai-cloud-problem
 
 *Operations:*
 - Ulrich, M. (2016). *Addressing cascading failures.* Chapter 22 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/addressing-cascading-failures/

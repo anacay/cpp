@@ -27,15 +27,17 @@ Kuantillion Cloud runs one of the largest computing fleets in the world. It sell
 - **Budgets rose for memory alone.** In 2026, at least three of the largest providers set higher capital budgets and named memory prices as a cause. One put about $25 billion of its budget down to memory and other components. *A fact about the wider industry.*
 - **Its largest AI customer is a frontier lab.** Velloran Labs holds a multi-year contract worth tens of billions of dollars, for hundreds of thousands of accelerators. The first tranche was due by the end of 2026. The contract lets Velloran expand in 2027 and after. Velloran trains its next models and serves its chat product on them. It also rents from other clouds, and holds a memory supply agreement of its own. *A fact about the wider industry: labs signed contracts of this shape in 2025 and 2026.*
 
-By late 2026 the public record points one way:
+By late 2026 the public record says:
 
 - **One memory maker calls 2027 the tightest year on record.** Another expects 2027 and 2028 to be tighter than 2026, and sees no balance in sight. *Reported.*
 - **New memory plants start in 2027–28,** and at least one won't be in full production until 2030. *Reported.*
 - **Prices rose fast in 2026,** and a large part of the makers' output is pledged under long agreements. Some are prepaid. *Reported.*
 - **Makers favor their largest and AI customers,** and some buyers are filled at a fraction of what they order. *Reported.*
 - **Forecasters disagree about 2028.** One sees prices turning down that year; the makers see no balance in sight. *Reported.*
+- **Flash forecasts split too.** One forecaster expects flash prices to fall from early 2027, as supply grows and some buyers cut orders. The flash makers expect supply to stay short through 2028, with much of their output under agreements of up to five years. *Reported.*
+- **Hard drives are allocated into 2028,** so cold data has nowhere cheaper to go. *Reported.*
 
-In the scenario, all invented: it is January 2027. Kuantillion's high-memory machines now take four quarters to arrive, not two. Its supplier confirms 70% of its memory order. Memory costs twice what it did per GB; cores cost the same. Flash and hard drives are tight as well. Part of Velloran's first tranche is still undelivered, and its 2027 expansion has no dates. *Speculated, as a scenario; the falsifier is the forecasters' bear case, in which server growth slows in 2027 and prices fall from the fourth quarter.*
+In the scenario, all invented: it is January 2027. Kuantillion's high-memory machines now take four quarters to arrive, not two. Its supplier confirms 70% of its memory order. Memory costs twice what it did per GB; cores cost the same. Flash and hard drives are tight as well. Its flash agreements confirm 90 to 95% of its orders. The memory response then adds flash demand the plan never counted. Part of Velloran's first tranche is still undelivered, and its 2027 expansion has no dates. *Speculated, as a scenario. For memory, the falsifier is the forecasters' bear case: server growth slows in 2027 and prices fall from the fourth quarter. For flash, it is prices falling through 2027, so that any buyer can buy.*
 
 Inside Kuantillion, four kinds of demand draw on the same memory. Two are cloud: customers under contract, Velloran among them, and growth on demand. Two are its own: AI products serving users, and AI research and training. Each team's plan was set in the annual cycle, when memory was merely expensive. *Inferred, from the industry's public shape.*
 
@@ -53,6 +55,7 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 6. **Shape demand, and degrade on purpose.** Decide in advance what gives when memory can't be had. See [move 5](case-kuantillion-memory-practice.md#5-shape-demand) and [degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose).
 7. **Choose between cloud customers and the company's own AI** with floors set in the annual plan, not on the night. See [inside Kuantillion](case-kuantillion-memory-practice.md#inside-kuantillion-cloud-customers-and-ai-competing-for-the-same-memory).
 8. **From the lab's seat, plan on the range, not the contract date.** See [Velloran's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract).
+9. **Give flash its own ledger.** Plan it in two classes and three budgets, and make every memory lever declare the flash it spends. See [flash in 2027–28](case-kuantillion-memory-practice.md#flash-in-2027-28-the-same-problems-harder).
 
 ## Why it is hard
 
@@ -60,14 +63,14 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 - **Memory can't be stretched like compute.** A service short of CPU slows down; a service short of memory is killed. Freeing memory spends something else: latency, flash, disk reads or redundancy.
 - **Three claims share one fleet.** Cloud customers bring revenue now and trust. Velloran brings the largest single contract. Kuantillion's own AI brings the future. All ask for the same modules.
 - **The annual plan is behind.** Its forecasts, floors and buffers were sized for a world with ordinary lead times.
-- **Flash is tight at the same time.** The levers that move cold memory to flash spend the supply Case 3 was stretching.
+- **Flash is tight at the same time.** The levers that move cold memory to flash spend the supply Case 3 was stretching. They spend its endurance fastest, and most plans count flash only in TB.
 
 ## What's in the case
 
 The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 
 1. **The problem:** why a memory shortage differs from a GPU shortage, the public record, the scenario, and what changes in the numbers.
-2. **The response:** the re-baseline and safeguards, the five moves and thirteen tools, and Service X through 2027. Then what each lever risks, degrading on purpose, and the organic plan and its forecast. Then the work on the floor, and what carries over from Case 3.
+2. **The response:** the re-baseline and safeguards, the five moves and thirteen tools, and Service X through 2027. Then what each lever risks, degrading on purpose, and the organic plan and its forecast. Then the work on the floor, and what carries over from Case 3. Then flash in 2027–28.
 3. **Where you sit:** inside Kuantillion, and Velloran's side of the contract; smaller buyers; a streaming service from [Case 2](case-popcorn-pajamas.md); and APIs in a shortage.
 4. **Running it:** a weekly dashboard, and what goes wrong.
 5. **Looking ahead:** earlier shortages, how it ends, and what AI and automation can change.
@@ -82,6 +85,7 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
   - *Practicing:* list three ways to free 10% of one service's memory, and what each spends instead.
   - *Leading:* draft the rule that decides who goes short between cloud customers, Velloran and the company's own AI, and say who signs it before any shortage.
   - *From the lab's seat:* Velloran's accelerators arrive two quarters late. Which training runs move, and what does its chat product give up first?
+  - *On flash:* a pool shows 8% of its TB free, and a customer's request still fails. Name three budgets that could be at zero, and where you'd look for each.
 
 - [How the practice solves it](case-kuantillion-memory-practice.md)
 - [Case 3: Kuantillion Cloud](case-kuantillion-cloud.md)
