@@ -197,7 +197,7 @@ Demand has elasticity too. Inside a company, a higher price rations little while
 - **Postpone the binding decisions.** Fix the HBM and ordinary-memory split at the order, and the split between machine shapes at the build order, as late as each allows.
 - **Keep modules uncommitted until they're needed.** Memory in the parts cage serves any platform of its generation. Memory built into a server serves one.
 - **Write substitutions down.** List which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
-- **Chain, don't universalize.** If each workload can run on two shapes, and the pairs link into a chain, most of the benefit of total flexibility follows. "Limited flexibility (i.e., each plant builds only a few products), configured in the right way, yields most of the benefits of total flexibility" [77]. The seed paper offers the read-across as an analogy, not a fleet result.
+- **Chain, don't universalize.** If each workload can run on two shapes, and the pairs link into a chain, most of the benefit of total flexibility follows. "Limited flexibility (i.e., each plant builds only a few products), configured in the right way, yields most of the benefits of total flexibility," in Jordan and Graves' words [77]. The seed paper offers the read-across as an analogy, not a fleet result.
 
 **The same point, at fleet scale.** The second edition of the SRE book frames fungibility as placement, not just quantity: "it's about making that capacity available to the right consumer, in the right location, at the right time." It adds that "this is not a standard multidimensional bin-packing problem, because you can actively influence the size and shape of the bin and its contents." And: "When growth hits physical limits, you must solve demand shaping and supply shaping together." Its levers are "architecting services to tolerate constraints, time-shifting workloads, and improving network connectivity" (Gordon, Kirby, Hixson et al., 2026) [7].
 
@@ -686,7 +686,7 @@ For example, invented and illustrative: a cache holds 1 TB of data per region. I
 2. **Start with what over-achieves.** "Users build on the reality of what you offer, rather than what you say you'll supply" (Jones et al., 2017). A service far above its target holds memory for reliability nobody asked for.
 3. **Agree it with the internal consumers.** An internal target is a promise too. Someone may have built on it.
 4. **Never relax durability or security.** Lost data and breaches don't come back when the shortage ends.
-5. **Date it, and watch the public signal.** Each relaxed target is a workaround with a restore date, tracked until it is reversed. If the public error budget starts to burn, restore first and ask later.
+5. **Date it, and watch the public signal.** Each relaxed target is a workaround with a restore date, tracked until it is reversed. If the public error budget starts to burn, restore first and ask later. Error budgets come from the SRE book (Alvidrez, 2016, with a section by Mark Roth).
 6. **Log it as a decision.** The forum records what was relaxed, the GB it freed and the margin it spent. The business sets availability targets, not the planner: "The business or the product must establish the system's availability target" (Section 10.2) [79].
 
 ### 12. Question isolation that strands memory
@@ -883,7 +883,7 @@ It is the cheapest lever on the ladder: it costs a spreadsheet and a rule change
 
 *Extends move 1 and the organic review: how to fit the curve.*
 
-To forecast a service, understand it in terms of what it consumes. Find a metric such as daily active users or queries per second that tracks its resource use closely. Then forecast the organic part from past use, with statistical methods such as linear regression, Holt–Winters smoothing or ARIMA.
+To forecast a service, understand it in terms of what it consumes. Find a metric such as daily active users or queries per second that tracks its resource use closely. Then forecast the organic part from past use, with statistical methods such as linear regression, Holt–Winters smoothing or ARIMA. This is the method the SRE book's second edition sets out (Gordon, Kirby, Hixson et al., 2026) [7]. The methods themselves are older: exponential smoothing with trend and season from Holt (1957) and Winters (1960), and ARIMA from Box and Jenkins (1970). Hyndman and Athanasopoulos teach all three [56].
 
 That advice holds for memory, with two twists. Memory follows a different driver from CPU. And in a shortage, the past stops describing the future at exactly the point you need it [argued].
 
@@ -900,7 +900,7 @@ Split a service's memory into four parts, each with its own driver:
 | Per flow | Requests in flight and their buffers | Requests per second × time in system × bytes per request |
 | Cache | Whatever the service chose to keep | A choice, sized by its hit-rate curve |
 
-The per-flow part follows Little's law: what is in flight equals the arrival rate times the time each request stays. So queries per second drive memory only through latency. Double the latency and the same traffic holds twice the memory in flight.
+The per-flow part follows Little's law (Little, 1961): what is in flight equals the arrival rate times the time each request stays. So queries per second drive memory only through latency. Double the latency and the same traffic holds twice the memory in flight.
 
 The cache isn't driven at all. It is a decision ([what each lever risks](#what-each-lever-risks)). Forecast it as the size the owner chose, not as a trend.
 
@@ -963,6 +963,8 @@ Two series that both grow will correlate, whether one drives the other or not. A
 2. **A percentile of the forecast: what you buy against.** A forecast is a range. The SRE chapter asks for percentile forecasts, backtested, to choose a "target confidence level" (Section 3) [7].
 
 **For use, memory needs a higher percentile than CPU.** A p95 of five-minute samples means memory runs above that line 5% of the time: over an hour a day. For CPU, that hour is slow requests. For memory, it is out-of-memory kills, unless the service can shed load gracefully. So size memory grants at p99 or the maximum over a full business cycle, with month-end, failover and the peak event in the window. Keep p95 for work that degrades rather than dies.
+
+Why the tail, not the average? Dean and Barroso showed that in large fleets, rare slow responses on a few machines set the experience of many requests (Dean and Barroso, 2013). Memory has its own tail, and its cost is a kill, not a delay [argued].
 
 **The window matters as much as the percentile.** A p99 over a quiet week understates a p99 over a quarter with a launch in it. Name the window with the number, every time.
 
@@ -1036,7 +1038,7 @@ Everything above assumes years of history. A service launched last quarter has t
 - **No steady ratio.** Its memory per unit of driver is still moving. Users are still arriving, caches are still warming, and the team is still tuning.
 - **No grant record.** In a shortage, it has no history to defend. It can be cut first, or over-granted on enthusiasm.
 
-The seed paper's answer to thin history is to borrow it. "One team's handful of launches is too few to estimate from," so the planner starts from a reference class and "weights a team's own record more as it builds up," the way car insurance prices a new driver (Section 5.4) [9, 10]. For a young service [argued]:
+The seed paper's answer to thin history is to borrow it. "One team's handful of launches is too few to estimate from," so the planner starts from a reference class and "weights a team's own record more as it builds up," the way car insurance prices a new driver (Section 5.4). Reference class forecasting comes from Kahneman and Lovallo's "outside view" and Flyvbjerg's practice of it [9, 10]. For a young service [argued]:
 
 1. **Keep it a declaration until the ramp is done.** It joins the organic baseline only when its ramp is complete (Section 5.4). Until then it is ranked by its stage and its evidence, not by a trend.
 2. **Borrow the shape of the ramp.** Take services of the same kind that launched before it. Use how their users grew after month three, and when their growth bent.
@@ -1170,6 +1172,8 @@ In normal years, graceful degradation is an emergency brake. In a memory shortag
 ### Shedding is not degrading
 
 The SRE book separates the two. "Load shedding drops some proportion of load by dropping traffic as the server approaches overload conditions." "Graceful degradation takes the concept of load shedding one step further by reducing the amount of work" each request needs (Ulrich, 2016).
+
+The idea has an academic name too: *brownout*, which dims optional content to keep the core of a cloud application up under load (Klein et al., 2014).
 
 For memory, the difference matters [argued]:
 
@@ -1600,7 +1604,7 @@ Customers don't sit still in a shortage. Each one adjusts to protect itself. Eac
 | Re-shape to leaner machines, or compress | Memory got dear | Relief. This one helps |
 | Leave, or arrive from a rival's shortage | The other side looked better | Revenue swings, and demand nobody forecast |
 
-The seed paper names the root pattern. Padded asks are "a rational response to expected rationing," and they get amplified up the chain: the rationing game, "one of the four causes of the bullwhip effect" (Section 6.2) [67]. When supply loosens, the padding comes off, and orders "drop as sharply."
+The seed paper names the root pattern. Padded asks are "a rational response to expected rationing," and they get amplified up the chain: the rationing game, "one of the four causes of the bullwhip effect" (Section 6.2). The bullwhip effect is Lee, Padmanabhan and Whang's [67]. When supply loosens, the padding comes off, and orders "drop as sharply."
 
 **What the provider can do** [argued]:
 
@@ -1938,7 +1942,7 @@ Ten shifts, each with a published example. The results are each author's own, on
 6. **From a few forecasts to all of them.** Pretrained forecasting models now give usable forecasts for series they were never trained on. Chronos reported "comparable and occasionally superior zero-shot performance on new datasets" (Ansari et al., 2024). Every service's memory coefficient can have a first forecast. Planners review the exceptions.
 7. **From reacting to failures to predicting them.** Studies test how well memory failures can be predicted from error logs. One used Alibaba Cloud's "more than three millions of records" of error data to compare seven classifiers [Preprint] (Wu et al., 2021). A prediction can help rank which modules to reuse, and which old servers to keep as bridges. Use it to rank, not to pass or fail a module [argued].
 8. **From a committee to a market.** A 2009 paper from Google describes an internal market for quota. Users bid in "a simulated clock auction which determines uniform, fair resource prices that balance supply and demand." It reported, as preliminary results, "an efficient transition of users from more congested resource pools to less congested resources" (Stokely et al., 2009). The seed paper cites a later quota marketplace too [18].
-9. **From an archive nobody reads to one that answers.** Microsoft researchers tested large language models on "more than 40,000 incidents," for "helping engineers root cause and mitigate production incidents" (Ahmed et al., 2023). A later system drew on "a year's worth of incidents" and reached root-cause accuracy "up to 0.766" (Chen et al., 2024). Both read past incidents to help with new ones.
+9. **From an archive nobody reads to one that answers.** Microsoft researchers tested large language models on "more than 40,000 incidents," for "helping engineers root cause and mitigate production incidents" (Ahmed et al., 2023). A later system drew on "a year's worth of incidents" and reached root-cause accuracy "up to 0.766" (Chen et al., 2024). Both read past incidents to help with new ones. They rest on a habit the SRE book made common: the blameless postmortem, written so others can learn from it (Lunney and Lueder, 2016).
 10. **From triage by hand to triage by agent.** The SRE book's second edition reports, for the authors' own fleet, that "when capacity crises occur, AI agents autonomously triage alerts and pinpoint root causes, correlating signals across multiple systems to identify unanticipated interactions." It describes new capacity "provisioned and ready to work orders of magnitude more quickly." The SRE's role shifts to "the metaphorical pilot's seat," while "AI agents handle the heavy lifting of triage and data aggregation" (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory crunch, the time to find a regression, a stuck grant or a stockout's cause is memory held idle. Faster triage shortens it. The decisions about who gets memory stay with people ([what doesn't change](#what-doesnt-change)) [argued].
 
 ### The practice's own designs, built on top
@@ -2026,6 +2030,15 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 ## Where this comes from
 
 Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic.
+
+**On whose work this builds.** This note stands on the work of others, and names them where it uses them. Its debts run widest to:
+
+- **Site reliability engineering:** both editions of the SRE book. That means its editors, Beyer, Jones, Petoff and Murphy, and the authors of the chapters used here: on service levels, overload, cascading failures, risk and postmortems, and the second edition's capacity planning chapter by Gordon, Kirby, Hixson and colleagues.
+- **Cluster management and efficiency:** the teams behind Borg, Autopilot and overcommit by peak prediction at Google; TMO, Tectonic, Twine, RAS, Defcon and FBDetect at Meta; Coach, Harvest VMs and Pond at Microsoft; Netflix's load shedding; and the Amazon Builders' Library.
+- **Operations research and forecasting:** Little's law; Eppen on pooling; Jordan and Graves on chaining; Lee, Padmanabhan and Whang on the bullwhip effect; Holt, Winters, Box and Jenkins, and Hyndman and Athanasopoulos on forecasting; Kahneman, Lovallo and Flyvbjerg on the outside view; Weinman on the economics of the cloud.
+- **Capacity planning as a practice:** Hixson and Guliani's writing on capacity, and the seed paper's own sources.
+
+Where this note adds something, it says so with [argued]. Where it doesn't, the credit belongs to them.
 
 **Seed paper:**
 - Section 3: published driver regression, and the SRE chapter's percentile forecasts with a target confidence level.
@@ -2194,5 +2207,15 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Mendiratta, A., Wang, K., Lynch, J., Fernandez-Ivern, J., & Fedorka, B. (25 June 2024). *Enhancing Netflix reliability with service-level prioritized load shedding.* Netflix Technology Blog, provider's account: https://netflixtechblog.com/enhancing-netflix-reliability-with-service-level-prioritized-load-shedding-e735e6ce8f7d
 - Yanacek, D. *Using load shedding to avoid overload.* Amazon Builders' Library, provider's account: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
 - Kubernetes. *Node-pressure eviction.* Project documentation: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+
+*Classics this note leans on:*
+- Little, J. D. C. (1961). *A proof for the queuing formula: L = λW.* Operations Research 9(3):383–387: https://ideas.repec.org/a/inm/oropre/v9y1961i3p383-387.html
+- Winters, P. R. (1960). *Forecasting sales by exponentially weighted moving averages.* Management Science 6(3):324–342: https://ideas.repec.org/a/inm/ormnsc/v6y1960i3p324-342.html
+- Holt, C. C. (1957). *Forecasting seasonals and trends by exponentially weighted moving averages.* Office of Naval Research memorandum, reprinted in International Journal of Forecasting 20(1):5–10, 2004: https://econpapers.repec.org/RePEc:eee:intfor:v:20:y:2004:i:1:p:5-10
+- Box, G. E. P., & Jenkins, G. M. (1970). *Time series analysis: forecasting and control.* Holden-Day. Taught in Hyndman and Athanasopoulos (reference [56] in the seed paper): https://otexts.com/fpp3/arima.html
+- Dean, J., & Barroso, L. A. (2013). *The tail at scale.* Communications of the ACM 56(2): https://research.google/pubs/pub40801/
+- Klein, C., Maggio, M., Årzén, K.-E., & Hernández-Rodriguez, F. (2014). *Brownout: building more robust cloud applications.* ICSE 2014: https://lup.lub.lu.se/search/publication/4163b4d5-60e1-4dea-8716-7aefc992b895
+- Alvidrez, M., with Roth, M. (2016). *Embracing risk.* Chapter 3 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/embracing-risk/
+- Lunney, J., & Lueder, S. (2016). *Postmortem culture: learning from failure.* Chapter 15 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/postmortem-culture/
 
 Their application to capacity planning is argued, not measured.
