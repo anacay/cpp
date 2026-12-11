@@ -180,7 +180,7 @@ Two properties of supply decide how a shortage plays out. *Elasticity* is how fa
 | Efficiency levers | Weeks to quarters | The pipeline ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)) |
 | Demand that can bend | Minutes to days | The preemptible class ([rule 5](#ten-rules-for-the-trade-off)) |
 
-The sources that stretch fastest are all inside the fleet. That is the plain reason efficiency, reuse and re-shaping become the real supply. The seed paper's rule fits: "commit early only to what is slow, defer what is fast" (Section 6.2).
+The sources that stretch fastest are all inside the fleet. That is the plain reason efficiency, reuse and re-shaping become the real supply. The SRE book's second edition also hopes to "engineer ourselves out of capacity planning altogether using cloud native scaling and elasticity techniques" (Gordon, Kirby, Hixson et al., 2026) [7]. That works while the pool behind the autoscaler can grow. In a memory shortage the pool itself is short, and the planning comes back [argued]. The seed paper's rule fits: "commit early only to what is slow, defer what is fast" (Section 6.2).
 
 Demand has elasticity too. Inside a company, a higher price rations little while budgets are in money, which is why move 2 budgets memory in GB. Outside, cloud customers do respond to price. They re-shape toward leaner machines when memory-rich ones cost more.
 
@@ -225,6 +225,8 @@ There is a catch. A shortage makes fungibility worth more, just when many memory
 
 The response has five moves. They run in parallel, at different cadences, with different owners. Each one below says what to do, who owns it, and how you know it is working. Owners follow the seed paper's mechanisms where it names one; the rest are [argued]. Two steps come before all five: re-baseline the plan they run on, and re-check its safeguards.
 
+The SRE book's second edition defines capacity planning as "the discipline of forecasting future demand and provisioning the supply to meet it." To do it, "you must balance performance, cost, and reliability—all anchored by your core business goals" (Gordon, Kirby, Hixson et al., 2026) [7]. A shortage takes away the easy half: supply can't simply be provisioned. What remains is the balance, and the moves are how to strike it when memory is the term that won't move [argued].
+
 ### First, re-baseline the plan
 
 *Once, in the first month. Owner: planning, with finance and each organization.*
@@ -250,6 +252,8 @@ Then make it routine. The seed paper suggests running it on a set cadence, or wh
 *In the first month, beside the re-baseline. Owner: planning, with reliability engineering, supply and finance.*
 
 A normal annual cycle builds safeguards into the plan: buffers, signed risk ratios, scenarios, options, a risk register. A shortage tests all of them at once. In its first weeks, they are also the first memory anyone reaches for. So check them early, before they are spent [argued].
+
+The same chapter draws the parallel with error budgets: "Just as 100% uptime is the wrong target for reliability, provisioning for every statistical edge case is the wrong target for capacity; you must make deliberate choices based on your explicit risk tolerance." Without a clear target, "a business assumes unclear risks and may be surprised by its actual exposure during an incident" (Gordon, Kirby, Hixson et al., 2026) [7]. The safeguards are where that tolerance is written down. Re-checking them in a shortage is re-stating it, in GB [argued].
 
 The seed paper names six kinds of buffer, "each with its own owner and sizing" (Section 6.3). Add the plan's other safeguards, and ask of each what the shortage does to it:
 
@@ -829,6 +833,8 @@ Most memory isn't granted through a declaration. It arrives on the organic path:
 
 The seed paper aims its discipline at step changes. Organic demand goes to a statistical baseline: "smooth the organic baseline statistically, keep a register of discontinuities, and declare launches" (Section 5.3). A launch joins that baseline once its ramp is complete (Section 5.4). In a normal year, that is right. The organic path is cheap on purpose, and nobody reviews every trend line.
 
+Not every trend line earns a review. The SRE chapter's first decision applies: "Is your service large enough, growing quickly enough, or critical enough to warrant it?" (Gordon, Kirby, Hixson et al., 2026) [7]. A shortage adds a fourth question: does it hold enough memory to matter? Review the services that do, and leave the long tail on its rules [argued].
+
 In a shortage, it becomes the largest claim nobody has looked at [argued]. Five reasons:
 
 1. **Nobody asks for it.** It arrives by formula, so no one defends it at the forum, and no one is asked to.
@@ -961,6 +967,8 @@ Two series that both grow will correlate, whether one drives the other or not. A
 
 1. **A percentile of use: what the service needs.** Take used memory over a window and read a high percentile, such as the 95th or 99th.
 2. **A percentile of the forecast: what you buy against.** A forecast is a range. The SRE chapter asks for percentile forecasts, backtested, to choose a "target confidence level" (Section 3) [7].
+
+Both are the chapter's "explicit risk tolerance" turned into a number. Name the percentile, and you have named the risk you accept [argued].
 
 **For use, memory needs a higher percentile than CPU.** A p95 of five-minute samples means memory runs above that line 5% of the time: over an hour a day. For CPU, that hour is slow requests. For memory, it is out-of-memory kills, unless the service can shed load gracefully. So size memory grants at p99 or the maximum over a full business cycle, with month-end, failover and the peak event in the window. Keep p95 for work that degrades rather than dies.
 
@@ -1209,7 +1217,7 @@ Two limits apply. A **capacity cache** can't be shrunk as a degradation mode, be
 
 ### Three stages, set in advance
 
-Borrow Defcon's shape, sized to this note's cases [argued]. The names avoid clashing with the automation levels in Part 5.
+Borrow Defcon's shape, sized to this note's cases [argued]. The stages follow the SRE chapter's point that provisioning "for every statistical edge case" is the wrong target [7]. So decide in advance what gives when the edge case comes. The names avoid clashing with the automation levels in Part 5.
 
 | Stage | Trigger | Target, share of a service's memory |
 |---|---|---|
@@ -1651,7 +1659,7 @@ None of the three is right in general. The forum writes each cost in its log, a 
 
 ## If you are not the largest buyer
 
-Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The five moves still hold. Nine things change [argued].
+Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The SRE chapter's examples come from a hyperscaler, but it says its principles "apply across all deployment environments (on-premises, hybrid, cloud, or hyperscaler), and you'll need to translate them to fit your specific scale" (Gordon, Kirby, Hixson et al., 2026) [7]. This section is that translation, for a memory shortage. The five moves still hold. Nine things change [argued].
 
 1. **Your allocation is someone else's remainder.** Long agreements are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing.
 2. **A quote is not a price.** One server maker cut quote validity from 30 days to 14, and kept the right to adjust prices until shipment (The Register, February 2026). Treat an unshipped order as uncommitted (Section 6.1). Budget a range, not a number.
