@@ -118,7 +118,7 @@ Velloran's commitments differ in what triggers them. List them in a commitment r
 | Capacity at a second cloud | By its own contract | The bridge, at short-term prices |
 | Customers' minimums to Velloran | By their contracts | Shorter than the supply, by the public record |
 
-The public record above shows the mismatch. A lab commits for years, to serve customers who can leave in months. One analyst's answer is customer minimums as long as the supply contracts (Tunguz, November 2026). The strategy page asks Kuantillion for the same match, one link up the chain ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)).
+The public record above shows the mismatch. A lab commits for years, to serve customers who can cut their use with little notice. One analyst's answer is customer minimums as long as the supply contracts (Tunguz, November 2026). The strategy page asks Kuantillion for the same match, one link up the chain ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)).
 
 ### 2027 at three fills
 

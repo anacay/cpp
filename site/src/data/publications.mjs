@@ -4,15 +4,20 @@
 //   month    when it was first published, as printed on the page
 //   card     the share card (1200 × 627) used for og:image, under public/
 //   cardAlt  the card's alt text
-//   pdf      the PDF copy under public/; linked only if the file exists
+//   pdf      the PDF copy under public/files/ (public/downloads/ is the paper's
+//            and is cleared by sync-paper.mjs); the build fails if it is missing
+//   version, published, keywords  shown on the page and in its metadata
 //   caseUrl  the case the publication condenses
 const PUBS = {
   'pub-short-for-everyone.md': {
     number: 1,
     month: 'December 2026',
     card: '/og/pub-1-short-for-everyone.jpg',
-    cardAlt: 'CPP Publication 1. Short for everyone: planning capacity through the memory shortage, 2027–28. When memory, flash and disk are short for every buyer, money buys a place in line, not supply.',
-    pdf: '/downloads/CPP_Publication_1_Short_for_everyone.pdf',
+    cardAlt: 'CPP Publication 1, by Guillermo Martinez. Short for everyone: planning capacity through the memory shortage, 2027–28. When memory, flash and disk are short for every buyer, money buys a place in line, not supply. Ten findings for capacity planners, finance leads and engineers.',
+    pdf: '/files/CPP_Publication_1_Short_for_everyone.pdf',
+    version: '1.0',
+    published: '2026-12-11',
+    keywords: ['capacity planning', 'memory shortage', 'DRAM', 'HBM', 'flash', 'infrastructure', 'cloud', 'AI labs'],
     caseUrl: '/cases/kuantillion-memory/',
   },
 };

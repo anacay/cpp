@@ -26,7 +26,7 @@ Kuantillion Cloud runs one of the largest computing fleets in the world. It sell
 - **Its leaders name memory as a limit.** They say there is only so much memory, and that the shortage won't end in 2027. *Reported, paraphrased.*
 - **Budgets rose for memory alone.** In 2026, at least three of the largest providers set higher capital budgets and named memory prices as a cause. One put about $25 billion of its budget down to memory and other components. *A fact about the wider industry.*
 - **Its largest AI customer is a frontier lab.** Velloran Labs holds a multi-year contract worth tens of billions of dollars, for hundreds of thousands of accelerators. The first tranche was due by the end of 2026. The contract lets Velloran expand in 2027 and after. Velloran trains its next models and serves its chat product on them. It also rents from other clouds, and holds a memory supply agreement of its own. *A fact about the wider industry: labs signed contracts of this shape in 2025 and 2026.*
-- **Labs commit far ahead of their revenue.** One lab's filing lists commitments many times its yearly revenue. Most are owed whatever arrives, and its customers can leave in months. *A fact about the wider industry: one lab's filing, as reported in October and November 2026.*
+- **Labs commit far ahead of their revenue.** One lab's filing lists commitments many times its yearly revenue. Most are owed whatever happens, and most of its customers can cut their use with little notice. *A fact about the wider industry: one lab's filing, as reported in October and November 2026.*
 
 By late 2026 the public record says:
 
