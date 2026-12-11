@@ -129,7 +129,7 @@ One pattern in this record, and in the link above, matters most here. Buyers are
 
 Everything in this section is invented and illustrative.
 
-Kuantillion Cloud is the fictional hyperscaler of [Case 3](case-kuantillion-cloud.md). It sells cloud, and it builds its own AI. In 2026 it stretched its older flash drives through a flash shortage. Now memory is short too.
+Kuantillion Cloud is the fictional hyperscaler of [Case 3](case-kuantillion-cloud.md). It sells cloud, designs its own chips and builds its own AI. Its largest AI customer is Velloran Labs, a fictional frontier lab on a multi-year contract for hundreds of thousands of accelerators. The [case page](case-kuantillion-memory.md) sets out the company, with its sources labeled. In 2026 it stretched its older flash drives through a flash shortage. Now memory is short too.
 
 It is January 2027. Service X, Kuantillion's shared document store and the seed paper's worked example, plans its next growth step. Product A's data keeps growing, and X needs another 1.6 TB of memory by the second quarter. X ordered it in early 2026, under a long-term agreement. Three things have changed since the worked example:
 
@@ -1636,7 +1636,7 @@ At least four kinds of demand draw on the same allocation [argued, illustrative 
 
 | Demand | What it brings | How firm it is | How it can bend |
 |---|---|---|---|
-| Cloud customers under contract | Revenue now, and trust | A contract: firm, with penalties | Hardly at all |
+| Cloud customers under contract, Velloran Labs among them | Revenue now, and trust | A contract: firm, with penalties | Hardly at all, but delivery dates can be renegotiated |
 | Cloud growth on demand | Revenue soon | A forecast, with odds | Can be priced, queued or sent to another region |
 | The company's own AI products, serving users | Users and revenue, often strategic | An internal agreement | Model size, cache retention, launch scope |
 | The company's own AI research and training | The next generation of products | An internal agreement | It can wait in a queue, or run on spare capacity |
@@ -1649,6 +1649,7 @@ Everything in this subsection is quoted from public calls and interviews. The st
 
 - **The order.** Alphabet's chief executive puts compute for the AI frontier first: "that's non-negotiable." He adds: "After that, we plan for all our businesses" (interview, October 2026). Microsoft's chief financial officer gave an order too. Its own applications come first, then "the long-term nature of R&D and product innovation," then cloud customers (January 2026).
 - **The cost.** Alphabet's chief executive: "Our cloud business is at any given moment in time forgoing short-term revenues." Microsoft, earlier: "We say no to some of the demand that may be something that we could serve, but it's not in our long-term interest" [72].
+- **Memory, by name.** Amazon's chief executive: "There's only so much memory, and I don't think that that shortage ends in 2027." He called 2026 capacity sold out and 2027 "largely sold out" (podcast, 23 October 2026, as reported by Hans India).
 - **Guidance is an allocation.** Microsoft's chief financial officer calls its cloud guidance "an allocated capacity guide." Had all its new accelerators gone to the cloud, she said, "the KPI would have been over 40" (January 2026). In context, the KPI is the cloud's growth rate.
 - **The timing.** Alphabet's chief executive calls it "a long-range planning process, not a short-term allocation exercise" (earnings call, October 2026).
 - **The bridge.** Alphabet's chief financial officer said: "we started utilizing third-party compute capacity at the end of Q3" (same call).
@@ -1709,7 +1710,7 @@ Invented and illustrative. Kuantillion confirms 100 PB of new server memory for 
 
 | Demand | Ask (PB) | Floor (PB) | Order 1: research first | Order 2: cloud growth first | Order 3: everyone bends |
 |---|---|---|---|---|---|
-| Cloud customers under contract | 40 | 40 | 40 | 40 | 40 |
+| Cloud customers under contract (Velloran: 15) | 40 | 40 | 40 | 40 | 40 |
 | Own AI products, serving | 30 | 20 | 30 | 30 | 26 |
 | Own AI research and training | 35 | 5 | 30 | 5, plus spare capacity | 14, plus spare capacity |
 | Cloud growth on demand | 25 | 0 | 0 | 25 | 20 |
@@ -1731,6 +1732,30 @@ What each order forgoes, at an invented $40 million of cloud revenue per PB per 
 The dates matter as much as the split. At a four-quarter lead time, the 100 PB was ordered in the third quarter of 2026. The split between accelerator hosts and general servers is fixed at the build order (rule 6).
 
 None of the three is right in general. The forum writes each cost in its log, a named executive chooses, and the choice is revisited next quarter. What goes wrong is choosing without the numbers [argued].
+
+### The other seat: Velloran Labs' side of the contract
+
+*The lab's planner, reading the same shortage from the other side.* Everything here is invented and illustrative, and this page's [argued] reading. Its shape follows deals labs announced in 2025: multi-year, multi-billion-dollar contracts for hundreds of thousands of accelerators, due within about a year (OpenAI, 2025; Amazon, 2025).
+
+**What Velloran holds.** A firm contract, with Kuantillion's largest floor beside it (15 PB of the 40 above). A firm contract is not a firm date. Each accelerator arrives with its HBM already stacked on it, and each host needs DRAM of its own. When memory is short, the delivery slips, even though the contract holds.
+
+**What Velloran needs memory for.** Three things, with different tolerances:
+
+| Use | Memory it holds | How it bends |
+|---|---|---|
+| Training the next model | HBM on every accelerator, and host DRAM for data loading and checkpoints | It can wait, or run longer on fewer accelerators; the model ships later |
+| Serving the chat product | HBM for weights and the KV cache; host DRAM when the cache spills | Shorter context, smaller batches, a smaller or quantized model ([degrade on purpose](#degrade-on-purpose)) |
+| Research and evaluation | Whatever is left | It can run on spare capacity, preemptibly |
+
+**Five things the lab's planner does differently in a shortage:**
+
+1. **Plan on the delivery range, not the contract date.** Ask Kuantillion for deliveries by quarter with a fill rate, the way Kuantillion's own forum plans its supply ([longer lead times](#longer-lead-times-wider-errors)). A training run scheduled on the contract date is a bet.
+2. **Split the asks by firmness.** Serving is firm; training is a commitment with a date; research is a hope. Tell the supplier which is which. A lab that asks for everything as firm gets cut in the supplier's ranking with no say in what goes ([rule 1](#ten-rules-for-the-trade-off)).
+3. **Free your own memory first.** The same levers work on the lab's side: KV cache compression, smaller context windows, quantized serving models, longer checkpoint intervals priced against the interruption rate ([move 4](#4-free-memory-in-the-fleet)).
+4. **Spread the risk, and count its cost.** Renting from more than one cloud hedges one supplier's slip. Every move between clouds costs engineering time and data transfer, and some contracts reward concentration. Signing memory letters of its own, as labs did in 2025, buys a place in line but no machines ([buying accelerators](buying-accelerators.md)).
+5. **Agree the recall rules before the crunch.** If Velloran runs on Kuantillion's spare capacity, what comes back, how fast and with what notice? Write it into the contract, not the incident ([tool 7](#7-lend-memory-with-a-recall-date)).
+
+**Where the two seats meet.** Kuantillion wants Velloran's asks split by firmness and its levers pulled first. Velloran wants dated deliveries with fill rates, and recall rules written down. Both are one agreement seen from two sides. The seed paper's claim that a coefficient is an agreement (Section 5) applies here between a supplier and its largest customer [argued].
 
 ## If you are not the largest buyer
 
@@ -2196,6 +2221,13 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - McEachran, R. (25 May 2026). *How enterprise storage vendors are responding to the memory crunch.* ITPro: https://www.itpro.com/hardware/how-enterprise-storage-vendors-are-responding-to-the-memory-crunch
 - Robinson, D. (20 February 2026). *Hard drives already sold out for this year – AI to blame.* The Register: https://www.theregister.com/2026/02/20/ai_blamed_again_as_hard_drives_sell_out/
 - Bouchaud, J. (11 May 2026). *What the DRAM chip shortage really means for OEM strategy in 2026.* Mobility Global: https://www.mobilityglobal.com/en-us/automotive-insights/blog/dram-chip-shortage-oem-strategy-2026
+
+*The case company's model, and the lab's contract (provider statements; the case uses them rounded, under fictional names):*
+- Hans India (24 October 2026). *AWS capacity sold out for 2026, much of 2027 already booked: Andy Jassy.* Reporting an a16z podcast of 23 October 2026: https://www.thehansindia.com/tech/aws-capacity-sold-out-for-2026-much-of-2027-already-booked-andy-jassy-1135371
+- Constellation Research (29 October 2026). *AWS Q3 revenue growth surges 39%, capex stings Amazon's cash flow:* https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow
+- Amazon (3 November 2025). *AWS and OpenAI announce multi-year strategic partnership.* Provider's account: https://www.aboutamazon.com/news/aws/aws-open-ai-workloads-compute-infrastructure
+- OpenAI (3 November 2025). *AWS and OpenAI partnership:* https://openai.com/index/aws-and-openai-partnership/
+- Amazon (2025). *Project Rainier.* Provider's account: https://www.aboutamazon.com/news/aws/aws-project-rainier-ai-trainium-chips-compute-cluster
 
 *Inside a company that sells cloud and builds AI (provider statements, quoted for their terms only):*
 - Kantrowitz, A. (21 October 2026). *Is Google really back at the frontier? Sundar Pichai tells us.* CMSWire, from the Big Technology Podcast: https://www.cmswire.com/digital-experience/sundar-pichai-googles-frontier-imperative-compute-scarcity-dilemmas-future-ai-products-and-busin/

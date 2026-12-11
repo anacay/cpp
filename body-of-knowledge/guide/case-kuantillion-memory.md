@@ -13,13 +13,18 @@ author: Guillermo Martinez
 reviewers:
 ---
 
-*Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Kuantillion Cloud is a fictional name, as in [Case 3](case-kuantillion-cloud.md). The scenario is invented; the market facts it starts from are public and dated, and are labeled. It contains no confidential information and describes no company's internal practice. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
+*Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Kuantillion Cloud is a fictional name, as in [Case 3](case-kuantillion-cloud.md). The case draws on research into one public cloud provider. Where it uses figures about the case company, they come from that provider's statements of 2025–26, rounded and adjusted for illustration. Treat them as orders of magnitude, not as that company's numbers. Velloran Labs is also fictional; its contract is shaped on frontier-lab deals announced in 2025. The scenario is invented; the market facts it starts from are public, dated and labeled. It contains no confidential information and describes no company's internal practice. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
 
 This is the practice's third problem-space case, and its second with a full answer beside it. It follows the company of Case 3 into the next shortage. The case sets out the problem and prescribes nothing. A companion page then works the problem through the practice's body of knowledge, and names where that body of knowledge runs out.
 
 ## The situation
 
-Kuantillion Cloud runs one of the largest computing fleets in the world. It sells cloud, and it builds its own AI. In 2026 it stretched its older flash drives through a flash shortage ([Case 3](case-kuantillion-cloud.md)). Now memory is short too.
+Kuantillion Cloud runs one of the largest computing fleets in the world. It sells cloud, designs its own chips, and builds its own AI models. In 2026 it stretched its older flash drives through a flash shortage ([Case 3](case-kuantillion-cloud.md)). Now memory is short too.
+
+- **It is sold out.** Its cloud revenue grows at about 40% a year. Its leaders say this year's capacity is sold out, next year's is largely sold, and the year after is filling. *Reported, for the provider the case is modeled on, rounded.*
+- **It spends about $200 billion a year on capital,** and is still short. *Reported, rounded; the same figure as in Case 3.*
+- **Its leaders name memory as a limit.** They say there is only so much memory, and that the shortage won't end in 2027. *Reported, paraphrased.*
+- **Its largest AI customer is a frontier lab.** Velloran Labs holds a multi-year contract worth tens of billions of dollars, for hundreds of thousands of accelerators, all due by the end of 2026. Velloran trains its next models and serves its chat product on them. It also rents from other clouds, and signs memory supply letters of its own. *A fact about the wider industry: labs signed contracts of this shape in 2025.*
 
 By late 2026 the public record points one way:
 
@@ -31,7 +36,9 @@ By late 2026 the public record points one way:
 
 In the scenario, all invented: it is January 2027. Kuantillion's high-memory machines now take four quarters to arrive, not two. Its supplier confirms 70% of its memory order. Memory costs twice what it did per GB; cores cost the same. Flash and hard drives are tight as well. *Speculated, as a scenario; the falsifier is the forecasters' base case, in which prices start falling in early 2028.*
 
-Inside Kuantillion, four kinds of demand draw on the same memory: cloud customers under contract, cloud growth on demand, its own AI training, and its own products' serving. Each team's plan was set in the annual cycle, when memory was merely expensive. *Inferred, from the industry's public shape.*
+Inside Kuantillion, four kinds of demand draw on the same memory: cloud customers under contract, Velloran among them; cloud growth on demand; its own AI training; and its own products' serving. Each team's plan was set in the annual cycle, when memory was merely expensive. *Inferred, from the industry's public shape.*
+
+The case has two seats. Kuantillion's capacity planner must decide who goes short. Velloran's planner must plan a lab's next year on a contract whose deliveries now depend on memory nobody can buy. *Speculated; the falsifier is a delivery schedule that holds.*
 
 ## The answer, in brief
 
@@ -44,12 +51,13 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 5. **Free memory in the fleet,** and make efficiency the real supply, with thirteen tools. See [move 4](case-kuantillion-memory-practice.md#4-free-memory-in-the-fleet) and [the tools](case-kuantillion-memory-practice.md#making-efficiency-the-real-supply).
 6. **Shape demand, and degrade on purpose.** Decide in advance what gives when memory can't be had. See [move 5](case-kuantillion-memory-practice.md#5-shape-demand) and [degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose).
 7. **Choose between cloud customers and the company's own AI** with floors set in the annual plan, not on the night. See [inside Kuantillion](case-kuantillion-memory-practice.md#inside-kuantillion-cloud-customers-and-ai-competing-for-the-same-memory).
+8. **From the lab's seat, plan on the range, not the contract date.** See [Velloran's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract).
 
 ## Why it is hard
 
 - **Money doesn't fix it.** In most shortages a buyer can pay more. Here the supply is pledged for years, so the memory Kuantillion already owns is the only memory it can count on.
 - **Memory can't be stretched like compute.** A service short of CPU slows down; a service short of memory is killed. Freeing memory spends something else: latency, flash, disk reads or redundancy.
-- **Two businesses share one fleet.** Cloud customers bring revenue now and trust. Kuantillion's own AI brings the future. Both ask for the same modules.
+- **Three claims share one fleet.** Cloud customers bring revenue now and trust. Velloran brings the largest single contract. Kuantillion's own AI brings the future. All ask for the same modules.
 - **The annual plan is behind.** Its forecasts, floors and buffers were sized for a world with ordinary lead times.
 - **Flash is tight at the same time.** The levers that move cold memory to flash spend the supply Case 3 was stretching.
 
@@ -59,7 +67,7 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 
 1. **The problem:** why a memory shortage differs from a GPU shortage, the public record, the scenario, and what changes in the numbers.
 2. **The response:** the re-baseline and safeguards, the five moves, thirteen tools, Service X through 2027, what each lever risks, degrading on purpose, the organic plan and how to forecast it, the work on the floor, and what carries over from Case 3.
-3. **Where you sit:** inside Kuantillion; smaller buyers; a streaming service from [Case 2](case-popcorn-pajamas.md); and APIs in a shortage.
+3. **Where you sit:** inside Kuantillion, and Velloran's side of the contract; smaller buyers; a streaming service from [Case 2](case-popcorn-pajamas.md); and APIs in a shortage.
 4. **Running it:** a weekly dashboard, and what goes wrong.
 5. **Looking ahead:** earlier shortages, how it ends, and what AI and automation can change.
 
@@ -71,7 +79,8 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 - **Try an exercise at your level.**
   - *Learning:* a service holds 5,600 GB at its worst hour and 5,520 GB at its 99th percentile over a quarter. Which figure is its baseline, and what covers the difference?
   - *Practicing:* list three ways to free 10% of one service's memory, and what each spends instead.
-  - *Leading:* draft the rule that decides who goes short between cloud customers and the company's own AI, and say who signs it before any shortage.
+  - *Leading:* draft the rule that decides who goes short between cloud customers, Velloran and the company's own AI, and say who signs it before any shortage.
+  - *From the lab's seat:* Velloran's accelerators arrive two quarters late. Which training runs move, and what does its chat product give up first?
 
 - [How the practice solves it](case-kuantillion-memory-practice.md)
 - [Case 3: Kuantillion Cloud](case-kuantillion-cloud.md)
