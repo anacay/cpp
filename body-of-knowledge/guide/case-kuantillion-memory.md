@@ -19,6 +19,8 @@ This is the practice's third problem-space case, and its second with a full answ
 
 If you arrived from [Publication 1](pub-short-for-everyone.md), you have the situation and the spine. Go to "What's in the case" and the exercises.
 
+**If you lead, the through-line** [argued]. The case asks you one question at each stage. In the first week: have you called it, and named who decides? In the first month: are the floors and the order signed? In the first quarter: is every long agreement sized as a bet? Each quarter after: does the revenue guide still match the allocation? At the end: were the exit triggers written before prices turned? The strategy page answers each in [leading through it](case-kuantillion-memory-practice.md#leading-through-it-decisions-in-order).
+
 Each line below carries a label saying how it would be known: reported, inferred, speculated, or a fact about the wider industry. Speculation names a falsifier, the event that would prove it wrong ([case rules](cases.md#problem-space-cases)). If you came from [CPP Publication 1](pub-short-for-everyone.md), the scenario, the labels and the exercises are what is new here.
 
 ## The situation
@@ -68,17 +70,20 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 - **Memory can't be stretched like compute.** A service short of CPU slows down; a service short of memory is killed. Freeing memory spends something else: latency, flash, disk reads, redundancy or technician hours.
 - **Three claimants share one fleet.** Cloud customers bring revenue now and trust. Velloran brings the largest single contract. Kuantillion's own AI brings the future. All ask for the same modules. The scenario above sorts them into four kinds of demand.
 - **The annual plan is behind.** Its forecasts, floors and buffers were sized for a world with ordinary lead times.
+- **Each player's safe move makes it worse.** A team that holds spare memory is covered. A customer that asks three regions at once is filled sooner. A buyer that over-orders may win a larger share. Each is rational alone. Together they hide the real demand.
 - **Flash is tight at the same time.** The levers that move cold memory to flash spend the supply Case 3 was stretching. They spend its endurance fastest, and most plans count flash only in TB.
+- **No one team holds the answer.** The response crosses planning, supply, site operations, platform teams, product owners and finance. Each works to its own calendar, and someone has to keep them in step.
+- **People carry it, for two years.** Every team is asked to give up memory it holds, to a forum it doesn't control. Whether teams give or hide turns on trust and a fair process [argued].
 
 ## What's in the case
 
 The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 
 1. **The problem:** why a memory shortage differs from a GPU shortage, the public record, the scenario, and what changes in the numbers.
-2. **The response:** the re-baseline and safeguards, the five moves and thirteen tools, and Service X through 2027. Then what each lever risks, degrading on purpose, and the organic plan and its forecast. Then the work on the floor, and what carries over from Case 3. Then flash in 2027–28.
+2. **The response:** the re-baseline and safeguards, the five moves and thirteen tools, and Service X through 2027. Then what each lever risks, degrading on purpose, the people who carry it, and the organic plan and its forecast. Then the work on the floor, and what carries over from Case 3. Then flash in 2027–28.
 3. **Where you sit:** inside Kuantillion, and Velloran's side of the contract; smaller buyers; a streaming service from [Case 2](case-popcorn-pajamas.md); and APIs in a shortage.
-4. **Running it:** a weekly dashboard, and what goes wrong.
-5. **Looking ahead:** earlier shortages, what engineering can land by quarter, how it ends, and what AI and automation can change.
+4. **Running it:** a weekly dashboard, running the response as a program, and what goes wrong.
+5. **Looking ahead:** earlier shortages, what engineering can land by quarter, how it ends, the decisions in order for a leader, and what AI and automation can change.
 
 [The lab's seat](case-kuantillion-memory-lab.md) is a second answer page. It reads the case from three chairs inside Velloran: the capacity planner, the finance lead and the engineers.
 
@@ -97,8 +102,11 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
   - *On flash:* a pool shows 8% of its TB free, and a customer's request still fails. Name three budgets that could be at zero, and where you'd look for each.
   - *If you are not the largest buyer:* your server maker re-prices a confirmed order two weeks before it ships. List what you can offer besides money, and what you would accept in its place.
   - *From a service owner's seat:* the forum declares the first degradation stage, and your product owes 5% of its memory. Name the knobs you'd offer, what users notice, and what you'd ask for in return.
+  - *On the game:* two product areas each hold 100 GB they won't use this quarter. Write the rule that makes releasing first the better move for each, and say what would break it.
   - *On the floor:* 1,000 servers retire, each with eight memory modules and four drives. In what order do you sanitize, pull and test? Which rate sets the date: hands, test positions or drains?
+  - *From the program lead's seat:* a compression lever slips four weeks, past the quarter-end peak. List every date that moves with it, and say who you tell first.
   - *From the provider's finance seat:* a five-year memory agreement has a price floor. Say what it costs if prices halve in year three, and who signs it.
+  - *From the forum chair's seat:* a team learns from the log that its ask was cut by 40 TB. Say what you would have done the day before, and what you offer now.
 
 - [How the practice solves it](case-kuantillion-memory-practice.md)
 - [The lab's seat](case-kuantillion-memory-lab.md)

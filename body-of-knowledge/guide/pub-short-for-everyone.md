@@ -131,6 +131,8 @@ The strategy page turns the moves into [thirteen tools](case-kuantillion-memory-
 - **Lend memory with a recall date.** Idle memory can be lent, if the borrower knows what comes back, how fast and with what notice.
 - **Claw back unused memory automatically.** Grants held above peak use past a stated window return to a shelf, where the forum can re-grant them. The holder gets notice and a right of recall. Reserves and recorded peaks are exempt.
 
+**Why these three: they change what pays** [argued]. While a release may not come back, holding memory is every team's safe move. All that holding deepens the shortage. A posted price rewards the release. A recall date makes it safe. A claw-back makes holding cost something. And rank by measured use, never by the size of the ask: rules that reward bigger asks get bigger asks (seed paper, Section 9.3). The strategy page works through [the game underneath](case-kuantillion-memory-practice.md#the-game-underneath-prices-queues-and-honest-asks).
+
 **What paying more buys.** More money moves share between buyers this year. It adds supply only years out, when prices may be falling. So size funded capacity, such as a share in a new fab line, as a bet (seed paper, Section 6.5) [argued].
 
 ## 4. Who goes short
@@ -159,6 +161,8 @@ The practice's answer is a set of rules made before the shortage peaks [argued]:
 | Everyone bends | Serving uses its own levers; research waits partly | 5 PB of growth, 21 PB of research, 4 PB of serving |
 
 Order 1's figure is one quarter's. A customer turned away may sign elsewhere for years. None of the three is right in general. The forum logs each cost, a named executive chooses, and the choice is revisited next quarter [argued]. What goes wrong is choosing without the numbers. The full example is [on the strategy page](case-kuantillion-memory-practice.md#the-example-one-quarter-three-orders).
+
+**How the cut is made matters as much as the cut** [argued]. People commit to a decision they dislike when they believe the process was fair (Kim and Mauborgne, 1997). So brief every team the same way, give each ranking its reasons, and let a team appeal. Tell a team it lost before the log does. Report who lent and freed memory, by name. The strategy page has the rest, in [the people who carry it](case-kuantillion-memory-practice.md#the-people-who-carry-it).
 
 ## 5. Degrade on purpose
 
@@ -306,6 +310,8 @@ Engineering can also overshoot. A project started for the shortage can land afte
 - Start qualifying a second flash source for the class most likely to run out.
 - Sort every move by regret, and give each bet an exit date.
 
+**Run it as one program** [argued]. The forum decides, the ledger records, and engineering frees memory. Someone has to keep the three in step. Name one program lead, with a one-page charter: the goal in GB and dates, who decides what, and when the program ends. Keep one dated plan across teams, one log of risks and hand-offs, and one status page a week. The strategy page shows [how to run it as a program](case-kuantillion-memory-practice.md#running-the-response-as-a-program).
+
 **If you sit in a lab:** ask for deliveries by quarter as a range with odds. Write the 70% row's choices down before it happens. And report cost per token beside days on the run.
 
 **If you buy after the largest, or rent:** ask your supplier for a ship date for each order line. List the substitutes you accept. Reserve your measured peaks before the provider's window closes.
@@ -317,6 +323,8 @@ Engineering can also overshoot. A project started for the shortage can land afte
 3. Where freed memory lands, agreed before anyone frees any.
 4. The size of each bet: long agreements, prepayments and funded capacity, each with an exit trigger and its cost if prices halve.
 5. What degrades first, in stages, agreed with product owners.
+
+**After you sign** [argued]. Sign them in that order: a bet is sized against demand you have already ranked. Each quarter, ask for three ratios. They are supply confirmed against ordered, efficiency landed against planned, and give-back tested against declared. Tell the board, customers and investors the same facts, at different depths. Then leave the ranking above the floors to the forum. The strategy page sets this out in [leading through it](case-kuantillion-memory-practice.md#leading-through-it-decisions-in-order).
 
 ## 11. Where the evidence runs out
 
@@ -333,7 +341,7 @@ The full list is in [where we're unsure](case-kuantillion-memory-practice.md#whe
 
 This publication condenses Case 4 of The Capacity Planning Practice: the [case page](case-kuantillion-memory.md), and its two answer pages, [the strategy](case-kuantillion-memory-practice.md) and [the lab's seat](case-kuantillion-memory-lab.md). Those pages carry the full argument, every source, and the worked examples in detail. Where they differ from this summary, they govern; where they differ from the seed paper, the seed paper governs.
 
-Case 4 was written from the seed paper and public sources in December 2026. It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
+Case 4 was written from the seed paper and public sources in December 2026. It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. A thirteenth wove in four layers: the people under pressure, the market and its game, running it as a program, and the executive's order of decisions. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
 
 Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are rounded and adjusted for illustration, and the case makes no claim about how any real company plans or allocates.
 
@@ -352,6 +360,9 @@ Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are 
 - Gordon, A., Kirby, C., Hixson, D., Ephemera, D., Szczerba, F., McCarthy, J., Poskaitis, K., Soda, N., Whitaker, R., Schaevitz, S., Ventuleth, S., Yan, S., Melo, T., & Voß, T., with Quinito, C. (2026). *Capacity planning.* Chapter 15 in Beyer, B., Jones, C., Leng, C., Huska, D., Petoff, J., & Murphy, N. R. (eds.), Site Reliability Engineering, 2nd ed. O'Reilly: https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch15.html
 - Weiner, J., et al. (2022). *TMO: Transparent memory offloading in datacenters.* ASPLOS '22: https://www.pdl.cmu.edu/PDL-FTP/NVM/tmo_asplos22_abs.shtml
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23: https://arxiv.org/abs/2203.00241
+
+*People under pressure:*
+- Kim, W. C., & Mauborgne, R. (1997; reprinted January 2003). *Fair process: managing in the knowledge economy.* Harvard Business Review: https://hbr.org/2003/01/fair-process-managing-in-the-knowledge-economy
 
 *Memory market:*
 - Micron Technology (30 September 2026). *Fiscal Q4 2026 prepared remarks.* Provider statement: https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf

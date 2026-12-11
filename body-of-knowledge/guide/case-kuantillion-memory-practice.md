@@ -22,14 +22,14 @@ reviewers:
 This page runs in five parts, and it is long: about four hours end to end. Read it in order if you can, and come back to any part on its own after. For a first pass, read [the scenario](#the-scenario), [what changes in the numbers](#what-changes-in-the-numbers), [the five moves](#the-response-in-five-moves) and [the example, through 2027](#the-example-through-2027).
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
-2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together. Then flash in 2027–28, on its own.
+2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Then the people who carry it: trust, fairness and pace. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together. Then flash in 2027–28, on its own.
 3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract; [the lab's seat](case-kuantillion-memory-lab.md) has its own page. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
-4. **Running it.** What to watch each week, and what goes wrong.
-5. **Looking ahead.** What earlier shortages taught, what engineering can land by quarter, how this one ends, and what AI and automation can change.
+4. **Running it.** What to watch each week, how to run the response as a program, and what goes wrong.
+5. **Looking ahead.** What earlier shortages taught, what engineering can land by quarter, and how this one ends. Then the decisions in order, for a leader, and what AI and automation can change.
 
 **If you read for the money,** five places carry it. They are [what changes in the numbers](#what-changes-in-the-numbers), the agreement table in [move 3](#3-secure-what-supply-you-can), [tool 8](#8-fund-efficiency-work-from-the-price-it-beats), [one quarter, three orders](#the-example-one-quarter-three-orders) and the finance questions in [when it ends](#when-it-ends).
 
-**If you lead,** six sections carry your decisions [argued]. They are [the safeguards](#then-re-check-the-safeguards), [move 2](#2-govern-the-scarce-dimension), [the ten rules](#ten-rules-for-the-trade-off), [the three orders](#the-example-one-quarter-three-orders), [degrade on purpose](#degrade-on-purpose) and [when it ends](#when-it-ends). The rest is for the teams who run them.
+**If you lead,** six sections carry your decisions [argued]. They are [the safeguards](#then-re-check-the-safeguards), [move 2](#2-govern-the-scarce-dimension), [the ten rules](#ten-rules-for-the-trade-off), [the three orders](#the-example-one-quarter-three-orders), [degrade on purpose](#degrade-on-purpose) and [when it ends](#when-it-ends). The rest is for the teams who run them. [Leading through it](#leading-through-it-decisions-in-order), near the end, puts those decisions in order. It says what to ask for at each stage, and what to tell the board, customers and investors. It also says where to stay out.
 
 **If you own a service or a product,** six places hold what you'll be asked for. They are [move 4](#4-free-memory-in-the-fleet), tool 3, [tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to), [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically), [what each lever risks](#what-each-lever-risks) and [degrade on purpose](#degrade-on-purpose).
 
@@ -242,7 +242,7 @@ Move 3 keeps fungibility on purpose. There is a catch. A shortage makes fungibil
 
 *Part 2 of 5: the response.*
 
-The response has five moves. They run in parallel, at different cadences, with different owners. Each one below says what to do, who owns it, and how you know it is working. Owners follow the seed paper's mechanisms where it names one; the rest are [argued]. Two steps come before all five: re-baseline the plan they run on, and re-check its safeguards. For the order of work, see [starting in the first 30 days](#starting-in-the-first-30-days).
+The response has five moves. They run in parallel, at different cadences, with different owners. Each one below says what to do, who owns it, and how you know it is working. Owners follow the seed paper's mechanisms where it names one; the rest are [argued]. Two steps come before all five: re-baseline the plan they run on, and re-check its safeguards. For the order of work, see [starting in the first 30 days](#starting-in-the-first-30-days). For who keeps the moves in step, see [running the response as a program](#running-the-response-as-a-program).
 
 The SRE book's second edition defines capacity planning as "the discipline of forecasting future demand and provisioning the supply to meet it." To do it, "you must balance performance, cost, and reliability—all anchored by your core business goals" (Gordon, Kirby, Hixson et al., 2026) [7]. A shortage takes away the easy half: supply can't simply be provisioned. What remains is the balance, and the moves are how to strike it when memory is the term that won't move [argued].
 
@@ -257,7 +257,7 @@ The SRE book's second edition tells one such story. Its case study, "Throwing th
 The seed paper's advice comes from practice: "patching it line by line rarely converges. It works better to pick a date, take a snapshot of actuals, and make that the new baseline" (Section 10.2). In memory terms:
 
 1. **Brief everyone the same way, team by team.** Give each team one short picture: the fleet, the shortage this week, where supply stands, where finance stands. In the seed paper's words, the same picture for everyone "keeps rumors from turning into forecasts" (Section 10.2).
-2. **Hold while you re-baseline.** Everyone stays at current memory plus approved growth and buffers. Everything else goes through a stricter review. Label approved growth that supply hasn't confirmed as uncommitted, so no team plans on it [argued]. Say when the hold ends (Section 10.2).
+2. **Hold while you re-baseline.** Everyone stays at current memory plus approved growth and buffers. Everything else goes through a stricter review. Label approved growth that supply hasn't confirmed as uncommitted, so no team plans on it [argued]. Say when the hold ends (Section 10.2). The hold is the sponsoring executive's to announce. It binds every organization, and planning owns none of them [argued].
 3. **Pick the date, and snapshot actuals.** The snapshot is move 1's memory ledger: installed, allocated, used at peak, cold and over-held, by service. That is the new baseline, not the annual plan.
 4. **Re-fit the curves from the snapshot.** Fit the trends to used memory, restated at the break (Section 5.3; [question the organic plan](#question-the-organic-plan)). Old fits stay on file, marked as superseded, so misses can still be traced.
 5. **Mark what can't move.** Orders past their commit point, signed price floors and long agreements are fixed inputs, not choices. List them first, with their dates (Section 6.5; mechanism 13). Note beside each any right to push it out (Section 6.2).
@@ -302,7 +302,7 @@ The first safeguard to break is often not a buffer at all. It is the shared pict
 3. **What it means for this team.** Its own forecast, grants, launches and risks, against that picture. This part is different for every team, and it is why the meeting is worth having.
 4. **An honest brainstorm of what can be done.** Levers, trades, re-shaping, a later date, a bridge. The team says what it can give and what it can't. Nothing is promised that supply hasn't answered.
 
-The first two parts are the same everywhere, so the picture stays shared. The last two make it the team's own, so the hard trades feel worked out together rather than imposed. Log what each session agrees, and track every workaround until it is reversed. Agents can draft the first two parts each week ([design E](#the-practices-own-designs-built-on-top)). The last two stay with people.
+The first two parts are the same everywhere, so the picture stays shared. The last two make it the team's own, so the hard trades feel worked out together rather than imposed. Log what each session agrees, and track every workaround until it is reversed. Agents can draft the first two parts each week ([design E](#the-practices-own-designs-built-on-top)). The last two stay with people. Hold them face to face where you can. In one meta-analysis, communication raised cooperation in social dilemmas, and face-to-face talk raised it most (Balliet, 2010).
 
 Three rules keep the safeguards honest [argued]:
 
@@ -361,7 +361,7 @@ For Service X in January 2027, invented and illustrative:
 | Cold | 1,200 | 20% of installed |
 | Not allocated: failure reserve and headroom | 300 | Kept; not a target (Section 4) |
 
-The 180 GB over-held and the 1,200 GB cold are the numbers the 2027 timeline starts from ([the example, through 2027](#the-example-through-2027)). The 300 GB not allocated stays where it is: it is the reserve, not slack.
+The 180 GB over-held and the 1,200 GB cold are the numbers the 2027 timeline starts from ([the example, through 2027](#the-example-through-2027)). The 300 GB not allocated stays where it is: it is the reserve, not slack. An owner who reports over-held memory has done the ledger a favor. Treat the 180 GB as a finding, not a fault, or next quarter's reports will hide it (Section 10.4) [argued].
 
 Then **measure the coefficient** for every memory-heavy service: memory per unit of its driver. For Service X, that is memory per GB stored, the second driver the seed paper's re-fit adds (Section 7). A service with no memory coefficient can't say what its growth costs in the scarce dimension.
 
@@ -384,7 +384,7 @@ Three more public figures help you size the ledger before you have your own. In 
 - **Publish memory's price and its shadow price.** Re-weight the common unit each quarter while the shortage lasts. The seed paper calls re-weighting "a partial fix; a shadow price is the full one" (Section 6.1). Publish both, so asks heavy in memory stop looking cheap.
 - **Budget memory in GB, not only in money.** While money buys little more memory, a budget in dollars no longer limits much. Give each organization a memory allocation in GB, by quarter, alongside its money budget [argued].
 - **Rank the demand before cutting it.** The forum keeps a "Ranked list, cut line, decision log with overrides and brokered trades" (mechanism 10). Rank by class, for example: contractual and safety-critical first, then revenue-critical, then growth, then internal tools and batch [argued, illustrative classes].
-- **Write the shortage rule now.** "Shortage rules come before the shortage" (Section 9.3). Decide who goes short first. Don't split it pro rata: rules that reward bigger orders make buyers "order more than they need to gain a more favorable allocation" [A5].
+- **Write the shortage rule now.** "Shortage rules come before the shortage" (Section 9.3). Decide who goes short first. Don't split it pro rata: rules that reward bigger orders make buyers "order more than they need to gain a more favorable allocation" [A5]. The same paper finds that rules drawing honest orders exist, and that they carry a cost of their own [A5]. See [the game underneath](#the-game-underneath-prices-queues-and-honest-asks).
 - **Label memory approvals honestly.** An approval that supply hasn't answered is *uncommitted*, "a firmness class of its own" (Section 6.1). Most new memory asks start there. Say so, so holders know their odds.
 - **Write the landing rule for freed memory.** "Efficiency is a funding source" (Section 9.3). In this scenario it is the main one. Agree where freed memory lands before anyone frees any (mechanism 8). "A rule agreed in advance is a contract; one proposed after the savings appear is a request" (Section 9.3).
 - **Govern optimization and efficiency work as supply.** In this scenario, efficiency is the largest source of new memory. So the forum runs it like supply, not like housekeeping [argued]:
@@ -393,6 +393,8 @@ Three more public figures help you size the ledger before you have your own. In 
   - the work funded at the price it beats ([tool 8](#8-fund-efficiency-work-from-the-price-it-beats));
   - growth approved at the coefficient a team commits to ([tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to)).
 - **Put the automatic rules on the agenda.** Renewals, top-ups and default shapes grant memory with nobody in the room. Review each once, and give it a shortage setting ([question the organic plan](#question-the-organic-plan)) [argued].
+- **Run the forum on a pre-read.** Send the ranked list, what changed and the decisions needed two days ahead. The seed paper's test is that nobody in the room "sees their number for the first time" (Section 9.1). Mark each line as a fact, an assumption or an ask (Section 10.4). Status goes in the pre-read, and the meeting is for decisions [argued].
+- **Give every cut its reasons, and a way to appeal.** A team that knows why it ranks where it does, and can challenge it, keeps working its levers. The seed paper's channel to challenge a coefficient is the pattern (Section 10.4). See [the people who carry it](#the-people-who-carry-it) [argued].
 
 **Working if:** every memory decision appears in the forum's log, and nobody escalates by volume. Teams that free memory see it land where the rule says. Landed efficiency is reported beside new supply, in the same GB.
 
@@ -403,7 +405,7 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 *Annual and quarterly. Owner: supply chain, through the supply plan of record (mechanism 11).*
 
 - **Buy forward, but only the base.** Long-term agreements are the slow layer now. The seed paper's rule fits: "send a vendor the base, hold the high as options, and keep internal padding from reaching it" (Section 6.2). In a sellers' market an option has a price. Expect to pay for it, or to hold only a best-efforts upside [argued].
-- **Forecast honestly to suppliers.** Suppliers that ration also score your forecasts. A buyer whose orders run high gets discounted [argued, after the seed paper's reading of the rationing game in Section 6.2].
+- **Forecast honestly to suppliers.** Suppliers that ration also score your forecasts. A buyer whose orders run high gets discounted [argued, after the seed paper's reading of the rationing game in Section 6.2]. They check, too. In January 2026 the three large makers were reported to ask buyers for their end customers and order volumes (Nikkei Asia, via TrendForce News). Answer from the ledger.
 - **Speak to each supplier with one voice.** Route every ask and escalation through supply chain, with the ranked list behind it. Teams that call a supplier directly bid against each other [argued].
 - **Move the commit points.** A longer cautious lead time moves each memory commit point earlier (Section 6.5). In this scenario it moves two quarters. Put every memory order and agreement date on the commit-point map (mechanism 13).
 - **Widen what you can accept.** Qualify more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued]. Write the substitutions down: which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
@@ -617,6 +619,8 @@ For Service X at the end of the first quarter of 2027:
 
 The pipeline promises 1,080 GB. The weighted count is 487 GB, close to the 480 GB gap. Only 180 GB is rolling out or landed.
 
+Give each line its dependencies as well: the release it rides, the drains it needs, the flash it must confirm, and who owns each. A lever's date is the date of its latest dependency [argued].
+
 ### 2. Size the bridge from what is committed, not what is promised
 
 The bridge covers the gap until efficiency lands. Size it from the levers that are rolling out or landed, not from the weighted total. For X: 480 GB gap − 180 GB rolling out = 300 GB of bridge. That is the 300 GB the old machine supplies in the timeline below. As each lever moves to *landed*, shrink the bridge and bring its retire date forward [argued].
@@ -626,6 +630,8 @@ The bridge covers the gap until efficiency lands. Size it from the levers that a
 Teams free memory when it pays them. Post a standing price for every GB freed and landed: the shadow price from the lever ladder. Pay it in memory, not money, since money is what stopped working [argued].
 
 A simple split: the team that frees memory keeps half for its own growth, and the forum ranks the other half. That is a landing rule agreed in advance (mechanism 8). The kept half is a dated credit: a first claim on the shelf, good for a stated time. It is not memory left idle in the grant, so the claw-back rule doesn't sweep it [argued]. For Service X, the split gives X 90 GB of its own 180 GB. The forum ranks the other 90 GB, and grants it back to X, whose dated gap ranks first. So all 180 GB counts toward X's gap in the 2027 timeline. Had another claim ranked higher, X's bridge would be 390 GB, not 300 GB. All figures are invented. The split also guards against efficiency booked as savings, one of the failures listed below. One published design goes further: a marketplace where teams trade quota among themselves [18]. It is a preprint, and it covers internal teams only.
+
+**Don't ratchet the reward.** If freed memory lowers a team's next grant by the same amount, its best move is to hide the next lever (Weitzman, 1980). Carry the kept half across the annual plan [argued].
 
 ### 4. Approve growth at the coefficient a team commits to
 
@@ -662,7 +668,7 @@ Track the harvest yield: GB recovered per server retired. [Second lives](note-se
 
 Teams hold memory for peaks they may not hit this quarter. Let them lend it to the forum, with a recall date and notice. The forum gives it to the next team on the ranked list, as a loan. The lender keeps its claim. The borrower knows the date [argued]. A recall date needs a reason: a recorded peak or a dated declaration. Without one, the memory is over-held, and tool 9 applies [argued].
 
-This is the seed paper's brokered trade (Section 6.4), with a date added. It turns over-held memory into memory in use, without asking anyone to give up a claim.
+This is the seed paper's brokered trade (Section 6.4), with a date added. It turns over-held memory into memory in use, without asking anyone to give up a claim. That matters more than it looks. People ask more to give up what they hold than they would pay to get it (Kahneman, Knetsch and Thaler, 1990). A loan sidesteps the loss [argued].
 
 ### 8. Fund efficiency work from the price it beats
 
@@ -927,6 +933,8 @@ One calendar, for the steps before the moves, the moves and the tools:
 3. **Week 3.** Post the standing price and the half-and-half split. Agree the landing rule, the shortage rule and the claw-back rule in the forum, with the largest holders in the room. List every rule that grants memory without a person ([the organic plan](#question-the-organic-plan)).
 4. **Week 4.** Restart the forecast from the snapshot. Hold the first re-shaping reviews, and size the bridge from what is rolling out. Turn on the memory gate for releases (tool 10). Run the stress case once. Test one degradation knob, end to end ([degrade on purpose](#degrade-on-purpose)).
 
+The calendar needs a keeper [argued]. In week 1, the sponsor names a program lead and signs a one-page charter. In week 2, the lead opens one log for risks, issues, assumptions and dependencies. In week 3, it publishes who decides what, beside the rules. In week 4, it issues the first status page, and holds a readiness review before the degradation test. See [running the response as a program](#running-the-response-as-a-program).
+
 ## The example, through 2027
 
 *Applies the moves and tools to Service X, quarter by quarter.*
@@ -1087,7 +1095,7 @@ Borrow Defcon's shape, sized to this page's cases [argued]. Not every edge case 
 
 A quarter's allocation that lands short is not a trigger. That is a re-baseline (see the last rule of this section).
 
-The forum declares the stage, with an end date or an end condition, and tells product owners that day. Each product then owes its target from its own knobs, without a meeting. Where a product has already landed levers, the forum may lower its target. A flat share taxes the teams that freed memory first [argued]. Inside a product, low criticality and high latency tolerance go first (move 4's tags). The forum may exempt the top rows of the ranked list by name. Their floors are never touched.
+The forum declares the stage, with an end date or an end condition, and tells product owners that day. Each product then owes its target from its own knobs, without a meeting. Where a product has already landed levers, the forum may lower its target. A flat share taxes the teams that freed memory first [argued]. When a stage ends, tell the same owners that day, and say what their give-back covered [argued]. Inside a product, low criticality and high latency tolerance go first (move 4's tags). The forum may exempt the top rows of the ranked list by name. Their floors are never touched.
 
 **Freed memory helps only where it sits.** A knob frees memory on the machines the service runs on. It covers that service's own failover first. Another service gets it only if it can be placed there. And memory a runtime has freed is not always returned to the system at once. So test the whole path in the drill: the knob, the memory returned, and the other work placed [argued].
 
@@ -1108,16 +1116,79 @@ Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count 
 ### Rules for degrading in a shortage
 
 1. **Book degradation as contingency, by tested TB.** Report it as a memo line beside the security and failure reserves. It is memory in use, already counted as allocated, so keep it out of the ledger's sum. It is not freed memory, and no plan may spend it in advance [argued].
-2. **Test every knob on a schedule.** "the code path you never use is the code path that (often) doesn't work" (Ulrich, 2016). Quarterly, at least, as the Defcon paper reports. Rank the engineering time for knobs and drills on the forum's list, like efficiency work (move 2). Contingency nobody funds gets declared, not built [argued].
+2. **Test every knob on a schedule.** "the code path you never use is the code path that (often) doesn't work" (Ulrich, 2016). Quarterly, at least, as the Defcon paper reports. Rank the engineering time for knobs and drills on the forum's list, like efficiency work (move 2). Contingency nobody funds gets declared, not built [argued]. Put each drill on the program calendar, with a date and an owner. Hold a readiness review before a stage is declared for the first time ([running the response as a program](#running-the-response-as-a-program)) [argued].
 3. **Choose the victim before the kernel does.** Set requests, priorities and classes so the eviction order is the ranked list. Otherwise the node chooses by usage over request.
 4. **Shed the speculative first.** Pre-fetch, crawlers and retried batch go before anything a person started.
 5. **Don't count a lever twice.** A cache already shrunk as a lever can't shrink again as a knob. Re-check the stacking rule ([what each lever risks](#what-each-lever-risks)).
 6. **Make degraded answers final.** A degraded response must not invite a retry. Say so in the response ([overload and retries](#overload-and-retries)).
-7. **Know where the public promise sits.** Degrade inside the internal service level first ([tool 11](#11-re-set-internal-service-levels-inside-the-public-promise)). Past it, tell customers before they find out.
+7. **Know where the public promise sits.** Degrade inside the internal service level first ([tool 11](#11-re-set-internal-service-levels-inside-the-public-promise)). Past it, tell customers before they find out. Agree in advance who sends that notice, and what it says. Nobody should draft it on the night [argued].
 8. **Keep a fast way out.** The SRE book's advice: "Design a way to quickly turn off complex graceful degradation or tune parameters if needed" (Ulrich, 2016).
 9. **Watch how long a stage lasts.** "Monitor and alert when too many servers enter these modes" (Ulrich, 2016). A stage held for a quarter is no longer degradation. It is the plan: take it into the re-baseline and tell product owners [argued].
 
 **Working if:** every large service has tested knobs for each stage. Contingency is booked at tested TB. The eviction order matches the ranked list. No stage has stayed on for a quarter without a re-baseline.
+
+## The people who carry it
+
+*Extends moves 1 and 2, the tools and the stages: how the response lands on the people asked to run it.*
+
+Every move so far asks someone to do something that feels unsafe. Report memory you over-hold. Lend what you may need. Accept a lower rank. Whether people do it turns less on the rule than on how the rule is run [argued]. The seed paper calls this "the room around the math" (Section 10).
+
+### What pressure does to people
+
+Seven published findings follow, each from another setting. None studied capacity allocation. The reading for a memory shortage is this page's [argued].
+
+| Finding | Where it was shown | In a memory shortage | What answers it here |
+|---|---|---|---|
+| Scarcity narrows attention | In experiments, "scarcity changes how people allocate attention," which helps explain over-borrowing (Shah, Mullainathan and Shafir, 2012) | A team short this week draws on a reserve, or skips a drill | A draw is "a debt with a date" ([the safeguards](#then-re-check-the-safeguards)). The forum keeps the long view a squeezed team can't |
+| Holding raises the price | People asked far more to give up a good than others would pay for it (Kahneman, Knetsch and Thaler, 1990) | An owner defends a grant it wouldn't ask for today | Loans with recall, and the kept half (tools 7 and 3). Neither asks anyone to give up a claim |
+| Hoarding isn't only calculation | In a supply-chain experiment where hoarding was "never rational," some players still hoarded and over-ordered (Sterman and Dogan, 2015) | Padding survives a ranked list that no longer rewards it | Treat some padding as fear, not as a game. Show each week that returned memory came back when it was needed |
+| Threat tightens control | Organizations under threat tend to narrow their information, centralize control and fall back on habit (Staw, Sandelands and Dutton, 1981) | Decisions drift up to a few leaders, and the briefings thin out | The weekly briefing, and overrides made in the forum, on the record |
+| Talking raises cooperation | Across 45 effect sizes, communication raised cooperation in social dilemmas. Face-to-face talk did most (Balliet, 2010) | A loan agreed across a table that no form produced | Team-by-team briefings, held in person where you can |
+| A fair process earns commitment | People commit to a decision they dislike when they believe the process was fair (Kim and Mauborgne, 1997) | A team below the cut line still pulls its levers | Reasons with every ranking, and a way to appeal |
+| Speaking up needs safety | Psychological safety is "a shared belief held by members of a team that the team is safe for interpersonal risk taking." In 51 work teams it went with learning (Edmondson, 1999) | An owner reports over-held memory, or a lever that failed | Findings, not faults: forecast error "treated as data, not fault" (Section 10.4) |
+
+### Four tests of a fair cut
+
+Health systems ration care in public view, and one framework from that field travels well. Daniels's "accountability for reasonableness" asks four things of any limit: public reasons, relevant reasons, a way to appeal, and enforcement (Daniels, 2000). Applied to the forum [argued]:
+
+1. **The reasons are public.** Each ranking sits in the log with its reason and what it displaced (rule 3).
+2. **The reasons are ones a loser can accept.** Rank by class and stated cost, never by who asked. The re-shaping review judges the ask, not the team (tool 5).
+3. **A loser can appeal, and sometimes wins.** The seed paper's channel to challenge a coefficient is the pattern. A consumer who can challenge, "and sometimes wins, trusts the rest of the bill" (Section 10.4).
+4. **The rule binds the strong too.** The company's own AI pays the shadow price (rule 2). An executive's override is logged with the displaced claim. Planning's own buffer is a signed line (Section 10.3).
+
+A place on the ranked list also reads as a ranking of teams. Say plainly that it ranks asks, for one quarter. Then credit the givers by name: report GB lent and freed by team, beside the gap. Tool 3 pays in memory; this pays in standing [argued].
+
+### Company level, and product area
+
+The company sees one fleet. A product area sees its launch, its users and its people. Both views are true, and the forum is where they meet. Four habits keep that meeting workable [argued]:
+
+- **One carrier per product area.** A named person brings the area's case in, and takes each decision back with its reasons. The seed paper calls this translating (Section 10.4).
+- **Hear the displaced team first.** The executive who signs an override hears the team it moves down before signing. Nobody sees their number for the first time in the room (Section 9.1).
+- **Escalate on new facts only.** An escalation that repeats an ask, louder, returns to the forum as it came. One that brings a new fact is heard that week.
+- **Ask for the worst number first.** People pass bad news on slowly (Rosen and Tesser, 1970). So the chair opens with what got worse. A gap reported early is credited, never punished.
+
+### The hallway, logged
+
+Much of a shortage is settled between two people who trust each other. For example, invented: one owner lends 20 TB for three weeks, and another moves a launch ten days. This is the good side of the work, and it is the seed paper's brokered trade (Section 6.4). Don't forbid it. The seed paper's warning is about the record: "log every trade and rotate the role, or unlogged trades become a second, invisible arbitration forum" (Section 10.4). Three tests for a hallway deal [argued]:
+
+1. It is in the forum's log within a day.
+2. It touches no reserve, floor or safeguard.
+3. Both sides would describe it aloud in the forum.
+
+A deal that passes is a loan like any other (tool 7). The lender's name goes on the weekly report.
+
+### Pace it for two years
+
+The chapter's Meet case ran as "a month-long, high-touch incident response" [7]. This scenario runs for two years. So set a pace people can hold [argued]:
+
+- **Step down from the war room.** After the first month, hold one forum and one briefing a week. Keep daily meetings for a declared stage.
+- **Rotate the hard seats.** The chair, the broker and the person who says no each rotate, with a logged handover (Section 10.4).
+- **Count the load a lever adds.** Compression, tiering and older bridges all page someone. Put the on-call load beside the GB in the re-shaping review (tool 5).
+- **Mark the exits.** Report each bridge retired, stage ended and loan returned as done. A long effort needs visible ends.
+
+**For example,** invented and illustrative. In March the forum cuts one product's ask by 40 TB. Its lead reads the cut in the log. In April the product's cold-page scan is "not ready." Now replay it. The chair calls the day before, gives the reasons, and names the appeal date. The product loses the same 40 TB. In May it lends 15 TB with a recall date.
+
+**Working if:** a team below the cut line can say why it is there. Some appeals are won. Releases arrive before the trigger. The chair has rotated at least once. Nobody learned of a cut from the log.
 
 ## Question the organic plan
 
@@ -1415,7 +1486,7 @@ Memory is worth more in a shortage than it was. Treat harvested modules as inven
 
 ### Who owns it
 
-The seed paper's ledger gives the site team ownership of *live* (mechanism 5). So site operations owns the field plan and its rate. Service owners own the drains. Planning owns the dates the field plan feeds into the gap [argued].
+The seed paper's ledger gives the site team ownership of *live* (mechanism 5). So site operations owns the field plan and its rate. Service owners own the drains. Planning owns the dates the field plan feeds into the gap [argued]. That is three owners and one date. Keep the drain calendar, the field plan and the gap's dates on one schedule. When one moves, re-date the others that day [argued].
 
 **Working if:** servers reworked per week and GB added per technician hour are on the dashboard, and no reworked server counts as supply until it is accepted and live.
 
@@ -1643,7 +1714,7 @@ Run them as one program with two parts.
 3. **One field plan,** booked in the supply plan of record (mechanism 11), with dates for both parts.
 4. **One forum.** When the two claim the same crews, the arbitration forum decides, and the decision log names the claim displaced (mechanism 10; Section 9.2).
 5. **One measure for technicians.** Case 3 notes that technicians "measured on ticket speed" send drives to the shredder. The same measure sends modules to scrap. Change it once, for both: value recovered per visit.
-6. **One sponsor.** Two programs with two sponsors will bid for the same crews. One sponsor funds both until the landing rule pays (mechanism 8).
+6. **One sponsor.** Two programs with two sponsors will bid for the same crews. One sponsor funds both until the landing rule pays (mechanism 8). The sponsor names one program lead for both, who keeps the calendar and the log [argued].
 
 ### A quarter with both
 
@@ -1957,7 +2028,7 @@ None publishes the mechanism: who decides, on what data, and how often (Section 
 5. **Let the flexible demand bend first, with a date.** Training can wait in a queue; a customer's running service can't. Give research a preemptible class that fills idle memory. In Borg, "every user has infinite quota at priority zero" [17]. Research then gets every spare GB without displacing a contract. But a queue with no date is a cut. Give each deferred run a start date and a shortfall tolerance (Section 6.7) [argued].
 6. **Decide twice: at the order and at the build.** The order to the memory maker fixes the total, and the split between HBM and ordinary memory. That is the commit point (mechanism 13). Ordinary modules stay interchangeable until they are built into a server. After that, memory in an accelerator host can't serve a general-purpose virtual machine. So the split between shapes is made at the build order, not at delivery [argued].
 7. **Buy for the company, not for each side.** The same suppliers make high-bandwidth memory for accelerators and ordinary memory for servers. One negotiation trades one against the other. One driver, AI demand, moves both, so plan them together (Section 6.6). Rules 6 and 7 assume chips Kuantillion designs. Where an accelerator is bought complete, its maker buys the HBM [argued].
-8. **Tie the revenue guide to the allocation.** Revenue from capacity is capacity times price. So a revenue guide is a capacity statement, as one provider says in public. Finance and planning work from one allocation table. For example, if the forum moves 10 PB from cloud growth to research, the guide moves with it [argued].
+8. **Tie the revenue guide to the allocation.** Revenue from capacity is capacity times price. So a revenue guide is a capacity statement, as one provider says in public. Finance and planning work from one allocation table. For example, if the forum moves 10 PB from cloud growth to research, the guide moves with it [argued]. Tell investors the constraint by name, and give the guide as a range that follows confirmed supply. Customers and investors should hear the same facts ([leading through it](#leading-through-it-decisions-in-order)) [argued].
 9. **Count AI demand on both sides.** Some cloud customers are AI companies. Their asks and the company's own AI asks follow one driver, so they rise together (Section 6.6). Don't plan on one being low when the other is high [argued].
 10. **Rent outside only as a dated bridge.** A provider short of its own capacity can rent another's; one has said so in public. Kuantillion already does: Case 3 records third-party compute from the third quarter of 2026. It costs margin, and it draws on the same short market. Give it an end date and an owner (Section 6.4) [argued].
 
@@ -1983,7 +2054,7 @@ The seed paper names the root pattern. Padded asks are "a rational response to e
 **What the provider can do** [argued]:
 
 1. **Read demand net of the adjustments.** Track reserved against used for each customer, and flag the same request seen in several regions. Discount a buyer whose orders run high, as a supplier would (Section 6.2).
-2. **Don't reward the big ask.** Rules that split shortfalls in proportion to orders make buyers "order more than they need" [A5]. Allocate on history and use instead.
+2. **Don't reward the big ask.** Rules that split shortfalls in proportion to orders make buyers "order more than they need" [A5]. Allocate on history and use instead. Close the history window before you announce the rule. Buyers who know that past use earns future share will use more to earn it (Cachon and Lariviere, 1999).
 3. **Make releasing safe.** Easy access "reduces the incentive for teams to hoard" (Section 6.3) [7]. Offer a right to return capacity with priority to get it back, like a loan with recall ([tool 7](#7-lend-memory-with-a-recall-date)).
 4. **Spread the fallbacks.** Publish alternatives in tiers, matched by memory per core. Don't let every customer's next choice be the same family.
 5. **Design capacity errors for a crowd.** Return a clear error, when to retry and where else to go. Rate-limit provisioning retries so one region's stockout doesn't become an API storm.
@@ -1993,6 +2064,56 @@ The seed paper names the root pattern. Padded asks are "a rational response to e
 For example, invented and illustrative: one region's memory-rich family runs out at noon. By evening, requests for the same family in the next region are up 40%. That region runs out too. Half the new requests come from customers who already hold capacity in the first region. Tiered fallbacks and a retry limit would have spread the 40% across three families and two regions.
 
 Customers feel all of this first through the provider's APIs. [APIs in a shortage](#apis-in-a-shortage) covers both sides of that interface.
+
+### The game underneath: prices, queues and honest asks
+
+*Extends rules 1 and 2, tools 3, 7 and 9, and design G. The published results are their authors' own. The reading for a memory shortage is this page's [argued].*
+
+The table above lists eight moves. Underneath them is one game, played at three levels: between product areas, between customers and a provider, and between buyers and makers. At each level, one player's safe move makes the shortage worse for all [argued].
+
+**Holding is the safe move.** For example, invented: product areas A and B each hold 100 GB they won't use this quarter.
+
+| | B releases | B holds |
+|---|---|---|
+| **A releases** | The shelf holds 200 GB. Each draws on it at its peak | A waits on the ranked list at its peak. B is covered |
+| **A holds** | A is covered. B waits | Both are covered. 200 GB sits idle, and a third team's launch slips |
+
+Whatever B does, A is safer holding. B reasons the same way. So both hold, and the fleet loses 200 GB that neither needed. Game theory calls this shape a prisoner's dilemma. Nobody in it is acting badly. The seed paper calls padded asks "a rational response to expected rationing" (Section 6.2). Capacity requests are budgets, and people "lie in the formulation of budgets" where the rules pay them to [95].
+
+Not all of it is calculation. In one supply-chain experiment, 22% of players placed orders more than 25 times the steady demand. The authors found hoarding and phantom ordering "never rational in the experiment" (Sterman and Dogan, 2015). So a better rule won't stop all of it. The same briefing for every team does part of the work (Section 10.2) [argued].
+
+**Five ways to change what pays** [argued]. Each is already a tool on this page. The game says why each works, and where it leaks.
+
+1. **Make release safe.** A right of recall changes the top-right cell: A releases, and is still covered at its peak ([tool 7](#7-lend-memory-with-a-recall-date), [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)). It works only while every recall is honored. One refused recall teaches the fleet to hold again.
+2. **Let the game repeat, in the open.** Cooperation can last when players expect to meet again and can see each other's moves (Axelrod and Hamilton, 1981). The forum's log of releases, recalls and claw-backs is that record. Ostrom's design principles for durable commons include monitoring, and sanctions that start small [97]. The claw-back's kept quarter is a small first sanction.
+3. **Don't let the size of the ask set the share.** Rules that reward bigger orders get bigger orders [A5]. The same paper finds rules that draw honest orders. It also finds they can leave every party worse off: "truth-telling is not a universally desirable goal" [A5]. A rule built on history has a game of its own. When a supplier allocates on past sales, buyers sell more in slack times to earn allocation later (Cachon and Lariviere, 1999). So measure history at peak use, over a window that closed before the rule was announced.
+4. **Don't ratchet.** If memory a team frees this year lowers its grant next year, its best move is to hide the next lever. Economists call this the ratchet effect: good results now buy a harder target later (Weitzman, 1980). Tool 3's kept half is one counter. Add a second: carry the kept half across the annual plan, so a restated coefficient doesn't erase the reward.
+5. **Make a signal cost something.** A forecast that is free to inflate tells its reader little. Makers know it. In January 2026 the three large makers were reported to ask buyers for their end customers and order volumes (Nikkei Asia, via TrendForce News). Prepayments and take-or-pay terms do the same job: they cost the buyer if the demand isn't real. Inside a company, the equivalents are a stage's evidence (Section 5.4), a coefficient commitment (tool 4) and the bridge premium charged to a late ask (Section 6.4).
+
+**Price, queue or auction.** Three ways to ration, and where each fits [argued]:
+
+| Rule | It fits when | It fails when | On this page |
+|---|---|---|---|
+| A ranked list with floors | Asks are few, large and comparable | Worth differs widely inside one class, and nobody can say so | Rule 1 and move 2 |
+| A posted price | Budgets are hard, and set evenly | Budgets are soft, or the largest organization simply outbids | Tool 3 and rule 2: to inform and reward, not to ration |
+| An auction or internal market | The resource is fungible and short-horizon, with many bidders | Memory is stateful and lumpy, and a few bidders can move the price | Design G, in shadow |
+
+One old result explains the middle row. A price system serves need best when needs vary widely and incomes are even. Rationing does better when needs are alike, or incomes unequal (Weitzman, 1977). Inside a company, a team's income is the budget its leaders hand it. So a price is only as fair as the budgets behind it [argued]. The published marketplace says so in its own terms: administrators assign each team's income "to reflect their relative priority" [18].
+
+The published markets are plain about their limits. The 2009 market saw some users pay large premiums for dearer pools, because moving a job costs engineering work (Stokely et al., 2009). The 2026 preprint doesn't claim that honest bidding is each team's best move. It lists gaming risks, and caps bids so that teams are "unable to hoard credits" [18]. An earlier paper asks who sets a market's goals, and how to price resources that depend on each other (Shneidman et al., 2005). Both markets priced compute that a job can leave. Memory behind a stateful service is harder to bid away [argued].
+
+For sharing above a floor, one published rule has the property a planner wants. Under dominant resource fairness, "a user cannot increase her allocation by lying about her requirements" (Ghodsi et al., 2011). It was built for cluster jobs across several resources, not for stateful memory held for quarters. Treat it as a candidate for the sharing rule above a floor, and test it in shadow [argued].
+
+**So, for this shortage** [argued]: rank with floors, and post the shadow price to inform and to reward. Try a market only on the fungible slice. That slice is shelf memory inside its grace window, and the preemptible class.
+
+**The same game, outside** [argued]:
+
+- **Makers and buyers.** Makers remember the busts. One said it aims to "minimize the risk of oversupply" (PC Gamer, reporting a maker's investor call, December 2025). So a long agreement does two jobs. It is the buyer's place in line, and the maker's test of whether the demand is real.
+- **Buyer against buyer.** In 2024 one provider's chief executive said of AI spending: "the risk of underinvesting is dramatically greater than the risk of overinvesting" (earnings call, July 2024). When every buyer reasons that way, each one's safe move builds the glut they all carry. The last row of the [regret table](#what-the-public-record-says-as-of-december-2026) is this game's bill.
+- **Provider and lab.** Kuantillion ranks Velloran each quarter, and Velloran renews or expands each year. That game repeats, so each side's record counts. [The lab's seat](case-kuantillion-memory-lab.md#a-provider-that-is-also-an-investor-and-a-rival) reads it from the other side.
+- **The end game.** Cooperation rests on the next round. As the exit nears, the next round matters less, and holding pays again. Write what happens to credits and recalls at the exit, before anyone can see it ([when it ends](#when-it-ends)).
+
+**Working if:** voluntary releases outnumber claw-backs, and every recall is honored. Asks run closer to later use each quarter. No rule's history window is still open when the rule is announced.
 
 ### The example: one quarter, three orders
 
@@ -2022,6 +2143,8 @@ What each order forgoes, at an invented $40 million of cloud revenue per PB per 
 The dates matter as much as the split. At a four-quarter lead time, the 100 PB was ordered in the third quarter of 2026. The split between accelerator hosts and general servers is fixed at the build order (rule 6).
 
 None of the three is right in general. The forum writes each cost in its log, a named executive chooses, and the choice is revisited next quarter. What goes wrong is choosing without the numbers [argued].
+
+Before choosing, the executive asks for one page with three things on it [argued]. The first is each order's cost beyond one quarter. The second is which costs can be undone: a late run can be re-dated, and a customer who left may not return. The third is what the choice does to the revenue guide (rule 8). Then the executive chooses the order, and doesn't re-rank the asks beneath it ([leading through it](#leading-through-it-decisions-in-order)). The next thing that goes wrong is how the losing side hears it. Tell research, or cloud sales, before the log does. Give the reasons and the date of the next review ([the people who carry it](#the-people-who-carry-it)) [argued].
 
 ### The other seat: Velloran Labs' side of the contract
 
@@ -2088,7 +2211,7 @@ Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through 
 
 1. **Your allocation is someone else's remainder.** Long agreements are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing. If it won't say, ask whether memory is assigned to your order, and for a ship date for each line [argued]. Ask which part holds up any late line. In late 2026 one distributor reported small boot drives running short ([what the record says about flash](#what-the-record-says-about-flash)).
 2. **A quote is not a price.** One server maker cut quote validity from 30 days to 14, and kept the right to adjust prices until shipment (The Register, February 2026). Treat an unshipped order as *uncommitted*: approved, but not yet answered by supply (Section 6.1). Budget a range, not a number.
-3. **Flexibility is your currency.** You can't offer volume. You can offer a firm forecast, early orders and a list of substitutes you accept: densities, speeds, suppliers, even a different server (Section 6.2 and Section 9.3). Each one makes you easier to fill. Do the same for drives: accept any model on your server maker's qualified list, by class ([three budgets](#three-budgets-not-one)) [argued].
+3. **Flexibility is your currency.** You can't offer volume. You can offer a firm forecast, early orders and a list of substitutes you accept: densities, speeds, suppliers, even a different server (Section 6.2 and Section 9.3). Each one makes you easier to fill. So does a forecast record that held. Makers were reported to check buyers' real demand in 2026 (Nikkei Asia, via TrendForce News). A buyer that orders what it uses is easier to believe [argued]. Do the same for drives: accept any model on your server maker's qualified list, by class ([three budgets](#three-budgets-not-one)) [argued].
 4. **The fleet you own matters more.** Keep equipment longer, and plan it as a dated bridge. Size its spare modules before you extend it: the older generation is near its end at two makers ([move 3](#3-secure-what-supply-you-can)) [argued]. Buy used or refurbished memory only through the gates in [Second lives](note-second-lives.md). One analyst's advice to owners was to stockpile, keep equipment longer or buy used (TechTarget, March 2026).
 5. **A contract is not a price either.** Server makers reportedly sought up to 45% more for some AI systems already under contract (Financial Times, via TrendForce News, November 2026). One server maker told investors it uses "shorter quote commitment cycles" (ITPro, May 2026). Read the re-pricing clause before you sign, and record it in the commitment register (mechanism 11).
 6. **Budget the whole stack.** Memory moves the price of network gear, storage arrays and drives too. Re-quote every line of a build, not only the servers [argued].
@@ -2294,7 +2417,98 @@ A dashboard for the forum, while the shortage lasts [argued]. Fifteen lines, in 
 14. **How customers are adjusting.** Reservation conversions, the idle share of reserved capacity, capacity errors, interruption rates, overload errors, the retry ratio, and requests moving between regions.
 15. **Safeguards and degradation.** Every open draw on a safeguard, with its restore date. The degradation stage in force, and for how long. Tested contingency by stage, and forecast error at the ordering lead time.
 
-If you lead, read five lines first: 1, 2, 5, 13 and 15 [argued]. They are the gap, the confirmed allocation, the shadow price, the split against its floors, and the safeguards.
+If you lead, read five lines first: 1, 2, 5, 13 and 15 [argued]. They are the gap, the confirmed allocation, the shadow price, the split against its floors, and the safeguards. Read each as a promise against a delivery, and ask for its trend beside its level. [Leading through it](#leading-through-it-decisions-in-order) says how [argued].
+
+## Running the response as a program
+
+*Part 4, continued: who keeps the forum, the ledgers and the levers in step.*
+
+The five moves have owners. The forum decides, the ledgers record, and engineering frees memory. Nothing above says who keeps those three in step [argued]. A lever lands late, and the bridge that waited on it quietly stays. A grant is made, and the memory can't be placed.
+
+The seed paper gives the planning calendar to a "Planning program lead" (mechanism 9). This section gives that role its work in a shortage. Many companies call it a technical program manager. Like the planner, it sits in the middle, "usually owning no capacity and no budget" (Section 10). It owns the plan, the log and the calendar. It doesn't own the decisions [argued].
+
+Why a program, and not an incident? The chapter's Meet case ran as "a month-long, high-touch incident response" [7]. Its author's public account describes "semi-independent workstreams" and "daily handover meetings" between two sites. Each responder named a "standby" (Schaevitz, 2020, provider's account). That shape held for a few months. A two-year shortage needs the same clarity, at a pace people can keep. Program management is the usual name for it: related projects run together, for a result none delivers alone (Ross and Shaltry, 2006, on PMI's standard). What follows is this page's proposal [argued].
+
+**A one-page charter.** The sponsor signs it in week 1 ([one sponsor](#one-record-one-forum-one-sponsor)). Six lines [argued]:
+
+- **The goal:** the dated gap in GB, by quarter, from the fulfillment ledger.
+- **The scope:** what is in, and what is never in. The reserves, durability and security isolation stay out.
+- **The sponsor,** and the named executive who signs overrides.
+- **Who decides what,** as in the table below.
+- **The cadence,** with one job for each meeting.
+- **The exit:** the condition that ends the program.
+
+**One decider for each decision.** A decision with two deciders has none [argued]. One well-known article puts the question in its title: "Who Has the D?" (Rogers and Blenko, 2006, consultants' article). The seed paper lists nine decision rights (Section 9.2). The table collects the ones this page already assigns:
+
+| Decision | Who decides | Who is asked first | Where it is logged |
+|---|---|---|---|
+| The floors, the order above them, and any override | A named executive | The forum, with finance | The decision log, with the displaced claim |
+| Each week's ranking inside that order; a degradation stage | The forum | Product owners | The decision log |
+| A commit or a gap for each ask; every ask to a supplier | Supply chain | Planning | The supply plan of record |
+| Reliability buffers, and the security reserve | Reliability and security engineering | Service owners | The log of draws on safeguards |
+| A lever on a service, and its drain rate | The service owner | Platform teams | The efficiency pipeline |
+| The field plan and its rate | Site operations | Service owners, for drains | The supply plan of record |
+| The landing rule | Planning, with finance | The largest holders | The decision log |
+| The plan, the log and the calendar | The program lead | Every owner above | The status page |
+
+**A cadence with one job for each meeting.** The seed paper warns: "a forum that meets only when decisions are due gets executives; one that meets more often gets delegates" (Section 9.1). So split the work [argued]:
+
+| When | What | Who |
+|---|---|---|
+| Weekly, before the forum | A working sync: hand-offs, dates that moved, items to escalate | The program lead, and a delegate for each owner |
+| Weekly | The forum: decisions only, from a pre-read | The chair and the deciders |
+| Monthly | Supply's commits and gaps, levers landed, readiness reviews due | Supply, planning and service owners |
+| Quarterly | The supply review, the order, the bets and the exit triggers | The named executive, with the forum |
+
+**One dated plan, and its critical path.** Each ledger on this page tracks one thing. The plan joins them by date. A U.S. government guide to schedules defines the critical path as "the path of longest duration through the sequence of activities" (GAO, 2015). A slip on that path moves the end date. A slip elsewhere uses up float first.
+
+Service X has one [argued]. Its bridge retires only after compression has held through a quarter-end peak ([the example](#the-example-through-2027)). Compression waits on a shadow scan over a full business cycle. The bridge's rack position may be promised to arriving hardware ([what each lever risks](#what-each-lever-risks)). So the chain runs: scan, qualify, roll out, hold one peak, retire the bridge, free the position. For example, if the scan starts four weeks late, compression can miss the quarter-end peak. The next such peak is a quarter away. So four weeks lost early can cost three months of bridge. The four weeks are invented. X's reclaim has float, and this chain has none.
+
+Four hand-offs slip most often [argued]:
+
+- **Release to service.** A lever rides a platform release train, with its freeze dates.
+- **Service to floor.** Re-population waits on drains the service owner sets.
+- **Memory to flash.** A lever is booked only after the flash ledger confirms its class.
+- **Grant to placement.** A grant counts when the memory is placed, not when the forum votes.
+
+**One log, with four kinds of entry** [argued]:
+
+- **A risk** may happen: the 70% fill falls to 60%.
+- **An issue** has happened: a flash class read zero last night.
+- **An assumption** is someone's judgment: compression stores at 3 : 1. Give it a test date.
+- **A dependency** is a hand-off: the bridge waits on compression.
+
+Each entry has one owner, a date and a next step. The seed paper sorts a review's lines in a similar way: a fact, an assumption or an ask (Section 10.4). The log doesn't copy the ledgers. It points to them.
+
+**An escalation path with a clock.** Without one, the seed paper's failure returns: "Escalation by volume" (mechanism 10). Three steps, with illustrative clocks [argued]:
+
+1. The two owners settle it, within two working days.
+2. If they can't, the program lead takes it to the next forum.
+3. If the forum can't decide inside its rules, the named executive does.
+
+An escalation asks for a decision. It states the decision needed, the options, what each forgoes, and the date. An item past its date moves up a step on its own.
+
+**One status page, coloured by rule.** A review of 14 studies of project reporting found that staff often soften bad news. It found that executives often ignore the bad news they do hear (Keil et al., 2014). So set the colours by rule, before anyone reports [argued]. For example, red means a date on the critical path has slipped past its float. It also means a safeguard is drawn with no restore date. The page holds five things: the gap against plan, what changed, the top risks, the decisions needed by date, and the next milestones. Its numbers come from the dashboard above. Leaders, engineers and finance read the same page, cut to what each needs (Section 10.4). Name one owner for words that leave the company, so customers hear one account.
+
+**A readiness review before each first.** The SRE book describes a production readiness review. One of its aims is to "Verify that a service meets accepted standards of production setup and operational readiness" (Cruz and Bhambhani, 2016). The same book calls a launch checklist "a useful tool for ensuring reproducibly reliable launches" (Singh and Kirsch, with Rau, 2016). Borrow both for the shortage's firsts [argued]. Those are a lever going fleet-wide, a degradation stage declared for the first time, a harvested tier going live, and an automated rule leaving shadow. One page of questions:
+
+- Has it run through a peak, a failover and a restart?
+- Is the back-out timed, and is the memory it needs identified ([tool 7](#7-lend-memory-with-a-recall-date))?
+- Has it declared its flash, by class?
+- Who is on call, and who tells customers?
+- Is the unwind page signed ([rules](#rules-start-stop-unwind))?
+
+The decider in the table says go or no. The program lead convenes the review, and doesn't vote.
+
+**Redundancy in people.** Give every role a named standby, as the Meet account did. Rotate the chair and the program lead on a schedule. The seed paper says the same of brokering: "log every trade and rotate the role" (Section 10.4).
+
+**An exit, written in the charter.** A program ends; the discipline stays [argued]. Close it when the supply plan shows no gap for two quarters. That is the test this page uses to retire the GB budget ([when it ends](#when-it-ends)). Hand the ledgers, the gate and the baseline to the standing cycle, each with an owner. End the hold, the stages and the bridges on dates. Then write the review: what the program got wrong, and what stays.
+
+**For a smaller fleet,** one person holds all of it: one page, one list and one decider ([if you are not the largest buyer](#if-you-are-not-the-largest-buyer)).
+
+**Working if:** every decision has one named decider, and every lever's date shows what it waits on. No item sits past its escalation date. The status page has turned red before a date was missed, not after.
+
+Two things no line shows: whether teams believe the list, and how tired the forum is. Ask both aloud, once a month ([the people who carry it](#the-people-who-carry-it)) [argued].
 
 ## What goes wrong
 
@@ -2314,6 +2528,8 @@ If you lead, read five lines first: 1, 2, 5, 13 and 15 [argued]. They are the ga
 - **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the tickets and visits, and the second crew finds the rack empty.
 - **A trend nobody owns.** The forum fights over every declared launch, while renewals and top-ups roll last year's grants forward untouched. The organic path quietly takes the supply.
 - **A claw-back that teaches hoarding.** The sweep takes memory and gives nothing back at the next peak. Teams learn to touch memory to keep it.
+- **A ratchet on the reward.** A team frees memory, and next year's grant falls by the same amount. Its next lever stays in a drawer.
+- **A price with soft budgets.** Memory is priced, budgets are topped up on request, and the largest organization outbids the rest.
 - **A regression that eats a lever.** A release adds a few percent per unit of work, at the next peak, after a lever has landed. The pipeline says the memory was freed; the fleet says otherwise.
 - **A tier sized to the harvest.** Expanders are built for every module that passed its test. Half the hosts have too little cold memory to fill them.
 - **Memory pulled before the drives are clean.** The urgent part leaves first, and the server can no longer run its own sanitization.
@@ -2325,9 +2541,14 @@ If you lead, read five lines first: 1, 2, 5, 13 and 15 [argued]. They are the ga
 - **A stage that became the plan.** Light was declared in March and nobody turned it off. Product owners learn in September that pre-fetch has been off for half a year.
 - **Contingency booked untested.** The plan counts 80 TB of degradation. The drill frees 31.
 - **A relaxed level nobody restored.** An internal target was eased "for the shortage," with no date. A new service is built on the eased level.
+- **A program with no keeper.** Every move has an owner, and nobody owns the dates between them. Compression slips, and the bridge it was to retire is still running a year on.
+- **Green until the week it turns red.** Each team reports its own lever as on track. Nobody asked what each was waiting on.
 - **The security reserve raided.** It looked idle for two quarters, so a claw-back took it. The attack came in the third.
 - **A forecast fitted through the break.** The trend reads a landed lever as slower growth, and next year's order comes in short.
 - **The people run out first.** A two-year shortage is a long incident. The chapter's Meet case found that "The most critical signal was our people," and lists "Pay attention to burnout" among its lessons [7]. Rotate the forum's roles, and keep redundancy in key people, not only in servers.
+- **A cut learned from the log.** The ranking was fair, and nobody called. The team stops offering levers, and its next forecast comes in padded.
+- **A hallway deal nobody logged.** Two owners trade 20 TB on trust. A third learns of it at the peak, and the forum has a rival.
+- **Escalation by volume that worked once.** One loud ask moved the cut line, off the record. Every team learned how to ask.
 
 ## What earlier shortages taught
 
@@ -2339,7 +2560,7 @@ Three public cases, and what a planner can take from each. The readings are this
 - **Chips, 2021 to 2022.** The U.S. Commerce Department found buyers' median inventory of scarce chips had "fallen from 40 days in 2019 to less than 5 days in 2021." It named the bottleneck: "wafer production capacity." *The lesson:* when the constraint is fab capacity, no buyer's urgency creates supply. Orders placed twice only hide real demand (Section 6.2).
 - **Hard drives, 2011.** Floods in Thailand, which then assembled "about 40 percent of the world's hard drives," cut supply for months. A year later, one consultant said prices "have not dropped to preflood levels since" (IEEE Spectrum, November 2012). One study measured price rises of "as much as 38%" (Nikolsko-Rzhevskyy et al., 2023). *The lesson:* production recovers before prices do. Plan the exit on the price you pay, not on the news of new supply.
 
-One pattern runs through all three. A shortage teaches buyers to over-order, and the glut that follows is made of those orders [67]. The planner's defense is the same each time: send the base, hold the high as options, and know the cancel dates (Section 6.2).
+One pattern runs through all three. A shortage teaches buyers to over-order, and the glut that follows is made of those orders [67]. Not all of it is strategy: in experiments, some players over-order where it can never pay ([the game underneath](#the-game-underneath-prices-queues-and-honest-asks)). The planner's defense is the same each time: send the base, hold the high as options, and know the cancel dates (Section 6.2).
 
 ## Engineering out of it, by quarter
 
@@ -2366,7 +2587,7 @@ Nothing new gets built in three months. What lands is a setting, on a system tha
 
 ### The second and third quarters: releases
 
-These levers arrive as a release, through the regression gate ([tool 10](#10-catch-memory-regressions-before-they-spend-the-supply)).
+These levers arrive as a release, through the regression gate ([tool 10](#10-catch-memory-regressions-before-they-spend-the-supply)). A release has a train and a freeze. Put each lever's train date on the program plan, and count back from the peak it must hold through [argued].
 
 - **Allocators.** Google redesigned its allocator and measured "a 3.4% reduction in RAM usage for the entire fleet" (Zhou et al., 2024). An earlier change reduced RAM use by 2.4% across eight applications (Hunter et al., 2021). Both took years to build. Adopting a released allocator takes a release [argued].
 - **Runtimes.** Java 25 made compact object headers a product feature. In one setting, a benchmark used "22% less heap space and 8% less CPU time" (OpenJDK, JEP 519). That is a benchmark, not a fleet. Measure your own.
@@ -2509,9 +2730,12 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 - **Watch the agreements, not just the price.** A floor price outlives the shortage that justified it. Know each agreement's term and release clauses before you sign it (Section 6.2).
 - **Keep the efficiency that passes the keep test.** A lever whose running cost beats the new price stays on. That covers reclaim, sizing and compression. A hardware tier may not pass ([two tests](#two-tests-start-and-keep)). Keep the coefficient restated.
 - **Retire the bridges on their dates.** The deferred machines go first.
+- **Unwind the incentives on notice.** Say in advance when the GB budget, the standing price and the credits end. A reward that vanishes without notice teaches teams to hold through the next shortage [argued].
 - **Re-baseline on the way out, too.** The shortage-era plan is as wrong for the recovery as the 2026 plan was for the shortage. Pick a date, snapshot, and restart the forecast ([first, re-baseline the plan](#first-re-baseline-the-plan)).
 - **Re-weight the common unit back down.** Memory's weight follows its price. Its shadow price falls to its weight once nothing is stranded (Section 6.1).
+- **Close the program on purpose.** Hand the ledgers, the gate and the baseline to the standing cycle, each with a named owner. End the hold, the stages and the GB budget on dates. Then write down what the program got wrong [argued].
 - **Expect an uneven fall.** IEEE Spectrum notes that "prices come down much more slowly and reluctantly than they go up." Yet the 2019 fall was steep once it came (see above). Plan for both: a slow start, then a sharp drop [argued].
+- **Close the loans, and say what each team gave.** Return what was lent, restore every relaxed target, and report GB lent and freed by team. People plan the next shortage on what they remember of this one [argued].
 
 **Signposts to watch monthly** [argued]. Most are public:
 
@@ -2525,7 +2749,7 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 | Quote validity lengthens | Your server maker | The sellers' market is ending |
 | Released allocation finds no taker | Your supplier | Demand is easing. In late 2026 the largest buyers absorbed it at once |
 
-**Write the exit triggers now.** For each signpost, write what you will do when it trips. For example: stop signing new price floors, let options lapse, and bring the oldest bridge's retire date forward. A trigger written during the shortage is a plan; one written after is hindsight [argued].
+**Write the exit triggers now.** For each signpost, write what you will do when it trips. For example: stop signing new price floors, let options lapse, and bring the oldest bridge's retire date forward. A trigger written during the shortage is a plan; one written after is hindsight [argued]. The executive who signed the bets signs the triggers too. Take each floor's cost, if prices halve, to the board while prices are still rising [argued].
 
 **Six finance questions for the exit** [argued]:
 
@@ -2535,6 +2759,79 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 4. **How fast does peak-price memory reach the margin?** One provider told investors that "rising memory prices would impact capital expenditures." The effect on margins would "build more gradually," over six years of depreciation (Microsoft, January 2026). So memory bought in 2027 is still on the books in 2033. Show that schedule beside the plan.
 5. **What is harvested memory worth to the plan?** A retired server's modules are usually fully depreciated, and worth a lot. Resale values rose sharply in 2025 ([if you are not the largest buyer](#if-you-are-not-the-largest-buyer), item 8). For planning, value the parts cage at what it would sell for, or reuse will look free. The books follow their own rule: under IFRS, "Inventories are measured at the lower of cost and net realisable value" (IAS 2). Keep the two figures apart, and agree with finance which one the reuse case is judged on [argued].
 6. **When does a price floor reach the accounts?** A take-or-pay floor can end up costing more than the memory is worth to the business. Accounting rules may then treat the contract as onerous: under IFRS, "an onerous contract gives rise to a provision" (IAS 37). Ask finance at signing how that test would run. Don't wait for the quarter prices fall. This is a question for accountants, not a ruling [argued].
+
+## Leading through it: decisions in order
+
+*For the executive who sponsors the response. This section adds no mechanism. It puts the page's decisions in order.*
+
+Everything here is this page's reading [argued]. It builds on the [five decisions](pub-short-for-everyone.md#10-what-to-do-first) in Publication 1, and doesn't repeat them. The seed paper gives the brief: "Executives need one page of decisions" (Section 10.4).
+
+### Six stages, and what to ask for at each
+
+| Stage | What you decide | What to ask for first | What to leave alone |
+|---|---|---|---|
+| Week 1: call it | That this is a standing condition, not an incident. Who chairs the forum, and that overrides are yours (decision 2) | The dated snapshot, and the list of what can't move ([re-baseline](#first-re-baseline-the-plan)) | How the ledger is built |
+| Month 1: the order | The floors, the order above them, the landing rule and the stages (decisions 1, 3 and 5) | Three orders, each with what it forgoes past one quarter. Every safeguard's owner and size | The ranking above the floors |
+| Quarter 1: the bets | The size of each long agreement, prepayment and hardware project (decision 4) | Each floor's cost if prices halve. An unwind page for each project ([the rules](#rules-start-stop-unwind)) | The order in which levers land |
+| Each quarter: the re-cut | Whether the order still holds, and what the revenue guide now says | One allocation table, shared with finance. The override log. Promised against delivered | Single grants and loans |
+| A bad night | Nothing new: you signed the stages in advance | Afterwards: what was drawn, and its restore date | The declaration, which is the forum's |
+| A signpost trips | Which exit triggers to pull, and when the GB budget retires | The keep test on every lever. Each bridge's retire date ([when it ends](#when-it-ends)) | The unwind itself |
+
+The order matters, because each stage uses the one before. Floors need the snapshot. A bet is sized against demand already ranked. The guide follows the allocation. An executive who signs a five-year agreement in week one has skipped two stages.
+
+### Reading the numbers
+
+The [dashboard](#what-to-watch-each-week) has fifteen lines, and five are yours. Five habits make them readable:
+
+- **Read each as promised against delivered.** Supply confirmed against ordered. Efficiency landed against planned. Give-back tested against declared. A level tells you little. The ratio and its trend tell you whom to believe.
+- **Read the rate beside the total.** In the worked year, engineering frees 80 PB. The gap still grows: 30 PB of new gap each quarter, against at most 25 freed ([how far it gets Kuantillion](#how-far-it-gets-kuantillion)).
+- **Ask what would improve the number while things got worse.** Utilization falls when customers hoard. A lab's cost per token falls when research stops. A flash pool shows free TB with no endurance left.
+- **Ask two times of every floor.** How long would supply take to restore it? How long can the product run below it? Supply-chain research calls the first the time to recovery (MIT News, May 2014).
+- **Ask for facts, assumptions and asks, labeled.** The seed paper warns that a review that mixes them "becomes a status update" (Section 10.4).
+
+### What to tell whom
+
+Keep one set of facts, told at different depths. If customers hear "firm" and investors hear "constrained", one of them has been misled.
+
+| Audience | Tell them | Avoid |
+|---|---|---|
+| The board | The order, and what it forgoes. Each bet's size, and its cost if prices halve. The exit triggers | A single end date for the shortage |
+| Customers | Which capacity is firm, with dates. A range for the rest. Any degradation past the internal level, before it starts | "Firm" for anything supply hasn't committed (rule 4) |
+| Investors | The constraint, by name. The guide as an allocation (rule 8). Long commitments, with their terms | A guide that assumes supply nobody has confirmed |
+| Every team | The same weekly picture ([the safeguards](#then-re-check-the-safeguards)) | A different story for each organization |
+| Suppliers | One voice, through supply chain (move 3) | A call on one team's behalf |
+
+Three public points sit behind the table:
+
+- **One provider already speaks this way.** Its finance chief called cloud guidance "an allocated capacity guide" ([what companies have said](#what-companies-have-said-in-public)).
+- **Regulators have asked for numbers before.** In 2022, SEC staff published sample comments on supply chain disruptions. One asks companies to explain their mitigation, "and where possible quantify the impact to your business" (SEC staff, May 2022). That letter addressed another crisis. What you must disclose is a question for counsel.
+- **Bad news lands better from you.** Research on "stealing thunder" finds that confessing before a third party reveals it "enhances trustworthiness" (Vaughan-Johnston et al., 2025). Those studies test people, not providers. A shortage is also no transgression. The read-across is this page's.
+
+Calm needs preparation behind it. In early 2021, Toyota said chip shortages wouldn't disrupt its output significantly. Its continuity plan had "required suppliers to stockpile anywhere from two to six months' worth of chips" (Reuters, March 2021). A stock like that buys months, not immunity.
+
+### Where to step in, and where to stay out
+
+**Yours alone:**
+
+- The order and its floors, and any re-set of a floor.
+- An override, made as the seed paper asks: allowed, explicit and priced (Section 10.2).
+- The size of each bet, and its exit trigger.
+- What customers and investors are told.
+- The people. A two-year shortage is a long incident. Ask who has rotated off the forum this quarter.
+
+**Not yours:**
+
+- Re-ranking single asks beneath the order.
+- Spending the failure reserve or the security reserve on growth.
+- Calling a supplier for one team.
+- Declaring, or lifting, a degradation stage on the night.
+- Asking for one date where a range is the honest answer.
+
+Sort your time by whether a decision can be undone. Amazon's 2015 letter to shareholders separates one-way doors from two-way doors. The first kind deserves slow, careful decisions. The second can be made quickly, by small groups (Bezos, 2016). Here the one-way doors are a five-year price floor, funded capacity, a changed data format and a customer turned away. Settings, loans with recall, shelf grants and stage declarations swing both ways. Spend your hours on the first kind.
+
+Watch your own override count. The seed paper's rule of thumb: "a forum overridden once a year is working. One overridden monthly is not the decision-maker" (Section 10.2). A shortage will raise the count. If it reaches monthly, join the forum instead of overruling it.
+
+**Working if:** the board has seen each bet's cost if prices halve. The guide and the allocation table agree. No stage was declared from outside the forum. The override log shows what each override displaced.
 
 ## What AI and automation can change
 
@@ -2600,6 +2897,7 @@ The published work covers pieces. The practice's contribution is to join them to
 
 **G. Bidding agents in an internal market.** Each product's agent bids for memory at what memory is worth to that product, inside floors people set. The market clears often, perhaps hourly. The forum watches prices, not individual asks. A rising price is the earliest sign of where memory binds.
 *Needs first:* the shadow price (the lever ladder), agreed floors, and a budget for each agent. The budgets are the policy: whoever sets them has made the allocation. The one public market of this kind ran periodic auctions with people bidding (Stokely et al., 2009). This is the boldest design. Start it in shadow, beside the ranked list, and compare.
+*Caution:* the 2026 preprint doesn't claim that honest bidding is each team's best move. It lists gaming risks, and caps bids so that teams are "unable to hoard credits" [18]. Both published markets priced compute, not memory behind a stateful service.
 
 **H. The lessons reader.** A shortage brings work most teams have never done: bridges past decommission, re-packs at scale, smaller caches, harvests, new tiers. The fleet has done some of it before, somewhere, and wrote it down in postmortems nobody rereads. An agent reads the whole archive: incident postmortems, planning-miss reviews and change records. Before a risky lever starts, it finds the closest past cases. It lists what went wrong, the actions written then, and whether those actions were ever done [argued]. The SRE book's second edition asks for the same habit by hand: "Consider how capacity forecasting and uncertainty management contributed to incidents in your postmortems" [7].
 *Needs first:* a postmortem archive it is allowed to read, and planning misses written up the same way as outages (Section 10.2). Most archives cover outages, not forecasts. Start writing planning postmortems now.
@@ -2658,10 +2956,11 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 13. **Which flash is short when flash is called oversupplied?** Forecasts give prices and total bits. None publishes availability by class, capacity point and buyer. [unmeasured]
 14. **Can a customer direct its own memory into a provider's builds?** One lab holds a supply agreement with a memory maker. No public source shows that memory assigned to a cloud's servers. [unmeasured]
 15. **How large should a lab's research floor be?** The one public figure is a share of spend, at one lab. Nobody has published how to size it in a shortage. [unmeasured]
+16. **How do people behave in a long internal allocation?** The studies on scarcity, hoarding and fair process come from other settings. No public study follows teams through a multi-year capacity shortage. [unmeasured]
 
 ## Where this comes from
 
-Most of this page is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers flash in 2027–28: the two classes, the three budgets, the flash ledger and its ladder. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic. So are the three engineering horizons, the worked year, the start and keep tests, and the rules for starting, stopping and unwinding a project. Each of these applies ideas others published, credited where it is used. What is this page's own is the application to a memory shortage.
+Most of this page is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers flash in 2027–28: the two classes, the three budgets, the flash ledger and its ladder. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic. So are the three engineering horizons, the worked year, the start and keep tests, and the rules for starting, stopping and unwinding a project. So is the program frame: the charter, the decision table, the escalation clock, the status page and the readiness review. So is the reading of the shortage as a game, with its five ways to change what pays and its table of prices, queues and auctions. Each of these applies ideas others published, credited where it is used. What is this page's own is the application to a memory shortage.
 
 **On whose work this builds.** This page stands on the work of others, and names them where it uses them. Its debts run widest to:
 
@@ -2669,6 +2968,8 @@ Most of this page is the practice's own [argued]. That covers the scenario, the 
 - **Cluster management and efficiency:** the teams behind Borg, Autopilot and overcommit by peak prediction at Google; TMO, Tectonic, Twine, RAS, Defcon and FBDetect at Meta; Coach, Harvest VMs and Pond at Microsoft; Netflix's load shedding; and the Amazon Builders' Library.
 - **Operations research and forecasting:** Little's law; Eppen on pooling; Jordan and Graves on chaining; Lee, Padmanabhan and Whang on the bullwhip effect; Holt, Winters, Box and Jenkins, and Hyndman and Athanasopoulos on forecasting; Kahneman, Lovallo and Flyvbjerg on the outside view; Weinman on the economics of the cloud.
 - **Capacity planning as a practice:** Hixson and Guliani's writing on capacity, and the seed paper's own sources.
+- **The economics of allocation:** Cachon and Lariviere on allocating scarce capacity; Weitzman on prices, rationing and the ratchet; Axelrod and Hamilton on repeated games. Ostrom on commons; Jensen on budgets; Ghodsi and colleagues on fair sharing; Sterman and Dogan on phantom orders. Stokely and colleagues, and the quota marketplace's authors, on internal markets.
+- **People and organizations:** Shah, Mullainathan and Shafir on scarcity; Kahneman, Knetsch and Thaler on the endowment effect; Sterman and Dogan on hoarding. Also Staw, Sandelands and Dutton on threat; Balliet on communication; Kim and Mauborgne on fair process; Edmondson on psychological safety; Daniels on fair limits; Rosen and Tesser on bad news.
 
 Where this page adds something, it says so with [argued]. Where it doesn't, the credit belongs to them.
 
@@ -2688,15 +2989,15 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
 - Section 7: Service X, and its memory driver.
-- Section 9.1: a cadence that commits only what each lead time forces.
+- Section 9.1: a cadence that commits only what each lead time forces; no surprises in the room; and whom a forum gets if it meets too often.
 - Section 9.2 and Section 9.3: mechanisms 3, 4, 5, 6, 8, 10, 11, 12 and 13, the cut-line override, shortage rules, the landing rule and the rules for an automated sweep.
 - Section 10: the planner who owns no capacity and no budget.
 - Section 10.2: availability targets set by the business; shocks, the same briefing for every team, and re-baselining the plan.
-- Section 10.3: relabeling, organic growth declared as a launch.
-- Section 10.4: the right of recall.
+- Section 10.3: relabeling, organic growth declared as a launch; capacity requests as budgets, with their games and counters.
+- Section 10.4: the right of recall, the channel to challenge a coefficient, translating between audiences, logging every brokered trade, one page of decisions for executives, reviews split into facts, assumptions and asks, and rotating the broker's role.
 - Section 12: a sales pipeline weighted by win rates by stage.
 - Section 13: what is unknown, including how providers decide between internal and external demand.
-- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [9] and [10] (reference class forecasting), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [79] (availability targets set by the business), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations), [31] (Meta's regional contracts), [81] (Eppen), [82] (pooling under heavy tails), [83] (Weinman), [85] (overcommit by peak prediction), [86] (power provisioning) and [A5].
+- References used from the paper: [7] (the SRE chapter), [17] (Borg), [18] (a quota marketplace, preprint), [36] (transfer pricing), [6] (Hixson and Guliani), [9] and [10] (reference class forecasting), [13] (driver regression at one fleet), [56] (simple forecasting methods), [57] (Pond), [77] (limited flexibility), [79] (availability targets set by the business), [67] (the rationing game), [72] (Microsoft), [109] (cloud reservations), [31] (Meta's regional contracts), [81] (Eppen), [82] (pooling under heavy tails), [83] (Weinman), [85] (overcommit by peak prediction), [86] (power provisioning), [95] (gaming in budgets), [97] (governing a commons) and [A5].
 
 **Related notes:** [Second lives](note-second-lives.md) covers reuse of parts from retired servers, and [Case 3](case-kuantillion-cloud.md) a flash shortage. [Case 2](case-popcorn-pajamas.md) is the streaming service worked through in Part 3. [Buildings at AI density](note-buildings-at-ai-density.md) covers the slowest layer.
 
@@ -2829,6 +3130,13 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Halderman, J. A., Schoen, S. D., Heninger, N., et al. (2008). *Lest we remember: cold boot attacks on encryption keys.* USENIX Security '08: https://www.usenix.org/legacy/event/sec08/tech/full_papers/halderman/halderman_html/
 - IFRS Foundation. *IAS 2 Inventories* and *IAS 37 Provisions, contingent liabilities and contingent assets.* Standard summaries: https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ and https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/
 
+*Leading through it:*
+- U.S. Securities and Exchange Commission, Division of Corporation Finance (May 2022). *Sample letter to companies regarding disclosures pertaining to Russia's invasion of Ukraine and related supply chain issues.* Staff guidance: https://www.sec.gov/rules-regulations/staff-guidance/disclosure-guidance/sample-letter-companies-regarding-disclosures
+- Vaughan-Johnston, T. I., Guyer, J. J., Lawrence, K. L., & Fabrigar, L. R. (2025). *Disclosure and identification information increase the benefits of stealing thunder.* Social Influence, 20(1), author copy: https://orca.cardiff.ac.uk/174975/1/Disclosure%20and%20identification%20information%20increase%20the%20benefits%20of%20stealing%20thunder.pdf
+- Shirouzu, N. (9 March 2021). *How Toyota thrives when the chips are down.* Reuters, republished by Nippon.com: https://www.nippon.com/en/news/reu20210309KBN2B1004/
+- Bezos, J. (2016). *2015 letter to shareholders.* Amazon.com, exhibit filed with the SEC: https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm
+- MIT News (2 May 2014). Report on a risk exposure index for supply chains, built on time to recovery: https://news.mit.edu/2014/mit-professor-risk-exposure-index-used-un-disaster-risk-reduction
+
 *Disk, flash and I/O:*
 - Pan, S., et al. (2021). *Facebook's Tectonic filesystem: Efficiency from exascale.* FAST '21: https://usenix.org/conference/fast21/presentation/pan
 - Heo, T., et al. (2022). *IOCost: Block IO control for containers in datacenters.* ASPLOS '22; the quoted line is from the authors' IEEE Micro Top Picks summary: https://tangchq74.github.io/IOCost_IEEE_TopPicks_23.pdf
@@ -2903,6 +3211,15 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Yanacek, D. (2019). *Using load shedding to avoid overload.* Amazon Builders' Library, provider's account: https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload
 - Kubernetes. *Node-pressure eviction.* Project documentation: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
 
+*Running it as a program:*
+- Schaevitz, S. (6 August 2020). *Three months, 30x demand: How we scaled Google Meet during COVID-19.* Google Workspace blog, provider's account: https://workspace.google.com/blog/productivity-collaboration/keeping-google-meet-ahead-of-usage-demand-during-covid-19
+- Ross, D. W., & Shaltry, P. E. (2006). *The new PMI standard for program management.* PMI Global Congress 2006, EMEA: https://www.pmi.org/learning/library/new-pmi-standard-pm-8179
+- U.S. Government Accountability Office (22 December 2015). *Schedule assessment guide: Best practices for project schedules.* GAO-16-89G: https://www.gao.gov/products/gao-16-89g
+- Rogers, P., & Blenko, M. W. (January 2006). *Who has the D? How clear decision roles enhance organizational performance.* Harvard Business Review, consultants' article, cited for its question only: https://hbr.org/2006/01/who-has-the-d-how-clear-decision-roles-enhance-organizational-performance
+- Keil, M., Smith, H. J., Iacovou, C. L., & Thompson, R. L. (2014). *The pitfalls of project status reporting.* MIT Sloan Management Review: https://sloanreview.mit.edu/article/the-pitfalls-of-project-status-reporting/
+- Cruz, A., & Bhambhani, A. (2016). *The evolving SRE engagement model.* Chapter 32 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/evolving-sre-engagement-model/
+- Singh, R., & Kirsch, S., with Rau, V. (2016). *Reliable product launches at scale.* Chapter 27 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/reliable-product-launches/
+
 *The capacity planning chapter:*
 - Gordon, A., Kirby, C., Hixson, D., Ephemera, D., Szczerba, F., McCarthy, J., Poskaitis, K., Soda, N., Whitaker, R., Schaevitz, S., Ventuleth, S., Yan, S., Melo, T., & Voß, T., with Quinito, C. (2026). *Capacity planning.* Chapter 15 in Beyer, B., Jones, C., Leng, C., Huska, D., Petoff, J., & Murphy, N. R. (eds.), Site Reliability Engineering, 2nd ed. O'Reilly (reference [7] in the seed paper): https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch15.html
 
@@ -2921,5 +3238,28 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Klein, C., Maggio, M., Årzén, K.-E., & Hernández-Rodriguez, F. (2014). *Brownout: building more robust cloud applications.* ICSE 2014: https://lup.lub.lu.se/search/publication/4163b4d5-60e1-4dea-8716-7aefc992b895
 - Alvidrez, M., with Roth, M. (2016). *Embracing risk.* Chapter 3 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/embracing-risk/
 - Lunney, J., & Lueder, S. (2016). *Postmortem culture: learning from failure.* Chapter 15 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/postmortem-culture/
+
+*Markets, games and allocation rules:*
+- Cachon, G. P., & Lariviere, M. A. (1999). *Capacity allocation using past sales: when to turn-and-earn.* Management Science 45(5):685–703: https://ideas.repec.org/a/inm/ormnsc/v45y1999i5p685-703.html
+- Weitzman, M. L. (1977). *Is the price system or rationing more effective in getting a commodity to those who need it most?* Bell Journal of Economics 8(2):517–524: https://ideas.repec.org/a/rje/bellje/v8y1977iautumnp517-524.html
+- Weitzman, M. L. (1980). *The "ratchet principle" and performance incentives.* Bell Journal of Economics 11(1):302–308: https://ideas.repec.org/a/rje/bellje/v11y1980ispringp302-308.html
+- Axelrod, R., & Hamilton, W. D. (1981). *The evolution of cooperation.* Science 211(4489):1390–1396: https://pubmed.ncbi.nlm.nih.gov/7466396/
+- Ghodsi, A., Zaharia, M., Hindman, B., Konwinski, A., Shenker, S., & Stoica, I. (2011). *Dominant resource fairness: fair allocation of multiple resource types.* NSDI '11; technical report: https://www2.eecs.berkeley.edu/Pubs/TechRpts/2011/EECS-2011-18.pdf
+- Shneidman, J., Ng, C., Parkes, D. C., AuYoung, A., Snoeren, A. C., Vahdat, A., & Chun, B. (2005). *Why markets could (but don't currently) solve resource allocation problems in systems.* HotOS X: https://www.usenix.org/legacy/events/hotos05/final_papers/full_papers/shneidman/shneidman_html/index.html
+- Sterman, J. D., & Dogan, G. (2015). *"I'm not hoarding, I'm just stocking up before the hoarders get here": behavioral causes of phantom ordering in supply chains.* Journal of Operations Management 39–40:6–22: https://doi.org/10.1016/j.jom.2015.07.002
+- TrendForce News (30 January 2026). Report that three memory makers ask buyers to disclose end customers and order volumes. Citing Nikkei Asia: https://www.trendforce.com/news/2026/01/30/news-samsung-sk-hynix-and-micron-reportedly-rein-in-orders-to-curb-hoarding-as-supply-tightness-persists/
+- Laird, J. (2 December 2025). *Memory crisis and sky-high DRAM prices could run past 2028.* PC Gamer, reporting Samsung's investor call: https://www.pcgamer.com/hardware/memory/memory-crisis-and-sky-high-dram-prices-could-run-past-2028-as-samsung-and-sk-hynix-opt-to-minimize-the-risk-of-oversupply
+- Alphabet (23 July 2024). *Second quarter 2024 earnings call.* Provider statement, quoted for its terms only: https://abc.xyz/2024-q2-earnings-call/
+
+*People under pressure (studies from other settings):*
+- Shah, A. K., Mullainathan, S., & Shafir, E. (2012). *Some consequences of having too little.* Science 338(6107):682–685: https://collaborate.princeton.edu/en/publications/some-consequences-of-having-too-little/
+- Kahneman, D., Knetsch, J. L., & Thaler, R. H. (1990). *Experimental tests of the endowment effect and the Coase theorem.* Journal of Political Economy 98(6):1325–1348: https://ideas.repec.org/a/ucp/jpolec/v98y1990i6p1325-48.html
+- Sterman, J. D., & Dogan, G. (2015). *"I'm not hoarding, I'm just stocking up before the hoarders get here": behavioral causes of phantom ordering in supply chains.* Journal of Operations Management 39–40:6–22: https://mitmgmtfaculty.mit.edu/jsterman/imnothoarding/
+- Staw, B. M., Sandelands, L. E., & Dutton, J. E. (1981). *Threat rigidity effects in organizational behavior: a multilevel analysis.* Administrative Science Quarterly 26(4):501–524: https://doi.org/10.2307/2392337
+- Balliet, D. (2010). *Communication and cooperation in social dilemmas: a meta-analytic review.* Journal of Conflict Resolution 54(1):39–57: https://ideas.repec.org/a/sae/jocore/v54y2010i1p39-57.html
+- Kim, W. C., & Mauborgne, R. (1997; reprinted January 2003). *Fair process: managing in the knowledge economy.* Harvard Business Review: https://hbr.org/2003/01/fair-process-managing-in-the-knowledge-economy
+- Edmondson, A. (1999). *Psychological safety and learning behavior in work teams.* Administrative Science Quarterly 44(2):350–383: https://doi.org/10.2307/2666999
+- Daniels, N. (2000). *Accountability for reasonableness.* BMJ 321(7272):1300–1301: https://www.bmj.com/content/321/7272/1300
+- Rosen, S., & Tesser, A. (1970). *On reluctance to communicate undesirable information: the MUM effect.* Sociometry 33(3):253–263: https://doi.org/10.2307/2786156
 
 Their application to capacity planning is argued, not measured.

@@ -28,6 +28,8 @@ Three chairs, then what they share. The reading of each chair is this page's [ar
 
 On the strategy page, four parts matter most to a lab. They are the AI levers in [move 4](case-kuantillion-memory-practice.md#4-free-memory-in-the-fleet), [who runs out first](case-kuantillion-memory-practice.md#who-runs-out-first), [the lab's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract) and [APIs in a shortage](case-kuantillion-memory-practice.md#apis-in-a-shortage).
 
+**If you lead the lab, the through-line** [argued]. Six decisions, in this order. First, learn which binds: memory on each chip, or the count of chips. Second, publish the run's date as a range. Third, write the 70% row's choices down before it happens. Fourth, cap the bridge in dollars, and give it an end date. Fifth, set the research floor on the record. Sixth, take the seven terms to the next contract talk. Leave the lever order to the engineers, and the queue above the floor to the forum. The provider's version is [leading through it](case-kuantillion-memory-practice.md#leading-through-it-decisions-in-order).
+
 Every number about Velloran is invented and illustrative. The numbers agree with the strategy page's [worked example](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract). That example plans 400,000 accelerators by mid-2027, and shows deliveries of 100%, 85% and 70%.
 
 ## What the public record says about labs
@@ -102,9 +104,9 @@ At a goodput of 0.8, the run needs 16.2 ÷ 0.8 = 20.25 million scheduled days. T
 
 Four rules for the date [argued]:
 
-1. **Publish the 85% date.** Give leaders 16 November, with 29 October and 17 January beside it. A single date hides an 80-day range. The 85% row is the middle case here by assumption. Once Kuantillion gives odds, publish the row they point to. The 85% row is the middle case here. Once the supplier gives odds, publish the likeliest row.
+1. **Publish the 85% date.** Give leaders 16 November, with 29 October and 17 January beside it. A single date hides an 80-day range. The 85% row is the middle case here by assumption. Once Kuantillion gives odds, publish the row they point to.
 2. **Name what moves it.** Delivery moved the date by 80 days here. A goodput fall of 0.1 moved it 25 more. Both belong in the declaration.
-3. **Tell the launch the range.** Evaluation, safety testing and serving capacity each commit against the run's end. Give them the range, and the date each must decide by (Section 6.5).
+3. **Tell the launch the range.** Evaluation, safety testing and serving capacity each commit against the run's end. Give them the range, and the date each must decide by (Section 6.5). Keep those dates on one plan, with an owner for each. Re-issue it the day the range moves [argued].
 4. **Record declared against actual.** Score each run: declared days, actual days, and the cause of the gap. The record tightens the next range (Section 5.4).
 
 ## The finance chair
@@ -184,6 +186,8 @@ For example, invented and illustrative. Suppose memory is 30% of an accelerator'
 
 The question has a harder form. If Velloran's own demand fell, its minimums would still be owed. That is the risk the public filings describe. Give delivery risk and demand risk separate lines in the register [argued].
 
+**Who hears what** [argued]. Take the table to the board before it asks, with one decision attached: fund the bridge up to a stated cap, or accept the later date. Tell customers which limits are tightening, and until when. A usage limit with a date is a plan. Tell investors the commitments by trigger, and that a lower cost per token is not a saving. All three should hear the same delivery range.
+
 ## The engineers' chairs
 
 ### Training on 70% of the accelerators
@@ -246,6 +250,7 @@ The strategy page gives research "whatever is left." A lab's researchers would o
 - **Run experiments preemptibly above the floor.** They fill what serving leaves idle overnight, and give way at the peak.
 - **Date every queue.** A queued experiment gets a start date, or it has been cut ([rule 5](case-kuantillion-memory-practice.md#ten-rules-for-the-trade-off)).
 - **Name who decides.** One ranked list covers serving, the run and research. A named leader signs each override, with what it displaced (Section 9.2).
+- **Tell researchers the rule, not only the result.** A queue is easier to wait in when its order and its reasons are published. People commit to decisions they dislike when the process is fair (Kim and Mauborgne, 1997) [argued].
 
 No lab publishes who decides, or how often (Section 13).
 
@@ -278,6 +283,8 @@ The strategy page lists ten collisions, and a term for each ([where the seats co
 
 Nobody has published a contract with the fourth term [unmeasured]. It matters most, because it is the only way to check the floor.
 
+**Run the contract as a joint program** [argued]. Terms settle what is owed. They don't keep two plans in step. Hold a monthly delivery review with Kuantillion, on one page: the range, the blocking parts and the open terms. Kuantillion's side of it sits behind the wall. Name one contact on each side, and agree who escalates to whom before a tranche slips. Inside Velloran, one program lead ties the delivery range to the run, to serving and to research ([running the response as a program](case-kuantillion-memory-practice.md#running-the-response-as-a-program)).
+
 ## A provider that is also an investor and a rival
 
 Kuantillion builds its own AI. In the public record, some providers have also invested in their lab customers. The case leaves that open. Three conflicts follow [argued]:
@@ -289,8 +296,12 @@ Kuantillion builds its own AI. In the public record, some providers have also in
 So Velloran's planner assumes the ranking is not neutral, and plans for it [argued]:
 
 - Ask for the floor in writing, and for the report that proves it.
-- Send asks split by firmness. Never send the roadmap behind them.
+- Send asks split by firmness. Never send the roadmap behind them. An ask marked all firm carries no signal. A supplier that rations will discount it (Section 6.2).
 - Keep one other supplier able to take the workload that matters most.
+
+**Read it as a game that repeats** [argued]. Kuantillion ranks Velloran every quarter, and Velloran renews or expands every year. A promise holds in such a game when each side can see the other's moves, and has somewhere else to go. The fill report is the first. The second supplier is the second. Without both, the floor is a promise nobody can check. The strategy page sets out [the game underneath](case-kuantillion-memory-practice.md#the-game-underneath-prices-queues-and-honest-asks).
+
+None of this rules out trust between the two planners. It makes that trust checkable. A supplier's planner who gives a true range early helps the lab plan. A lab's planner who sends asks it will stand behind helps the supplier rank. Keep that working channel open, and keep the terms in writing beside it [argued].
 
 ## More than one cloud
 
@@ -310,7 +321,7 @@ Velloran also holds a memory supply agreement of its own. That buys a place in l
 
 **"Efficiency will make the shortage irrelevant."** Efficiency is real supply, and the levers above are how. But two labs' compute spending has grown three to four times a year (Epoch AI, November 2026). Demand took every gain. Several levers also save compute by spending memory. The seed paper cites Jevons on this (Section 11). Book each lever as supply, by stage ([tool 1](case-kuantillion-memory-practice.md#1-keep-an-efficiency-pipeline-weighted-by-stage)) [argued].
 
-**"Outbid everyone."** Labs have the cash. One reported more than $100 billion of it (Fortune, October 2026). But paying more moves share, not supply ([move 3](case-kuantillion-memory-practice.md#3-secure-what-supply-you-can)). Two limits are the lab's own. Its memory arrives inside Kuantillion's servers, so its bid passes through a rival's ranking. And each dollar bid is a commitment that outlasts its customers' contracts [argued].
+**"Outbid everyone."** Labs have the cash. One reported more than $100 billion of it (Fortune, October 2026). But paying more moves share, not supply ([move 3](case-kuantillion-memory-practice.md#3-secure-what-supply-you-can)). Two limits are the lab's own. Its memory arrives inside Kuantillion's servers, so its bid passes through a rival's ranking. And each dollar bid is a commitment that outlasts its customers' contracts [argued]. A bidding contest between labs for one allocation raises what each pays, and adds no memory [argued].
 
 ## What the practice adds, and where it runs out
 
@@ -335,6 +346,7 @@ It runs out in five places:
 ## What goes wrong
 
 - **A date published as one day.** The run slips 80 days, and every team that planned on the day slips with it.
+- **A slip nobody passed on.** The delivery range moved on Monday. Evaluation and safety testing heard on Friday.
 - **Fill quoted on the total.** "70% delivered" hid that a quarter of the new tranche arrived.
 - **A count accepted without its memory.** The chips arrive a third lighter, and the cache plan is off by half.
 - **Cost per token read as good news.** It fell because research stopped.
@@ -343,6 +355,7 @@ It runs out in five places:
 - **A bridge with no end date.** The second cloud is still billing in 2029.
 - **A forecast sent to a rival's planners.** The roadmap went with it.
 - **A prepayment with nothing behind it.** The tranche slipped, and the cash stayed where it was.
+- **A slip heard from someone else.** The lab learns of a delay from a third party, not from its supplier's planner. It discounts every later range.
 
 **Working if:** the run has a dated range and a record. Every commitment has a trigger in the register. No lever is booked before a test says what it spends.
 
@@ -386,6 +399,6 @@ This page is the practice's own [argued]. That covers Velloran's numbers, the th
 - DeepSeek-AI (2024). *DeepSeek-V3 technical report.* [Preprint] arXiv: https://arxiv.org/abs/2412.19437
 - Arya, M., Bari, A., Parayil, A., et al. (19 October 2026). *Understanding KV residency in production-scale agentic LLM workloads.* [Preprint] arXiv: https://arxiv.org/abs/2610.22863
 
-Kwon et al. (2023), Liu et al. (2024) and the memory-market sources are listed on the [strategy page](case-kuantillion-memory-practice.md#where-this-comes-from).
+Kwon et al. (2023), Liu et al. (2024), Kim and Mauborgne (1997) and the memory-market sources are listed on the [strategy page](case-kuantillion-memory-practice.md#where-this-comes-from).
 
 The application of all of these to a lab's plan is argued, not measured.
