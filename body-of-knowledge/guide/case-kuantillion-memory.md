@@ -38,7 +38,7 @@ By late 2026 the public record says:
 - **New memory plants start in 2027–28,** and at least one won't be in full production until 2030. *Reported.*
 - **Prices rose fast in 2026,** and a large part of the makers' output is pledged under long agreements. Some are prepaid. *Reported.*
 - **Makers favor their largest and AI customers,** and some buyers are filled at a fraction of what they order. *Reported.*
-- **Forecasters disagree about 2028.** One sees prices turning down that year; the makers see no balance in sight. *Reported.*
+- **A forecaster and the makers disagree about 2028.** The forecaster sees prices turning down that year; the makers see no balance in sight. *Reported.*
 - **Flash forecasts split too.** One forecaster expects flash prices to fall from early 2027, as supply grows and some buyers cut orders. The flash makers expect supply to stay short through 2028, with much of their output under agreements of up to five years. *Reported.*
 - **Hard drives are allocated into 2028,** so cold data has nowhere cheaper to go. *Reported.*
 
@@ -64,7 +64,7 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 
 ## Why it is hard
 
-- **Money doesn't fix it.** In most shortages a buyer can pay more. Here supply is pledged for years. More money buys a better place in line, not more memory this year. Kuantillion can count on what it owns and what its suppliers confirm.
+- **Money doesn't fix it.** In most shortages a buyer can pay more. Here much of the supply is pledged for years. More money buys a better place in line, not more memory this year. Kuantillion can count on what it owns and what its suppliers confirm.
 - **Memory can't be stretched like compute.** A service short of CPU slows down; a service short of memory is killed. Freeing memory spends something else: latency, flash, disk reads, redundancy or technician hours.
 - **Three claimants share one fleet.** Cloud customers bring revenue now and trust. Velloran brings the largest single contract. Kuantillion's own AI brings the future. All ask for the same modules. The scenario above sorts them into four kinds of demand.
 - **The annual plan is behind.** Its forecasts, floors and buffers were sized for a world with ordinary lead times.

@@ -15,9 +15,9 @@ reviewers:
 
 ## At a glance
 
-Memory makers say memory will stay short through 2027 and 2028. Forecasters see prices turning by early 2028. Flash and hard drives are tight beside it, by the makers' account. This publication plans for the makers' case, and says what to do if the forecasters are right.
+Memory makers say memory will stay short through 2027 and 2028. One forecaster's base case has prices turning in early 2028. Flash and hard drives are tight beside it, by the makers' account. This publication plans for the makers' case, and says what to do if the forecasters are right.
 
-In most shortages a buyer can pay more. In this one, supply is pledged for years, and more money buys a better place in line, not more memory this year.
+In most shortages a buyer can pay more. In this one, much of the supply is pledged for years. More money buys a better place in line, not more memory this year.
 
 **In one minute** [argued]:
 
@@ -63,19 +63,19 @@ By December 2026 the record agrees on 2027 for memory. It splits on 2028, and on
 
 **Memory.**
 
-- **The makers say short through 2028.** In September 2026, Micron expected conditions "much tighter in calendar 2027 and 2028 than they were in 2026." It added: "we do not have line of sight to when supply and demand will return to balance."
+- **The makers say short through 2028.** In September 2026, Micron expected conditions "much tighter in calendar 2027 and 2028 than they were in 2026." It added: "we do not have line of sight to when supply and demand will return to balance." In July, SK hynix's chief executive called 2027 "the worst year in the industry's history from the supply perspective" (via Tom's Hardware).
 - **New plants arrive slowly.** New memory fabs start production from 2027 to 2028, and one won't be in full production until 2030 (IEEE Spectrum, February 2026).
-- **Supply is pledged for years.** Newer agreements "increasingly run for three to five years," with price floors, prepayments and take-or-pay terms, owed whether used or not (The Korea Herald, August 2026, citing an analyst's review).
+- **Supply is pledged for years.** Newer agreements "increasingly run for three to five years," with price formulas or floors and prepayments (The Korea Herald, August 2026, citing a bank's analysis). Some add take-or-pay terms, owed whether used or not, the paper reports.
 - **Memory now moves budgets.** One analyst firm put memory at "roughly 30% of total hyperscaler capex in calendar year 2026," up from about 8% in 2023 and 2024 (SemiAnalysis estimate, via Tom's Hardware, April 2026). One provider attributed about $25 billion of its budget to memory and other components (Tom's Hardware, May 2026).
 - **Cloud capacity is sold forward.** One large provider's chief executive called 2026 capacity sold out and 2027 largely sold. He said he doesn't expect the memory shortage to end in 2027 (podcast, October 2026, as reported by Hans India).
-- **The forecasters see a turn.** In November 2026, TrendForce's base case had DRAM contract prices "declining across all product categories beginning in 1Q28." Its bear case starts the fall in the fourth quarter of 2027.
+- **One forecaster sees a turn.** In November 2026, TrendForce's base case had conventional DRAM contract prices "declining across all product categories beginning in 1Q28." Its bear case starts the fall in the fourth quarter of 2027.
 
 **Flash and disk.**
 
 - **Forecast: prices down.** On 19 November 2026, TrendForce forecast flash contract prices down "0–5% QoQ in 1Q27," with bit supply up 25–30% in 2027.
 - **Makers: supply constrained.** Micron expected flash to "remain supply constrained in both years," 2027 and 2028. Another maker reported over half of its 2028 production under long agreements (Blocks & Files, November 2026).
 - **Large flash drives: long waits.** In October 2026, one distributor quoted 26 to 36 weeks or more for large enterprise flash drives, with supply reportedly allocated to the largest providers.
-- **Disk: no way out.** In July 2026, one hard-drive maker said "the vast majority of our nearline exabytes are now allocated into calendar 2028" (via Tom's Hardware). Nearline drives are the bulk hard drives that data centers buy.
+- **Disk: no way out.** In July 2026, one hard-drive maker said "the vast majority of our nearline exabytes are now allocated into calendar 2028" (via Tom's Hardware). Nearline drives are the bulk hard drives that data centers buy. Nearline drives are the bulk hard drives that data centers buy.
 
 **The labs.**
 
@@ -264,7 +264,7 @@ One thing runs the other way: your gap is small beside the market. If one missin
 
 ## 9. Decide under uncertainty
 
-The makers and the forecasters disagree about 2028. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (seed paper, Section 6.5).
+The makers and the forecasters disagree about 2028. Weigh the dates and the scope [argued]. Micron spoke on 30 September, before the order cuts TrendForce dates to the fourth quarter. The forecast is a contract price; the makers describe supply against demand. A price can fall from a record while allocation stays pledged. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (seed paper, Section 6.5).
 
 **Sort the moves by regret** if prices fall from late 2027 [argued]:
 
@@ -276,7 +276,7 @@ The makers and the forecasters disagree about 2028. That disagreement is the pla
 
 Start the first row at once. Size the last row as a bet. To size it, cost each price floor if prices halve, per agreement and per year. The strategy page lists [six finance questions for the exit](case-kuantillion-memory-practice.md#when-it-ends) [argued].
 
-**Write the exit triggers now.** Watch the signposts: contract price rises narrowing, server shipment growth slowing, makers' inventory days rising, and released allocation finding no taker. For each, write what you will do when it trips, such as stopping new price floors. A trigger written during the shortage is a plan; one written after is hindsight [argued]. The strategy page's [weekly dashboard](case-kuantillion-memory-practice.md#what-to-watch-each-week) lists fifteen lines to watch.
+**Write the exit triggers now.** Watch the signposts: contract price rises stopping, server shipment growth slowing, makers' inventory days rising, and released allocation finding no taker. Narrowing alone is not the signal: the forecaster's base case has rises narrowing all through 2027. For each, write what you will do when it trips, such as stopping new price floors. A trigger written during the shortage is a plan; one written after is hindsight [argued]. The strategy page's [weekly dashboard](case-kuantillion-memory-practice.md#what-to-watch-each-week) lists fifteen lines to watch.
 
 ## 10. What to do first
 
@@ -351,6 +351,7 @@ Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are 
 
 *Memory market:*
 - Micron Technology (30 September 2026). *Fiscal Q4 2026 prepared remarks.* Provider statement: https://s25.q4cdn.com/621799436/files/doc_financials/2026/q4/Q4-FY26-Prepared-Remarks.pdf
+- Roach, J. (11 July 2026). *SK hynix says 2027 will be the worst year for memory shortage.* Tom's Hardware, quoting Reuters: https://www.tomshardware.com/pc-components/dram/sk-hynix-says-2027-will-be-the-worst-year-for-memory-shortage-forecasts-crunch-to-last-until-2030-ceo-shares-grim-outlook-on-the-day-sk-hynix-gets-listed-on-nasdaq
 - Moore, S. K. (10 February 2026). *How and when the memory chip shortage will end.* IEEE Spectrum: https://spectrum.ieee.org/dram-shortage
 - Jo, H. (12 August 2026). *AI rewrites the rules of memory chip sales.* The Korea Herald: https://www.koreaherald.com/article/10839027
 - James, L. (3 April 2026). *Memory will consume 30% of hyperscaler AI data center spending this year.* Tom's Hardware, reporting a SemiAnalysis estimate: https://www.tomshardware.com/tech-industry/memory-will-consume-30-percent-of-hyperscaler-spending-this-year
