@@ -27,7 +27,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
-A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–13 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
+A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–13 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. The *stages* Light, Region and Stress are in [degrade on purpose](#degrade-on-purpose). *Mechanisms* 1–13 are the seed paper's.
 
 ## The seed
 
@@ -491,7 +491,7 @@ Show each owner the dial's cost in GB and in the common unit, at the shadow pric
 
 If efficiency, reuse and re-shaping are the real supply, run them like supply. A supplier has a pipeline, commitments, a price and a scorecard. Efficiency work usually has none of these. It lives in engineering backlogs, and it is counted only after it lands. In a long shortage, that is too late to plan with [argued].
 
-Everything in this section is this note's proposal, built from the seed paper's mechanisms. The figures are invented and illustrative [argued].
+Everything in this section is this note's proposal, built from the seed paper's mechanisms. The figures are invented and illustrative, except where a source is named [argued].
 
 ### 1. Keep an efficiency pipeline, weighted by stage
 
@@ -2000,10 +2000,12 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 7. **Does the wafer ratio keep rising?** One maker says the gap between HBM and ordinary memory is widening. No public series shows by how much per generation. [unmeasured]
 8. **How do harvested modules behave in a second life?** The published CXL design reports no error rates for its reused modules. Case 3 asks the same of drives. [unmeasured]
 9. **What does a smaller cache cost in disk?** No public study links memory freed by shrinking caches to the read load it adds below. [unmeasured]
+10. **How independent are a pool's tenants in a shortage?** The published pooling savings come from normal years. Nobody has published how the peak of sums moves when one driver lifts many services at once. [unmeasured]
+11. **How much memory do degradation knobs really free?** Defcon's published savings are for resources in general, and came in below target. No public study measures memory freed by feature knobs alone. [unmeasured]
 
 ## Where this comes from
 
-Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes.
+Most of this note is the practice's own [argued]. That covers the scenario, the memory ledger, the lever ladder, the efficiency pipeline and the other tools. It covers the organic review, the forecasting comparison, the streaming service from Case 2, the field plan, the readings of Case 3, and how the two programs run together. It covers the disk tier and its priorities, and the planner's view of reusing old memory behind CXL. It covers the uses of AI and automation, the eight designs and the path from manual to learning. The five moves are the practice's own too, as are their owners beyond the seed's mechanisms. So are the rules for trading cloud against AI inside one company. So are the operations notes, the risk table, the product dials, the signposts, the dashboard and the failure modes. So are the later tools: catching regressions, re-setting internal service levels, questioning isolation, and the seven knobs and pooling ratio of tool 13. So are the stages of degrading on purpose, booking contingency at tested TB, the planner's table for APIs, and the dissection of traffic.
 
 **Seed paper:**
 - Section 3: published driver regression, and the SRE chapter's percentile forecasts with a target confidence level.
