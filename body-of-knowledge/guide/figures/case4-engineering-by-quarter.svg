@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="100%" role="img" aria-labelledby="t d" data-canvas="page" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" font-family="Calibri, 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Engineering out of it, by quarter</title>
+<desc id="d">Columns for the four quarters of 2027, in PB, cumulative. The gap grows by 30 PB a quarter: 30, 60, 90 and 120. Engineering has freed 12, 34, 59 and 80 PB by each quarter's end, which is 12, 22, 25 and 21 PB a quarter. What is left to rank, bridge or degrade is 18, 26, 31 and 40 PB. A band above the chart names what can land: settings and policy in the first quarter, releases in the second and third, hardware and designs in the fourth quarter and after. A dashed line before the fourth quarter marks the forecaster's bear case, when prices start to fall. Engineering closes two-thirds by year end, 80 of 120 PB. Seven of the fourth quarter's 21 PB lean on flash and new hardware. All numbers are invented and illustrative.</desc>
+<defs><pattern id="hH" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B14A70" stroke-width="1.8"/></pattern></defs>
+<rect x="0" y="0" width="600" height="700" fill="#FFFFFF"/>
+<rect x="24" y="22" width="4" height="26" fill="#C9A227"/>
+<text x="38" y="43" font-size="22" fill="#0A2231" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">Engineering out of it, by quarter</text>
+<text x="24" y="68" font-size="15" fill="#16394E">Sort engineering by when it lands, before how much it frees.</text>
+<text x="24" y="104" font-size="13.5" fill="#0A2231" font-weight="700" letter-spacing="0.5">WHAT CAN LAND</text>
+<rect x="82" y="114" width="116" height="46" fill="#0A2231" rx="3" fill-opacity="0.12" stroke="#0A2231" stroke-width="1.25"/>
+<text x="140" y="134" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Settings</text>
+<text x="140" y="152" font-size="13.5" fill="#0A2231" text-anchor="middle">and policy</text>
+<rect x="208" y="114" width="242" height="46" fill="#0A2231" rx="3" fill-opacity="0.24" stroke="#0A2231" stroke-width="1.25"/>
+<text x="329" y="134" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Releases</text>
+<text x="329" y="152" font-size="13.5" fill="#0A2231" text-anchor="middle">kernels, runtimes, AI models</text>
+<rect x="460" y="114" width="116" height="46" fill="#0A2231" rx="3" fill-opacity="0.4" stroke="#0A2231" stroke-width="1.25"/>
+<text x="518" y="134" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Hardware</text>
+<text x="518" y="152" font-size="13.5" fill="#0A2231" text-anchor="middle">and designs</text>
+<line x1="84" y1="470" x2="576" y2="470" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="76" y="475" font-size="14.5" fill="#0A2231" text-anchor="end">0</text>
+<line x1="84" y1="404" x2="576" y2="404" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="76" y="409" font-size="14.5" fill="#0A2231" text-anchor="end">30</text>
+<line x1="84" y1="338" x2="576" y2="338" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="76" y="343" font-size="14.5" fill="#0A2231" text-anchor="end">60</text>
+<line x1="84" y1="272" x2="576" y2="272" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="76" y="277" font-size="14.5" fill="#0A2231" text-anchor="end">90</text>
+<line x1="84" y1="206" x2="576" y2="206" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="76" y="211" font-size="14.5" fill="#0A2231" text-anchor="end">120</text>
+<text x="24" y="186" font-size="14" fill="#16394E">PB, cumulative</text>
+<rect x="102" y="443.6" width="76" height="26.4" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="102" y="404" width="76" height="39.6" fill="url(#hH)" stroke="#B14A70" stroke-width="1.5"/>
+<text x="140" y="461.8" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">12</text>
+<rect x="125" y="413.8" width="30" height="20" fill="#FFFFFF"/>
+<text x="140" y="428.8" font-size="16" fill="#0A2231" text-anchor="middle" font-weight="700">18</text>
+<line x1="94" y1="404" x2="186" y2="404" stroke="#B08B1A" stroke-width="4" stroke-linecap="butt"/>
+<text x="140" y="395" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">gap 30</text>
+<text x="140" y="492" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Q1 2027</text>
+<text x="140" y="512" font-size="14.5" fill="#0A2231" text-anchor="middle">+12 freed</text>
+<rect x="228" y="395.2" width="76" height="74.8" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="228" y="338" width="76" height="57.2" fill="url(#hH)" stroke="#B14A70" stroke-width="1.5"/>
+<text x="266" y="437.6" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">34</text>
+<rect x="251" y="356.6" width="30" height="20" fill="#FFFFFF"/>
+<text x="266" y="371.6" font-size="16" fill="#0A2231" text-anchor="middle" font-weight="700">26</text>
+<line x1="220" y1="338" x2="312" y2="338" stroke="#B08B1A" stroke-width="4" stroke-linecap="butt"/>
+<text x="266" y="329" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">gap 60</text>
+<text x="266" y="492" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Q2 2027</text>
+<text x="266" y="512" font-size="14.5" fill="#0A2231" text-anchor="middle">+22 freed</text>
+<rect x="354" y="340.2" width="76" height="129.8" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="354" y="272" width="76" height="68.2" fill="url(#hH)" stroke="#B14A70" stroke-width="1.5"/>
+<text x="392" y="410.1" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">59</text>
+<rect x="377" y="296.1" width="30" height="20" fill="#FFFFFF"/>
+<text x="392" y="311.1" font-size="16" fill="#0A2231" text-anchor="middle" font-weight="700">31</text>
+<line x1="346" y1="272" x2="438" y2="272" stroke="#B08B1A" stroke-width="4" stroke-linecap="butt"/>
+<text x="392" y="263" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">gap 90</text>
+<text x="392" y="492" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Q3 2027</text>
+<text x="392" y="512" font-size="14.5" fill="#0A2231" text-anchor="middle">+25 freed</text>
+<rect x="480" y="294" width="76" height="176" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="480" y="206" width="76" height="88" fill="url(#hH)" stroke="#B14A70" stroke-width="1.5"/>
+<text x="518" y="387" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">80</text>
+<rect x="503" y="240" width="30" height="20" fill="#FFFFFF"/>
+<text x="518" y="255" font-size="16" fill="#0A2231" text-anchor="middle" font-weight="700">40</text>
+<line x1="472" y1="206" x2="564" y2="206" stroke="#B08B1A" stroke-width="4" stroke-linecap="butt"/>
+<text x="518" y="197" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">gap 120</text>
+<text x="518" y="492" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Q4 2027</text>
+<text x="518" y="512" font-size="14.5" fill="#0A2231" text-anchor="middle">+21 freed</text>
+<line x1="84" y1="470" x2="576" y2="470" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt"/>
+<rect x="96" y="206" width="16" height="16" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="118" y="219" font-size="14.5" fill="#0A2231">Freed by engineering</text>
+<rect x="96" y="230" width="16" height="16" fill="url(#hH)" stroke="#B14A70" stroke-width="1.5"/>
+<text x="118" y="243" font-size="14.5" fill="#0A2231">Left to rank, bridge or degrade</text>
+<line x1="96" y1="262" x2="112" y2="262" stroke="#B08B1A" stroke-width="4" stroke-linecap="butt"/>
+<text x="118" y="267" font-size="14.5" fill="#0A2231">The gap: 30 PB more each quarter</text>
+<line x1="458" y1="170" x2="458" y2="470" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt" stroke-dasharray="5 4"/>
+<text x="452" y="192" font-size="14.5" fill="#0A2231" text-anchor="end" font-weight="700">Bear case: prices</text>
+<text x="452" y="210" font-size="14.5" fill="#0A2231" text-anchor="end" font-weight="700">start to fall here</text>
+<rect x="24" y="530" width="552" height="58" fill="#C9A227" rx="3" fill-opacity="0.16"/>
+<rect x="24" y="530" width="4" height="58" fill="#C9A227"/>
+<text x="40" y="554" font-size="16" fill="#0A2231" font-weight="700">Engineering closes two-thirds by year end: 80 of 120 PB.</text>
+<text x="40" y="575" font-size="16" fill="#0A2231" font-weight="700">In the first quarter you mostly operate through.</text>
+<text x="24" y="612" font-size="14.5" fill="#0A2231">Overshoot: 7 of the fourth quarter’s 21 PB lean on flash and new hardware.</text>
+<text x="24" y="631" font-size="14.5" fill="#0A2231">Those land into the forecaster’s bear case.</text>
+<line x1="24" y1="664" x2="576" y2="664" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24" y="672" width="112" height="19" fill="#FFFFFF" rx="9.5" stroke="#0A2231" stroke-width="1.25"/>
+<text x="80" y="686" font-size="12.5" fill="#0A2231" text-anchor="middle" font-weight="700" letter-spacing="0.6">ILLUSTRATIVE</text>
+<text x="146" y="686" font-size="13.5" fill="#16394E">Every number is invented, and sized to no fleet.</text>
+</svg>

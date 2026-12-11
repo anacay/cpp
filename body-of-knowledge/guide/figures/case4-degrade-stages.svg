@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 632" width="100%" role="img" aria-labelledby="t d" data-canvas="page" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" font-family="Calibri, 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">Degrade on purpose, in three stages</title>
+<desc id="d">Three rising steps name the degradation stages, set in advance. Light: a demand spike, or a delivery that slips by weeks; target 5% of a product's memory. Region: a region lost beyond the failure reserve, or a quota pool's stockout; target 10%. Stress: a region lost and an attack at the peak; target 20%. Below, one product that holds 400 TB. Light declares 20 TB and tests at 17. Region declares 40 TB cumulative and tests at 31. Stress declares 80 TB and is not yet tested, so it counts as nothing. Book 31 TB of contingency, not 80. The worked numbers are illustrative.</desc>
+<defs><pattern id="hG" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B14A70" stroke-width="1.8"/></pattern></defs>
+<rect x="0" y="0" width="600" height="632" fill="#FFFFFF"/>
+<rect x="24" y="22" width="4" height="26" fill="#C9A227"/>
+<text x="38" y="43" font-size="22" fill="#0A2231" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">Degrade on purpose, in three stages</text>
+<text x="24" y="68" font-size="15" fill="#16394E">Memory a service can give back on cue is supply for a bad night.</text>
+<text x="24" y="104" font-size="13.5" fill="#0A2231" font-weight="700" letter-spacing="0.5">THREE STAGES, SET IN ADVANCE</text>
+<text x="576" y="104" font-size="14" fill="#16394E" text-anchor="end">Target: share of a product’s memory</text>
+<rect x="24" y="206" width="176" height="94" fill="#B08B1A" rx="3" fill-opacity="0.14" stroke="#0A2231" stroke-width="1.5"/>
+<text x="36" y="232" font-size="18" fill="#0A2231" font-weight="700" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">Light</text>
+<text x="188" y="234" font-size="22" fill="#0A2231" text-anchor="end" font-weight="700">5%</text>
+<text x="36" y="256" font-size="14" fill="#0A2231">A demand spike, or a</text>
+<text x="36" y="274" font-size="14" fill="#0A2231">delivery that slips</text>
+<text x="36" y="292" font-size="14" fill="#0A2231">by weeks</text>
+<rect x="212" y="172" width="176" height="128" fill="#B08B1A" rx="3" fill-opacity="0.28" stroke="#0A2231" stroke-width="1.5"/>
+<text x="224" y="198" font-size="18" fill="#0A2231" font-weight="700" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">Region</text>
+<text x="376" y="200" font-size="22" fill="#0A2231" text-anchor="end" font-weight="700">10%</text>
+<text x="224" y="222" font-size="14" fill="#0A2231">A region lost beyond</text>
+<text x="224" y="240" font-size="14" fill="#0A2231">the failure reserve, or</text>
+<text x="224" y="258" font-size="14" fill="#0A2231">a quota pool’s stockout</text>
+<rect x="400" y="138" width="176" height="162" fill="#B08B1A" rx="3" fill-opacity="0.42000000000000004" stroke="#0A2231" stroke-width="1.5"/>
+<text x="412" y="164" font-size="18" fill="#0A2231" font-weight="700" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">Stress</text>
+<text x="564" y="166" font-size="22" fill="#0A2231" text-anchor="end" font-weight="700">20%</text>
+<text x="412" y="188" font-size="14" fill="#0A2231">A region lost and</text>
+<text x="412" y="206" font-size="14" fill="#0A2231">an attack at the peak</text>
+<text x="24" y="330" font-size="13.5" fill="#0A2231" font-weight="700" letter-spacing="0.5">ONE PRODUCT HOLDING 400 TB: DECLARED AGAINST TESTED, CUMULATIVE</text>
+<text x="24" y="356" font-size="15" fill="#0A2231">Declared: 20 TB</text>
+<rect x="24" y="364" width="40" height="18" fill="#FFFFFF" stroke="#0A2231" stroke-width="1.5"/>
+<text x="24" y="408" font-size="15" fill="#0A2231" font-weight="700">Tested: 17 TB</text>
+<rect x="24" y="416" width="34" height="18" fill="#1E93B0" stroke="#0A2231" stroke-width="1.5"/>
+<text x="24" y="458" font-size="14" fill="#16394E">Knobs added:</text>
+<text x="24" y="477" font-size="14" fill="#0A2231">Pause pre-fetch</text>
+<text x="24" y="495" font-size="14" fill="#0A2231">Pause analytics replicas</text>
+<text x="212" y="356" font-size="15" fill="#0A2231">Declared: 40 TB</text>
+<rect x="212" y="364" width="80" height="18" fill="#FFFFFF" stroke="#0A2231" stroke-width="1.5"/>
+<text x="212" y="408" font-size="15" fill="#0A2231" font-weight="700">Tested: 31 TB</text>
+<rect x="212" y="416" width="62" height="18" fill="#1E93B0" stroke="#0A2231" stroke-width="1.5"/>
+<text x="212" y="458" font-size="14" fill="#16394E">Knobs added:</text>
+<text x="212" y="477" font-size="14" fill="#0A2231">Shrink the latency cache</text>
+<text x="212" y="495" font-size="14" fill="#0A2231">Shorter AI context</text>
+<text x="400" y="356" font-size="15" fill="#0A2231">Declared: 80 TB</text>
+<rect x="400" y="364" width="160" height="18" fill="#FFFFFF" stroke="#0A2231" stroke-width="1.5"/>
+<text x="400" y="408" font-size="15" fill="#0A2231" font-weight="700">Not yet tested: 0</text>
+<rect x="400" y="416" width="160" height="18" fill="url(#hG)" stroke="#B14A70" stroke-width="1.75" stroke-dasharray="4 3"/>
+<text x="400" y="458" font-size="14" fill="#16394E">Knobs added:</text>
+<text x="400" y="477" font-size="14" fill="#0A2231">Personalization off</text>
+<text x="400" y="495" font-size="14" fill="#0A2231">A smaller model</text>
+<rect x="24" y="512" width="552" height="58" fill="#C9A227" rx="3" fill-opacity="0.16"/>
+<rect x="24" y="512" width="4" height="58" fill="#C9A227"/>
+<text x="40" y="536" font-size="16" fill="#0A2231" font-weight="700">Book 31 TB of contingency, not 80.</text>
+<text x="40" y="557" font-size="16" fill="#0A2231" font-weight="700">A degradation that has never run is a hope, not supply.</text>
+<line x1="24" y1="596" x2="576" y2="596" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24" y="604" width="112" height="19" fill="#FFFFFF" rx="9.5" stroke="#0A2231" stroke-width="1.25"/>
+<text x="80" y="618" font-size="12.5" fill="#0A2231" text-anchor="middle" font-weight="700" letter-spacing="0.6">ILLUSTRATIVE</text>
+<text x="146" y="618" font-size="13.5" fill="#16394E">The 400 TB product and its results are invented.</text>
+</svg>

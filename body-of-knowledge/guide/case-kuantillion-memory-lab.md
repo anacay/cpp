@@ -102,6 +102,10 @@ For example, invented and illustrative. The next run needs 16.2 million accelera
 
 At a goodput of 0.8, the run needs 16.2 ÷ 0.8 = 20.25 million scheduled days. The table assumes time scales with accelerators, which a real run may not. It also holds the mid-year split for the whole run. And it puts every training accelerator on the one run, to keep the sums simple. By the public estimate above, experiments would take most of them.
 
+![Two panels. Accelerators in service through 2027, in thousands, from 240: the plan reaches 400 by mid-year, the 85% case 340 and the 70% case 280. The fill on the 160,000 still due is 100%, 62.5% and 25%. Below, the next training run takes 120, 138 or 200 days, finishing 29 October, 16 November or 17 January 2028. Illustrative.](figures/case4-lab-delivery-range.svg)
+
+*Illustrative.* At 70% of the total, only a quarter of the tranche still due arrives. The run then finishes 80 days later than planned.
+
 Four rules for the date [argued]:
 
 1. **Publish the 85% date.** Give leaders 16 November, with 29 October and 17 January beside it. A single date hides an 80-day range. The 85% row is the middle case here by assumption. Once Kuantillion gives odds, publish the row they point to.
@@ -162,6 +166,10 @@ Finance watches cost per token. In a delivery shortfall, it improves [argued]. T
 | Serving only, per million tokens | $0.50 | $0.50 | $0.475 |
 
 At 70%, all compute per token costs 30% less. Nothing got more efficient. Training and research shrank, and serving squeezed 5% more from each chip. So report three figures together: cost per token, days on the run, and accelerators for research [argued].
+
+![Three small bar charts for deliveries of 100%, 85% and 70% by mid-2027. Cost per million tokens falls from $1.00 to $0.85 to $0.70. Days on the training run rise from 120 to 138 to 200. Training accelerators fall from 150,000 to 130,000 to 90,000. Illustrative.](figures/case4-cheaper-per-token.svg)
+
+*Illustrative.* Cost per token falls 30% at the 70% fill, because training and research shrank. Read it beside days on the run and training accelerators.
 
 ### If memory doubles in price
 

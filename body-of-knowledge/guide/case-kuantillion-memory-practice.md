@@ -87,6 +87,10 @@ The two shortages are linked, and the link spreads the effects across the whole 
 
 **The size.** In September 2026, a Samsung executive expected HBM to take nearly 30% of the industry's DRAM wafers in 2027. The share then was about 20% (Reuters, via TrendForce News). For example, if HBM takes 30% of the wafers at three to one, it yields about one-eighth of the GB. That arithmetic is this page's, and illustrative.
 
+![A wafer disc split 30 to 70 between accelerator memory and ordinary memory. Because accelerator memory takes roughly three times the wafer area, a bar of GB made shows it at one-eighth and ordinary memory at seven-eighths. Below are the markets the squeeze reaches: accelerator makers, cloud prices, AI servers, network and storage gear, PCs and phones, cars and smaller buyers. Illustrative arithmetic.](figures/case4-one-wafer-many-markets.svg)
+
+*Illustrative arithmetic, from two reported figures.* If accelerator memory takes 30% of the wafers at three to one, it yields about one-eighth of the GB. Every other buyer draws on the rest.
+
 **How it spreads.** Accelerator demand pulls wafers to HBM. Ordinary memory gets scarce and dear for everyone who buys it. The public record of 2026 shows each link:
 
 - **The accelerator makers themselves.** Early supplier plans gave one accelerator maker about 60% of the low-power memory it wanted for 2027. It halved the memory on each module (TrendForce, June 2026).
@@ -188,6 +192,10 @@ The worked example's re-shaped ask, two standard and two high-memory machines, w
 | Buy on the spot market | as found | $30 a GB once; about $10 a year over three years | The price, if any is offered in a part you have qualified |
 
 X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB a year, not the spot price. Before compression lands, the bridge sets it at $9. The spot rung spreads its price over three years, a planning choice: the premium should pay back before prices fall [argued]. Over a six-year book life it would be $5 a year. Every dollar figure here is invented to show the method. A rung that offloads to flash would carry the flash it spends, at flash's own shadow price.
+
+![A staircase chart for Service X, cheapest lever first. Reclaim frees 180 GB at $1 per GB a year. Compression frees 400 GB at $4. A bridge frees 300 GB at $9. The spot market is $30 a GB once, about $10 a year. The gap of 480 GB falls inside the compression step, so the shadow price is $4. Illustrative.](figures/case4-lever-ladder.svg)
+
+*Illustrative.* Service X's gap of 480 GB falls inside the compression step. So a GB is worth $4 a year to the plan, not the spot price.
 
 **The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5).
 
@@ -1113,6 +1121,10 @@ Cumulatively, Light declares 20 TB and tests at 17 (pre-fetch gave 9, analytics 
 
 Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count only what has been proven ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). Defcon's own tests landed below target too.
 
+![Three rising steps: Light, with a target of 5% of a product's memory; Region, 10%; and Stress, 20%, each with its trigger. Below, one product holding 400 TB declares 20, 40 and 80 TB by stage. It tests at 17 and 31 TB, and the Stress stage is not yet tested. Illustrative.](figures/case4-degrade-stages.svg)
+
+*Illustrative.* Each stage has a trigger and a target, set in advance. Only tested give-back counts: here 31 TB, not the 80 declared.
+
 ### Rules for degrading in a shortage
 
 1. **Book degradation as contingency, by tested TB.** Report it as a memo line beside the security and failure reserves. It is memory in use, already counted as allocated, so keep it out of the ledger's sum. It is not freed memory, and no plan may spend it in advance [argued].
@@ -1847,6 +1859,10 @@ The lever ladder works for flash as it does for memory ([what changes in the num
 
 The first four free 50 + 120 + 60 + 70 = 300 PB. The class is short 340. So 40 PB stays short this quarter, whatever is spent.
 
+![Bars for one quarter of flash, in PB. Capacity class: demand 2,750 against supply 2,650, short 100. Write class: demand 1,850 against supply 1,510, short 340, or 18%. A second bar splits the 340 PB: four levers free 50, 120, 60 and 70 PB, and 40 PB is left. Illustrative.](figures/case4-flash-ledger.svg)
+
+*Illustrative.* Agreements cover 98% of the plan, and the write class is still short 18%. Four levers free 300 of its 340 PB. The last 40 PB waits.
+
 - **The shadow price is $60 per TB a year,** the cost of the last lever used. It holds only up to 300 PB.
 - **Past that, no lever sets flash's price this quarter.** The 40 PB is worth what the line that waits forgoes (rule 2). It goes on the fulfillment ledger with an owner and a date (mechanism 5). The forum's ranked list decides which line waits (mechanism 10).
 - **The fifth lever is supply two quarters out.** Start it now, or it stays two quarters away.
@@ -2143,6 +2159,10 @@ What each order forgoes, at an invented $40 million of cloud revenue per PB per 
 The dates matter as much as the split. At a four-quarter lead time, the 100 PB was ordered in the third quarter of 2026. The split between accelerator hosts and general servers is fixed at the build order (rule 6).
 
 None of the three is right in general. The forum writes each cost in its log, a named executive chooses, and the choice is revisited next quarter. What goes wrong is choosing without the numbers [argued].
+
+![Stacked bars in PB for one quarter. The ask is 130: contracts 40, serving 30, research 35 and cloud growth 25. The floors are 40, 20, 5 and 0. Supply confirms 100. Order 1 gives 40, 30, 30 and 0. Order 2 gives 40, 30, 5 and 25. Order 3 gives 40, 26, 14 and 20. Hatched segments show what each order forgoes. Illustrative.](figures/case4-floors-three-orders.svg)
+
+*Illustrative.* The floors take 65 PB, and the forum ranks the other 35. Each order shows what it forgoes, hatched, before anyone chooses.
 
 Before choosing, the executive asks for one page with three things on it [argued]. The first is each order's cost beyond one quarter. The second is which costs can be undone: a late run can be re-dated, and a customer who left may not return. The third is what the choice does to the revenue guide (rule 8). Then the executive chooses the order, and doesn't re-rank the asks beneath it ([leading through it](#leading-through-it-decisions-in-order)). The next thing that goes wrong is how the losing side hears it. Tell research, or cloud sales, before the log does. Give the reasons and the date of the next review ([the people who carry it](#the-people-who-carry-it)) [argued].
 
@@ -2628,6 +2648,10 @@ Read it five ways [argued]:
 - **It closes two-thirds, not all.** By year end it has freed 80 PB, 8% of the installed base, against 120.
 - **The last additions are the exposed ones.** Seven of the fourth quarter's 21 PB lean on flash and new hardware. Those land into the forecaster's bear case.
 - **A smaller gap moves the answer.** For example, if the gap halves from the third quarter, the year's gap is 90 PB. The same 80 PB nearly closes it, and the fourth quarter's additions are the overshoot.
+
+![Columns for the four quarters of 2027, in PB, cumulative. The gap grows 30, 60, 90, 120. Engineering has freed 12, 34, 59 and 80. Left to rank, bridge or degrade: 18, 26, 31 and 40. A band names what can land: settings first, releases in the middle quarters, hardware and designs from the fourth. A dashed line marks the forecaster's bear case before the fourth quarter. Illustrative.](figures/case4-engineering-by-quarter.svg)
+
+*Illustrative.* Engineering frees 12 of the first quarter's 30 PB, and 80 of the year's 120. The fourth quarter's additions land where the forecaster's bear case begins.
 
 The double-count row is the stacking rule in numbers ([what each lever risks](#what-each-lever-risks)). Heap slack shows up as over-held memory and again as a runtime saving. A shrunk cache held cold pages that compression had counted. A cold page can be compressed, offloaded or tiered, but only once.
 

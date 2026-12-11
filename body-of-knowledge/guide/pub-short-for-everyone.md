@@ -26,6 +26,10 @@ In most shortages a buyer can pay more. In this one, much of the supply is pledg
 - Do first what pays in any market. Treat long agreements and far-off orders as bets, with exit dates.
 - If you lead, five decisions are yours to sign before the peak. They close [section 10](#10-what-to-do-first).
 
+![Two rows show one queue of six buyers and a fixed block of this year's memory supply, already pledged. Before you pay more, you wait in fifth place. After, you stand second and buyer C waits. The supply is the same size in both rows.](figures/case4-place-in-line.svg)
+
+*Schematic.* Paying more moves you up the line. The supply behind the line stays the same size this year.
+
 The publication follows one fictional cloud provider, Kuantillion Cloud, and its largest AI customer, Velloran Labs. Both are composites built on the public record of 2025–26.
 
 **Ten findings** [argued, except where a source is named]:
@@ -60,6 +64,10 @@ Each section links to the full case pages for the detail, the sources and the wo
 ## 1. What the public record says
 
 By December 2026 the record agrees on 2027 for memory. It splits on 2028, and on flash. Each line here is public and dated; the sources are at the end.
+
+![A timeline from late 2026 to the end of 2028. The makers say memory stays short through 2027 and 2028, with no balance in sight. One forecaster has price rises narrowing through 2027, then prices declining from the first quarter of 2028 in its base case, or from the fourth quarter of 2027 in its bear case. New plants start from 2027 to 2028, and one is not in full production until 2030.](figures/case4-two-readings-2028.svg)
+
+*Public record, December 2026.* The makers describe supply against demand. The forecaster forecasts a contract price. Both can be true in one quarter.
 
 **Memory.**
 
@@ -234,6 +242,10 @@ Velloran Labs holds a multi-year contract for hundreds of thousands of accelerat
 | All compute per million tokens, at the mid-2027 run rate | $1.00 | $0.85 | $0.70 |
 
 At 70% the lab pays $1,440 million less, if billing follows acceptance, and its cost per token falls 30%. Nothing got more efficient: training and research shrank. So report three figures together: cost per token, days added to the run, and accelerators for research [argued].
+
+![Three small bar charts for deliveries of 100%, 85% and 70% by mid-2027. Cost per million tokens falls from $1.00 to $0.85 to $0.70. Days on the training run rise from 120 to 138 to 200. Training accelerators fall from 150,000 to 130,000 to 90,000. Illustrative.](figures/case4-cheaper-per-token.svg)
+
+*Illustrative.* Cost per token falls 30% at the 70% fill, because training and research shrank. Read it beside days on the run and training accelerators.
 
 **What a bridge costs.** Renting 60,000 accelerators elsewhere for the second half, at an invented $40,000 a year, costs $1,200 million. A run can't span two clouds. So the bridge carries serving, and frees chips beside the run. The same capacity under contract would have cost $600 million. That premium is $7.5 million for each of the 80 days. The whole $1,200 million fits inside the $1,440 million left unspent. Set the premium against what those days are worth to the roadmap [argued].
 
