@@ -2033,7 +2033,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 
 **On whose work this builds.** This note stands on the work of others, and names them where it uses them. Its debts run widest to:
 
-- **Site reliability engineering:** both editions of the SRE book. That means its editors, Beyer, Jones, Petoff and Murphy, and the authors of the chapters used here: on service levels, overload, cascading failures, risk and postmortems, and the second edition's capacity planning chapter by Gordon, Kirby, Hixson and colleagues.
+- **Site reliability engineering:** both editions of the SRE book. That means its editors, Beyer, Jones, Petoff and Murphy, joined by Leng and Huska for the second edition. It means the authors of the chapters used here, on service levels, overload, cascading failures, risk and postmortems. Above all, it means the second edition's capacity planning chapter, the source this note leans on most. Its authors are Andy Gordon, Chris Kirby, David Hixson, Dice Ephemera, Frank Szczerba, Jessica McCarthy, Katie Poskaitis, Nick Soda, Rob Whitaker, Samantha Schaevitz, Sierra Ventuleth, Stephanie Yan, Thais Melo and Thomas Voß, with Carmela Quinito.
 - **Cluster management and efficiency:** the teams behind Borg, Autopilot and overcommit by peak prediction at Google; TMO, Tectonic, Twine, RAS, Defcon and FBDetect at Meta; Coach, Harvest VMs and Pond at Microsoft; Netflix's load shedding; and the Amazon Builders' Library.
 - **Operations research and forecasting:** Little's law; Eppen on pooling; Jordan and Graves on chaining; Lee, Padmanabhan and Whang on the bullwhip effect; Holt, Winters, Box and Jenkins, and Hyndman and Athanasopoulos on forecasting; Kahneman, Lovallo and Flyvbjerg on the outside view; Weinman on the economics of the cloud.
 - **Capacity planning as a practice:** Hixson and Guliani's writing on capacity, and the seed paper's own sources.
@@ -2207,6 +2207,9 @@ Where this note adds something, it says so with [argued]. Where it doesn't, the 
 - Mendiratta, A., Wang, K., Lynch, J., Fernandez-Ivern, J., & Fedorka, B. (25 June 2024). *Enhancing Netflix reliability with service-level prioritized load shedding.* Netflix Technology Blog, provider's account: https://netflixtechblog.com/enhancing-netflix-reliability-with-service-level-prioritized-load-shedding-e735e6ce8f7d
 - Yanacek, D. *Using load shedding to avoid overload.* Amazon Builders' Library, provider's account: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
 - Kubernetes. *Node-pressure eviction.* Project documentation: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
+
+*The capacity planning chapter:*
+- Gordon, A., Kirby, C., Hixson, D., Ephemera, D., Szczerba, F., McCarthy, J., Poskaitis, K., Soda, N., Whitaker, R., Schaevitz, S., Ventuleth, S., Yan, S., Melo, T., & Voß, T., with Quinito, C. (2026). *Capacity planning.* Chapter 15 in Beyer, B., Jones, C., Leng, C., Huska, D., Petoff, J., & Murphy, N. R. (eds.), Site Reliability Engineering, 2nd ed. O'Reilly (reference [7] in the seed paper): https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch15.html
 
 *Classics this note leans on:*
 - Little, J. D. C. (1961). *A proof for the queuing formula: L = λW.* Operations Research 9(3):383–387: https://ideas.repec.org/a/inm/oropre/v9y1961i3p383-387.html
