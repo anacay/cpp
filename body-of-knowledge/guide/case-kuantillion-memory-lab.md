@@ -26,6 +26,8 @@ Three chairs, then what they share. The reading of each chair is this page's [ar
 3. **The engineers:** training on 70%, less memory on each chip, serving levers, research, and flash.
 4. **Shared:** the contract, a provider that is also an investor and a rival, other clouds, and three objections.
 
+On the strategy page, four parts matter most to a lab. They are the AI levers in [move 4](case-kuantillion-memory-practice.md#4-free-memory-in-the-fleet), [who runs out first](case-kuantillion-memory-practice.md#who-runs-out-first), [the lab's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract) and [APIs in a shortage](case-kuantillion-memory-practice.md#apis-in-a-shortage).
+
 Every number about Velloran is invented and illustrative. The numbers agree with the strategy page's [worked example](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract). That example plans 400,000 accelerators by mid-2027, and shows deliveries of 100%, 85% and 70%.
 
 ## What the public record says about labs
@@ -49,7 +51,7 @@ These are reported facts, each dated. They come from several labs. None describe
 
 ### One unit for each part of the plan
 
-The contract counts accelerators. No part of Velloran's own plan does [argued]. [Capacity planning for AI accelerators](accelerators.md) gives each part of a plan its own unit. In a memory shortage, add two more rows:
+The contract counts accelerators. No part of Velloran's own plan does [argued]. Announced deals often count megawatts instead, and chips differ by family and generation. Convert either to the units below with a dated coefficient [argued]. [Capacity planning for AI accelerators](accelerators.md) gives each part of a plan its own unit. In a memory shortage, add two more rows:
 
 | Part of the plan | Unit | Why |
 |---|---|---|
@@ -75,11 +77,12 @@ The last column adds the four quarters and divides by four. It counts each quart
 
 **A fill rate on the total hides the fill on what is still to come** [argued]. The plan adds 160,000 accelerators in the first half. The 85% row adds 100,000 of them, which is 62.5%. The 70% row adds 40,000, which is 25%. So ask for the fill rate on the tranche still due, not on the contract.
 
-The range should carry three more things [argued]:
+The range should carry four more things [argued]:
 
 - **Where.** A training run needs its accelerators in one cluster (Section 11). For example, 280,000 accelerators spread over five sites are not 70% of one cluster.
 - **What.** Memory on each chip, memory in each host, and flash by class. A count can hold while all three fall.
 - **How sure.** Ask for each quarter as a range with odds. Kuantillion's own forum reads its suppliers that way ([longer lead times](case-kuantillion-memory-practice.md#longer-lead-times-wider-errors)).
+- **Why.** Ask which part held each late tranche: chip memory, host memory, flash, power or network. Kuantillion's own plan reports late servers by blocking part ([move 3](case-kuantillion-memory-practice.md#3-secure-what-supply-you-can)).
 
 Put each shortfall on a fulfillment ledger of Velloran's own, with an owner and a date (mechanism 5).
 
@@ -95,11 +98,11 @@ For example, invented and illustrative. The next run needs 16.2 million accelera
 | 130,000: the 85% row | 138 | 16 November 2027 | 156 |
 | 90,000: the 70% row | 200 | 17 January 2028 | 225 |
 
-At a goodput of 0.8, the run needs 16.2 ÷ 0.8 = 20.25 million scheduled days. The table assumes time scales with accelerators, which a real run may not. It also holds the mid-year split for the whole run.
+At a goodput of 0.8, the run needs 16.2 ÷ 0.8 = 20.25 million scheduled days. The table assumes time scales with accelerators, which a real run may not. It also holds the mid-year split for the whole run. And it puts every training accelerator on the one run, to keep the sums simple. By the public estimate above, experiments would take most of them.
 
 Four rules for the date [argued]:
 
-1. **Publish the 85% date.** Give leaders 16 November, with 29 October and 17 January beside it. A single date hides an 80-day range.
+1. **Publish the 85% date.** Give leaders 16 November, with 29 October and 17 January beside it. A single date hides an 80-day range. The 85% row is the middle case here by assumption. Once Kuantillion gives odds, publish the row they point to. The 85% row is the middle case here. Once the supplier gives odds, publish the likeliest row.
 2. **Name what moves it.** Delivery moved the date by 80 days here. A goodput fall of 0.1 moved it 25 more. Both belong in the declaration.
 3. **Tell the launch the range.** Evaluation, safety testing and serving capacity each commit against the run's end. Give them the range, and the date each must decide by (Section 6.5).
 4. **Record declared against actual.** Score each run: declared days, actual days, and the cause of the gap. The record tightens the next range (Section 5.4).
@@ -114,7 +117,7 @@ Velloran's commitments differ in what triggers them. List them in a commitment r
 |---|---|---|
 | Kuantillion's contract, by tranche | A tranche is accepted | The bill falls when delivery slips; the minimum should fall with it |
 | A prepayment to Kuantillion | Before delivery | It sits with the supplier until deliveries earn it back |
-| A memory supply agreement | Whatever arrives | Owed even if no host is built to hold the memory |
+| A memory supply agreement | On its schedule, taken or not | Owed even if no host is built to hold the memory |
 | Capacity at a second cloud | By its own contract | The bridge, at short-term prices |
 | Customers' minimums to Velloran | By their contracts | Shorter than the supply, by the public record |
 
@@ -122,7 +125,7 @@ The public record above shows the mismatch. A lab commits for years, to serve cu
 
 ### 2027 at three fills
 
-Invented and illustrative. An accelerator costs $20,000 a year. Velloran prepaid 10% of the planned 2027 bill on 1 January. Kuantillion credits 10% of each invoice against it.
+Invented and illustrative. An accelerator costs $20,000 a year. Velloran prepaid 10% of the planned 2027 bill on 1 January. Kuantillion credits 10% of each invoice against it. The example assumes billing from acceptance, and no minimum on a tranche that hasn't arrived.
 
 | 2027, in $ million | 100% | 85% | 70% |
 |---|---|---|---|
@@ -138,15 +141,15 @@ Cash paid is the prepayment, plus the bill, less the credit. At 70%, that is 750
 
 Three readings [argued]:
 
-1. **Velloran pays less, not more.** At 70% it pays $1,440 million less than plan. The shortage shows up as time, not as cost.
-2. **The prepayment is the exposure.** $160 million is paid for and not yet received. It is small here because the prepayment is 10%. Prepayments for memory were reported at 30 to 40% of a contract's value (Tom's Hardware, citing Reuters, May 2026).
+1. **Velloran pays less, not more.** At 70% it pays $1,440 million less than plan. The shortage shows up as time, not as cost. That holds only while minimums follow delivery. A fixed minimum of $7,500 million would buy 295,000 accelerator-years at about $25,400 each.
+2. **The prepayment is the exposure.** $160 million is paid for and not yet received. It is small here because the prepayment is 10%. Credited first, the $750 million would be earned back inside the first quarter at every fill. Prepayments for memory were reported at 30 to 40% of a contract's value (Tom's Hardware, citing Reuters, May 2026).
 3. **The budget is now too large.** $1,440 million of approved spend has nothing to buy. Decide in advance whether it funds a bridge or stays unspent.
 
-**What a bridge costs.** Suppose Velloran rents 60,000 accelerators elsewhere for the second half. That puts training back at 150,000. At an invented $40,000 a year, the bridge costs 60,000 × ½ × $40,000 = $1,200 million. The same capacity from Kuantillion would have cost $600 million. So the premium is $600 million. Set it against what 80 days are worth to the roadmap. Nobody has published a way to price those days ([where we're unsure](case-kuantillion-memory-practice.md#where-were-unsure), question 6).
+**What a bridge costs.** Suppose Velloran rents 60,000 accelerators elsewhere for the second half. The run can't span two clouds. So the bridge takes serving, and frees 60,000 chips at Kuantillion. That puts training back at 150,000, if the freed chips sit in the run's cluster. At an invented $40,000 a year, the bridge costs 60,000 × ½ × $40,000 = $1,200 million. The same capacity from Kuantillion would have cost $600 million. So the premium is $600 million, or $7.5 million for each of the 80 days. The whole $1,200 million fits inside the $1,440 million left unspent. Set the premium against what those days are worth to the roadmap. Nobody has published a way to price those days ([where we're unsure](case-kuantillion-memory-practice.md#where-were-unsure), question 6).
 
 ### Cost per token points the wrong way
 
-Finance watches cost per token. In a delivery shortfall, it improves [argued]. The figures are invented and illustrative, at the mid-2027 run rate. A serving accelerator carries 40 billion tokens a year. The plan serves on 200,000 accelerators, so it serves 8,000 trillion tokens a year.
+Finance watches cost per token. In a delivery shortfall, it improves [argued]. The figures are invented and illustrative, at the mid-2027 run rate. A serving accelerator carries 40 billion tokens a year. The plan serves on 200,000 accelerators, so it serves 8,000 trillion tokens a year. The table holds tokens served flat across the three fills. If demand grows instead, serving claims arriving chips first, and the run slips further [argued].
 
 | Mid-2027 run rate | 100% | 85% | 70% |
 |---|---|---|---|
@@ -162,7 +165,7 @@ At 70%, all compute per token costs 30% less. Nothing got more efficient. Traini
 
 A fixed contract price shields the tranche already signed. Two things stay exposed: the expansion, if it is priced at delivery, and capacity bought short-term [argued].
 
-For example, invented and illustrative. Suppose memory is 30% of an accelerator's yearly price. One analyst firm put memory near 30% of the largest providers' capital spending in 2026 (SemiAnalysis estimate, via Tom's Hardware, April 2026). If memory doubles, $20,000 becomes $26,000. Serving on that capacity goes from $0.50 to $0.65 per million tokens. To hold $0.50, each chip must carry 52 billion tokens a year, not 40.
+For example, invented and illustrative. Suppose memory is 30% of an accelerator's yearly price. That is a high case: a yearly price also covers power, space, operations and margin [argued]. One analyst firm put memory near 30% of the largest providers' capital spending in 2026 (SemiAnalysis estimate, via Tom's Hardware, April 2026). If memory doubles, $20,000 becomes $26,000. Serving on that capacity goes from $0.50 to $0.65 per million tokens. To hold $0.50, each chip must carry 52 billion tokens a year, not 40.
 
 - **The step, in money.** On 100,000 expansion accelerators it is 100,000 × $6,000 = $600 million a year.
 - **Providers did raise prices in 2026.** One raised reserved accelerator prices by about 15%, then by about 20% ([the link](case-kuantillion-memory-practice.md#the-link-one-wafer-many-markets)).
@@ -191,12 +194,14 @@ There are four choices, and each has a cost [argued]:
 |---|---|
 | Run longer on what arrived | Calendar time: 200 days, not 120 |
 | Shrink the run: a smaller model, or less data | Capability, known only after the run |
-| Wait for the full cluster | Idle accelerators now, and the same date risk later |
+| Wait for the full cluster | A later start, and the same date risk. The arrived chips run experiments meanwhile |
 | Bridge at another cloud | Money, a port to other chips, and data to move |
 
-Failures grow with the size of the run. Meta measured a mean time to failure of 7.9 hours for jobs on 1,024 accelerators. It projected 1.8 hours at 16,384 (Kokolis et al., 2024, preprint). Those are its clusters' rates, not a law.
+Failures grow with the size of the run. Meta measured a mean time to failure of 7.9 hours for jobs on 1,024 accelerators. It projected 1.8 hours at 16,384, and 0.23 hours at 131,072 (Kokolis et al., 2024, preprint). Those are its clusters' rates, not a law.
 
 **Price the checkpoint.** The same paper uses a classic rule. The best interval is the square root of twice the checkpoint's cost, times the time between failures. For example, if a checkpoint takes 1 minute and a failure comes every 108 minutes, the interval is √216. That is about 15 minutes, or 96 checkpoints a day. Each one is a burst of flash writes ([who runs out first](case-kuantillion-memory-practice.md#who-runs-out-first)).
+
+**At Velloran's size, the rule changes the question.** The example above uses the rate projected for 16,384 accelerators. At the rate projected for 131,072, a failure comes about every 14 minutes. The rule then gives an interval near 5 minutes, or 288 checkpoints a day. A run that restarts whole on every failure would lose over a third of its time. That is this page's arithmetic, and illustrative. So a goodput of 0.9 at this size assumes a failed host is replaced without restarting the run. Ask whether the training stack does that before you publish the date [argued].
 
 **Fewer spares means lower goodput.** A run on 90,000 accelerators, with none held back, stalls on every failure. Hold a few percent as spares, and count them in the ask [argued].
 
@@ -220,14 +225,14 @@ The published levers don't all pull the same way. Each result below is its autho
 |---|---|---|---|
 | Quantize the weights to 4 bits | About 1.8 times smaller than 8-bit, with 1% or less accuracy lost on the tasks shown (NVIDIA, vendor, June 2025) | Saves | Quality, tested for each task |
 | Quantize the cache | 2.6 times less peak memory (Liu et al., 2024) | Saves | Quality, tested for each task |
-| Page the cache | Two to four times the throughput at the same latency (Kwon et al., 2023) | Saves | Little |
+| Page the cache | Two to four times the throughput at the same latency (Kwon et al., 2023) | Saves | Little; many serving stacks already do it, so check first |
 | Shorten context, or cap output | None needed: the cache grows with every token held | Saves | What users can do |
 | Serve a smaller model | None needed: fewer weights on every chip | Saves | Quality |
 | Reuse a prompt prefix | About 80% of context tokens came from the cache, in production traces (Arya et al., 2026, preprint) | Spends: the cache must stay resident | Memory-time, for compute saved |
 | Speculative decoding | Two to three times faster, with the same outputs (Leviathan et al., 2023) | Spends: a second, smaller model is loaded | Memory, for compute saved |
 | A mixture-of-experts design | 37 billion of 671 billion parameters active for each token (DeepSeek-AI, 2024, preprint) | No saving: all the weights stay loaded | Nothing; it saves compute |
 
-Order the levers by what they spend, as the strategy page does for flash [argued]. First come the levers that save memory and cost little. Then come the ones that cost quality, each behind a test. The ones that spend memory to save compute go last, while memory is the short part.
+Order the levers by what they spend, as the strategy page does for flash [argued]. First come the levers that save memory and cost little. Then come the ones that cost quality, each behind a test. The ones that spend memory to save compute go last, while memory on the chip is the short part. That order flips when the count of chips binds. A lever that halves compute frees whole accelerators, and each carries its memory. In the 70% row above, the count binds. So check which binds before you order the levers [argued].
 
 Agree the degraded modes with product owners in advance, in stages ([degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose)). A public usage limit is a degradation mode too. One lab loosened its limits when new capacity arrived (Axios, May 2026).
 
@@ -257,7 +262,7 @@ The second and third rows compound. Less memory on each chip sends more cache to
 
 ## The contract, from the lab's side
 
-The strategy page lists eight collisions, and a term for each ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)). A lab's lawyer and its finance lead would add seven [argued]:
+The strategy page lists ten collisions, and a term for each ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)). A lab's lawyer and its finance lead would press seven terms. Some sharpen that list; some are new [argued]:
 
 | Term | What the lab wants | What Kuantillion will say |
 |---|---|---|
@@ -289,11 +294,11 @@ So Velloran's planner assumes the ranking is not neutral, and plans for it [argu
 
 A second cloud hedges one supplier's slip. It doesn't hedge the market [argued].
 
-- **It is short of the same memory.** Every cloud waits in the same line at the same three makers.
+- **It is short of the same memory.** Every cloud draws on the same three makers. A smaller cloud buys through server makers, and waits further back ([if you are not the largest buyer](case-kuantillion-memory-practice.md#if-you-are-not-the-largest-buyer)).
 - **Each cloud has its own chips.** A model moved to another chip family needs engineering work, and a coefficient of its own.
 - **Two half-clusters are not one cluster.** Serving splits across clouds easily. Experiments split next. The big run splits last, if at all.
 - **Contracts reward concentration.** Volume tiers and minimums both pull toward one supplier. Count that discount as the price of the hedge.
-- **A bridge needs an end date.** Short-term capacity cost about twice the contract rate in the example above. Give it an owner and a date (Section 6.4).
+- **A bridge needs an end date.** Short-term capacity cost about twice the contract rate in the example above. Give it an owner and a date (Section 6.4). Ask the bridge's supplier for a delivery range too [argued].
 
 Velloran also holds a memory supply agreement of its own. That buys a place in line, and no machines. Could Velloran direct that memory into Kuantillion's builds for its own tranche? No public source shows a lab doing so [unmeasured]. An announced deal that assigns a lab's memory to a provider's servers would settle it.
 

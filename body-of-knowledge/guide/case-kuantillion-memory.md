@@ -17,11 +17,15 @@ reviewers:
 
 This is the practice's third problem-space case, and its second with a full answer beside it. It follows the company of Case 3 into the next shortage. The case sets out the problem and prescribes nothing. A companion page then works the problem through the practice's body of knowledge, and names where that body of knowledge runs out.
 
+If you arrived from [Publication 1](pub-short-for-everyone.md), you have the situation and the spine. Go to "What's in the case" and the exercises.
+
+Each line below carries a label saying how it would be known: reported, inferred, speculated, or a fact about the wider industry. Speculation names a falsifier, the event that would prove it wrong ([case rules](cases.md#problem-space-cases)). If you came from [CPP Publication 1](pub-short-for-everyone.md), the scenario, the labels and the exercises are what is new here.
+
 ## The situation
 
 Kuantillion Cloud runs one of the largest computing fleets in the world. It sells cloud, designs its own chips, and builds its own AI models. In late 2026 it set out to stretch its older flash drives through a flash shortage ([Case 3](case-kuantillion-cloud.md)). Now memory is short too.
 
-- **It is sold out.** Its cloud revenue grows at about 40% a year. Its leaders say this year's capacity is sold out, next year's is largely sold, and the year after is filling. *Reported, for the provider the case is modeled on, rounded.*
+- **It is sold out.** Its cloud revenue grows at about 40% a year. Its leaders say this year's capacity is sold out, next year's is largely sold, and the year after is filling. *Reported, for one of the two providers the composite draws on, rounded.*
 - **It spends about $200 billion a year on capital,** and is still short. *Reported, rounded; the figure Case 3 uses.*
 - **Its leaders name memory as a limit.** They say there is only so much memory, and that the shortage won't end in 2027. *Reported, paraphrased.*
 - **Budgets rose for memory alone.** In 2026, at least three of the largest providers set higher capital budgets and named memory prices as a cause. One put about $25 billion of its budget down to memory and other components. *A fact about the wider industry.*
@@ -61,8 +65,8 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 ## Why it is hard
 
 - **Money doesn't fix it.** In most shortages a buyer can pay more. Here supply is pledged for years. More money buys a better place in line, not more memory this year. Kuantillion can count on what it owns and what its suppliers confirm.
-- **Memory can't be stretched like compute.** A service short of CPU slows down; a service short of memory is killed. Freeing memory spends something else: latency, flash, disk reads or redundancy.
-- **Three claims share one fleet.** Cloud customers bring revenue now and trust. Velloran brings the largest single contract. Kuantillion's own AI brings the future. All ask for the same modules.
+- **Memory can't be stretched like compute.** A service short of CPU slows down; a service short of memory is killed. Freeing memory spends something else: latency, flash, disk reads, redundancy or technician hours.
+- **Three claimants share one fleet.** Cloud customers bring revenue now and trust. Velloran brings the largest single contract. Kuantillion's own AI brings the future. All ask for the same modules. The scenario above sorts them into four kinds of demand.
 - **The annual plan is behind.** Its forecasts, floors and buffers were sized for a world with ordinary lead times.
 - **Flash is tight at the same time.** The levers that move cold memory to flash spend the supply Case 3 was stretching. They spend its endurance fastest, and most plans count flash only in TB.
 
@@ -81,6 +85,7 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 ## How to use it
 
 - **Pick the part closest to your work.** Ask how your organization would decide it before you read the answer.
+- **If you lead,** start with the [five decisions](pub-short-for-everyone.md#10-what-to-do-first), then the [ten rules](case-kuantillion-memory-practice.md#ten-rules-for-the-trade-off).
 - **Read the answer critically.** Every judgment that goes past the paper is marked [argued]. Challenge the ones you'd do differently.
 - **Join the discussion.** Challenge a number, add a source, or tell us where the case gets your fleet wrong.
 - **Try an exercise at your level.**
@@ -90,6 +95,10 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
   - *From the lab's seat:* Velloran's accelerators arrive two quarters late. Which training runs move, and what does its chat product give up first?
   - *From the lab's finance seat:* Velloran gets 70% of its accelerators, and its cost per token falls. Say why that isn't good news, and which three figures to report together.
   - *On flash:* a pool shows 8% of its TB free, and a customer's request still fails. Name three budgets that could be at zero, and where you'd look for each.
+  - *If you are not the largest buyer:* your server maker re-prices a confirmed order two weeks before it ships. List what you can offer besides money, and what you would accept in its place.
+  - *From a service owner's seat:* the forum declares the first degradation stage, and your product owes 5% of its memory. Name the knobs you'd offer, what users notice, and what you'd ask for in return.
+  - *On the floor:* 1,000 servers retire, each with eight memory modules and four drives. In what order do you sanitize, pull and test? Which rate sets the date: hands, test positions or drains?
+  - *From the provider's finance seat:* a five-year memory agreement has a price floor. Say what it costs if prices halve in year three, and who signs it.
 
 - [How the practice solves it](case-kuantillion-memory-practice.md)
 - [The lab's seat](case-kuantillion-memory-lab.md)
