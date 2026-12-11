@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 612" width="100%" role="img" aria-labelledby="t d" data-canvas="page" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" font-family="Calibri, 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">The lever ladder and the shadow price</title>
+<desc id="d">A staircase chart for Service X. Levers to free memory are sorted cheapest first along a horizontal axis of GB freed. Reclaim frees 180 GB at $1 per GB a year. Compressing cold memory frees 400 GB at $4. Deferring a decommission, a bridge, frees 300 GB at $9. The spot market is as found, at $30 a GB once, about $10 a year over three years. A vertical line marks the gap of 480 GB. It falls inside the compression step, because reclaim and compression free 580 GB. So the shadow price is $4 per GB a year. Before compression lands, the bridge sets it at $9. All numbers are invented and illustrative.</desc>
+<defs><pattern id="hD" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)"><rect width="7" height="7" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="7" stroke="#8FA8B8" stroke-width="1.6"/></pattern></defs>
+<rect x="0" y="0" width="600" height="612" fill="#FFFFFF"/>
+<rect x="24" y="22" width="4" height="26" fill="#C9A227"/>
+<text x="38" y="43" font-size="22" fill="#0A2231" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">The lever ladder and the shadow price</text>
+<text x="24" y="68" font-size="15" fill="#16394E">List each way to free a GB, cheapest first. Stop where the gap closes.</text>
+<line x1="76" y1="430" x2="570" y2="430" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="68" y="435" font-size="15" fill="#0A2231" text-anchor="end">$0</text>
+<line x1="76" y1="403" x2="570" y2="403" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="68" y="408" font-size="15" fill="#0A2231" text-anchor="end">$1</text>
+<line x1="76" y1="322" x2="570" y2="322" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="68" y="327" font-size="15" fill="#0A2231" text-anchor="end">$4</text>
+<line x1="76" y1="187" x2="570" y2="187" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="68" y="192" font-size="15" fill="#0A2231" text-anchor="end">$9</text>
+<text x="24" y="138" font-size="14" fill="#16394E">$ per GB freed, per year</text>
+<rect x="76" y="403" width="90" height="27" fill="#1E93B0" stroke="#0A2231" stroke-width="1.5"/>
+<rect x="166" y="322" width="200" height="108" fill="#1E93B0" stroke="#0A2231" stroke-width="1.5"/>
+<rect x="366" y="187" width="150" height="243" fill="#1E93B0" fill-opacity="0.2" stroke="#0A2231" stroke-width="1.5"/>
+<rect x="366" y="187" width="150" height="243" fill="none" stroke="#0A2231" stroke-width="1.5"/>
+<rect x="516" y="160" width="54" height="270" fill="url(#hD)" stroke="#0A2231" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="121" y="369" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Reclaim</text>
+<text x="121" y="387" font-size="15" fill="#0A2231" text-anchor="middle">180 GB · $1</text>
+<line x1="121" y1="393" x2="121" y2="401" stroke="#0A2231" stroke-width="1.25" stroke-linecap="butt"/>
+<text x="226" y="352" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">Compress</text>
+<text x="226" y="372" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">cold memory</text>
+<text x="226" y="394" font-size="15" fill="#FFFFFF" text-anchor="middle">400 GB · $4</text>
+<text x="441" y="217" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">Bridge: defer a</text>
+<text x="441" y="237" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">decommission</text>
+<text x="441" y="259" font-size="15" fill="#0A2231" text-anchor="middle">300 GB · $9</text>
+<text x="570" y="132" font-size="15" fill="#0A2231" text-anchor="end" font-weight="700">Spot market: as found.</text>
+<text x="570" y="150" font-size="15" fill="#0A2231" text-anchor="end">$30 a GB once; about $10 a year</text>
+<line x1="316" y1="174" x2="316" y2="438" stroke="#B14A70" stroke-width="2.5" stroke-linecap="butt" stroke-dasharray="7 4"/>
+<rect x="250" y="176" width="132" height="44" fill="#FFFFFF" rx="3" stroke="#B14A70" stroke-width="1.75"/>
+<text x="316" y="195" font-size="14.5" fill="#0A2231" text-anchor="middle" font-weight="700">Service X is short</text>
+<text x="316" y="213" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">480 GB</text>
+<circle cx="316" cy="322" r="6" fill="#C9A227" stroke="#0A2231" stroke-width="1.5"/>
+<line x1="76" y1="322" x2="166" y2="322" stroke="#0A2231" stroke-width="2" stroke-linecap="butt" stroke-dasharray="3 3"/>
+<text x="82" y="294" font-size="15" fill="#0A2231" font-weight="700">Shadow price:</text>
+<text x="82" y="313" font-size="15" fill="#0A2231" font-weight="700">$4 a GB a year</text>
+<line x1="76" y1="430" x2="570" y2="430" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="76" y1="154" x2="76" y2="430" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt"/>
+<line x1="76" y1="430" x2="76" y2="436" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="76" y="453" font-size="15" fill="#0A2231" text-anchor="middle">0</text>
+<line x1="166" y1="430" x2="166" y2="436" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="166" y="453" font-size="15" fill="#0A2231" text-anchor="middle">180</text>
+<line x1="366" y1="430" x2="366" y2="436" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="366" y="453" font-size="15" fill="#0A2231" text-anchor="middle">580</text>
+<line x1="516" y1="430" x2="516" y2="436" stroke="#0A2231" stroke-width="1.5" stroke-linecap="butt"/>
+<text x="516" y="453" font-size="15" fill="#0A2231" text-anchor="middle">880</text>
+<text x="316" y="453" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">480</text>
+<text x="570" y="476" font-size="14" fill="#16394E" text-anchor="end">GB freed, cheapest lever first</text>
+<rect x="24" y="492" width="552" height="58" fill="#C9A227" rx="3" fill-opacity="0.16"/>
+<rect x="24" y="492" width="4" height="58" fill="#C9A227"/>
+<text x="40" y="516" font-size="16" fill="#0A2231" font-weight="700">The last lever you need sets the price of a GB, not the price list.</text>
+<text x="40" y="537" font-size="15" fill="#0A2231">Before compression lands, the bridge sets it at $9.</text>
+<line x1="24" y1="576" x2="576" y2="576" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24" y="584" width="112" height="19" fill="#FFFFFF" rx="9.5" stroke="#0A2231" stroke-width="1.25"/>
+<text x="80" y="598" font-size="12.5" fill="#0A2231" text-anchor="middle" font-weight="700" letter-spacing="0.6">ILLUSTRATIVE</text>
+<text x="146" y="598" font-size="13.5" fill="#16394E">Every number is invented, to show the method.</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 774" width="100%" role="img" aria-labelledby="t d" data-canvas="page" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" font-family="Calibri, 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">The flash ledger: covered on plan, short in one class</title>
+<desc id="d">Kuantillion's flash ledger for one quarter, in PB, by class. Capacity class: demand of 2,750, made of 2,450 in the annual plan and 300 added since; supply of 2,650, made of 2,470 confirmed by agreements and 180 from harvest, reclaim and deferral; short 100 PB, under 4%. Write class: demand of 1,850, made of 1,450 in the plan and 400 added; supply of 1,510, made of 1,350 from agreements and 160 from harvest, reclaim and deferral; short 340 PB, or 18%. Agreements cover 98% of the plan. A second bar splits the write class's 340 PB: four levers free 50, 120, 60 and 70 PB, which is 300, at $10, $25, $40 and $60 per TB a year. No lever frees the last 40 PB this quarter. All numbers are invented and illustrative.</desc>
+<defs><pattern id="hF1" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B08B1A" stroke-width="2"/></pattern><pattern id="hF3" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FFFFFF"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B14A70" stroke-width="1.8"/></pattern></defs>
+<rect x="0" y="0" width="600" height="774" fill="#FFFFFF"/>
+<rect x="24" y="22" width="4" height="26" fill="#C9A227"/>
+<text x="38" y="43" font-size="22" fill="#0A2231" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">The flash ledger: covered on plan, short in one class</text>
+<text x="24" y="68" font-size="15" fill="#16394E">One quarter, in PB. A total in TB hides which class is short.</text>
+<rect x="24" y="100" width="16" height="16" fill="#B08B1A" fill-opacity="0.45" stroke="#0A2231" stroke-width="1.25"/>
+<text x="46" y="113" font-size="14.5" fill="#0A2231">Demand in the annual plan</text>
+<rect x="250" y="100" width="16" height="16" fill="url(#hF1)" stroke="#0A2231" stroke-width="1.25"/>
+<text x="272" y="113" font-size="14.5" fill="#0A2231">Demand added since the plan</text>
+<rect x="24" y="124" width="16" height="16" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="46" y="137" font-size="14.5" fill="#0A2231">Supply: agreements confirmed</text>
+<rect x="250" y="124" width="16" height="16" fill="#1E93B0" fill-opacity="0.25" stroke="#0A2231" stroke-width="1.25"/>
+<text x="272" y="137" font-size="14.5" fill="#0A2231">Supply: harvest, reclaim, deferral</text>
+<text x="24" y="168" font-size="14" fill="#0A2231" font-weight="700" letter-spacing="0.8">CAPACITY CLASS</text>
+<text x="110" y="196" font-size="15" fill="#0A2231" text-anchor="end">Demand</text>
+<rect x="118" y="178" width="350" height="26" fill="#B08B1A" fill-opacity="0.45" stroke="#0A2231" stroke-width="1.25"/>
+<text x="126" y="196" font-size="15" fill="#0A2231" font-weight="700">2,450</text>
+<rect x="468" y="178" width="42.9" height="26" fill="url(#hF1)" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="472.4" y="182" width="34" height="18" fill="#FFFFFF"/>
+<text x="489.4" y="196" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">300</text>
+<text x="518.9" y="196" font-size="15" fill="#0A2231" font-weight="700">2,750</text>
+<text x="110" y="230" font-size="15" fill="#0A2231" text-anchor="end">Supply</text>
+<rect x="118" y="212" width="352.9" height="26" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="126" y="230" font-size="15" fill="#FFFFFF" font-weight="700">2,470</text>
+<rect x="470.9" y="212" width="25.7" height="26" fill="#1E93B0" fill-opacity="0.25" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="496.6" y="212" width="14.3" height="26" fill="url(#hF3)" stroke="#B14A70" stroke-width="1.75" stroke-dasharray="4 3"/>
+<text x="518.9" y="230" font-size="15" fill="#0A2231" font-weight="700">2,650</text>
+<text x="118" y="260" font-size="15" fill="#0A2231" font-weight="700">Short 100 PB, under 4% of the class’s demand</text>
+<rect x="96" y="247" width="16" height="16" fill="url(#hF3)" stroke="#B14A70" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="24" y="296" font-size="14" fill="#0A2231" font-weight="700" letter-spacing="0.8">WRITE CLASS</text>
+<text x="110" y="324" font-size="15" fill="#0A2231" text-anchor="end">Demand</text>
+<rect x="118" y="306" width="207.1" height="26" fill="#B08B1A" fill-opacity="0.45" stroke="#0A2231" stroke-width="1.25"/>
+<text x="126" y="324" font-size="15" fill="#0A2231" font-weight="700">1,450</text>
+<rect x="325.1" y="306" width="57.1" height="26" fill="url(#hF1)" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="336.7" y="310" width="34" height="18" fill="#FFFFFF"/>
+<text x="353.7" y="324" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">400</text>
+<text x="390.3" y="324" font-size="15" fill="#0A2231" font-weight="700">1,850</text>
+<text x="110" y="358" font-size="15" fill="#0A2231" text-anchor="end">Supply</text>
+<rect x="118" y="340" width="192.9" height="26" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="126" y="358" font-size="15" fill="#FFFFFF" font-weight="700">1,350</text>
+<rect x="310.9" y="340" width="22.9" height="26" fill="#1E93B0" fill-opacity="0.25" stroke="#0A2231" stroke-width="1.25"/>
+<rect x="333.7" y="340" width="48.6" height="26" fill="url(#hF3)" stroke="#B14A70" stroke-width="1.75" stroke-dasharray="4 3"/>
+<text x="390.3" y="358" font-size="15" fill="#0A2231" font-weight="700">1,510</text>
+<text x="118" y="388" font-size="15" fill="#0A2231" font-weight="700">Short 340 PB, 18% of the class’s demand</text>
+<rect x="96" y="375" width="16" height="16" fill="url(#hF3)" stroke="#B14A70" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="24" y="416" font-size="14.5" fill="#0A2231">Agreements cover 98% of the plan: 3,820 of 3,900 PB. The shortage is in the</text>
+<text x="24" y="435" font-size="14.5" fill="#0A2231">700 PB the plan never saw. 400 of it comes from the memory response.</text>
+<line x1="24" y1="452" x2="576" y2="452" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<text x="24" y="478" font-size="13.5" fill="#0A2231" font-weight="700" letter-spacing="0.5">THE WRITE CLASS’S 340 PB: FOUR LEVERS, EACH JUST SHORT</text>
+<rect x="24" y="492" width="81.2" height="34" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="64.6" y="514" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">1 · 50</text>
+<rect x="105.2" y="492" width="194.8" height="34" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="202.6" y="514" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">2 · 120</text>
+<rect x="300" y="492" width="97.4" height="34" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="348.7" y="514" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">3 · 60</text>
+<rect x="397.4" y="492" width="113.6" height="34" fill="#1E93B0" stroke="#0A2231" stroke-width="1.25"/>
+<text x="454.2" y="514" font-size="15" fill="#FFFFFF" text-anchor="middle" font-weight="700">4 · 70</text>
+<rect x="511.1" y="492" width="64.9" height="34" fill="url(#hF3)" stroke="#B14A70" stroke-width="1.75" stroke-dasharray="4 3"/>
+<rect x="529.5" y="499" width="28" height="20" fill="#FFFFFF"/>
+<text x="543.5" y="514" font-size="15" fill="#0A2231" text-anchor="middle" font-weight="700">40</text>
+<line x1="511.1" y1="486" x2="511.1" y2="534" stroke="#0A2231" stroke-width="2" stroke-linecap="butt"/>
+<text x="505.1" y="548" font-size="14.5" fill="#0A2231" text-anchor="end" font-weight="700">300 PB freed</text>
+<text x="576" y="548" font-size="14.5" fill="#0A2231" text-anchor="end" font-weight="700">40 left</text>
+<text x="24" y="572" font-size="14.5" fill="#0A2231">1  Reclaim stranded flash by pooling: $10 per TB a year</text>
+<text x="24" y="592" font-size="14.5" fill="#0A2231">2  Stripe the disposable AI cache tiers, don’t mirror them: $25</text>
+<text x="24" y="612" font-size="14.5" fill="#0A2231">3  Keep idle AI caches for less time: $40</text>
+<text x="24" y="632" font-size="14.5" fill="#0A2231">4  Keep worn drives on read-mostly work, past plan: $60</text>
+<rect x="24" y="654" width="552" height="58" fill="#C9A227" rx="3" fill-opacity="0.16"/>
+<rect x="24" y="654" width="4" height="58" fill="#C9A227"/>
+<text x="40" y="678" font-size="16" fill="#0A2231" font-weight="700">No lever frees the last 40 PB this quarter. It goes on the</text>
+<text x="40" y="699" font-size="16" fill="#0A2231" font-weight="700">ledger with an owner and a date. A demand line waits.</text>
+<line x1="24" y1="738" x2="576" y2="738" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24" y="746" width="112" height="19" fill="#FFFFFF" rx="9.5" stroke="#0A2231" stroke-width="1.25"/>
+<text x="80" y="760" font-size="12.5" fill="#0A2231" text-anchor="middle" font-weight="700" letter-spacing="0.6">ILLUSTRATIVE</text>
+<text x="146" y="760" font-size="13.5" fill="#16394E">Every number is invented, and sized to no fleet.</text>
+</svg>

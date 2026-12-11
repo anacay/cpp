@@ -13,7 +13,7 @@ author: Guillermo Martinez
 reviewers:
 ---
 
-*Case 4, from the other seat. The [case page](case-kuantillion-memory.md) sets out the situation. The [strategy page](case-kuantillion-memory-practice.md) answers it from Kuantillion's side, and sketches [the lab's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract). This page sits inside the lab. Related: Section 6.5, Section 6.7, Section 11. Discussion: open a thread under Proposals.*
+*Case 4, from the other seat. The [case page](case-kuantillion-memory.md) sets out the situation. [CPP Publication 1](pub-short-for-everyone.md#7-the-labs-seat) gives the short version. The [strategy page](case-kuantillion-memory-practice.md) answers it from Kuantillion's side, and sketches [the lab's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract). This page sits inside the lab. Related: Section 6.5, Section 6.7, Section 11. Discussion: open a thread under Proposals.*
 
 *Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Velloran Labs is fictional. It is a composite, shaped on what several frontier labs announced, filed or were reported to do in 2025–26. Its numbers are invented and illustrative. Nothing here describes how any real lab plans, pays or allocates. It uses no confidential information. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
 
@@ -38,12 +38,12 @@ These are reported facts, each dated. They come from several labs. None describe
 
 - **Commitments run far ahead of revenue.** One lab's filing lists about $895 billion of purchase commitments and leases. Its revenue for nine months was about $33 billion (The Register, November 2026). Another lab reportedly cut its compute target through 2030 from about $1.4 trillion to about $600 billion (Benzinga, citing CNBC, February 2026).
 - **Most of it is owed whatever happens.** Of the $895 billion, only about $213 billion lets the lab avoid payment (The Register, November 2026).
-- **Customers commit for far less.** The same lab contracts for compute 12 to 18 months ahead. Most of its customers can cut their use with little notice (Fortune, October 2026).
+- **Customers commit for far less.** The same lab contracts for compute 12 to 18 months ahead. Its customers' contracts often let them cut their use with little notice (Fortune, October 2026).
 - **Labs buy from several clouds, on several chips.** One lab says it trains and serves on three chip families, and sells through three clouds (the lab's announcement, April 2026).
 - **Capacity bought late costs more.** One analyst read a lab's filing this way: short-term capacity was about half of one quarter's compute bill. The blended cost of an accelerator-hour rose from about $3.10 to about $5.65 (Tunguz, November 2026, analyst's estimate).
 - **Serving is only part of the compute.** At one lab, serving was about half of compute spend in 2025 (Epoch AI, November 2026).
 - **The final run is a small part of research.** One estimate puts a lab's final training runs near a tenth of its research compute in 2024. Experiments took most of the rest (Epoch AI, March 2026).
-- **New capacity shows up as looser limits.** In May 2026 one lab took more than 300 megawatts at another company's site. It said it would raise its products' usage limits within the month (Axios, May 2026).
+- **New capacity shows up as looser limits.** In May 2026 one lab said it would get more than 300 megawatts at another company's site within the month. It said it would raise its products' usage limits (Axios, May 2026).
 - **Deliveries slip.** Data centers being built for one lab reportedly moved from 2027 to 2028, for want of labor and materials (Tom's Hardware, citing Bloomberg, December 2025).
 - **The specification moves.** One accelerator maker was reported to be weighing 8-layer memory stacks in place of 12-layer ones. The same report had a memory bandwidth target lowered by about 13% (TrendForce News, October 2026).
 - **Suppliers are also rivals and sales channels.** Reporting on one lab's filing notes that its cloud providers are suppliers and potential competitors. About 44% of its nine-month revenue came through cloud marketplaces (The Register, November 2026).
@@ -325,7 +325,7 @@ Velloran also holds a memory supply agreement of its own. That buys a place in l
 
 ## Three objections
 
-**"Build your own data centers, and leave."** Labs are building. One lab has pledged $50 billion to computing sites in the United States (the lab's announcement, April 2026). The record also shows the clock. Sites for one lab slipped by a year. A flagship site's expansion was reportedly dropped in March 2026 (The Register, citing Bloomberg). And a building holds no memory. The servers inside it wait in the same line. Owning moves Velloran to the supply corner, with lead times in years (Section 6.5). It helps 2029, not 2027 [argued].
+**"Build your own data centers, and leave."** Labs are building. One lab committed $50 billion to American computing infrastructure in November 2025 (restated in the lab's announcement, April 2026). The record also shows the clock. Sites for one lab slipped by a year. A flagship site's expansion was reportedly dropped in March 2026 (The Register, citing Bloomberg). And a building holds no memory. The servers inside it wait in the same line. Owning moves Velloran to the supply corner, with lead times in years (Section 6.5). It helps 2029, not 2027 [argued].
 
 **"Efficiency will make the shortage irrelevant."** Efficiency is real supply, and the levers above are how. But two labs' compute spending has grown three to four times a year (Epoch AI, November 2026). Demand took every gain. Several levers also save compute by spending memory. The seed paper cites Jevons on this (Section 11). Book each lever as supply, by stage ([tool 1](case-kuantillion-memory-practice.md#1-keep-an-efficiency-pipeline-weighted-by-stage)) [argued].
 
@@ -405,7 +405,7 @@ This page is the practice's own [argued]. That covers Velloran's numbers, the th
 - Alvarez, E., Almog, O., Chung, E., et al. (24 June 2025). *Introducing NVFP4 for efficient and accurate low-precision inference.* NVIDIA, vendor blog: https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/
 - Leviathan, Y., Kalman, M., & Matias, Y. (2023). *Fast inference from transformers via speculative decoding.* ICML 2023: https://arxiv.org/abs/2211.17192
 - DeepSeek-AI (2024). *DeepSeek-V3 technical report.* [Preprint] arXiv: https://arxiv.org/abs/2412.19437
-- Arya, M., Bari, A., Parayil, A., et al. (19 October 2026). *Understanding KV residency in production-scale agentic LLM workloads.* [Preprint] arXiv: https://arxiv.org/abs/2610.22863
+- Arya, M., Bari, A., Parayil, A., et al. (16 October 2026). *Understanding KV residency in production-scale agentic LLM workloads.* [Preprint] arXiv: https://arxiv.org/abs/2610.22863
 
 Kwon et al. (2023), Liu et al. (2024), Kim and Mauborgne (1997) and the memory-market sources are listed on the [strategy page](case-kuantillion-memory-practice.md#where-this-comes-from).
 

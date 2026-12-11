@@ -57,6 +57,8 @@ function inline($, el) {
       out += target && !target.startsWith('#') ? `[${text}](${abs(target)})` : text;
       return;
     }
+    // Evidence labels ("argued", "unmeasured") keep their brackets in the Markdown copy.
+    if (t === 'span' && $(n).hasClass('ev')) { const x = inner(); out += x ? `\\[${x}\\]` : ''; return; }
     // A download's name and its description are two spans with no space.
     if (t === 'span' && $(n).hasClass('dn')) { const x = inner(); out += x ? `**${x}**: ` : ''; return; }
     if (t === 'strong' || t === 'b') { const x = inner(); out += x ? `**${x}**` : ''; return; }

@@ -2,7 +2,7 @@
 title: Short for everyone: planning capacity through the memory shortage, 2027–28
 seoTitle: Short for everyone: capacity planning through the 2027–28 memory shortage
 short: If memory stays short through 2028, as its makers say, more money buys a place in line, not more supply. What a cloud provider and an AI lab can still do, and what to decide before the shortage decides it.
-description: CPP Publication 1. How infrastructure capacity planners at cloud providers, AI labs and smaller buyers can plan through the 2027–28 memory shortage, from public sources.
+description: CPP Publication 1. How capacity planners at cloud providers, AI labs and smaller buyers can plan through the 2027–28 memory shortage, from public sources.
 kind: publication
 order: 1
 cadence: all
@@ -65,7 +65,7 @@ Each section links to the full case pages for the detail, the sources and the wo
 
 By December 2026 the record agrees on 2027 for memory. It splits on 2028, and on flash. Each line here is public and dated; the sources are at the end.
 
-![A timeline from late 2026 to the end of 2028. The makers say memory stays short through 2027 and 2028, with no balance in sight. One forecaster has price rises narrowing through 2027, then prices declining from the first quarter of 2028 in its base case, or from the fourth quarter of 2027 in its bear case. New plants start from 2027 to 2028, and one is not in full production until 2030.](figures/case4-two-readings-2028.svg)
+![A timeline from late 2026 to the end of 2028. The makers say memory stays short through 2027 and 2028, with no balance in sight. One forecaster has price rises narrowing through 2027. Its base case has prices declining from the first quarter of 2028; its bear case, from the fourth quarter of 2027. New plants start from 2027 to 2028, and one is not in full production until 2030.](figures/case4-two-readings-2028.svg)
 
 *Public record, December 2026.* The makers describe supply against demand. The forecaster forecasts a contract price. Both can be true in one quarter.
 
@@ -87,7 +87,7 @@ By December 2026 the record agrees on 2027 for memory. It splits on 2028, and on
 
 **The labs.**
 
-- **One lab commits years ahead of revenue.** Reporting on one lab's filing in late 2026 showed purchase commitments and leases many times its yearly revenue. Most are owed whatever happens. Most of its customers can cut their use with little notice (Fortune, October 2026; The Register, November 2026).
+- **One lab commits years ahead of revenue.** Reporting on one lab's filing in late 2026 showed purchase commitments and leases many times its yearly revenue. Most are owed whatever happens. Its customers' contracts often let them cut their use with little notice (Fortune, October 2026; The Register, November 2026).
 - **One lab has gone to a memory maker directly.** In June 2026 a frontier lab signed a multi-year supply agreement with a memory maker (The Next Web).
 - **Deliveries slip.** Data centers being built for another lab reportedly moved from 2027 to 2028, for want of labor and materials (Tom's Hardware, citing Bloomberg, December 2025).
 
@@ -353,7 +353,7 @@ The full list is in [where we're unsure](case-kuantillion-memory-practice.md#whe
 
 This publication condenses Case 4 of The Capacity Planning Practice: the [case page](case-kuantillion-memory.md), and its two answer pages, [the strategy](case-kuantillion-memory-practice.md) and [the lab's seat](case-kuantillion-memory-lab.md). Those pages carry the full argument, every source, and the worked examples in detail. Where they differ from this summary, they govern; where they differ from the seed paper, the seed paper governs.
 
-Case 4 was written from the seed paper and public sources in December 2026. It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. A thirteenth wove in four layers: the people under pressure, the market and its game, running it as a program, and the executive's order of decisions. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
+Case 4 was written from the seed paper and public sources in December 2026. It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. A thirteenth wove in four layers: the people under pressure, the market and its game, running it as a program, and the executive's order of decisions. A fourteenth added the figures. A fifteenth re-checked the arithmetic, and a sample of quotations at their sources. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
 
 Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are rounded and adjusted for illustration, and the case makes no claim about how any real company plans or allocates.
 
