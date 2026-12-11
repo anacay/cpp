@@ -27,7 +27,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
-A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–12 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
+A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–13 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
 
 ## The seed
 
@@ -693,6 +693,36 @@ The published evidence is old but plain. Borg's authors found that "segregating 
 4. **Keep the blast radius; share the headroom.** Cells keep their failure boundaries. Their spare memory sits on the shelf, lent with recall ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
 5. **Separate the books, not the machines.** Teams can keep their own budgets, ledgers and showback on shared hardware.
 6. **Re-check failure domains after any merge.** A merged pool is a larger failure domain ([what each lever risks](#what-each-lever-risks)).
+
+### 13. Pool quota, and know when pooling breaks
+
+The second edition of the SRE book describes the resource pooling system Google runs for its own services (Gordon, Kirby, Hixson et al., 2026) [7]. It is the clearest public account of pooling at scale, and it bears directly on a shortage. What follows credits the chapter for its design and figures. The reading for a memory shortage is this note's [argued].
+
+**Why pooling is the cheapest memory there is.** The chapter's starting point: "it is vastly more efficient to run a shared system with many users and plan based on their aggregate behavior than to provision fully isolated systems for each user's absolute peak demand." Consumers peak at different times, so "a provider can provision for the peak of the summed demands, rather than the sum of their individual peaks." In its worked example, three services promised 20 units each need 60 if provisioned apart, but only 48 pooled. In the authors' systems, provisioning for the peak of sums "saves substantial resources (in our systems, approximately 5–20%)" [7].
+
+**The design, mapped to this note.** The chapter's pool hands quota to service accounts as their use grows:
+
+| In the chapter [7] | In this note |
+|---|---|
+| A pool of quota, distributed automatically as usage increases | The shelf, granting from a working stock ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)) |
+| Each account's ceiling, "that limits its maximum quota" | A grant cap, and a claw-back trigger |
+| Optional static commitments that "set a floor, guaranteeing access to resources for high-priority jobs" | Floors on the ranked list, the protected row |
+| Oversubscription: "selling more logical capacity than there is physical capacity based on historical usage patterns" | Oversubscribing sold memory on a prediction ([move 4](#4-free-memory-in-the-fleet)) |
+| Unused resources kept committed "for a set period before releasing them to minimize the impact of cold starts and recurring traffic spikes" | The grace window before a claw-back |
+| Scaling limits that "prescribe a capacity buffer to hold in foundational services," then halt and alert so SREs can "throttle traffic or find additional resources" | A floor protecting the layer everything else stands on, and the trade-off routed to the forum |
+
+The chapter also explains the hoarding point quoted earlier: "easy access to capacity when it's needed reduces the incentive for teams to hoard resources they are not currently using" [7].
+
+**Where a shortage presses on it.** The chapter names the risk itself: "if every product or service tries to use all of its capacity at the same time, there may not be enough physical capacity to meet the demand." That is a stockout, and pooling "requires services to have *stockout resiliency*, meaning they can withstand short periods without enough physical capacity" [7]. A shortage raises that risk in four ways:
+
+1. **Correlated peaks undo the pooling gain.** The peak of sums is lower only while peaks don't coincide. A shared driver, such as one AI launch, a live event or a region's failover, makes them coincide. Then the peak of sums climbs back toward the sum of peaks (Section 6.6).
+2. **Memory stockouts fail harder.** For CPU, a stockout is a scheduling delay. For memory, it can be a process killed. So oversubscribe memory less than CPU, and test which services really have stockout resiliency.
+3. **The grace window becomes a lever.** A shorter hold frees memory sooner, but brings back the cold starts and spikes the window was there to absorb. Set it per service class, not fleet-wide.
+4. **The halt-and-alert moments multiply.** When foundational layers run near their buffers, every limit reached is a trade-off between throttling and finding more. Decide in advance, on the ranked list, which services may still grow (move 2).
+
+**Time zones are a pool too.** The chapter shows usage by continent following local time, so "the sum of individual continental peaks is much higher than the maximum simultaneous global demand" [7]. In a shortage, work that can move between regions should follow the night ([move 5](#5-shape-demand)). Stateful work, and work tied to where users are, can't.
+
+**Working if:** pooled memory is oversubscribed at a ratio set for memory, not borrowed from CPU; floors exist only for high-priority work; and every service that relies on the pool has shown it can ride out a short stockout.
 
 ### Starting in the first 30 days
 
