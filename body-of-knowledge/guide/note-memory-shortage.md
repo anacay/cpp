@@ -169,7 +169,7 @@ X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X need
 
 ## Supply that won't stretch, and won't swap
 
-Two properties of supply decide how a shortage plays out. *Elasticity* is how far supply stretches when price or time allows. *Fungibility* is how freely one unit can serve another need. In this shortage, memory has little of either where it matters [argued].
+The SRE book's second edition asks three questions of any supply: its fungibility, its lead time and its elasticity, "How much can your supply adjust both upward and downward?" [7]. Lead time runs through this whole note. The other two decide how a shortage plays out. *Elasticity* is how far supply stretches when price or time allows. *Fungibility* is how freely one unit can serve another need. In this shortage, memory has little of either where it matters [argued].
 
 **Elasticity: only the fleet stretches fast.** New memory can't be ordered into existence. Fabs take years, and the makers' mix is moving toward HBM, not away from it ([above](#the-link-one-wafer-many-markets)). Prices rose 80 to 90% in one quarter of 2026, and volume didn't follow ([the public record](#what-the-public-record-says-as-of-december-2026)). Each source of memory stretches on its own clock:
 
@@ -182,7 +182,7 @@ Two properties of supply decide how a shortage plays out. *Elasticity* is how fa
 | Efficiency levers | Weeks to quarters | The pipeline ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)) |
 | Demand that can bend | Minutes to days | The preemptible class ([rule 5](#ten-rules-for-the-trade-off)) |
 
-The sources that stretch fastest are all inside the fleet. That is the plain reason efficiency, reuse and re-shaping become the real supply. The SRE book's second edition also hopes to "engineer ourselves out of capacity planning altogether using cloud native scaling and elasticity techniques" (Gordon, Kirby, Hixson et al., 2026) [7]. That works while the pool behind the autoscaler can grow. In a memory shortage the pool itself is short, and the planning comes back [argued]. The seed paper's rule fits: "commit early only to what is slow, defer what is fast" (Section 6.2).
+The chapter already warns that pools for new AI services, "where global hardware supply is structurally scarce," "typically lack on-demand elasticity and require long lead time provisioning" [7]. In this scenario, memory joins them. The sources that stretch fastest are all inside the fleet. That is the plain reason efficiency, reuse and re-shaping become the real supply. The SRE book's second edition also hopes to "engineer ourselves out of capacity planning altogether using cloud native scaling and elasticity techniques" (Gordon, Kirby, Hixson et al., 2026) [7]. That works while the pool behind the autoscaler can grow. In a memory shortage the pool itself is short, and the planning comes back [argued]. The seed paper's rule fits: "commit early only to what is slow, defer what is fast" (Section 6.2).
 
 Demand has elasticity too. Inside a company, a higher price rations little while budgets are in money, which is why move 2 budgets memory in GB. Outside, cloud customers do respond to price. They re-shape toward leaner machines when memory-rich ones cost more.
 
@@ -228,6 +228,8 @@ The SRE book's second edition defines capacity planning as "the discipline of fo
 
 The 2027 plan was built in 2026, and it is already behind. Its curves were fitted, its floors signed and its orders placed on a world where memory was cheap and arrived on time. A shortage of this size is a shock. The plan stops being a useful baseline. Do this before the five moves run on it [argued].
 
+The SRE book's second edition tells a public version. Its case study, "Throwing the Plan out the Window," covers Google Meet during COVID-19: growth "of up to 30× over the course of the pandemic, with usage sometimes doubling day over day." The team ran it as "a month-long, high-touch incident response." Its lesson on frameworks fits a re-baseline: "Even though plans had to be thrown out the window, the underlying principles of capacity planning... provided a foundation for the emergency response" (Gordon, Kirby, Hixson et al., 2026) [7].
+
 The seed paper's advice comes from practice: "patching it line by line rarely converges. It works better to pick a date, take a snapshot of actuals, and make that the new baseline" (Section 10.2). In memory terms:
 
 1. **Brief everyone the same way, team by team.** Give each team one short picture: the fleet, the shortage this week, where supply stands, where finance stands. In the seed paper's words, the same picture for everyone "keeps rumors from turning into forecasts" (Section 10.2).
@@ -269,7 +271,7 @@ The seed paper names six kinds of buffer, "each with its own owner and sizing" (
 
 The first safeguard to break is often not a buffer at all. It is the shared picture. When supply goes uncertain, "the informal channels that planning runs on can stop overnight" (Section 10.2). Rumors start doing the forecasting. The seed paper's answer, from practice, is to replace the channels on purpose and fast: the same briefing for every team, then each team's forecast worked through with it. The seed paper adds that the same picture for everyone makes the hard trades "feel shared rather than imposed" (Section 10.2).
 
-**What each briefing holds.** Prepare it fresh every week, and take it to each team in turn. Four parts, in this order [argued]:
+**What each briefing holds.** Prepare it fresh every week, and take it to each team in turn. The chapter's Meet case lists the same kind of work among its lessons: "close coordination between SREs, developers, product managers, and capacity planners," and "Outreach programs also played a role in managing customer expectations and usage" [7]. Four parts, in this order [argued]:
 
 1. **The situation and its challenges.** Researched that week: the market, supply's answers, what changed and what didn't. The public record and the supply plan of record are the sources (mechanism 11).
 2. **How the company is positioned.** What is confirmed, what is a named gap, what is fixed, and where finance stands. The same for every team.
@@ -416,7 +418,7 @@ One maker describes its agreements as "a pricing band that has a floor and a cei
 
 In a long shortage, the fleet is the nearest memory supply. Order the levers by how fast they deliver. The published results below are each author's own, on their workloads; yours will differ. The times are this note's judgment of orders of magnitude, not sourced figures.
 
-**First, tag latency tolerance beside criticality.** Most fleets tag services by how critical they are. In a shortage, a second tag matters as much: how much added latency a service can absorb. They are different axes. A billing pipeline is critical and tolerant. An internal autocomplete is neither critical nor tolerant. Criticality decides who goes short last. Latency tolerance decides which levers can touch a service at all [argued].
+**First, tag latency tolerance beside criticality.** Most fleets tag services by how critical they are. In a shortage, a second tag matters as much: how much added latency a service can absorb. They are different axes. A billing pipeline is critical and tolerant. An internal autocomplete is neither critical nor tolerant. Criticality decides who goes short last. Latency tolerance decides which levers can touch a service at all [argued]. The SRE book's second edition proposes the same pair. Its first edition introduced criticality to shed load; the second adds: "you can also tag traffic originating from background updates as 'latency tolerant' to optimize resource usage" [7]. This note's use of the tag for memory follows from theirs.
 
 | | Tolerates added latency | Doesn't |
 |---|---|---|
@@ -426,7 +428,7 @@ In a long shortage, the fleet is the nearest memory supply. Order the levers by 
 Three rules make the tag useful [argued]:
 
 - **Measure the tolerance; don't assume it.** Tolerance is the room between what a service promises and what it measures at its high percentile ([which percentile](#which-percentile)). A service that promises 50 ms at p99 and runs at 30 ms has 20 ms of room. One that runs at 48 ms has almost none, however critical it is.
-- **Tag the call path, not only the service.** One service can have a tolerant batch interface and an intolerant interactive one. Tag each. Dissecting the traffic finds them ([dissect the traffic](#dissect-the-traffic)).
+- **Tag the call path, not only the service.** One service can have a tolerant batch interface and an intolerant interactive one. Tag each. In the chapter's design, "Clients are responsible for understanding their needs and tagging their traffic" through context propagation such as OpenTelemetry [7]. Dissecting the traffic finds them ([dissect the traffic](#dissect-the-traffic)).
 - **Re-check the tags with the latency review.** Tolerance changes when a design changes ([reopen the latency assumption](#reopen-the-latency-assumption)). The same two tags route disk reads by priority class ([disk access has service levels too](#disk-access-has-service-levels-too)).
 
 **Weeks: take back what is held but not used.**
@@ -437,6 +439,7 @@ Three rules make the tag useful [argued]:
 **A quarter: store cold memory more cheaply.**
 - **Compress cold pages.** Google's far-memory system found about a third of memory cold. It kept about 20% of that cold data in a compressed tier, "significantly cheaper (67% or higher memory cost reduction)" (Lagar-Cavilla et al., 2019). The fleet-wide result was "a 4–5% reduction in DRAM TCO."
 - **Offload cold memory** to compressed memory or flash. Meta's TMO "has saved between 20-32% of the total memory across millions of servers" (Weiner et al., 2022). In this scenario flash is tight too, as it was in 2026. So offloading trades one short part for another; price the flash it spends ([Case 3](case-kuantillion-cloud.md); [both at once](#when-case-3-and-this-shortage-run-together)).
+- **Merge small instances.** Every instance carries fixed memory for its runtime, monitoring and logging. In the chapter's Meet case, background tasks "consumed significant per-instance overhead," and "By doubling the CPU and RAM per instance, we halved our total instance count" [7]. Fewer, larger instances pay that overhead fewer times. Check the failure domain first: each instance now carries more traffic.
 - **Know the kernel's own trade.** Its compressed swap cache states it plainly: it "basically trades CPU cycles for potentially reduced swap I/O" (Linux kernel documentation, zswap).
 
 **Quarters: add tiers and pools.**
@@ -513,7 +516,7 @@ Show each owner the dial's cost in GB and in the common unit, at the shadow pric
 
 *Extends move 5: shape demand class by class.*
 
-A service's traffic isn't one stream. It is a mix of classes with different memory costs and different tolerances, and an average hides all of them. Split it, measure memory per request in each class, and the levers stop being general [argued].
+The SRE book's second edition puts the key observation plainly: "these latency and availability requirements are properties of specific traffic to the service, not the service overall" [7]. A service's traffic isn't one stream. It is a mix of classes with different memory costs and different tolerances, and an average hides all of them. Split it, measure memory per request in each class, and the levers stop being general [argued].
 
 The mix is often not what owners assume. On one large network on 2 December 2025, people generated 47% of HTML requests and non-AI bots 44%; AI bots averaged 4.2% over the year (Cloudflare, provider's account, December 2025). A service's own share will differ. The point is to measure it.
 
@@ -537,7 +540,7 @@ Split along these axes:
 3. **Rank the classes by memory at the peak,** not by request count. A class with few requests can hold the most memory.
 4. **Tag each class** with its latency tolerance and criticality ([move 4](#4-free-memory-in-the-fleet)).
 5. **Match each class to a lever,** and give the lever an owner.
-6. **Measure again** after the lever lands, against the baseline (move 1).
+6. **Measure again** after the lever lands, against the baseline (move 1). The chapter's own example of the stakes: "Running a query every minute versus once a day can alter capacity costs by an order of magnitude without impacting business outcomes" [7].
 
 For example, invented and illustrative: Service X's peak traffic splits like this.
 
@@ -633,7 +636,7 @@ This is the seed paper's brokered trade (Section 6.4), with a date added. It tur
 
 ### 8. Fund efficiency work from the price it beats
 
-Efficiency work costs engineers. Compare its cost per GB freed with the bridge and the spot market, not with zero. In the lever ladder, compression costs $4 per GB a year against $9 for the bridge and $30 on the spot market. A project that frees 400 GB a year, at $4 per GB, is a $1,600-a-year supply line against $3,600 for the same GB bridged. Staff the cheapest supply first [argued].
+Efficiency work costs engineers. Compare its cost per GB freed with the bridge and the spot market, not with zero. In the lever ladder, compression costs $4 per GB a year against $9 for the bridge and $30 on the spot market. A project that frees 400 GB a year, at $4 per GB, is a $1,600-a-year supply line against $3,600 for the same GB bridged. Staff the cheapest supply first [argued]. The SRE book's second edition asks for the same accounting, with four costs side by side: "resource costs," "engineering costs," "inflexibility costs" and "unreliability costs." It asks teams to "Frame all capacity projects by their return on investment" [7].
 
 ### 9. Claw back unused memory onto a shelf, automatically
 
@@ -714,7 +717,7 @@ Internal service levels hold memory in four ways:
 
 For example, invented and illustrative: an internal service runs across four failure domains and survives the loss of two. That takes 4 ÷ 2 = 2.0 times its 300 GB peak: 600 GB. Survive the loss of one instead, and it takes 4 ÷ 3 ≈ 1.33 times: 400 GB. That frees 200 GB, a third of what it held. During maintenance on one domain, it then survives no further loss.
 
-The public promise still has to hold. Services in a chain multiply their availabilities, if they fail independently. Three internal dependencies at 99.99% each give about 99.97%. A public 99.9% allows 0.1 points of failure, and those three spend 0.03 of it. The service's own failures, its releases and its other dependencies must fit in the other 0.07. Relax one dependency to 99.95%, and the three spend 0.07. That leaves 0.03 for everything else.
+The SRE book's second edition frames the stack the same way: "your total effective SLO and capacity are derived from the combination of all components in the stack" [7]. The public promise still has to hold. Services in a chain multiply their availabilities, if they fail independently. Three internal dependencies at 99.99% each give about 99.97%. A public 99.9% allows 0.1 points of failure, and those three spend 0.03 of it. The service's own failures, its releases and its other dependencies must fit in the other 0.07. Relax one dependency to 99.95%, and the three spend 0.07. That leaves 0.03 for everything else.
 
 One published rule of thumb is stricter. For a service to meet its target, "critical dependencies must offer one additional 9 relative to your service" (Treynor et al., 2017). A 99.95% dependency under a 99.9% promise breaks it. So this tool is for two cases only. The first is a dependency that isn't critical: the caller can cache, degrade or retry later without it. The second is a level far above the extra nine.
 
@@ -742,7 +745,7 @@ For example, invented and illustrative: a cache holds 1 TB of data per region. I
 
 ### 12. Question isolation that strands memory
 
-Isolation is a best practice for good reasons: bulkheads, cells, separate pools for production and the rest, guaranteed resources, dedicated hosts, no memory shared between tenants. Each one also keeps its own headroom. Headroom in separate pools doesn't pool. In a shortage, some isolation costs more memory than the risk it removes [argued].
+Isolation is a best practice for good reasons: bulkheads, cells, separate pools for production and the rest, guaranteed resources, dedicated hosts, no memory shared between tenants. Each one also keeps its own headroom. Headroom in separate pools doesn't pool. In a shortage, some isolation costs more memory than the risk it removes [argued]. The SRE book's second edition names the same tension. Its section on traffic management says it is "sometimes contradicting the suggestions we make in 'Capacity Isolation and Failure Domains.'" It weighs the two: "*Partitioning* offers simplicity and strict isolation at the expense of higher resource costs," while "*Shared environments* with criticality offer greater efficiency but require more sophisticated traffic management techniques." In the shared model, the resources that give high-priority traffic its redundancy can "also serve lower-priority traffic on a best-effort basis" [7].
 
 The published evidence is old but plain. Borg's authors found that "segregating prod and non-prod work would need 20–30% more machines in the median cell," and that "using smaller cells would require significantly more machines." Some users still "petitioned to use dedicated machines or cells" [17]. The seed paper gives the reason: pooled safety stock grows with the square root of the number of pools, not with the number (Section 6.3). AWS's guidance on cells says the same thing from the other side: where you draw cell boundaries "has a profound impact on the resiliency, cost, and architecture of your workload" (AWS Well-Architected).
 
@@ -852,7 +855,7 @@ In normal years these are tuned for use. In a shortage, they are tuned for the s
 
 **Where a shortage presses on it.** The chapter names the risk itself. If "every product or service tries to use all of its capacity at the same time, there may not be enough physical capacity to meet the demand." That is a stockout, and pooling "requires services to have *stockout resiliency*, meaning they can withstand short periods without enough physical capacity" [7]. A shortage raises that risk in four ways:
 
-1. **Correlated peaks undo the pooling gain.** The peak of sums is lower only while peaks don't coincide. A shared driver, such as one AI launch, a live event or a region's failover, makes them coincide. Then the peak of sums climbs back toward the sum of peaks (Section 6.6).
+1. **Correlated peaks undo the pooling gain.** The peak of sums is lower only while peaks don't coincide. A shared driver, such as one AI launch, a live event or a region's failover, makes them coincide. Then the peak of sums climbs back toward the sum of peaks (Section 6.6). The chapter's advice on uncertainty applies: run scenarios "to explore which elements of your forecast are correlated and which can be treated as independent," and note that "Centralizing inventory should make you consider the correlation of demand factors between your services" [7].
 2. **Memory stockouts fail harder** ([which percentile](#which-percentile)). So oversubscribe memory less than CPU, and test which services really have stockout resiliency.
 3. **The grace window becomes a lever.** A shorter hold frees memory sooner, but brings back the cold starts and spikes the window was there to absorb. Set it per service class, not fleet-wide.
 4. **The halt-and-alert moments multiply.** When foundational layers run near their buffers, every limit reached is a trade-off between throttling and finding more. Decide in advance, on the ranked list, which services may still grow (move 2).
@@ -879,7 +882,7 @@ Three responses, in order [argued]:
 
 **Watch the pooling ratio,** this note's name for it. Divide the peak of summed demand by the sum of individual peaks, each week [argued]. Near 0.8, pooling is paying. A climb toward 1 means tenants are moving together, and the buffer is thinner than it looks. Add two more signals: the TB lent out that would have to come back in a stockout, and the hours of stockout in the week. They belong on line 9 of the weekly dashboard, beside the shelf.
 
-**Time zones are a pool too.** The chapter shows usage by continent following local time, so "the sum of individual continental peaks is much higher than the maximum simultaneous global demand" [7]. In a shortage, work that can move between regions should follow the night ([move 5](#5-shape-demand)). Stateful work, and work tied to where users are, can't.
+**Time zones are a pool too.** The chapter shows usage by continent following local time, so "the sum of individual continental peaks is much higher than the maximum simultaneous global demand" [7]. In a shortage, work that can move between regions should follow the night ([move 5](#5-shape-demand)). Stateful work, and work tied to where users are, can't. The chapter also names the pitfall: "reclaiming *all* stranded capacity, which causes outages (not just delays) for lower-priority work during peak hours." Its rule is "to provision for the combined peak load of both latency-sensitive and latency-tolerant traffic" [7]. A claw-back that ignores it trades a memory gap for an outage.
 
 **Where pooling should stop.** Pooling and isolation pull against each other ([tool 12](#12-question-isolation-that-strands-memory)). Some public accounts move the other way under pressure. Meta has described moving AI training "from a model of scheduling globally fungible resources to pre-regionalized capacity contracts" (Rai, Ho and Huang, 2024) [31]. The reading here [argued]: pool what is independent, and contract what moves together. A training fleet that peaks with one launch gains little from a pool, and can drain it.
 
@@ -969,7 +972,7 @@ The levers make it worse. A cache trimmed to save memory has less to burn throug
 
 **What to do** [argued]:
 
-1. **Name a security reserve,** sized per service with security engineering. Keep it off every reclaim and claw-back list, like the failure reserve.
+1. **Name a security reserve,** sized per service with security engineering. Keep it off every reclaim and claw-back list, like the failure reserve. The SRE book's second edition warns against the obvious mistake: "don't assume low utilization indicates waste. For instance, DDoS mitigation systems may appear idle, yet they deliver critical business value during an incident" [7].
 2. **Absorb at the edge,** where an attack costs bandwidth, not origin memory. Know your mitigation provider's capacity and contract terms.
 3. **Cap per-flow memory directly.** Connection limits, timeouts, request-size limits and admission control protect memory before the kernel has to.
 4. **Protect the caches.** Normalize cache keys, cache negative results, and limit the rate of unique misses.
@@ -979,6 +982,8 @@ The levers make it worse. A cache trimmed to save memory has less to burn throug
 ## Degrade on purpose
 
 *Extends moves 2 and 4, and the safeguards: memory a service can give back on cue.*
+
+The SRE book's second edition gives the planning reason. The demand forecast is the "unconstrained capacity plan"; the plan of record is what supply allows. "If your supply PoR falls short of your unconstrained forecast," the layering shows "which noncritical features to degrade or what traffic to shed" (Gordon, Kirby, Hixson et al., 2026) [7]. In this scenario, that gap is the memory gap.
 
 In normal years, graceful degradation is an emergency brake. In a memory shortage, it is also supply. Memory a service can give back on cue is what covers a stockout, a lost region or an attack at the peak [argued]. This section treats it that way: planned, tested, booked and watched.
 
@@ -999,7 +1004,7 @@ The slow sources are not on this list. Levers, bridges and purchases work in wee
 
 The SRE book separates the two. "Load shedding drops some proportion of load by dropping traffic as the server approaches overload conditions." "Graceful degradation takes the concept of load shedding one step further by reducing the amount of work" each request needs (Ulrich, 2016).
 
-The idea has an academic name too: *brownout*, which dims optional content to keep the core of a cloud application up under load (Klein et al., 2014).
+The chapter calls these "crumple zones," and asks for a "degradation profile": "calculate how much the service slows down, determine when users will actually notice, and establish whether the system goes completely dark or suffers catastrophic data loss" [7]. The table of memory modes below is a degradation profile in that sense. The idea has an academic name too: *brownout*, which dims optional content to keep the core of a cloud application up under load (Klein et al., 2014).
 
 For memory, the difference matters [argued]:
 
@@ -1014,6 +1019,8 @@ The same chapter warns that "graceful degradation shouldn't trigger very often�
 - **Measured savings fall short of targets.** In Defcon's region-drain tests at the 10% level, measured savings were "3.2% for Feed, 2% for TAO, 8% for Memcache, and 6% for Graph Search" (Meza et al., 2023). Those are resource savings in general, not memory alone.
 - **They test it on a schedule.** "We execute a Defcon service test on 100% of users quarterly." Each team also tests at limited scale "at least once every three months" (Meza et al., 2023).
 - **Shed the speculative first.** Netflix described splitting playback requests into those a user starts and pre-fetches made while browsing. Pre-fetches "only get excess capacity." Under injected faults, "user-initiated requests maintain a 100% availability and only prefetch requests are throttled" (Mendiratta et al., 2024, provider's account).
+- **Build the knobs before the crisis.** In the chapter's case study of Google Meet during COVID-19, the team built playbooks "to degrade gracefully by reducing video or audio quality, or dropping video entirely, if demand exceeded supply." "Building these control knobs in advance allowed us to make reasoned compromises before a crisis forced our hand" [7]. Jennifer Mace's "generic mitigations," which the chapter cites, are the same habit for outages.
+- **Measure every shed.** The chapter: "Always measure when demand shaping occurs, as it forms a critical part of the feedback loop that helps your business assess the value of that shed work" [7].
 - **Measure goodput, not throughput.** AWS defines goodput as "the subset of the throughput that is handled without errors." It favors "the predictable provisioned workload over the unpredictable workload," and warns that "the act of shedding load isn't free" (Yanacek, 2019, provider's account).
 - **If you don't choose, the node does.** Under memory pressure, the Kubernetes kubelet evicts first the pods whose usage exceeds their requests, by priority. If the kernel runs out first, it kills by a score set from each pod's class. Best-effort pods score 1000; guaranteed pods score -997 (Kubernetes documentation).
 
@@ -1081,7 +1088,7 @@ Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count 
 
 *Extends moves 1 and 2: the growth nobody declares.*
 
-Most memory isn't granted through a declaration. It arrives on the organic path: a trend rolled forward, a standing growth rule, an automatic top-up, a default machine shape, a renewal at last year's grant plus growth. Organic growth is the kind that comes from "the natural adoption and usage of your product by customers" (Hixson and Guliani, via the seed paper [6]).
+Most memory isn't granted through a declaration. It arrives on the organic path: a trend rolled forward, a standing growth rule, an automatic top-up, a default machine shape, a renewal at last year's grant plus growth. Organic growth is the kind that comes from "the natural adoption and usage of your product by customers" (Hixson and Guliani, via the seed paper [6]). The SRE book's second edition sorts demand three ways. *Organic* demand is "the natural increase in demand over time as a service gains and retains users or accumulates more data." *Planned inorganic* demand covers launches, promotions and known events. *Unplanned inorganic* demand covers surges nobody scheduled. Its answer for the last kind "relies on buffer capacity, automatic scaling and deployment, and demand shaping" (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory shortage, automatic scaling has little to draw on. Buffers and shaping carry the load [argued].
 
 The seed paper aims its discipline at step changes. Organic demand goes to a statistical baseline: "smooth the organic baseline statistically, keep a register of discontinuities, and declare launches" (Section 5.3). A launch joins that baseline once its ramp is complete (Section 5.4). In a normal year, that is right. The organic path is cheap on purpose, and nobody reviews every trend line.
 
@@ -1116,7 +1123,7 @@ In a shortage, it becomes the largest claim nobody has looked at [argued]. Five 
 
 **Pull the steps out.** Any jump in a trend larger than a set size goes to the discontinuity register (mechanism 6). If it is a launch, it becomes a declaration (mechanism 12). Then it is ranked like one.
 
-**Keep it light.** The organic path is cheap because it isn't reviewed line by line. Review by exception: the largest services, the fastest trends, and every automatic rule once. Leave the rest on the formula [argued]. One published trace supports it: "the top 1% of jobs consume over 99% of resources" (Tirmazi et al., 2020). A few reviews cover most of the memory.
+**Keep it light.** The organic path is cheap because it isn't reviewed line by line. Review by exception: the largest services, the fastest trends, and every automatic rule once. Leave the rest on the formula [argued]. The SRE book's second edition gives the same rule: "Large or critical services warrant sophisticated modeling," while smaller ones "benefit from simpler methods, such as shared buffers" [7]. One published trace supports it: "the top 1% of jobs consume over 99% of resources" (Tirmazi et al., 2020). A few reviews cover most of the memory.
 
 ### For example
 
@@ -1171,7 +1178,7 @@ Split the traffic before you fit it ([dissect the traffic](#dissect-the-traffic)
 Two series that both grow will correlate, whether one drives the other or not. A high correlation of levels proves little [argued].
 
 - **Correlate the changes, not the levels.** Compare month-over-month changes in memory with changes in the driver. A real driver moves with memory in the short run too. Forecasters call the trap spurious regression [56]. Take out the season first, and leave out the month a lever landed, or both will blur the test.
-- **Watch the ratio.** Memory per unit of driver should hold steady, or move only when something changed. A ratio that drifts every month is a sign of the wrong driver.
+- **Watch the ratio.** Memory per unit of driver should hold steady, or move only when something changed. A ratio that drifts every month is a sign of the wrong driver. The SRE book's second edition makes this a standing alert: "Continuously calculate and graph the ratio of infrastructure usage to product demand," and alert when it changes. That "can help you catch performance regressions and unexpected shifts in usage patterns" [7].
 - **Check the residuals by season.** A driver that explains the year but misses every December misses the month that matters.
 
 ### Which percentile
@@ -1179,7 +1186,7 @@ Two series that both grow will correlate, whether one drives the other or not. A
 "Use the peak" needs a number. Two different percentiles are at work, and they answer different questions [argued]:
 
 1. **A percentile of use: what the service needs.** Take used memory over a window and read a high percentile, such as the 95th or 99th.
-2. **A percentile of the forecast: what you buy against.** A forecast is a range. The SRE chapter asks for percentile forecasts, backtested, to choose a "target confidence level" (Section 3) [7].
+2. **A percentile of the forecast: what you buy against.** A forecast is a range. The SRE chapter asks for "probabilistic forecasts" in percentiles, "p50 for the median, p95 or p99 for high-confidence upper bounds." It asks for backtests to choose a "target confidence level" (Section 3) [7].
 
 Both are the chapter's "explicit risk tolerance" turned into a number. Name the percentile, and you have named the risk you accept [argued].
 
@@ -1292,6 +1299,8 @@ The same invented service shows it. Let its growth rate wander a little each mon
 Going from a two-quarter to a four-quarter lead time raises the typical error by three-quarters, and nearly doubles the bad tail. Errors that cancelled month to month would grow with the square root of the distance: about 1.4 times. These grow faster because a growth-rate error persists, "like a ship one degree off course" (Section 6.3).
 
 **The trend form can cost more than the noise.** The same forecast on a straight-line trend ran low: 9.3% at six quarters, 20.7% in the bad tail. With no wander at all, it still missed by 7.4%. A straight line fitted to growth that compounds falls further behind each month. Check the trend form in the back-test before you blame the service [argued].
+
+The SRE book's second edition makes the same point from the other side. "Another way to improve accuracy is by accelerating your supply chain and reducing provisioning latency, thereby shrinking the window of time for which you actually need to predict capacity" (Gordon, Kirby, Hixson et al., 2026) [7]. A memory shortage runs that advice backwards: the window grows, and accuracy shrinks with it.
 
 So at these lead times, accuracy is out of reach. Stop chasing the point, and plan the range [argued]:
 
@@ -1773,7 +1782,7 @@ Region failover makes the second point sharper. The case computes about +33% loa
 
 ### Is renting insulation?
 
-Partly. Renting shields the base and exposes the peaks [argued].
+Partly. Renting shields the base and exposes the peaks [argued]. The SRE book's second edition explains why: "the very events driving your traffic spikes might simultaneously strain your cloud provider's resources, and they may not be able to meet every uncontracted customer demand." Capacity already spun up is "far more reliable and expedient during major cloud disruptions than relying on autoscaling when the rest of the internet is trying to scale at the same time" [7].
 
 **Where renting shields it:**
 - **The provider carries the inventory risk.** Popcorn Pajamas signs no allocation with memory makers, holds no price floors, and owns no memory bought at the peak.
@@ -1838,7 +1847,7 @@ Customers meet a shortage through APIs before any planner calls them. Nearly eve
 
 ### Capacity is not quota
 
-Quota is permission. Capacity is hardware. All three large clouds document the difference:
+Quota is permission. Capacity is hardware. The SRE book's second edition credits two public guides on the same distinction, by Lauren van der Vaart for Google Cloud (2022) and Pappu Yadav for Microsoft Learn (2025) [7]. All three large clouds document the difference:
 
 - **AWS** returns `InsufficientInstanceCapacity` when it "does not currently have enough available On-Demand capacity to fulfill your request." Its advice is to wait, ask for fewer instances, drop the zone, or try "a different instance type" (AWS documentation).
 - **Google Cloud** returns codes such as `ZONE_RESOURCE_POOL_EXHAUSTED` when a zone lacks the hardware. It says more quota won't fix them. Some errors list other zones to try (Google Cloud documentation).
@@ -1955,6 +1964,7 @@ A dashboard for the forum, while the shortage lasts [argued]. Fifteen lines, in 
 - **A relaxed level nobody restored.** An internal target was eased "for the shortage," with no date. A new service is built on the eased level.
 - **The security reserve raided.** It looked idle for two quarters, so a claw-back took it. The attack came in the third.
 - **A forecast fitted through the break.** The trend reads a landed lever as slower growth, and next year's order comes in short.
+- **The people run out first.** A two-year shortage is a long incident. The chapter's Meet case found that "The most critical signal was our people," and lists "Pay attention to burnout" among its lessons [7]. Rotate the forum's roles, and keep redundancy in key people, not only in servers.
 
 ## What earlier shortages taught
 
@@ -2066,7 +2076,7 @@ The published work covers pieces. The practice's contribution is to join them to
 **G. Bidding agents in an internal market.** Each product's agent bids for memory at what memory is worth to that product, inside floors people set. The market clears often, perhaps hourly. The forum watches prices, not individual asks. A rising price is the earliest sign of where memory binds.
 *Needs first:* the shadow price (the lever ladder), agreed floors, and a budget for each agent. The budgets are the policy: whoever sets them has made the allocation. The one public market of this kind ran periodic auctions with people bidding (Stokely et al., 2009). This is the boldest design. Start it in shadow, beside the ranked list, and compare.
 
-**H. The lessons reader.** A shortage brings work most teams have never done: bridges past decommission, re-packs at scale, smaller caches, harvests, new tiers. The fleet has done some of it before, somewhere, and wrote it down in postmortems nobody rereads. An agent reads the whole archive: incident postmortems, planning-miss reviews and change records. Before a risky lever starts, it finds the closest past cases. It lists what went wrong, the actions written then, and whether those actions were ever done [argued].
+**H. The lessons reader.** A shortage brings work most teams have never done: bridges past decommission, re-packs at scale, smaller caches, harvests, new tiers. The fleet has done some of it before, somewhere, and wrote it down in postmortems nobody rereads. An agent reads the whole archive: incident postmortems, planning-miss reviews and change records. Before a risky lever starts, it finds the closest past cases. It lists what went wrong, the actions written then, and whether those actions were ever done [argued]. The SRE book's second edition asks for the same habit by hand: "Consider how capacity forecasting and uncertainty management contributed to incidents in your postmortems" [7].
 *Needs first:* a postmortem archive it is allowed to read, and planning misses written up the same way as outages (Section 10.2). Most archives cover outages, not forecasts. Start writing planning postmortems now.
 *Caution:* an archive reflects what got written down. Use it to ask better questions before a change, not to assign blame after one. A blameless archive stays honest only while it stays blameless.
 
@@ -2097,7 +2107,7 @@ Automation runs the rules faster. It doesn't choose them [argued].
 
 - **The rules stay with people.** Floors, ranking classes, the shortage rule and the landing rule are agreed in advance, by the people with the decision rights (Section 9.2). The solver executes them. It never sets them.
 - **A model's number is still an agreement.** A predicted peak or coefficient moves someone's plan. It needs an owner who accepts it, like any coefficient ([principles](principles.md)).
-- **Mistakes spread faster.** An automated claw-back that is wrong is wrong everywhere at once. Roll out in shadow first, one service and one site at a time, with a switch to turn it off. The far-memory and TPP papers did the same.
+- **Mistakes spread faster.** The SRE book's second edition: "While rules-based automation can be trusted to deliver predictable and repeatable results, agents can behave in surprising ways" [7]. An automated claw-back that is wrong is wrong everywhere at once. Roll out in shadow first, one service and one site at a time, with a switch to turn it off. The far-memory and TPP papers did the same.
 - **Every move is logged with its reason.** The decision log records what the algorithm did and why, and every human override (mechanism 10).
 - **Bad data gets worse faster.** An optimizer trusts the ledger. Build the ledger and the baseline first (move 1), then automate.
 - **The tools use memory too.** Models that serve planners run on the same short fleet. They are small next to the savings, but count them.
@@ -2126,7 +2136,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 
 **On whose work this builds.** This note stands on the work of others, and names them where it uses them. Its debts run widest to:
 
-- **Site reliability engineering:** both editions of the SRE book. That means its editors, Beyer, Jones, Petoff and Murphy, joined by Leng and Huska for the second edition. It means the authors of the chapters used here, on service levels, overload, cascading failures, risk and postmortems. Above all, it means the second edition's capacity planning chapter, the source this note leans on most. Its authors are Andy Gordon, Chris Kirby, David Hixson, Dice Ephemera, Frank Szczerba, Jessica McCarthy, Katie Poskaitis, Nick Soda, Rob Whitaker, Samantha Schaevitz, Sierra Ventuleth, Stephanie Yan, Thais Melo and Thomas Voß, with Carmela Quinito.
+- **Site reliability engineering:** both editions of the SRE book. That means its editors, Beyer, Jones, Petoff and Murphy, joined by Leng and Huska for the second edition. It means the authors of the chapters used here, on service levels, overload, cascading failures, risk and postmortems. Above all, it means the second edition's capacity planning chapter, the source this note leans on most. Its authors are Andy Gordon, Chris Kirby, David Hixson, Dice Ephemera, Frank Szczerba, Jessica McCarthy, Katie Poskaitis, Nick Soda, Rob Whitaker, Samantha Schaevitz, Sierra Ventuleth, Stephanie Yan, Thais Melo and Thomas Voß, with Carmela Quinito. This note borrows its demand categories, its supply dimensions, its latency-tolerance tag, its crumple zones, its pooling, its two case studies (Google Meet during COVID-19, and scaling for the AI age) and its principles. Its closing sentence could stand for this note too: capacity planning's "objective is to engineer systems that reduce the variance introduced by these risks while giving you as much flexibility as possible to avoid paying the full cost of simply buying your way out of the problem."
 - **Cluster management and efficiency:** the teams behind Borg, Autopilot and overcommit by peak prediction at Google; TMO, Tectonic, Twine, RAS, Defcon and FBDetect at Meta; Coach, Harvest VMs and Pond at Microsoft; Netflix's load shedding; and the Amazon Builders' Library.
 - **Operations research and forecasting:** Little's law; Eppen on pooling; Jordan and Graves on chaining; Lee, Padmanabhan and Whang on the bullwhip effect; Holt, Winters, Box and Jenkins, and Hyndman and Athanasopoulos on forecasting; Kahneman, Lovallo and Flyvbjerg on the outside view; Weinman on the economics of the cloud.
 - **Capacity planning as a practice:** Hixson and Guliani's writing on capacity, and the seed paper's own sources.
@@ -2321,6 +2331,12 @@ Where this note adds something, it says so with [argued]. Where it doesn't, the 
 
 *The capacity planning chapter:*
 - Gordon, A., Kirby, C., Hixson, D., Ephemera, D., Szczerba, F., McCarthy, J., Poskaitis, K., Soda, N., Whitaker, R., Schaevitz, S., Ventuleth, S., Yan, S., Melo, T., & Voß, T., with Quinito, C. (2026). *Capacity planning.* Chapter 15 in Beyer, B., Jones, C., Leng, C., Huska, D., Petoff, J., & Murphy, N. R. (eds.), Site Reliability Engineering, 2nd ed. O'Reilly (reference [7] in the seed paper): https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch15.html
+
+*Cited by the capacity planning chapter, and credited here through it:*
+- Weinman, J. (2012). *Cloudonomics: The business value of cloud computing.* Wiley. Chapter 15 is the chapter's source for the peak of sums.
+- Mace, J. *Generic mitigations: A philosophy of duct-tape outage resolution.* O'Reilly: https://www.oreilly.com/content/generic-mitigations/
+- van der Vaart, L. (9 September 2022). *Managing capacity, quota, and stockouts in the cloud: Concepts and tips.* Google Cloud, provider's account.
+- Yadav, P. (27 May 2025). *How to fix cloud provider resource stockout while creating a cluster in Azure Databricks.* Microsoft Learn, provider's account.
 
 *Classics this note leans on:*
 - Little, J. D. C. (1961). *A proof for the queuing formula: L = λW.* Operations Research 9(3):383–387: https://ideas.repec.org/a/inm/oropre/v9y1961i3p383-387.html
