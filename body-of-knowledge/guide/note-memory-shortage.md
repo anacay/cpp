@@ -27,7 +27,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
-A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–11 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
+A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–12 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rules* 1–10 are for one company trading cloud against AI. *Designs* A–H and *levels* 0–4 are in the last section. *Mechanisms* 1–13 are the seed paper's.
 
 ## The seed
 
@@ -670,6 +670,30 @@ For example, invented and illustrative: a cache holds 1 TB of data per region. I
 5. **Date it, and watch the public signal.** Each relaxed target is a workaround with a restore date, tracked until it is reversed. If the public error budget starts to burn, restore first and ask later.
 6. **Log it as a decision.** The forum records what was relaxed, the GB it freed and the margin it spent. The business sets availability targets, not the planner: "The business or the product must establish the system's availability target" (Section 10.2) [79].
 
+### 12. Question isolation that strands memory
+
+Isolation is a best practice for good reasons: bulkheads, cells, separate pools for production and the rest, guaranteed resources, dedicated hosts, no memory shared between tenants. Each one also keeps its own headroom. Headroom in separate pools doesn't pool. In a shortage, some isolation costs more memory than the risk it removes [argued].
+
+The published evidence is old but plain. Borg's authors found that "segregating prod and non-prod work would need 20–30% more machines in the median cell," and that "using smaller cells would require significantly more machines." Some users still "petitioned to use dedicated machines or cells" [17]. The seed paper gives the reason: pooled safety stock grows with the square root of the number of pools, not with the number (Section 6.3). AWS's guidance on cells says the same thing from the other side: where you draw cell boundaries "has a profound impact on the resiliency, cost, and architecture of your workload" (AWS Well-Architected).
+
+| Isolation practice | Why it's there | What it costs in memory | In a shortage [argued] |
+|---|---|---|---|
+| Separate pools for production and the rest | Noisy neighbors, safety | Each pool carries its own headroom | Share machines, with priority and preemption. Let other work fill production's headroom as the preemptible class ([rule 5](#ten-rules-for-the-trade-off)) |
+| Many small cells | A small blast radius | Spare memory in every cell | Keep the cells; lend their spare memory across cells with recall ([tool 7](#7-lend-memory-with-a-recall-date)). Don't shrink cells now |
+| A dedicated pool per team | Ownership and predictability | Stranded memory, no pooling | Merge pools whose only reason is ownership. Keep budgets and showback separate on shared machines |
+| Guaranteed resources for everything | Predictable performance | Memory reserved but idle can't be borrowed. Kubernetes' Guaranteed pods "may not acquire resources beyond their specified limits" | Keep it for critical, latency-intolerant paths. Let tolerant work burst ([move 4](#4-free-memory-in-the-fleet)) |
+| Dedicated hosts | Compliance, licensing, security | A whole host's memory for one tenant | Keep it where a rule requires it. Review it where it was a preference |
+| No memory shared between tenants | Side channels: VMware turned off page sharing between VMs by default for security reasons | Duplicate copies of the same pages | Keep it off between tenants. Within one trust boundary, the security team decides |
+
+**Rules for questioning isolation** [argued]:
+
+1. **Sort each boundary by its reason:** security and compliance, blast radius, performance, or habit. Security and compliance stay. Habit goes first.
+2. **Never trade security isolation for memory.** As with durability (tool 11), a breach doesn't come back when the shortage ends.
+3. **Replace isolation with priority where you can.** Shared machines with preemption give other work production's headroom without touching production. That is how Borg shares cells [17].
+4. **Keep the blast radius; share the headroom.** Cells keep their failure boundaries. Their spare memory sits on the shelf, lent with recall ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
+5. **Separate the books, not the machines.** Teams can keep their own budgets, ledgers and showback on shared hardware.
+6. **Re-check failure domains after any merge.** A merged pool is a larger failure domain ([what each lever risks](#what-each-lever-risks)).
+
 ### Starting in the first 30 days
 
 1. **Week 1.** Build the memory ledger for the ten largest memory users (move 1). Tag each with its latency tolerance beside its criticality (move 4).
@@ -936,6 +960,7 @@ Every lever spends something that isn't memory. Know what, and how to back out, 
 | Pool across servers | A shared device | One pool failure reaches many servers | Keep pools small; count a pool as a failure domain | Slow: it is hardware |
 | Reuse old modules | Error rate | More memory errors and repairs | Test, track each module, use error correction | Pull the module |
 | Relax an internal service level | Margin between internal and public promises | The public promise breaks; an internal consumer had built on the old level | Chain arithmetic first; agree it with consumers; never durability or security | Restore the level; minutes to days |
+| Merge isolated pools | A larger blast radius; noisy neighbors | One pool's failure or overload reaches more work | Never merge across security boundaries; priority and preemption; re-check failure domains | Split again; days |
 | Bridge past decommission | Power, space, repair effort | Failures rise; the bridge never retires | A retire date and an owner before it starts (Section 6.4) | Retire on the date |
 
 Three published results set expectations:
@@ -1770,7 +1795,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 6: netting, and the reclaim that doesn't happen.
 - Section 6.1: the common unit, the shadow price, stranding, re-shaping and firmness classes.
 - Section 6.2: supplier rationing, padding as the rationing game, buying the base and holding options, fungibility spent down the chain, and substitution tables.
-- Section 6.3: buffers, sized and owned; six kinds; a draw on stock as a debt with a date.
+- Section 6.3: buffers, sized and owned; pooling by the square root; six kinds; a draw on stock as a debt with a date.
 - Section 6.4: bridges and clearing.
 - Section 6.5 and Section 6.7: lead times, commit points, supply stages and shortfall tolerance.
 - Section 6.6: shared drivers, and the slipped launch as the common timing miss.
@@ -1877,6 +1902,9 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Brooker, M. (2019). *Timeouts, retries, and backoff with jitter.* Amazon Builders' Library, provider's account: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
 - Forero Cuervo, A. (2017). *Handling overload.* Chapter 21 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/handling-overload/
 - Cloudforce One (11 August 2026). *Cloudflare DDoS threat report H1 2026.* Cloudflare blog, provider's account: https://blog.cloudflare.com/ddos-threat-report-2026-h1/
+- Amazon Web Services. *Reducing the scope of impact with cell-based architecture: cell design.* AWS Well-Architected, provider documentation: https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-design.html
+- Kubernetes. *Pod quality of service classes.* Project documentation: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
+- VMware (Broadcom). *Security considerations and disallowing inter-virtual machine transparent page sharing.* Knowledge base article 2080735, provider documentation: https://knowledge.broadcom.com/external/article?legacyId=2080735
 - Jones, C., Wilkes, J., Murphy, N., & Smith, C. (2017). *Service level objectives.* Chapter 4 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/service-level-objectives/
 - Yoon, D. Y., Wang, Y., Yu, M., et al. (2024). *FBDetect: Catching tiny performance regressions at hyperscale through in-production monitoring.* SOSP '24: https://tangchq74.github.io/FBDetect-SOSP24.pdf
 - Tran, T., & Zetune, M. (16 April 2026). *Capacity efficiency at Meta: How unified AI agents optimize performance at hyperscale.* Engineering at Meta, provider's account: https://engineering.fb.com/2026/04/16/developer-tools/capacity-efficiency-at-meta-how-unified-ai-agents-optimize-performance-at-hyperscale/
