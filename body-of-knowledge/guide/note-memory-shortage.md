@@ -23,7 +23,7 @@ The note runs in five parts. Read it in order the first time; come back to any p
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
 2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
-3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; and a streaming service from Case 2.
+3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; a streaming service from Case 2; and APIs in a shortage, on both sides of the interface.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
@@ -1351,31 +1351,7 @@ The seed paper names the root pattern. Padded asks are "a rational response to e
 
 For example, invented and illustrative: one region's memory-rich family runs out at noon. By evening, requests for the same family in the next region are up 40%. That region runs out too. Half the new requests come from customers who already hold capacity in the first region. Tiered fallbacks and a retry limit would have spread the 40% across three families and two regions.
 
-### How the APIs feel it
-
-Customers meet a shortage through APIs first. Two kinds feel it: the control-plane APIs that provision capacity, and the service APIs that answer requests, AI inference above all. Each provider's documents below are quoted for their terms only.
-
-**1. Capacity errors are not quota errors.** Quota is permission. Capacity is hardware. All three large clouds document the difference:
-
-- **AWS** returns `InsufficientInstanceCapacity` when it "does not currently have enough available On-Demand capacity to fulfill your request." Its advice is to wait, ask for fewer instances, drop the zone, or try "a different instance type" (AWS documentation).
-- **Google Cloud** returns codes such as `ZONE_RESOURCE_POOL_EXHAUSTED` when a zone lacks the hardware. It says more quota won't fix them. Some errors list other zones to try, and an instance flexibility policy can name fallback machine types (Google Cloud documentation).
-- **Azure** returns `AllocationFailed`: "We do not have sufficient capacity for the requested VM size in this region." It warns that "When an allocation has a large number of restrictions, there's a higher chance of failing to find free resources since the available resource pool is smaller." It recommends on-demand capacity reservations (Microsoft documentation).
-
-Two readings for this note [argued]. The memory-rich shapes are the ones that run out first in this scenario. And every constraint a customer adds narrows the pool, which is fungibility spent on the customer's side ([supply that won't swap](#supply-that-wont-stretch-and-wont-swap)).
-
-**2. Retries hit the control plane's own limits.** Provisioning APIs are rate-limited too. AWS throttles with a token bucket and returns `RequestLimitExceeded`. It recommends "an exponential backoff algorithm," with "a maximum delay interval, as well as a maximum number of retries," and jitter "to prevent successive collisions." It notes that higher limits for launching instances "aren't guaranteed" (AWS documentation). In a crunch, autoscalers retrying capacity errors spend that budget fast ([how customers adjust](#how-customers-adjust-and-the-strain-it-puts-on-the-provider)).
-
-**3. AI inference APIs ration memory as rate limits.** Serving a model holds accelerator memory for every request in flight, more for long contexts ([two memories are short](#4-free-memory-in-the-fleet)). When it runs short, the API says so. One provider documents a 529 `overloaded_error`: "The API is temporarily overloaded," which "can occur when the API experiences high traffic across all users." It adds that "A sharp increase in usage can also cause a 429 even while you're under your rate limits" (Anthropic, API documentation). In this scenario, expect tighter limits and higher prices where requests hold the most memory: long contexts and long-lived caches [argued].
-
-**What a planner does with this** [argued]:
-
-| As the customer | As the provider |
-|---|---|
-| Count capacity errors by shape, region and hour. They are a supply signal, not a bug | Keep capacity errors distinct from quota errors, in code and in words |
-| Keep a list of fallback shapes, matched by memory per core, and drop constraints you don't need | Name alternatives in the error: other zones, other shapes |
-| Reserve capacity for the peaks you can't miss ([is renting insulation?](#is-renting-insulation)) | Return when to retry, and honor it in your own SDKs |
-| Back off with jitter, and cap retries | Limit sudden ramps, so one customer's surge doesn't become everyone's error |
-| For AI APIs, budget context length and cache retention like memory, because they are | Price long contexts and cache retention at memory's shadow price |
+Customers feel all of this first through the provider's APIs. [APIs in a shortage](#apis-in-a-shortage) covers both sides of that interface.
 
 ### The example: one quarter, three orders
 
@@ -1507,6 +1483,78 @@ The case's [practice page](case-popcorn-pajamas-practice.md) ends with seven pla
 
 **Working if:** every stream has a memory coefficient, the live calendar's memory is reserved at its commit point, and no capacity cache on the request path is trimmed without a test.
 
+## APIs in a shortage
+
+*Where you sit, seen through the interface: what customers see, and what providers sell.*
+
+Customers meet a shortage through APIs before any planner calls them. Nearly every mechanism in this note has an API face: a floor is a reservation, the preemptible class is interruptible capacity, a named gap is a capacity error. This section maps them, from the providers' own public documents, quoted for their terms only. The mapping and the advice are this note's [argued].
+
+### Two planes
+
+- **The control plane** provisions capacity: create, resize, reserve. In a shortage it fails with capacity errors, and it throttles callers who retry too hard.
+- **The data plane** serves requests. In a shortage it fails with overload, rate limits and slower answers. AI inference is where memory shows most directly, because every request in flight holds accelerator memory.
+
+### Capacity is not quota
+
+Quota is permission. Capacity is hardware. All three large clouds document the difference:
+
+- **AWS** returns `InsufficientInstanceCapacity` when it "does not currently have enough available On-Demand capacity to fulfill your request." Its advice is to wait, ask for fewer instances, drop the zone, or try "a different instance type" (AWS documentation).
+- **Google Cloud** returns codes such as `ZONE_RESOURCE_POOL_EXHAUSTED` when a zone lacks the hardware. It says more quota won't fix them. Some errors list other zones to try (Google Cloud documentation).
+- **Azure** returns `AllocationFailed`: "We do not have sufficient capacity for the requested VM size in this region." It warns that "When an allocation has a large number of restrictions, there's a higher chance of failing to find free resources since the available resource pool is smaller" (Microsoft documentation).
+
+So a granted quota is an *uncommitted* approval in the seed paper's sense, "a firmness class of its own" (Section 6.1). The memory-rich shapes fail first in this scenario. And every constraint a customer adds narrows the pool: fungibility spent on the customer's side ([supply that won't swap](#supply-that-wont-stretch-and-wont-swap)).
+
+### What providers sell, and what it becomes in a shortage
+
+Providers already sell the note's mechanisms as products:
+
+| Product | What the provider says it is | The note's mechanism | In a memory shortage |
+|---|---|---|---|
+| On-demand capacity | Whatever is free now | The row with no floor ([three orders](#the-example-one-quarter-three-orders)) | Fails first, on memory-rich shapes, at the peak |
+| Capacity reservations | Azure: "reserve compute capacity in advance, ensuring that your VMs can be deployed as needed" | A floor, the protected row | Sold out early; reserved-but-idle capacity grows as customers hold on |
+| Scheduled capacity | AWS Capacity Blocks "reserve GPU-based accelerated computing instances on a future date" | A dated commit at the commit point (mechanism 13) | Peaks booked months ahead; the decision moves earlier |
+| Interruptible capacity | AWS: "Amazon EC2 can interrupt your Spot Instance when it needs it back" | The preemptible class ([rule 5](#ten-rules-for-the-trade-off)) | Interruptions rise as memory tightens. The cheapest supply gets less dependable |
+| Flexible requests | AWS: "you can specify a set of instance attributes that describe your compute requirements," such as minimum memory. Google Cloud's flexibility policy names fallback machine types | Fungibility kept on purpose | The customer's best defense: let the provider place you wherever memory is |
+| Slower, cheaper inference | Some providers sell a lower tier: cheaper and slower, and free to refuse a request when capacity is short | The latency-tolerance tag ([move 4](#4-free-memory-in-the-fleet)) | The provider sells off-peak memory to work that can wait |
+| Batch inference | Anthropic's Message Batches: charged "at 50 percent of the standard API prices," results within 24 hours | Moving work off the peak (move 5) | The cheapest way to buy memory-time |
+| Cache retention | Anthropic's prompt cache: 5-minute writes at "1.25 times the base input tokens price," 1-hour writes at "2 times" | A retention rule priced in GB-hours ([move 4](#4-free-memory-in-the-fleet)) | A public price for keeping memory warm. Expect it to track memory's shadow price |
+
+The last three are the clearest public signs that memory is priced by time as well as size. Holding context longer costs more; waiting longer costs less [argued].
+
+### Overload and retries
+
+In a shortage, capacity errors and overload arrive together, at the peak. Retries decide whether a memory shortfall stays a shortfall or becomes an outage.
+
+- **Retries add load exactly when load is the problem.** "When failures are caused by overload, retries that increase load can make matters significantly worse." The same author recommends retrying "at a single point in the stack," and jitter that "adds some amount of randomness to the backoff" (Brooker, AWS Builders' Library, 2019).
+- **Budget them.** Google's SRE book caps retries at "up to three attempts" per request, and retries a request only while a client's retry ratio stays "below 10%." Clients throttle themselves once requests run "K times as large as accepts," with K about 2 (Forero Cuervo, 2017).
+- **Tag criticality in the request itself.** The same chapter found that "four values were sufficiently robust to model almost every service," from CRITICAL_PLUS down to SHEDDABLE. That is the criticality tag of move 4, carried on every call, so the server sheds the right work first.
+- **The control plane has its own budget.** AWS throttles its EC2 API with a token bucket, returns `RequestLimitExceeded`, and recommends "an exponential backoff algorithm" with "a maximum number of retries" (AWS documentation). Autoscalers that retry capacity errors spend that budget fast ([how customers adjust](#how-customers-adjust-and-the-strain-it-puts-on-the-provider)).
+- **Say when to come back.** A `Retry-After` header turns a crowd of retries into a schedule. Clients that honor it, and SDKs that default to it, keep the next minute calmer.
+
+### AI inference APIs
+
+Serving a model holds accelerator memory for every request in flight, and more for long contexts. When that memory runs short, the API says so. One provider documents a 529 `overloaded_error`, which "can occur when the API experiences high traffic across all users." It adds that "A sharp increase in usage can also cause a 429 even while you're under your rate limits" (Anthropic, API documentation).
+
+In this scenario, expect three moves from inference providers [argued]:
+
+1. **Tighter limits where requests hold the most memory:** long contexts, long-lived caches, many requests in flight.
+2. **More tiers:** a protected tier for work that can't wait, and cheaper, interruptible or batch tiers for work that can.
+3. **Prices that follow memory-time,** as cache retention already does.
+
+### What a planner does with this
+
+| As the customer | As the provider |
+|---|---|
+| Count capacity errors by shape, region and hour. They are a supply signal, not a bug | Keep capacity errors distinct from quota errors, in code and in words |
+| Ask by attributes, with a minimum memory, not by one named shape. Drop constraints you don't need | Name alternatives in the error: other zones, other shapes |
+| Reserve the peaks you can't miss; put what can wait on interruptible, lower or batch tiers | Price the tiers so waiting is worth it, and keep the interruptible tier honest about how often it interrupts |
+| Retry at one layer, with backoff, jitter and a budget | Return when to retry, honor it in your own SDKs, and limit sudden ramps |
+| For AI APIs, budget context length and cache retention like memory, because they are | Price long contexts and cache retention at memory's shadow price |
+
+**Signals to watch,** for both sides: the capacity-error rate by shape and region, the interruption rate of interruptible capacity, the idle share of reservations, overload and rate-limit errors, and the retry ratio ([what to watch](#what-to-watch-each-week)).
+
+**Working if:** capacity errors are counted as supply data, every client retries on a budget, and work that can wait runs on the tiers built for waiting.
+
 ## What to watch each week
 
 *Part 4 of 5: running it.*
@@ -1524,7 +1572,7 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 9. **The shelf,** GB in, GB out and days waiting, by shape and site.
 10. **The field plan,** servers reworked per week against plan, and its slowest rate.
 11. **The split by kind of demand,** against its floors, with each override and what it cost.
-12. **How customers are adjusting.** Reservation conversions, the idle share of reserved capacity, capacity errors, and requests moving between regions.
+12. **How customers are adjusting.** Reservation conversions, the idle share of reserved capacity, capacity errors, interruption rates, overload errors, the retry ratio, and requests moving between regions.
 13. **Flash and disk headroom.** Free flash by pool, and disk reads per second per TB at peak, by priority class, with rebuild time.
 14. **The joint harvest,** GB of memory and TB of flash recovered per technician hour, side by side.
 
@@ -1824,6 +1872,10 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Google Cloud. *Troubleshoot resource availability errors.* Provider documentation: https://docs.cloud.google.com/compute/docs/troubleshooting/troubleshooting-resource-availability
 - Microsoft. *Troubleshoot allocation failures when you create or resize VMs in Azure.* Provider documentation: https://learn.microsoft.com/troubleshoot/azure/virtual-machines/allocation-failure
 - Anthropic. *Errors.* Claude API documentation, provider's account: https://platform.claude.com/docs/en/api/errors
+- Anthropic. *Prompt caching* and *Batch processing.* Claude API documentation, provider's account: https://platform.claude.com/docs/en/build-with-claude/prompt-caching and https://platform.claude.com/docs/en/build-with-claude/batch-processing
+- Amazon Web Services. *Capacity Blocks for ML*, *Spot Instance interruptions* and *Attribute-based instance type selection.* Provider documentation: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html and https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-mixed-instances-group-attribute-based-instance-type-selection.html
+- Brooker, M. (2019). *Timeouts, retries, and backoff with jitter.* Amazon Builders' Library, provider's account: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
+- Forero Cuervo, A. (2017). *Handling overload.* Chapter 21 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/handling-overload/
 - Cloudforce One (11 August 2026). *Cloudflare DDoS threat report H1 2026.* Cloudflare blog, provider's account: https://blog.cloudflare.com/ddos-threat-report-2026-h1/
 - Jones, C., Wilkes, J., Murphy, N., & Smith, C. (2017). *Service level objectives.* Chapter 4 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/service-level-objectives/
 - Yoon, D. Y., Wang, Y., Yu, M., et al. (2024). *FBDetect: Catching tiny performance regressions at hyperscale through in-production monitoring.* SOSP '24: https://tangchq74.github.io/FBDetect-SOSP24.pdf
