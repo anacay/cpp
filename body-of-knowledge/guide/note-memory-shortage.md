@@ -8,7 +8,7 @@ order: 6
 cadence: annual, quarterly, monthly, weekly
 altitude: envelope, region, portfolio, unit
 levels: practicing, leading, capital, supply
-seed: 3, 4, 5, 5.2, 5.3, 5.4, 6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7, 9.1, 9.2, 9.3, 10, 10.2, 10.3, 10.4, 12, 13
+seed: 3, 4, 5, 5.1, 5.2, 5.3, 5.4, 6, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 7, 9.1, 9.2, 9.3, 10, 10.2, 10.3, 10.4, 12, 13
 author: Guillermo Martinez
 reviewers:
 ---
@@ -405,7 +405,7 @@ In a long shortage, the fleet is the nearest memory supply. Order the levers by 
 Three rules make the tag useful [argued]:
 
 - **Measure the tolerance; don't assume it.** Tolerance is the room between what a service promises and what it measures at its high percentile ([which percentile](#which-percentile)). A service that promises 50 ms at p99 and runs at 30 ms has 20 ms of room. One that runs at 48 ms has almost none, however critical it is.
-- **Tag the call path, not only the service.** One service can have a tolerant batch interface and an intolerant interactive one. Tag each.
+- **Tag the call path, not only the service.** One service can have a tolerant batch interface and an intolerant interactive one. Tag each. Dissecting the traffic finds them ([dissect the traffic](#dissect-the-traffic)).
 - **Re-check the tags with the latency review.** Tolerance changes when a design changes ([reopen the latency assumption](#reopen-the-latency-assumption)). The same two tags route disk reads by priority class ([disk access has service levels too](#disk-access-has-service-levels-too)).
 
 **Weeks: take back what is held but not used.**
@@ -787,6 +787,46 @@ The per-flow part follows Little's law: what is in flight equals the arrival rat
 The cache isn't driven at all. It is a decision ([what each lever risks](#what-each-lever-risks)). Forecast it as the size the owner chose, not as a trend.
 
 So for most memory-heavy services, a stock driver beats queries per second: daily active users, GB stored, keys or models served. The seed paper's sources pick a business driver the same way, such as daily active users [7]. One fleet regressed each service on "the most-correlated business metric" (Section 3) [13].
+
+### Dissect the traffic
+
+A service's traffic isn't one stream. It is a mix of classes with different memory costs and different tolerances, and an average hides all of them. Split it, measure memory per request in each class, and the levers stop being general [argued].
+
+The mix is often not what owners assume. On one large network in late 2025, people generated 47% of HTML requests and non-AI bots 44%; AI bots averaged 4.2% over the year (Cloudflare, provider's account, December 2025). A service's own share will differ. The point is to measure it.
+
+Split along these axes:
+
+| Axis | The question | What it can reveal |
+|---|---|---|
+| Caller | Who sent it: a product, an internal service, a partner, a crawler, a health check, a retry? | Traffic nobody would pay for at the peak. The seed paper's grain problem asks the same: who caused the load (Section 5.1) |
+| Interactivity | Is a person waiting for the answer? | Batch-like work riding an interactive path. Move it to a batch tier or off the peak |
+| Latency tolerance | How much slower could it be, measured at its high percentile? | Room to compress, tier or shrink caches ([move 4](#4-free-memory-in-the-fleet)) |
+| Criticality | What happens if it fails? | What sheds first. The SRE book carries this on every request ([overload and retries](#overload-and-retries)) |
+| Freshness | How stale may the answer be? | Answers that can come from a cheaper, slower store, or be recomputed instead of kept |
+| Reuse | How often is the same data asked for? | A hot head worth keeping in memory, and a cold tail worth tiering. Web requests have long been found to follow a Zipf-like popularity curve (Breslau et al., 1999) |
+| Size and time in system | How much memory does one request hold, and for how long? | A few large or slow requests holding most of the memory in flight: long contexts, big uploads, slow clients |
+| Time and place | When and where does it peak? | Work that could move off the coincident peak, or to another region |
+
+**How to do it** [argued]:
+
+1. **Sample requests with their labels.** Caller, interface, size, duration and result. A small sample at the peak is enough to start.
+2. **Price each class in memory.** Use the four parts ([pick the driver](#pick-the-driver-memory-actually-follows)): in-flight memory is rate times time in system, plus each class's share of the cache.
+3. **Rank the classes by memory at the peak,** not by request count. A class with few requests can hold the most memory.
+4. **Tag each class** with its latency tolerance and criticality ([move 4](#4-free-memory-in-the-fleet)).
+5. **Match each class to a lever,** and give the lever an owner.
+6. **Measure again** after the lever lands, against the baseline (move 1).
+
+For example, invented and illustrative: Service X's peak traffic splits like this.
+
+| Class | Share of requests | Share of peak memory | Tolerance | Lever |
+|---|---|---|---|---|
+| Product reads, a person waiting | 60% | 55% | Low | Keep in fast memory |
+| Internal analytics scans | 8% | 20% | High; batch-like | Move to a replica, off the peak |
+| Retries | 10% | 8% | None needed | Retry budget at one layer |
+| Partner polling | 12% | 7% | High; freshness of minutes | Longer interval, or push instead of poll |
+| Crawlers and health checks | 10% | 10% | High | Serve from a cheaper tier, or rate-limit at the peak |
+
+The scans are 8% of requests but 20% of peak memory: they sweep data through the cache and evict what product reads need. Moving them off the peak, budgeting retries and slowing the polling touch 35% of peak memory without touching a single person's request. How much of that is freed depends on each lever, and is measured after it lands.
 
 ### Test the correlation honestly
 
@@ -1789,6 +1829,7 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Section 3: published driver regression, and the SRE chapter's percentile forecasts with a target confidence level.
 - Section 4: practical capacity.
 - Section 5: the variance decomposition, volume against coefficient.
+- Section 5.1: the grain problem, who caused the load.
 - Section 5.2: re-baselining as a routine.
 - Section 5.3: restating a coefficient after a split, and the organic baseline.
 - Section 5.4: a launch joining the organic baseline, and a reference class weighted toward a team's own record as it builds.
@@ -1901,6 +1942,8 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Amazon Web Services. *Capacity Blocks for ML*, *Spot Instance interruptions* and *Attribute-based instance type selection.* Provider documentation: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html, https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-interruptions.html and https://docs.aws.amazon.com/autoscaling/ec2/userguide/create-mixed-instances-group-attribute-based-instance-type-selection.html
 - Brooker, M. (2019). *Timeouts, retries, and backoff with jitter.* Amazon Builders' Library, provider's account: https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter
 - Forero Cuervo, A. (2017). *Handling overload.* Chapter 21 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/handling-overload/
+- Cloudflare (15 December 2025). *Cloudflare Radar 2025 year in review.* Cloudflare blog, provider's account: https://blog.cloudflare.com/radar-2025-year-in-review
+- Breslau, L., Cao, P., Fan, L., Phillips, G., & Shenker, S. (1999). *Web caching and Zipf-like distributions: Evidence and implications.* IEEE INFOCOM '99: https://doi.org/10.1109/INFCOM.1999.749260
 - Cloudforce One (11 August 2026). *Cloudflare DDoS threat report H1 2026.* Cloudflare blog, provider's account: https://blog.cloudflare.com/ddos-threat-report-2026-h1/
 - Amazon Web Services. *Reducing the scope of impact with cell-based architecture: cell design.* AWS Well-Architected, provider documentation: https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/cell-design.html
 - Kubernetes. *Pod quality of service classes.* Project documentation: https://kubernetes.io/docs/concepts/workloads/pods/pod-qos/
