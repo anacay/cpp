@@ -1,6 +1,6 @@
 # Release record: CPP R21
 
-A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hyperscaler of Case 3, built as a composite from public provider statements of 2025–26, faces two years of memory shortage, 2027–28, with a frontier lab, Velloran Labs, as its largest AI customer. A case page sets out the situation; a strategy page shows how the practice solves it from both seats; a third page reads it from inside the lab. Two guide pages and the Cases page link to it.
+A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hyperscaler of Case 3, built as a composite from public provider statements of 2025–26, faces two years of memory shortage, 2027–28, with a frontier lab, Velloran Labs, as its largest AI customer. A case page sets out the situation; a strategy page shows how the practice solves it from both seats; a third page reads it from inside the lab. The release also starts a new series, CPP Publications: Publication 1, "Short for everyone", condenses Case 4 into one read meant for sharing. Two guide pages and the Cases page link to it.
 
 | | |
 |---|---|
@@ -29,11 +29,18 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 
 - **/cases/kuantillion-memory-lab/: the lab's seat (new page, Case 4.2).** Velloran Labs from three chairs. The planner: a unit for each part of the plan, a delivery range by quarter, and a dated range for the training run. Finance: commitments by trigger, 2027 at three fills, cost per token, and the board's question. Engineering: training on 70%, less memory on each chip, serving levers sorted by what they spend, a floor for research, and flash. Then seven contract terms, the provider as investor and rival, other clouds, and three objections. About 3,900 words, with its own sources.
 
+- **/publications/short-for-everyone/: CPP Publication 1, version 1.0 (new).** About 5,000 words, checked by a tenth review (3 accuracy blockers, 2 build blockers, all fixed): ten findings, the public record, why a memory shortage differs, the five moves, who goes short, degrading on purpose, flash, the lab's seat, deciding under uncertainty, what to do first, and where the evidence runs out. A section for buyers who aren't the largest, and five decisions for a leader. Its own share card, a PDF copy at /files/ with bookmarks, Report JSON-LD and citation meta tags. The case page and the lab page now say customers can cut their use "with little notice", as the source does, not "leave in months".
+- **/publications/: the series index (new).**
+
 ## Other changes
 - `stage-weekly.md` and `buying-accelerators.md`: one link line each to Case 4.
 - `cases.md`: a Case 4 section.
 - `site/src/data/room.mjs`: path tag; `site/src/components/CaseBar.astro`: Case 4 tagline, and a "Lab’s seat" label for case pages ending in -lab.
-- `cases.md`: a third link under Case 4, to the lab's seat.
+- `cases.md`: a third link under Case 4, to the lab's seat, and a fourth, to Publication 1.
+- A new page kind, `publication` (`pub-*.md` → `/publications/<slug>/`), in `site/src/lib/guide.mjs`; its route, index and `site/src/data/publications.mjs`; `routes.mjs`, `lastmod.mjs`, the feed and llms.txt list it; the guide route skips it.
+- `Base.astro`: an optional per-page share card (`ogImage`, `ogImageAlt`) and `twitter:image`. Every other page keeps the site card.
+- Home page: a one-line feature for Publication 1 under the hero.
+- `Cite.astro`: an optional sources link. `check.mjs`: each publication PDF must be in dist and must not link to localhost. Publication PDFs live in `public/files/`, because `sync-paper.mjs` clears `public/downloads/` of anything that isn't the paper's.
 
 ## Rules kept
 - Public sources only; company practices are described only as published, in the past tense where the source is a paper.
@@ -42,5 +49,5 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 - No employer named as the author's. No confidential figures. Case 3 and "Second lives" unchanged; Case 2 quoted only.
 
 ## Checks
-- **Before deploy (cloud session, branch `r21`):** 108 HTML pages, all checks passed; phone width 390 and desktop 1280 with no horizontal scroll and no console errors.
+- **Before deploy (cloud session, branch `r21`):** 110 HTML pages, all checks passed; phone width 390 and desktop 1280 with no horizontal scroll and no console errors.
 - **Results:** (fill in: build on `r21` and on `main` after merge; live checks; IndexNow.)
