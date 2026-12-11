@@ -33,6 +33,12 @@ This page runs in five parts, and it is long: about four hours end to end. Read 
 
 **If you own a service or a product,** six places hold what you'll be asked for. They are [move 4](#4-free-memory-in-the-fleet), tool 3, [tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to), [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically), [what each lever risks](#what-each-lever-risks) and [degrade on purpose](#degrade-on-purpose).
 
+**If you run a plan,** start at [what changes in the numbers](#what-changes-in-the-numbers) and the [re-baseline](#first-re-baseline-the-plan). Then read moves 1 to 3, tools 1, 3 and 9, [the three orders](#the-example-one-quarter-three-orders) and [the dashboard](#what-to-watch-each-week).
+
+**If you work in supply or procurement,** four sections carry most of it: [move 3](#3-secure-what-supply-you-can), [flash supply](#supply-agreements-second-sources-and-qualification), [where the seats collide](#the-other-seat-velloran-labs-side-of-the-contract) and [when it ends](#when-it-ends).
+
+**If you came for the engineering,** start at [move 1](#1-measure-the-memory-you-hold). Then read [move 4](#4-free-memory-in-the-fleet), [what each lever risks](#what-each-lever-risks), [degrade on purpose](#degrade-on-purpose) and [flash in 2027–28](#flash-in-2027-28-the-same-problems-harder).
+
 A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–13 make efficiency the real supply. *Readings* 1–8 are what carries over from Case 3. *Rule 1* to *rule 10*, cited by number, are always the ten rules for one company trading cloud against AI. Other numbered rules stay inside their own section. *Shifts* 1–10, *designs* A–H and *levels* 0–4 are in [what AI and automation can change](#what-ai-and-automation-can-change). The *stages* Light, Region and Stress are in [degrade on purpose](#degrade-on-purpose). *Mechanisms* 1–13 are the seed paper's.
 
 ## The seed
@@ -1390,7 +1396,7 @@ For example, suppose 2,000 servers each need two more modules in empty channels.
 ### Plan the floor work like any supply
 
 - **Order the work by GB per technician hour.** A server with empty channels gains memory in one visit, without removing anything. A swap takes longer and needs the old modules handled. Do the first kind first [argued].
-- **Use the crews a shortage frees, if it frees any.** Where deliveries slow, less turn-up work arrives, and the same crews can harvest and rework. Where servers land part-filled, plan second visits instead. Plan either move, rather than finding it by accident [argued].
+- **Use the crews a shortage frees, if it frees any.** Where deliveries slow, less turn-up work arrives, and the same crews can harvest and rework. Where servers land part-filled, plan second visits instead. Plan either move, rather than finding it by accident [argued]. An older, bridged fleet also raises repair tickets, and those draw on the same crews [argued].
 - **Batch remote sites.** Where work is done by a colocation provider's staff on request, each request has a cost and a wait. Send one large, planned request, not many small ones [argued].
 - **Book the field plan in the supply plan of record** (mechanism 11). Each batch has a date, a GB figure and an owner, and it is scored promised against actual, like any supplier.
 
