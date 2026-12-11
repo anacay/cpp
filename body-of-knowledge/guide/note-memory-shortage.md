@@ -22,7 +22,7 @@ reviewers:
 The note runs in five parts. Read it in order the first time; come back to any part on its own after.
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
-2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, and what each lever risks. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
+2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, making efficiency the real supply, questioning the organic plan, and forecasting organic memory from its driver. Service X through 2027, what each lever risks, and degrading on purpose. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together.
 3. **Where you sit.** Inside a company that sells cloud and builds AI; if you are not the largest buyer; a streaming service from Case 2; and APIs in a shortage, on both sides of the interface.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
@@ -1117,7 +1117,7 @@ Three published results set expectations:
 - **A memory shortfall fails hard.** A service short of CPU slows down. A service short of memory is killed. So keep more margin on memory limits than on CPU limits.
 - **Spares are stock too.** Replacement modules come from the same short supply. Size the spares pool before anyone harvests it, and watch repair times as a signal.
 - **Smaller machines change failure domains.** For example, if new servers carry less memory, a service needs more of them. Re-check how much one failure takes out.
-- **Plan for a stockout.** The SRE chapter says pooled services need "stockout resiliency" [7]. Decide now what each service sheds when memory can't be had.
+- **Plan for a stockout.** The SRE chapter says pooled services need "stockout resiliency" [7]. Decide now what each service sheds when memory can't be had. How, in [degrade on purpose](#degrade-on-purpose).
 - **Know which kind of cache you are shrinking.** The SRE book separates two kinds. With a latency cache, "the service can sustain its expected load with an empty cache." A service with a capacity cache "cannot sustain its expected load under an empty cache" (Ulrich, 2016). Shrinking the first costs latency. Shrinking the second costs capacity, and it shows at the next restart [argued].
 - **Write the ramp into the back-out.** After a restart the cache is empty. The same chapter's advice is to "slowly increase the load." Restoring a cache's size takes minutes. Warming it takes longer, so plan the ramp [argued].
 
@@ -1142,7 +1142,87 @@ The levers make it worse. A cache trimmed to save memory has less to burn throug
 3. **Cap per-flow memory directly.** Connection limits, timeouts, request-size limits and admission control protect memory before the kernel has to.
 4. **Protect the caches.** Normalize cache keys, cache negative results, and limit the rate of unique misses.
 5. **Rehearse it.** Add an attack at the peak to the stress case ([the safeguards](#then-re-check-the-safeguards)).
-6. **Decide what sheds first.** The shortage rule says which services degrade first under attack, before it happens (Section 9.3).
+6. **Decide what sheds first.** The shortage rule says which services degrade first under attack, before it happens (Section 9.3). The stages are in [degrade on purpose](#degrade-on-purpose).
+
+## Degrade on purpose
+
+In normal years, graceful degradation is an emergency brake. In a memory shortage, it is also supply. Memory a service can give back on cue is what covers a stockout, a lost region or an attack at the peak [argued]. This section treats it that way: planned, tested, booked and watched.
+
+### Shedding is not degrading
+
+The SRE book separates the two. "Load shedding drops some proportion of load by dropping traffic as the server approaches overload conditions." "Graceful degradation takes the concept of load shedding one step further by reducing the amount of work" each request needs (Ulrich, 2016).
+
+For memory, the difference matters [argued]:
+
+- **Shedding frees memory in flight.** Fewer requests means fewer buffers and connections. It frees nothing that is resident.
+- **Degrading can free resident memory.** A smaller cache, fewer precomputed results or a smaller model gives back memory the service holds all day.
+
+The same chapter warns that "graceful degradation shouldn't trigger very often—usually in cases of a capacity planning failure or unexpected load shift." A shortage is both, for many months. So the advice bends [argued]. Degradation becomes a mode the forum schedules, not only an alarm a server trips.
+
+### What the public record shows
+
+- **Feature knobs at Meta.** Meta's Defcon lets product teams "define feature knobs that represent degradation capabilities." In overload, operators "gradually disable less-critical features in order to reduce resource demand." It uses four levels; level 4 is normal, with all knobs off. Target savings are 5%, 10% and 20% of a product's demand, from a small spike up to a global emergency. The authors found "5–20% of savings to be a sweet spot" (Meza et al., 2023).
+- **Measured savings fall short of targets.** In Defcon's region-drain tests at the 10% level, measured savings were "3.2% for Feed, 2% for TAO, 8% for Memcache, and 6% for Graph Search" (Meza et al., 2023). Those are resource savings in general, not memory alone.
+- **They test it on a schedule.** "We execute a Defcon service test on 100% of users quarterly." Each team also tests at limited scale "at least once every three months" (Meza et al., 2023).
+- **Shed the speculative first.** Netflix splits playback requests into those a user starts and pre-fetches made while browsing. Pre-fetches "only get excess capacity." Under injected faults, "user-initiated requests maintain a 100% availability and only prefetch requests are throttled" (Mendiratta et al., 2024, provider's account).
+- **Measure goodput, not throughput.** AWS defines goodput as "the subset of the throughput that is handled without errors." It favors "the predictable provisioned workload over the unpredictable workload," and warns that "the act of shedding load isn't free" (Yanacek, provider's account).
+- **If you don't choose, the node does.** Under memory pressure, the Kubernetes kubelet evicts first the pods whose usage exceeds their requests, by priority. If the kernel runs out first, it kills by a score set from each pod's class. Best-effort pods score 1000; guaranteed pods score -997 (Kubernetes documentation).
+
+### Ways to degrade memory
+
+Each mode spends something users or other teams will notice. The figures for any one service are its own to measure [argued].
+
+| Mode | Memory it frees | What users notice | Back-out |
+|---|---|---|---|
+| Pause pre-fetch and speculative work | Buffers and results computed before anyone asks | A slower first click | Minutes |
+| Pause analytics and batch replicas | Their whole footprint | Later reports | Minutes; catch-up takes longer |
+| Shrink a latency cache | Cache memory | Slower high percentiles; more reads on flash and disk | Minutes to resize; longer to warm |
+| Shorten context or batch for AI serving | KV cache | Shorter conversations, or a longer queue | Minutes |
+| Turn off personalization or ranking features | Feature and embedding stores | Less relevant results | Minutes to hours |
+| Serve a smaller or quantized model | Weights | Lower quality, to be checked per task | Hours |
+| Drop to one fewer in-memory replica | A replica's memory | Less room for a failure | Never below the failure reserve |
+
+Two limits apply. A **capacity cache** can't be shrunk as a degradation mode, because the service can't carry its load without it. And the last row may never reach the failure reserve ([what each lever risks](#what-each-lever-risks)).
+
+### Three stages, set in advance
+
+Borrow Defcon's shape, sized to this note's cases [argued]. The names avoid clashing with the automation levels in Part 5.
+
+| Stage | Trigger | Target, share of a service's memory |
+|---|---|---|
+| Light | A demand spike, or a quarter's allocation lands short | 5% |
+| Region | A region lost, or a pool's stockout ([tool 13](#13-pool-quota-and-know-when-pooling-breaks)) | 10% |
+| Stress | The stress case: 60% fill, four-quarter lead time, a region lost and an attack ([the safeguards](#then-re-check-the-safeguards)) | 20% |
+
+The forum declares the stage. Services then act on their own knobs, without a meeting. Order comes from the ranked list and the tags of move 4: low criticality and high latency tolerance go first. The top rows degrade last, and their floors never.
+
+### A worked example
+
+The numbers are illustrative. One product holds 400 TB of memory. Its targets are 20 TB at Light, 40 at Region and 80 at Stress.
+
+| Stage | Knobs added | Declared TB | Tested TB |
+|---|---|---|---|
+| Light | Pause pre-fetch (12); pause analytics replicas (8) | 20 | 17 |
+| Region | Shrink the latency cache (15); shorter AI context (5) | 40 | 31 |
+| Stress | Personalization off (25); a smaller model (15) | 80 | Not yet tested |
+
+Cumulatively, Light declares 20 TB and tests at 17 (pre-fetch gave 9, analytics 8). Region declares 40 and tests at 31 (the cache gave 10 of 15, context 4 of 5). The Stress row is untested, so it counts as nothing.
+
+Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count it at the stage it has reached ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). Defcon's own tests landed below target too.
+
+### Rules for degrading in a shortage
+
+1. **Book degradation as contingency, by tested TB.** It sits in the ledger beside the security and failure reserves. It is not freed memory, and no plan may spend it in advance [argued].
+2. **Test every knob on a schedule.** "The code path you never use is the code path that (often) doesn't work" (Ulrich, 2016). Quarterly, at least, as Meta does.
+3. **Choose the victim before the kernel does.** Set requests, priorities and classes so the eviction order is the ranked list. Otherwise the node chooses by usage over request.
+4. **Shed the speculative first.** Pre-fetch, crawlers and retried batch go before anything a person started.
+5. **Don't count a lever twice.** A cache already shrunk as a lever can't shrink again as a knob. Re-check the stacking rule ([what each lever risks](#what-each-lever-risks)).
+6. **Make degraded answers final.** A degraded response must not invite a retry. Say so in the response ([overload and retries](#overload-and-retries)).
+7. **Know where the public promise sits.** Degrade inside the internal service level first ([tool 11](#11-re-set-internal-service-levels-inside-the-public-promise)). Past it, tell customers before they find out.
+8. **Keep a fast way out.** The SRE book's advice: "Design a way to quickly turn off complex graceful degradation or tune parameters if needed."
+9. **Watch how long a stage lasts.** "Monitor and alert when too many servers enter these modes" (Ulrich, 2016). A stage held for a quarter is no longer degradation. It is the plan: take it into the re-baseline and tell product owners [argued].
+
+**Working if:** every large service has tested knobs for each stage; contingency is booked at tested TB; the eviction order matches the ranked list; and no stage has stayed on for a quarter without a re-baseline.
 
 ## The work on the floor
 
@@ -1739,6 +1819,7 @@ A short dashboard for the forum, while the shortage lasts [argued]:
 12. **How customers are adjusting.** Reservation conversions, the idle share of reserved capacity, capacity errors, interruption rates, overload errors, the retry ratio, and requests moving between regions.
 13. **Flash and disk headroom.** Free flash by pool, and disk reads per second per TB at peak, by priority class, with rebuild time.
 14. **The joint harvest,** GB of memory and TB of flash recovered per technician hour, side by side.
+15. **Degradation,** the stage in force and for how long, and the TB of tested contingency by stage ([degrade on purpose](#degrade-on-purpose)).
 
 ## What goes wrong
 
@@ -2085,5 +2166,11 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - Ambati, P., Goiri, Í., Frujeri, F., et al. (2020). *Providing SLOs for resource-harvesting VMs in cloud platforms.* OSDI '20: https://www.usenix.org/conference/osdi20/presentation/ambati
 - Tang, C., Yu, K., Veeraraghavan, K., et al. (2020). *Twine: A unified cluster management system for shared infrastructure.* OSDI '20: https://www.usenix.org/conference/osdi20/presentation/tang
 - Verma, A., Pedrosa, L., Korupolu, M., Oppenheimer, D., Tune, E., & Wilkes, J. (2015). *Large-scale cluster management at Google with Borg.* EuroSys '15 (reference [17] in the seed paper): https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/
+
+*Degrading on purpose:*
+- Meza, J., et al. (2023). *Defcon: Preventing overload with graceful feature degradation.* OSDI '23: https://www.usenix.org/conference/osdi23/presentation/meza
+- Mendiratta, A., Wang, K., Lynch, J., Fernandez-Ivern, J., & Fedorka, B. (25 June 2024). *Enhancing Netflix reliability with service-level prioritized load shedding.* Netflix Technology Blog, provider's account: https://netflixtechblog.com/enhancing-netflix-reliability-with-service-level-prioritized-load-shedding-e735e6ce8f7d
+- Yanacek, D. *Using load shedding to avoid overload.* Amazon Builders' Library, provider's account: https://aws.amazon.com/builders-library/using-load-shedding-to-avoid-overload/
+- Kubernetes. *Node-pressure eviction.* Project documentation: https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/
 
 Their application to capacity planning is argued, not measured.
