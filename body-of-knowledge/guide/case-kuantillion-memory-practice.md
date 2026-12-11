@@ -23,7 +23,7 @@ This page runs in five parts. Read it in order the first time; come back to any 
 
 1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
 2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together. Then flash in 2027–28, on its own.
-3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
+3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract; [the lab's seat](case-kuantillion-memory-lab.md) has its own page. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
 4. **Running it.** What to watch each week, and what goes wrong.
 5. **Looking ahead.** What earlier shortages taught, how this one ends, and what AI and automation can change.
 
@@ -1813,7 +1813,7 @@ Case 3 records capacity errors that name local flash, beside CPUs and accelerato
 
 **Kuantillion's own AI.** Training writes checkpoints in bursts, and reads data lakes that mostly want disk. Serving wants the write class for its cache tiers. One trade hides here. Preemptible memory raises interruptions, so checkpoints get closer ([move 4](#4-free-memory-in-the-fleet)). Each one is a burst of flash writes. Longer intervals save flash and redo more work. Set the interval once, with both costs in it [argued].
 
-**Velloran Labs.** The lab's contract counts accelerators. Its flash rides inside the hosts, as its memory does. In this scenario, a host that ships with fewer drives still counts as delivered; that detail is invented. So Velloran should ask for flash per accelerator in writing, by class ([where the seats collide](#the-other-seat-velloran-labs-side-of-the-contract)). One lab's supply agreement with a memory maker reportedly covers drives too (The Next Web, June 2026).
+**Velloran Labs.** The lab's contract counts accelerators. Its flash rides inside the hosts, as its memory does. In this scenario, a host that ships with fewer drives still counts as delivered; that detail is invented. So Velloran should ask for flash per accelerator in writing, by class ([where the seats collide](#the-other-seat-velloran-labs-side-of-the-contract)). One lab's supply agreement with a memory maker reportedly covers drives too (The Next Web, June 2026). [The lab's seat](case-kuantillion-memory-lab.md#data-checkpoints-and-flash) lists the lab's four uses of flash.
 
 **Service X.** X is a document store, so its data already lives on flash and disk. In [the example](#the-example-through-2027), X frees 400 GB by compressing in memory. That spends no flash. Suppose compression slips a quarter, and X offloads instead. The 400 GB needs about 400 GB of flash, which is small. What X must declare is the rest: its write rate under the cap, and its page reads at serving priority. X's flash ask is three lines, and space is the least of them [argued].
 
@@ -2010,6 +2010,8 @@ None of the three is right in general. The forum writes each cost in its log, a 
 
 *The lab's planner, reading the same shortage from the other side.* Everything here is invented and illustrative, and this page's [argued] reading. Its shape follows deals labs announced in 2025: multi-year, multi-billion-dollar contracts for hundreds of thousands of accelerators, with a first tranche due within about a year and room to expand after (the lab's and the provider's announcements, November 2025).
 
+[The lab's seat](case-kuantillion-memory-lab.md) goes further, on its own page. It covers the planner's delivery range, the finance lead's 2027, and the engineers' levers.
+
 **What Velloran holds.** A firm contract, inside Kuantillion's protected row: 15 PB of the 40 above. A firm contract is not a firm date. Each accelerator arrives with its HBM already stacked on it, and each host needs DRAM of its own. When memory is short, the delivery slips, even though the contract holds.
 
 **What Velloran needs memory for.** Three things, with different tolerances:
@@ -2022,12 +2024,14 @@ None of the three is right in general. The forum writes each cost in its log, a 
 
 Each of the three needs flash as well: checkpoints, data and cache tiers ([who runs out first](#who-runs-out-first)).
 
+Research is drawn small here. One estimate puts a lab's final training runs near a tenth of its research compute. Experiments take most of the rest (Epoch AI, March 2026). So read "training" as the run and the experiments that feed it.
+
 **Five things the lab's planner does differently in a shortage:**
 
 1. **Plan on the delivery range, not the contract date.** Ask Kuantillion for deliveries by quarter with a fill rate, the way Kuantillion's own forum plans its supply ([longer lead times](#longer-lead-times-wider-errors)). A training run scheduled on the contract date is a bet.
-2. **Split the asks by firmness.** Serving is firm; training is a commitment with a date; research is a hope. Tell the supplier which is which. A lab that asks for everything as firm gets cut in the supplier's ranking with no say in what goes ([rule 1](#ten-rules-for-the-trade-off)).
+2. **Split the asks by firmness.** Serving is firm. The training run is a commitment with a date. Experiments can be preempted, above a floor. Tell the supplier which is which. A lab that asks for everything as firm gets cut in the supplier's ranking with no say in what goes ([rule 1](#ten-rules-for-the-trade-off)).
 3. **Free your own memory first.** The same levers work on the lab's side: KV cache compression, smaller context windows, quantized serving models, longer checkpoint intervals priced against the interruption rate ([move 4](#4-free-memory-in-the-fleet)).
-4. **Spread the risk, and count its cost.** Renting from more than one cloud hedges one supplier's slip. Every move between clouds costs engineering time and data transfer, and some contracts reward concentration. A supply agreement with a memory maker, as one lab signed in 2026, buys a place in line but no machines (The Next Web, June 2026) ([buying accelerators](buying-accelerators.md)).
+4. **Spread the risk, and count its cost.** Renting from more than one cloud hedges one supplier's slip. Every move between clouds costs engineering time and data transfer, and some contracts reward concentration. Capacity bought late costs more. One analyst read a lab's blended accelerator-hour as rising from about $3.10 to $5.65 (Tunguz, November 2026, analyst's estimate). A supply agreement with a memory maker, as one lab signed in 2026, buys a place in line but no machines (The Next Web, June 2026) ([buying accelerators](buying-accelerators.md)).
 5. **Agree the recall rules before the crunch.** If Velloran runs on Kuantillion's spare capacity, what comes back, how fast and with what notice? Write it into the contract, not the incident ([tool 7](#7-lend-memory-with-a-recall-date)).
 
 **For example,** invented and illustrative. Velloran's plan counts on 400,000 accelerators by mid-2027: its first tranche and part of its expansion. Its plan gives 200,000 to serving, 150,000 to training and 50,000 to research.
@@ -2040,11 +2044,15 @@ Each of the three needs flash as well: checkpoints, data and cache tiers ([who r
 
 The run times assume training time scales with accelerators, which a real run may not. Plan the model's date on the 85% row. Write the 70% row's choices down before it happens [argued].
 
+[The lab's seat](case-kuantillion-memory-lab.md#2027-at-three-fills) carries these rows through 2027: the bill, the prepayment and cost per token.
+
 **Where the seats collide.** Each row is a term to write into the contract, not to settle in an incident [argued]:
 
 | Collision | Kuantillion wants | Velloran wants | A term that settles it |
 |---|---|---|---|
 | Delivery | A range | A date | A schedule by quarter with a fill rate, and a remedy below a stated fill |
+| What "delivered" means | Chips shipped | Chips accepted in a cluster, with their memory, flash and power | An acceptance test, and billing from acceptance |
+| Minimums and prepayment | Payment whatever arrives | To pay for what is delivered | Minimums that follow delivery; a prepayment credited first, and protected past a stated slip |
 | Who goes short | Freedom to rank | No worse than Kuantillion's own AI | A written floor, and a sharing rule above it |
 | The specification | Leaner hosts, less HBM per chip | The memory it sized its caches on | Notice of any change, and a price step |
 | Storage | To count accelerators delivered | The flash it sized checkpoints and caches on | Flash per accelerator in writing, by class, with notice of any change |
@@ -2074,7 +2082,7 @@ Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through 
 
 **If you rent instead of own,** the shortage arrives as a price rise, a quota or a stockout. One European provider raised prices for existing customers by up to 37% (Tom's Hardware, February 2026). Reserved cloud capacity has a lead time too. One provider takes future-dated reservations "between 5 and 120 days in advance," and may decline them [109]. Put that date on your commit-point map.
 
-**If you are an AI company renting from a provider,** you may compete with your provider's own AI for the same supply. Read what providers have said in public, above. Ask for your firmness class in writing (Section 6.1). Hold capacity at more than one provider if the work allows ([buying accelerator capacity](buying-accelerators.md)) [argued].
+**If you are an AI company renting from a provider,** you may compete with your provider's own AI for the same supply. Reporting on one lab's filing notes the same (The Register, November 2026). [The lab's seat](case-kuantillion-memory-lab.md) works it through. Read what providers have said in public, above. Ask for your firmness class in writing (Section 6.1). Hold capacity at more than one provider if the work allows ([buying accelerator capacity](buying-accelerators.md)) [argued].
 
 **If you run accelerators,** your memory came with the chip, and you can't change it. Your lever is what you load onto it: the model, its precision and how long caches are kept. See the AI levers in move 4.
 
@@ -2460,6 +2468,8 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 11. **How much memory do degradation knobs really free?** Defcon's published savings are for resources in general, and came in below target. No public study measures memory freed by feature knobs alone. [unmeasured]
 12. **What do memory levers cost in drive life?** One fleet published a safe write rate for offload. Nobody has published wear by lever, or failure rates for drives stretched past plan under those writes. [unmeasured]
 13. **Which flash is short when flash is called oversupplied?** Forecasts give prices and total bits. None publishes availability by class, capacity point and buyer. [unmeasured]
+14. **Can a customer direct its own memory into a provider's builds?** One lab holds a supply agreement with a memory maker. No public source shows that memory assigned to a cloud's servers. [unmeasured]
+15. **How large should a lab's research floor be?** The one public figure is a share of spend, at one lab. Nobody has published how to size it in a shortage. [unmeasured]
 
 ## Where this comes from
 
@@ -2647,6 +2657,11 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Shilov, A. (29 July 2026). *Seagate to start qualifying record-setting 50TB HDDs in 2027 – most drives are sold out through 2028.* Tom's Hardware: https://www.tomshardware.com/pc-components/hdds/seagate-to-start-qualifying-record-setting-50tb-hdds-in-2027-most-drives-are-sold-out-through-2028
 - Jain, D. (22 July 2026). *The token-efficient path for long-context inference: KV cache offload to flash.* StorageReview, sponsored by Solidigm: https://www.storagereview.com/review/the-token-efficient-path-for-long-context-inference-kv-cache-offload-to-flash
 - Beeler, B. (7 August 2026). *CoreWeave locks in Solidigm SSD supply as flash allocation becomes an AI cloud problem.* StorageReview: https://www.storagereview.com/news/coreweave-locks-in-solidigm-ssd-supply-as-flash-allocation-becomes-an-ai-cloud-problem
+
+*The lab's seat (more on [its own page](case-kuantillion-memory-lab.md#where-this-comes-from)):*
+- Mann, T. (2 November 2026). *Anthropic's compute tab could top $1T as Q3 revenue nears $17B.* The Register, reporting an amended filing: https://www.theregister.com/ai-and_ml/2026/11/02/anthropics-compute-tab-could-top-1t-as-q3-revenue-nears-17b/5307089
+- Tunguz, T. (3 November 2026). *The financial engineering essential for AI in 2027.* Analyst's blog: https://tomtunguz.com/the-financial-engineering-essential-for-ai-in-2027/
+- Denain, J.-S., & Wu, C. (23 March 2026). *Final training runs account for a minority of R&D compute spending.* Epoch AI: https://epoch.ai/gradient-updates/r-and-d-vs-training-compute
 
 *Operations:*
 - Ulrich, M. (2016). *Addressing cascading failures.* Chapter 22 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/addressing-cascading-failures/

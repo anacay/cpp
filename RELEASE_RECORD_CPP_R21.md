@@ -1,6 +1,6 @@
 # Release record: CPP R21
 
-A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hyperscaler of Case 3, built as a composite from public provider statements of 2025–26, faces two years of memory shortage, 2027–28, with a frontier lab, Velloran Labs, as its largest AI customer. A case page sets out the situation; a strategy page shows how the practice solves it from both seats. Two guide pages and the Cases page link to it.
+A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hyperscaler of Case 3, built as a composite from public provider statements of 2025–26, faces two years of memory shortage, 2027–28, with a frontier lab, Velloran Labs, as its largest AI customer. A case page sets out the situation; a strategy page shows how the practice solves it from both seats; a third page reads it from inside the lab. Two guide pages and the Cases page link to it.
 
 | | |
 |---|---|
@@ -14,7 +14,7 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 - **Step 1, 9–10 December 2026:** drafted from the seed paper (v7.9.1) and public sources, at the founder's direction, section by section. Every idea of the page's own is marked [argued]; invented figures are labelled illustrative.
 - **Step 2, 10 December 2026:** three independent end-to-end reviews by a second model. All blockers fixed.
 - **Step 3, 10–11 December 2026:** the founder steered further sections (forecasting, safeguards, regressions, internal service levels, isolation, pooling, degradation, APIs, Case 2) and a credit pass, including the full text of the SRE book's second edition, chapter 15, read by the founder and checked quote by quote.
-- **Step 4, 11 December 2026:** a fourth review (4 blockers, 31 should-fix), a fifth, pre-lock review (2 blockers, 22 should-fix), a sixth, final review of the note (2 blockers, 11 should-fix), and a seventh review of the Case 4 recast with fresh research (3 blockers, 14 should-fix, 5 additions taken now: the lab's worked numbers, where the two seats collide, what paying more buys, budgets raised for memory, and moves sorted by regret). All blockers and should-fix items applied, except two left on purpose and recorded in the reviews. Most nice-to-have items were taken; regrouping the sources list was left for later. Then an eighth pass, on flash only, with fresh research: 29 dated findings, eleven angles worked from Kuantillion's 2027–28, 8 stale or wrong lines found, and 30 edits proposed. Of those, 29 were applied: 21 on the strategy page and 8 on the case page. One was dropped, and two lines were reworded, because their figures came from second-hand summaries. It added a new section, "Flash in 2027–28: the same problems, harder", with a worked flash ledger for one quarter, and nine new sources. Seven of the 8 stale lines were fixed; the eighth keeps its dated May 2026 figure.
+- **Step 4, 11 December 2026:** a fourth review (4 blockers, 31 should-fix), a fifth, pre-lock review (2 blockers, 22 should-fix), a sixth, final review of the note (2 blockers, 11 should-fix), and a seventh review of the Case 4 recast with fresh research (3 blockers, 14 should-fix, 5 additions taken now: the lab's worked numbers, where the two seats collide, what paying more buys, budgets raised for memory, and moves sorted by regret). All blockers and should-fix items applied, except two left on purpose and recorded in the reviews. Most nice-to-have items were taken; regrouping the sources list was left for later. Then an eighth pass, on flash only, with fresh research: 29 dated findings, eleven angles worked from Kuantillion's 2027–28, 8 stale or wrong lines found, and 30 edits proposed. Of those, 29 were applied: 21 on the strategy page and 8 on the case page. One was dropped, and two lines were reworded, because their figures came from second-hand summaries. It added a new section, "Flash in 2027–28: the same problems, harder", with a worked flash ledger for one quarter, and nine new sources. Seven of the 8 stale lines were fixed; the eighth keeps its dated May 2026 figure. Then a ninth pass, from inside the lab, with fresh research: 27 dated findings, ten angles worked from Velloran's 2027–28, and 21 edits proposed. It added a third page, "The lab's seat", read from three chairs: the capacity planner, the finance lead and the engineers. It carries a worked 2027 at 100%, 85% and 70% delivery, which agrees with the strategy page's numbers. One edit was dropped, and the filing's own wording was cut, because three paraphrases and one figure couldn't be confirmed at the source; the lab facts rest on press reporting of the filing.
 - **Step 5:** founder approval of Case 4 — (fill in date when given).
 
 ## New authored content (from the seed paper and public sources)
@@ -27,10 +27,13 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
   - looking ahead: earlier shortages, how it ends, and what AI and automation can change.
 - **Credit:** "On whose work this builds" names the SRE books' editors and chapter authors (all fifteen authors of the second edition's capacity planning chapter), the cluster-management teams whose papers are used, and the classics of operations research and forecasting.
 
+- **/cases/kuantillion-memory-lab/: the lab's seat (new page, Case 4.2).** Velloran Labs from three chairs. The planner: a unit for each part of the plan, a delivery range by quarter, and a dated range for the training run. Finance: commitments by trigger, 2027 at three fills, cost per token, and the board's question. Engineering: training on 70%, less memory on each chip, serving levers sorted by what they spend, a floor for research, and flash. Then seven contract terms, the provider as investor and rival, other clouds, and three objections. About 3,900 words, with its own sources.
+
 ## Other changes
 - `stage-weekly.md` and `buying-accelerators.md`: one link line each to Case 4.
 - `cases.md`: a Case 4 section.
-- `site/src/data/room.mjs`: path tag; `site/src/components/CaseBar.astro`: Case 4 tagline.
+- `site/src/data/room.mjs`: path tag; `site/src/components/CaseBar.astro`: Case 4 tagline, and a "Lab’s seat" label for case pages ending in -lab.
+- `cases.md`: a third link under Case 4, to the lab's seat.
 
 ## Rules kept
 - Public sources only; company practices are described only as published, in the past tense where the source is a paper.
@@ -39,5 +42,5 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 - No employer named as the author's. No confidential figures. Case 3 and "Second lives" unchanged; Case 2 quoted only.
 
 ## Checks
-- **Before deploy (cloud session, branch `r21`):** 107 HTML pages, all checks passed; phone width 390 and desktop 1280 with no horizontal scroll and no console errors.
+- **Before deploy (cloud session, branch `r21`):** 108 HTML pages, all checks passed; phone width 390 and desktop 1280 with no horizontal scroll and no console errors.
 - **Results:** (fill in: build on `r21` and on `main` after merge; live checks; IndexNow.)

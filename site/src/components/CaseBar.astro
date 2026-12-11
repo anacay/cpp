@@ -24,6 +24,7 @@ const label = (p) => {
   if (p === door) return 'In brief';
   if (/-full\.md$/.test(p.file)) return 'Full case';
   if (/-plan\.md$/.test(p.file)) return 'Plan';
+  if (/-lab\.md$/.test(p.file)) return 'Lab’s seat';
   if (/-practice\.md$/.test(p.file)) return /solves/.test(p.title) ? 'Strategy' : 'Practice';
   return p.title.replace(/^[^:]+:\s*/, '');
 };

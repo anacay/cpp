@@ -13,7 +13,7 @@ author: Guillermo Martinez
 reviewers:
 ---
 
-*Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Kuantillion Cloud is a fictional name, as in [Case 3](case-kuantillion-cloud.md). Kuantillion is a composite. Case 3 drew its profile from one public company's record. This case adds a second provider's public statements of 2025–26, on growth, sold-out capacity and memory. All figures are rounded and adjusted for illustration. Treat them as orders of magnitude, not as either company's numbers. The case makes no claim about how any real company plans or allocates. Velloran Labs is also fictional; its contract is shaped on frontier-lab deals announced in 2025. The scenario is invented; the market facts it starts from are public, dated and labeled. It contains no confidential information and describes no company's internal practice. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
+*Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Kuantillion Cloud is a fictional name, as in [Case 3](case-kuantillion-cloud.md). Kuantillion is a composite. Case 3 drew its profile from one public company's record. This case adds a second provider's public statements of 2025–26, on growth, sold-out capacity and memory. All figures are rounded and adjusted for illustration. Treat them as orders of magnitude, not as either company's numbers. The case makes no claim about how any real company plans or allocates. Velloran Labs is also fictional; its contract is shaped on frontier-lab deals announced in 2025. Its seat draws on several labs' public record of 2025–26. The scenario is invented; the market facts it starts from are public, dated and labeled. It contains no confidential information and describes no company's internal practice. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
 
 This is the practice's third problem-space case, and its second with a full answer beside it. It follows the company of Case 3 into the next shortage. The case sets out the problem and prescribes nothing. A companion page then works the problem through the practice's body of knowledge, and names where that body of knowledge runs out.
 
@@ -26,6 +26,7 @@ Kuantillion Cloud runs one of the largest computing fleets in the world. It sell
 - **Its leaders name memory as a limit.** They say there is only so much memory, and that the shortage won't end in 2027. *Reported, paraphrased.*
 - **Budgets rose for memory alone.** In 2026, at least three of the largest providers set higher capital budgets and named memory prices as a cause. One put about $25 billion of its budget down to memory and other components. *A fact about the wider industry.*
 - **Its largest AI customer is a frontier lab.** Velloran Labs holds a multi-year contract worth tens of billions of dollars, for hundreds of thousands of accelerators. The first tranche was due by the end of 2026. The contract lets Velloran expand in 2027 and after. Velloran trains its next models and serves its chat product on them. It also rents from other clouds, and holds a memory supply agreement of its own. *A fact about the wider industry: labs signed contracts of this shape in 2025 and 2026.*
+- **Labs commit far ahead of their revenue.** One lab's filing lists commitments many times its yearly revenue. Most are owed whatever arrives, and its customers can leave in months. *A fact about the wider industry: one lab's filing, as reported in October and November 2026.*
 
 By late 2026 the public record says:
 
@@ -54,7 +55,7 @@ The [strategy](case-kuantillion-memory-practice.md) works the problem through th
 5. **Free memory in the fleet,** and make efficiency the real supply, with thirteen tools. See [move 4](case-kuantillion-memory-practice.md#4-free-memory-in-the-fleet) and [the tools](case-kuantillion-memory-practice.md#making-efficiency-the-real-supply).
 6. **Shape demand, and degrade on purpose.** Decide in advance what gives when memory can't be had. See [move 5](case-kuantillion-memory-practice.md#5-shape-demand) and [degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose).
 7. **Choose between cloud customers and the company's own AI** with floors set in the annual plan, not on the night. See [inside Kuantillion](case-kuantillion-memory-practice.md#inside-kuantillion-cloud-customers-and-ai-competing-for-the-same-memory).
-8. **From the lab's seat, plan on the range, not the contract date.** See [Velloran's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract).
+8. **From the lab's seat, plan on the range, not the contract date.** See [Velloran's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract), and [the lab's seat](case-kuantillion-memory-lab.md) for its planner, finance lead and engineers.
 9. **Give flash its own ledger.** Plan it in two classes and three budgets, and make every memory lever declare the flash it spends. See [flash in 2027–28](case-kuantillion-memory-practice.md#flash-in-2027-28-the-same-problems-harder).
 
 ## Why it is hard
@@ -75,6 +76,8 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 4. **Running it:** a weekly dashboard, and what goes wrong.
 5. **Looking ahead:** earlier shortages, how it ends, and what AI and automation can change.
 
+[The lab's seat](case-kuantillion-memory-lab.md) is a second answer page. It reads the case from three chairs inside Velloran: the capacity planner, the finance lead and the engineers.
+
 ## How to use it
 
 - **Pick the part closest to your work.** Ask how your organization would decide it before you read the answer.
@@ -85,8 +88,10 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
   - *Practicing:* list three ways to free 10% of one service's memory, and what each spends instead.
   - *Leading:* draft the rule that decides who goes short between cloud customers, Velloran and the company's own AI, and say who signs it before any shortage.
   - *From the lab's seat:* Velloran's accelerators arrive two quarters late. Which training runs move, and what does its chat product give up first?
+  - *From the lab's finance seat:* Velloran gets 70% of its accelerators, and its cost per token falls. Say why that isn't good news, and which three figures to report together.
   - *On flash:* a pool shows 8% of its TB free, and a customer's request still fails. Name three budgets that could be at zero, and where you'd look for each.
 
 - [How the practice solves it](case-kuantillion-memory-practice.md)
+- [The lab's seat](case-kuantillion-memory-lab.md)
 - [Case 3: Kuantillion Cloud](case-kuantillion-cloud.md)
 - [Discuss it on GitHub](https://github.com/anacay/cpp/discussions)
