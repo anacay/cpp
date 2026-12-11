@@ -199,6 +199,24 @@ Demand has elasticity too. Inside a company, a higher price rations little while
 - **Write substitutions down.** List which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
 - **Chain, don't universalize.** If each workload can run on two shapes, and the pairs link into a chain, most of the benefit of total flexibility follows. "Limited flexibility (i.e., each plant builds only a few products), configured in the right way, yields most of the benefits of total flexibility" [77]. The seed paper offers the read-across as an analogy, not a fleet result.
 
+**The same point, at fleet scale.** The second edition of the SRE book frames fungibility as placement, not just quantity: "it's about making that capacity available to the right consumer, in the right location, at the right time." It adds that "this is not a standard multidimensional bin-packing problem, because you can actively influence the size and shape of the bin and its contents." And: "When growth hits physical limits, you must solve demand shaping and supply shaping together." Its levers are "architecting services to tolerate constraints, time-shifting workloads, and improving network connectivity" (Gordon, Kirby, Hixson et al., 2026) [7].
+
+The chapter draws this as a grid of regions against resource families, with some cells stranded and others overloaded. Here is the same shape in this scenario. The fill figures are invented and illustrative:
+
+| Region | General CPU | Accelerators | High-memory machines |
+|---|---|---|---|
+| R1 | 55%, stranded: cores idle for want of memory | 90% | 97%, overloaded |
+| R2 | 70% | 75% | 92% |
+| R3 | 80% | 95%, overloaded | 99%, overloaded |
+| R4 | 60% | 50%, stranded: waiting on HBM | 88% |
+
+Read the grid by column, then by row [argued]:
+
+- **The memory column is hot everywhere.** No region can lend memory to another, so moving work between regions helps less than in a CPU crunch. Re-shaping, the first lever, matters more: move work off high-memory machines onto leaner ones ([move 4](#4-free-memory-in-the-fleet)).
+- **Stranded cells are memory in disguise.** R1's idle cores and R4's waiting accelerators are short of memory, not of themselves. Count them in the memory ledger, not as spare compute ([move 1](#1-measure-the-memory-you-hold)).
+- **Time-shifting still works within a region.** Batch that needs memory can wait for the overnight trough ([move 5](#5-shape-demand); [time zones are a pool too](#13-pool-quota-and-know-when-pooling-breaks)).
+- **Connectivity moves the stateless work.** A region with lower memory fill can take stateless work if the network is there. Stateful work like Service X moves slowly.
+
 There is a catch. A shortage makes fungibility worth more, just when many memory-saving moves spend it. Re-packing onto fixed shapes, custom configurations and CXL tiers all bind memory to one use. So price it: a lever that binds memory to one shape should free more than the flexibility it costs [argued].
 
 ## The response, in five moves
@@ -363,6 +381,7 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 - **Widen what you can accept.** Qualify more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued].
 - **Re-shape the server, not only the ask.** A lower memory-per-core ratio for new standard machines saves memory across the whole fleet. Keep a separate, smaller pool of high-memory machines for the work that needs them [argued].
 - **Check bandwidth before you remove modules.** Fewer modules per processor can cost more than capacity. One server maker measured 69% of full memory bandwidth with 8 of 12 channels filled (Lenovo Press, vendor, August 2025). Fewer, denser modules keep every channel filled, but dense modules may be the scarcest part [argued].
+- **Take supply early, in phases, for tolerant work.** The SRE book's second edition describes a phased delivery model, used "to bring basic compute, power, and networking online months ahead of the traditional baseline schedule." That early capacity "carries a higher risk of localized instability or stockouts." The authors route "workloads that are latency-tolerant or resilient to transient capacity shortfalls" to it (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory shortage, the reading is direct [argued]. A server that lands partly populated, waiting for its full memory, is early-phase supply. Give it to work tagged as tolerant ([move 4](#4-free-memory-in-the-fleet)), and not to anything with a floor.
 - **Count retiring servers as supply.** Memory in machines due to retire is the nearest stock. Either defer the retirement, as a dated bridge, or harvest the modules for reuse. [Second lives](note-second-lives.md) sets out the gates a harvested part must pass. [The work on the floor](#the-work-on-the-floor) covers the hands it takes.
 - **Read the agreement as a liability.** A long agreement turns a forecast into a liability (Section 6.2). Before signing, put eight terms in the commitment register (mechanism 11) [argued]:
 
@@ -463,7 +482,7 @@ Three rules keep these honest [argued]:
 - **Reopen designs approved when memory was cheap.** Latency targets, cache sizes, redundancy and "everything in fast memory" were set under other prices. Ask engineering teams to re-test them, and make it pay ([reopen the latency assumption](#reopen-the-latency-assumption)) [argued].
 - **Make product choices visible.** Retention periods, cache sizes, replica counts and context windows all set memory. Put their memory cost in front of the product owner who sets them [argued].
 - **Clear trades between teams.** A team with spare memory and short of cores meets one with the opposite. The paper's example is exactly this trade (Section 6.4).
-- **Move work to where memory is.** Shift stateless work across regions or time. Stateful work like Service X moves slowly (Section 6.4).
+- **Move work to where memory is.** Shift stateless work across regions or time. Stateful work like Service X moves slowly (Section 6.4). The SRE book's second edition describes tooling that can "steer new workloads or relocate existing ones toward ample supply and away from hotspots," and "trigger moves automatically" to "prevent stockouts" [7]. Automate the moves that are safe, and keep the stateful ones on the forum's list [argued].
 
 The product dials, and the question to ask at intake [argued, illustrative]:
 
@@ -571,7 +590,7 @@ Efficiency work costs engineers. Compare its cost per GB freed with the bridge a
 
 ### 9. Claw back unused memory onto a shelf, automatically
 
-Asking teams to give memory back works once. A standing rule that returns it on its own works every week. It is both an incentive and a tool: teams release early to keep credit, and returned memory sits ready for any product [argued].
+Asking teams to give memory back works once. A standing rule that returns it on its own works every week. It is both an incentive and a tool: teams release early to keep credit, and returned memory sits ready for any product [argued]. The SRE book's second edition lists the same move among its programs for stranded capacity: "Leveraging automation and investing in control plane work allows us to dynamically downsize and upsize workloads to ensure we are not wasting limited resources" (Gordon, Kirby, Hixson et al., 2026) [7].
 
 The seed paper already uses a clock for unused claims: "a configured launch's grant lapses if its date passes unconfirmed" (Section 9.3). Apply the same clock to memory already granted [argued]:
 
@@ -1909,7 +1928,7 @@ This section has three parts. First, what public work already shows. Second, the
 
 ### What public work already shows
 
-Nine shifts, each with a published example. The results are each author's own, on their fleets.
+Ten shifts, each with a published example. The results are each author's own, on their fleets.
 
 1. **From a quarterly plan to a continuous one.** Meta's RAS, as published in 2021, used a solver that "continuously optimizes server-to-reservation assignments," across "millions of servers." It re-planned "every few tens of minutes," with "close to 94% of servers" allocated as guaranteed capacity (Newell et al., 2021). The seed paper's heading says "A common unit prices; it doesn't clear" (Section 6.1). A solver can clear, inside floors, ranks and reserves people set. A learning layer can speed it up: one design beat a plain solver "by over 15%" and ran about 100 times faster [Preprint] (Chen et al., 2023).
 2. **From sizing by request to sizing by prediction.** In one fleet, automatically sized jobs carried half the slack of manually sized ones: 23% against 46% (Rzadca et al., 2020, above). Microsoft's Coach predicted how each virtual machine's use rises and falls through the day. It let a platform "host up to ~26% more VMs" with "minimal performance degradation" (Reidys et al., 2025).
@@ -1920,6 +1939,7 @@ Nine shifts, each with a published example. The results are each author's own, o
 7. **From reacting to failures to predicting them.** Studies test how well memory failures can be predicted from error logs. One used Alibaba Cloud's "more than three millions of records" of error data to compare seven classifiers [Preprint] (Wu et al., 2021). A prediction can help rank which modules to reuse, and which old servers to keep as bridges. Use it to rank, not to pass or fail a module [argued].
 8. **From a committee to a market.** A 2009 paper from Google describes an internal market for quota. Users bid in "a simulated clock auction which determines uniform, fair resource prices that balance supply and demand." It reported, as preliminary results, "an efficient transition of users from more congested resource pools to less congested resources" (Stokely et al., 2009). The seed paper cites a later quota marketplace too [18].
 9. **From an archive nobody reads to one that answers.** Microsoft researchers tested large language models on "more than 40,000 incidents," for "helping engineers root cause and mitigate production incidents" (Ahmed et al., 2023). A later system drew on "a year's worth of incidents" and reached root-cause accuracy "up to 0.766" (Chen et al., 2024). Both read past incidents to help with new ones.
+10. **From triage by hand to triage by agent.** The SRE book's second edition reports, for the authors' own fleet, that "when capacity crises occur, AI agents autonomously triage alerts and pinpoint root causes, correlating signals across multiple systems to identify unanticipated interactions." It describes new capacity "provisioned and ready to work orders of magnitude more quickly." The SRE's role shifts to "the metaphorical pilot's seat," while "AI agents handle the heavy lifting of triage and data aggregation" (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory crunch, the time to find a regression, a stuck grant or a stockout's cause is memory held idle. Faster triage shortens it. The decisions about who gets memory stay with people ([what doesn't change](#what-doesnt-change)) [argued].
 
 ### The practice's own designs, built on top
 
