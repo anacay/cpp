@@ -1351,6 +1351,32 @@ The seed paper names the root pattern. Padded asks are "a rational response to e
 
 For example, invented and illustrative: one region's memory-rich family runs out at noon. By evening, requests for the same family in the next region are up 40%. That region runs out too. Half the new requests come from customers who already hold capacity in the first region. Tiered fallbacks and a retry limit would have spread the 40% across three families and two regions.
 
+### How the APIs feel it
+
+Customers meet a shortage through APIs first. Two kinds feel it: the control-plane APIs that provision capacity, and the service APIs that answer requests, AI inference above all. Each provider's documents below are quoted for their terms only.
+
+**1. Capacity errors are not quota errors.** Quota is permission. Capacity is hardware. All three large clouds document the difference:
+
+- **AWS** returns `InsufficientInstanceCapacity` when it "does not currently have enough available On-Demand capacity to fulfill your request." Its advice is to wait, ask for fewer instances, drop the zone, or try "a different instance type" (AWS documentation).
+- **Google Cloud** returns codes such as `ZONE_RESOURCE_POOL_EXHAUSTED` when a zone lacks the hardware. It says more quota won't fix them. Some errors list other zones to try, and an instance flexibility policy can name fallback machine types (Google Cloud documentation).
+- **Azure** returns `AllocationFailed`: "We do not have sufficient capacity for the requested VM size in this region." It warns that "When an allocation has a large number of restrictions, there's a higher chance of failing to find free resources since the available resource pool is smaller." It recommends on-demand capacity reservations (Microsoft documentation).
+
+Two readings for this note [argued]. The memory-rich shapes are the ones that run out first in this scenario. And every constraint a customer adds narrows the pool, which is fungibility spent on the customer's side ([supply that won't swap](#supply-that-wont-stretch-and-wont-swap)).
+
+**2. Retries hit the control plane's own limits.** Provisioning APIs are rate-limited too. AWS throttles with a token bucket and returns `RequestLimitExceeded`. It recommends "an exponential backoff algorithm," with "a maximum delay interval, as well as a maximum number of retries," and jitter "to prevent successive collisions." It notes that higher limits for launching instances "aren't guaranteed" (AWS documentation). In a crunch, autoscalers retrying capacity errors spend that budget fast ([how customers adjust](#how-customers-adjust-and-the-strain-it-puts-on-the-provider)).
+
+**3. AI inference APIs ration memory as rate limits.** Serving a model holds accelerator memory for every request in flight, more for long contexts ([two memories are short](#4-free-memory-in-the-fleet)). When it runs short, the API says so. One provider documents a 529 `overloaded_error`: "The API is temporarily overloaded," which "can occur when the API experiences high traffic across all users." It adds that "A sharp increase in usage can also cause a 429 even while you're under your rate limits" (Anthropic, API documentation). In this scenario, expect tighter limits and higher prices where requests hold the most memory: long contexts and long-lived caches [argued].
+
+**What a planner does with this** [argued]:
+
+| As the customer | As the provider |
+|---|---|
+| Count capacity errors by shape, region and hour. They are a supply signal, not a bug | Keep capacity errors distinct from quota errors, in code and in words |
+| Keep a list of fallback shapes, matched by memory per core, and drop constraints you don't need | Name alternatives in the error: other zones, other shapes |
+| Reserve capacity for the peaks you can't miss ([is renting insulation?](#is-renting-insulation)) | Return when to retry, and honor it in your own SDKs |
+| Back off with jitter, and cap retries | Limit sudden ramps, so one customer's surge doesn't become everyone's error |
+| For AI APIs, budget context length and cache retention like memory, because they are | Price long contexts and cache retention at memory's shadow price |
+
 ### The example: one quarter, three orders
 
 Invented and illustrative. Provider P is a large provider. It confirms 100 PB of new server memory for the third quarter of 2027. Its four kinds of demand ask for 130 PB. The annual plan set floors that add up to 65 PB. The forum ranks the other 35 PB. A smaller fleet can read TB for PB; the shape holds.
@@ -1793,6 +1819,11 @@ Most of this note is the practice's own [argued]. That covers the scenario, the 
 - vLLM Team (10 September 2026). *Tiered KV cache offloading in vLLM.* Project blog, self-reported: https://vllm.ai/blog/2026-09-10-tiered-kv-offloading
 
 *Reusing old memory, more:*
+- Amazon Web Services. *Troubleshoot Amazon EC2 instance launch issues.* Provider documentation: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/troubleshooting-launch.html
+- Amazon Web Services. *Request throttling for the Amazon EC2 API.* Provider documentation: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/throttling.html
+- Google Cloud. *Troubleshoot resource availability errors.* Provider documentation: https://docs.cloud.google.com/compute/docs/troubleshooting/troubleshooting-resource-availability
+- Microsoft. *Troubleshoot allocation failures when you create or resize VMs in Azure.* Provider documentation: https://learn.microsoft.com/troubleshoot/azure/virtual-machines/allocation-failure
+- Anthropic. *Errors.* Claude API documentation, provider's account: https://platform.claude.com/docs/en/api/errors
 - Cloudforce One (11 August 2026). *Cloudflare DDoS threat report H1 2026.* Cloudflare blog, provider's account: https://blog.cloudflare.com/ddos-threat-report-2026-h1/
 - Jones, C., Wilkes, J., Murphy, N., & Smith, C. (2017). *Service level objectives.* Chapter 4 in Beyer, B., et al. (eds.), Site Reliability Engineering. O'Reilly: https://sre.google/sre-book/service-level-objectives/
 - Yoon, D. Y., Wang, Y., Yu, M., et al. (2024). *FBDetect: Catching tiny performance regressions at hyperscale through in-production monitoring.* SOSP '24: https://tangchq74.github.io/FBDetect-SOSP24.pdf
