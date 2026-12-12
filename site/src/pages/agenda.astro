@@ -27,7 +27,7 @@ const trim = (s, n = 110) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\
 const door = (i, w) => streamPost({ title: trim(`${i.label ? `${i.label}: ` : ''}${lead(i.problem)}`), text: i.problem, tag: i.tag ?? w.tag, from: { name: i.sourceLabel, url: i.source } });
 const goodFirst = items.filter((i) => i.goodFirst);
 ---
-<Base title="Agenda" description={`The open problems The Commons works on: ${items.length} problems in ${workstreams.length} workstreams, each with its source, its thread and a status.`} nav="room">
+<Base title="Agenda" description={`The open problems The Commons works on: ${items.length} problems in ${workstreams.length} workstreams, each with its source, its thread and a status, plus good first problems for newcomers.`} nav="room">
   <div class="wrap wrap--reading">
     <div class="page-head reading">
       <p class="eyebrow">The Commons</p>

@@ -74,7 +74,8 @@ const md = new MarkdownIt({ html: false, linkify: false, typographer: false });
 
 const DESCRIPTIONS = {
   'CHARTER.md': 'The charter of the Capacity Planning Practice: an open, non-commercial body of knowledge for capacity planners, what it covers and how it stays open.',
-  'CONTRIBUTING.md': 'How to contribute to the Capacity Planning Practice: comment on a section, propose a change, add a case or a term.',
+  'CONTRIBUTING.md': 'How to contribute to the Capacity Planning Practice: comment on a section, propose a change, add a case, a source or a term, or translate a page.',
+  'SHARING_SAFELY.md': 'How to share capacity-planning knowledge without sharing what isn’t yours: the disclosure ladder, ten checks before posting, and what to do if it slips.',
   'HOW_IT_GROWS.md': 'How the capacity planning body of knowledge changes: a comment, a short discussion, rough consensus, then the text changes, with every change recorded.',
 };
 export function foundingDoc(file) {

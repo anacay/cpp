@@ -1,7 +1,7 @@
 ---
 title: "Quarterly: forecast, declare, agree the coefficients"
 seoTitle: The quarterly infrastructure capacity plan
-short: Where demand is specified in driver units, supply answers in its own review, and medium-lead orders go in.
+short: The quarterly cadence: demand is specified in driver units, supply answers in its own review, medium-lead orders go in, and you can tell if it is working.
 kind: stage
 order: 11
 cadence: quarterly
