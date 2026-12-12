@@ -1,4 +1,5 @@
 // llms.txt (https://llmstxt.org): what this site is, and where the text lives.
+import { PUBLICATIONS } from '../data/publications.mjs';
 import { load, pageMeta } from '../lib/paper.mjs';
 import { guide, fictionNote } from '../lib/guide.mjs';
 import { doorPages } from '../data/start-paths.mjs';
@@ -75,7 +76,7 @@ ${doorPages().map((d) => `  - [Start here: ${d.name}](${abs(`/start/${d.id}/`)})
 - [Body of knowledge](${abs('/body-of-knowledge/')}): the hub for the guide, on one map of cadence and altitude.
 - [Case studies](${abs('/cases/')}): the fictional cases, each with a full case, a strategy and a plan.
 - [Emerging topics](${abs('/notes/')}): working notes on open topics, each with its discussion.
-- [Publications](${abs('/publications/')}): the practice's own reports, each one read meant for sharing. Publication 1 (version 1.0, December 2026, by Guillermo Martinez) covers how to plan capacity through the 2027–28 memory shortage, for cloud providers, AI labs and smaller buyers: ${abs('/publications/short-for-everyone/')}
+- [Publications](${abs('/publications/')}): the practice's own reports, each one read meant for sharing. Publication 1 (version ${PUBLICATIONS['pub-short-for-everyone.md'].version}, locked ${PUBLICATIONS['pub-short-for-everyone.md'].locked}, by Guillermo Martinez) covers how to plan capacity through the 2027–28 memory shortage, for cloud providers, AI labs and smaller buyers: ${abs('/publications/short-for-everyone/')}
 ${guide().pages.map((p) => `- [${p.title}](${abs(p.url)}): ${p.kind === 'case' && !/fictional/i.test(p.short) ? 'Fictional case. ' : ''}${p.short}${p.kind === 'publication' && fictionNote(p) ? ` ${fictionNote(p)}` : ''}`).join('\n')}
 
 ## Layers

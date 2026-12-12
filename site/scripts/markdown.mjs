@@ -204,9 +204,25 @@ for (const file of walk(dist)) {
   sectionNote = sectioned
     ? (id, heading) => `> From: ${citeHead} Section “${heading.replace(/[.?!]$/, '')}”. CC BY-SA 4.0.${names.length ? ` ${namesText} ${names.length > 1 ? 'are' : 'is'} fictional; numbers in the examples are invented.` : ''} Link: ${canonical}#${id}`
     : null;
-  const body = block($, main)
+  const body0 = block($, main)
     .split('\n').map((l) => (l.startsWith('    ') ? l : l.replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/ +([,.;:!?)])/g, '$1'))).join('\n')
     .replace(/\n{3,}/g, '\n\n').trim();
+  // R21 pass 19: a long section splits across retrieval chunks, and only the
+  // first chunk carries its "From:" line. Repeat a short form of it before each
+  // table and after about 350 words without one, so every chunk says where it is
+  // from and that the companies are fictional.
+  const body = !sectioned ? body0 : (() => {
+    const out = []; let note = null; let words = 0; let prev = '';
+    for (const para of body0.split('\n\n')) {
+      const m = para.match(/^> From: .*? Section “(.*?)”\..*Link: (\S+)$/s);
+      if (m) { note = `> (Continued from section “${m[1]}” of ${citeHead.replace(/ The Capacity Planning Practice, .*$/, '')}${names.length ? ` ${namesText} ${names.length > 1 ? 'are' : 'is'} fictional; numbers in the examples are invented.` : ''} Link: ${m[2]})`; words = 0; out.push(para); prev = para; continue; }
+      const isTable = para.startsWith('|');
+      const w = para.split(/\s+/).length;
+      if (note && !/^#{1,6} /.test(para) && (isTable || words + w > 350) && words > 0 && !prev.startsWith('> (Continued')) { out.push(note); words = 0; }
+      out.push(para); prev = para; words += w;
+    }
+    return out.join('\n\n');
+  })();
   const head = [
     '---',
     `title: ${yaml(title)}`,

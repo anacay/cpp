@@ -21,7 +21,7 @@ reviewers:
 
 ## How this page is organized
 
-Three chairs, then what they share. The reading of each chair is this page's [argued].
+Three chairs, then what they share. The reading of each chair is this page's judgment, marked [argued]: reasoned, not measured.
 
 1. **The capacity planner:** the unit, the delivery range, and the date of the next training run.
 2. **The finance lead:** what is owed, 2027 at three fills, cost per token, and the board's question.
@@ -88,7 +88,7 @@ The range should carry four more things [argued]:
 - **How sure.** Ask for each quarter as a range with odds. Kuantillion's own forum reads its suppliers that way ([longer lead times](case-kuantillion-memory-practice.md#longer-lead-times-wider-errors)).
 - **Why.** Ask which part held each late tranche: chip memory, host memory, flash, power or network. Kuantillion's own plan reports late servers by blocking part ([move 3](case-kuantillion-memory-practice.md#3-secure-what-supply-you-can)).
 
-Put each shortfall on a fulfillment ledger of Velloran's own, with an owner and a date (mechanism 5). The numbered mechanisms on this page are the seed paper's thirteen (Section 9.2).
+Put each shortfall on a fulfillment ledger of Velloran's own, with an owner and a date (mechanism 5). The ledger lists every gap between what was asked for and what supply has confirmed. The numbered mechanisms on this page are the seed paper's thirteen (Section 9.2).
 
 ### Set the run's date, and defend it
 

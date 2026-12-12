@@ -15,7 +15,7 @@ reviewers:
 
 ## At a glance
 
-Memory makers say memory will stay short through 2027 and 2028. One forecaster's base case has prices turning in early 2028. Flash and hard drives are tight beside it, by the makers' account. This publication plans for the makers' case, and says what to do if the forecasters are right.
+Here *memory* means DRAM, including the HBM stacked beside AI accelerators, and *flash* means NAND, in the drives that hold data. Memory makers say memory will stay short through 2027 and 2028. One forecaster's base case has prices turning in early 2028. Flash and hard drives are tight beside it, by the makers' account. This publication plans for the makers' case, and says what to do if the forecasters are right.
 
 In most shortages a buyer can pay more. In this one, much of the supply is pledged for years. More money buys a better place in line, not more memory this year.
 
@@ -41,7 +41,7 @@ Each finding is the practice's judgment [argued], except where it names a source
 1. **Money moves share, not supply.** In 2026, customers reportedly offered to fund a memory maker's production lines. One source said available capacity was "essentially zero right now" (Tom's Hardware, citing Reuters, May 2026). Paying more reorders the queue; it doesn't lengthen it.
 2. **Much of the answer is already installed.** Published fleet studies find memory stranded, idle or cold at scale. One offloading system saved "20-32% of the total memory" across millions of servers (Weiner et al., 2022). Those are one operator's numbers; measure your own.
 3. **Re-baseline before you reach for reserves.** The annual plan's curves belong to a world that ended. Restart from a dated snapshot, and give every reserve an owner and a size first.
-4. **Govern the scarce dimension in one place.** One ranked list and one forum decide who gets memory. Efficiency counts as supply, booked like an order.
+4. **Govern the scarce dimension in one place.** One ranked list and one forum, the body that owns the list and the cut line, decide who gets memory. Efficiency counts as supply, booked like an order.
 5. **Decide who goes short before the night it happens.** Floors for cloud customers, the company's own AI and its research belong in the annual plan. Above the floors, rank in the open.
 6. **Degrade on purpose.** Memory a service can give back on cue is supply for a bad night. Plan it, test it, book it and watch it.
 7. **Flash is the second short part, and the memory plan spends it.** Every lever that moves memory down lands on flash. Plan flash in two classes and three budgets, not one number in TB.
@@ -61,7 +61,7 @@ Every judgment is marked [argued]. Tell the practice where it gets your fleet wr
 - **Leaders:** the [five decisions](#five-decisions) to sign before the shortage peaks.
 - **Smaller buyers,** who buy after the largest or rent their capacity: [section 8](#8-if-you-are-not-the-largest-buyer).
 
-*CPP Publication 1, version 1.0, December 2026, from The Capacity Planning Practice (CPP). Open and non-commercial. Its facts come from the practice's seed paper, The Coefficient Is an Agreement, and public, dated sources. A bare "Section 5.3" points into that paper. Its judgments are marked [argued], meaning reasoned, not measured. Its worked numbers are invented and say so. It describes no company's internal practice. The author writes in a personal capacity, and the views are his own.*
+*CPP Publication 1, version 1.0, locked 13 December 2026, from The Capacity Planning Practice (CPP). Open and non-commercial. Its facts come from the practice's seed paper, The Coefficient Is an Agreement, and public, dated sources. A bare "Section 5.3" points into that paper. Its judgments are marked [argued], meaning reasoned, not measured. Its worked numbers are invented and say so. It describes no company's internal practice. The author writes in a personal capacity, and the views are his own.*
 
 Each section links to the full case pages for the detail, the sources and the worked examples. The site's [glossary](/glossary/) defines the practice's terms, such as forum, fulfillment and shadow price.
 

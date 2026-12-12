@@ -16,6 +16,7 @@ export const QUESTION_GROUPS = [
   { id: 'cost', title: 'Cost and chargeback' },
   { id: 'ai', title: 'AI and accelerator fleets' },
   { id: 'practice', title: 'Running the practice' },
+  { id: 'shortage', title: 'The 2027–28 memory shortage' },
 ];
 
 export const QUESTIONS = [
@@ -122,4 +123,30 @@ export const QUESTIONS = [
     q: 'When is a formal capacity planning process not worth it?',
     a: 'For small workloads, the SRE book’s 2026 capacity chapter says simple overprovisioning is often the best strategy. One way to decide: compare each supply layer’s lead time with how long a launch takes to firm up. Where supply is faster, react; where it is slower, that layer needs a commit point.',
     more: [['Scale it to the risk', '/guide/settings/#scale-it-to-the-risk']] },
+  // R21 pass 19: the memory shortage, in the words readers search with. Each
+  // answer says only what CPP Publication 1 says, and names its sources.
+  { id: 'does-paying-more-get-more-memory', group: 'shortage', tag: 'supply',
+    q: 'In a memory shortage, does paying more get you more memory?',
+    a: 'Mostly not this year, in the practice’s judgment. Much of the supply is pledged for years under long agreements. Paying more moves a buyer up the line; it doesn’t add supply. So the plan turns inward: measure, reclaim, and decide in the open who goes short.',
+    more: [['Ten findings', '/publications/short-for-everyone/#ten-findings'], ['What the public record says', '/publications/short-for-everyone/#1-what-the-public-record-says']] },
+  { id: 'is-the-memory-shortage-ending-in-2028', group: 'shortage', tag: 'supply',
+    q: 'Will the memory shortage end in 2028?',
+    a: 'The public record splits on 2028. In September 2026, Micron said it had no line of sight to balance. TrendForce’s November 2026 base case has DRAM contract prices falling from the first quarter of 2028. CPP Publication 1 plans for the makers’ case and says what to do if the forecasters are right.',
+    more: [['What the public record says', '/publications/short-for-everyone/#1-what-the-public-record-says'], ['Decide under uncertainty', '/publications/short-for-everyone/#9-decide-under-uncertainty']] },
+  { id: 'who-gets-dram-in-a-shortage', group: 'shortage', tag: 'supply',
+    q: 'Who should get DRAM first when there isn’t enough?',
+    a: 'The practice’s answer is rules made before the peak. Set a floor for each kind of demand in the annual plan. Rank everything above the floors in one forum, on one list. Price internal demand at what it displaces, and write down what each order forgoes.',
+    more: [['Who goes short', '/publications/short-for-everyone/#4-who-goes-short']] },
+  { id: 'first-steps-memory-shortage', group: 'shortage', tag: 'supply',
+    q: 'What should a capacity planner do first in a memory shortage?',
+    a: 'This week, in the practice’s judgment: take a dated snapshot of memory and flash, open a fulfillment ledger, name the forum and its chair, and announce a dated hold on new memory grants. Then set floors, post a price for freed memory, and test one degradation.',
+    more: [['What to do first', '/publications/short-for-everyone/#10-what-to-do-first'], ['Five decisions for a leader', '/publications/short-for-everyone/#five-decisions']] },
+  { id: 'ai-lab-memory-shortage', group: 'shortage', tag: 'gpu',
+    q: 'How should an AI lab plan accelerator deliveries in a memory shortage?',
+    a: 'Plan on the delivery range by quarter, not the contract date. A fill rate on the whole contract hides the fill on what is still due. Report cost per token beside days added to a run, because a falling cost per token can mean the shortage is biting.',
+    more: [['The lab’s seat', '/cases/kuantillion-memory-lab/'], ['Ten findings', '/publications/short-for-everyone/#ten-findings']] },
+  { id: 'smaller-buyer-memory-shortage', group: 'shortage', tag: 'supply',
+    q: 'What can a smaller buyer do when the largest buyers take the memory?',
+    a: 'Your allocation is someone else’s remainder. Ask your server maker for a ship date on each order line, and list the substitutes you accept. Keep owned equipment longer as a dated bridge. If you rent, reserve your measured peaks before the provider’s window closes.',
+    more: [['If you are not the largest buyer', '/publications/short-for-everyone/#8-if-you-are-not-the-largest-buyer']] },
 ];

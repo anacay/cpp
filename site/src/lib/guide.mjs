@@ -240,7 +240,20 @@ export function llmsBody(p, abs) {
     return `#${l.replace(/\s*\{#[a-z0-9][a-z0-9-]*\}\s*$/, '')}\n\nSource: ${abs(p.url)}#${id}${note ? `\n\n(${note})` : ''}`;
   });
   if (i !== ids.length) throw new Error(`guide/${p.file}: ${i} h2 and h3 headings in the Markdown, ${ids.length} on the page`);
-  return lines.join('\n')
+  // R21 pass 19: repeat a short source line before each table and after about
+  // 350 words in a long section, so a chunk cut from its middle still carries it.
+  let src = null, words = 0, prev = '';
+  const paras = [];
+  for (const para of lines.join('\n').split(/\n{2,}/)) {
+    const m = para.match(/^Source: (\S+)$/);
+    if (m) { src = m[1]; words = 0; paras.push(para); prev = para; continue; }
+    const w = para.split(/\s+/).length;
+    if (src && words > 0 && !/^#+\s/.test(para) && !prev.startsWith('(Continued') && (para.startsWith('|') || words + w > 350)) {
+      paras.push(`(Continued from ${src}${note ? `. ${note}` : ''})`); words = 0;
+    }
+    paras.push(para); prev = para; words += w;
+  }
+  return paras.join('\n\n')
     .replace(/!\[([^\]]*)\]\((?!https?:)[^)]*\)/g, '[Figure: $1]')
     .replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, '$1').trim();
 }

@@ -31,7 +31,7 @@ This page runs in five parts, and it is long: about four hours end to end. If yo
 
 **If you read for the money,** five places carry it. They are [what changes in the numbers](#what-changes-in-the-numbers), the agreement table in [move 3](#3-secure-what-supply-you-can), [tool 8](#8-fund-efficiency-work-from-the-price-it-beats), [one quarter, three orders](#the-example-one-quarter-three-orders) and the finance questions in [when it ends](#when-it-ends).
 
-**If you lead,** six sections carry your decisions [argued]. They are [the safeguards](#then-re-check-the-safeguards), [move 2](#2-govern-the-scarce-dimension), [the ten rules](#ten-rules-for-the-trade-off), [the three orders](#the-example-one-quarter-three-orders), [degrade on purpose](#degrade-on-purpose) and [when it ends](#when-it-ends). The rest is for the teams who run them. [Leading through it](#leading-through-it-decisions-in-order), near the end, puts those decisions in order. It says what to ask for at each stage, and what to tell the board, customers and investors. It also says where to stay out.
+**If you lead,** six sections carry your decisions [argued]. That label marks this page's own judgment: reasoned, not measured. They are [the safeguards](#then-re-check-the-safeguards), [move 2](#2-govern-the-scarce-dimension), [the ten rules](#ten-rules-for-the-trade-off), [the three orders](#the-example-one-quarter-three-orders), [degrade on purpose](#degrade-on-purpose) and [when it ends](#when-it-ends). The rest is for the teams who run them. [Leading through it](#leading-through-it-decisions-in-order), near the end, puts those decisions in order. It says what to ask for at each stage, and what to tell the board, customers and investors. It also says where to stay out.
 
 **If you own a service or a product,** six places hold what you'll be asked for. They are [move 4](#4-free-memory-in-the-fleet), [tool 3](#3-post-a-standing-price-for-freed-memory), [tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to), [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically), [what each lever risks](#what-each-lever-risks) and [degrade on purpose](#degrade-on-purpose).
 
@@ -178,7 +178,7 @@ Flash is tight too, as it was in 2026, but less tight than memory. Power, buildi
 
 The worked example's re-shaped ask, two standard and two high-memory machines, was 4.8 NMU. At the new weights it is 2 × 1.2 + 2 × 2.0 = 6.4. Nothing in the ask changed. Only the price of its binding dimension did.
 
-**The approval gap doubles.** In the worked example the forum approved 4 NMU, and the cheapest fit was 4.8: a gap of 0.8. At the new weights, four standard machines are 4.8 and the fit is 6.4. The gap is 1.6 NMU. The seed paper said a higher memory weight "would only widen the gap" (Section 7). Here it doubles it.
+**The approval gap doubles.** In the worked example the forum (the body that owns the ranked list and the cut line) approved 4 NMU, and the cheapest fit was 4.8: a gap of 0.8. At the new weights, four standard machines are 4.8 and the fit is 6.4. The gap is 1.6 NMU. The seed paper said a higher memory weight "would only widen the gap" (Section 7). Here it doubles it.
 
 **The re-weighted unit is no longer normalized.** A standard machine is now 1.2, not 1. Leave it so while the shortage lasts: the drift is the signal. Re-base the unit once, when you re-weight it back down [argued].
 
@@ -199,7 +199,7 @@ X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X need
 
 *Illustrative.* Service X's gap of 480 GB falls inside the compression step. So a GB is worth $4 a year to the plan, not the spot price.
 
-**The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5).
+**The gap is dated.** X ordered 1.6 TB and was confirmed for 70% of it: 1.6 × 0.7 = 1.12 TB. The gap is 0.48 TB, or 480 GB, from the second quarter. It goes on the fulfillment ledger with an owner (mechanism 5). That ledger lists every gap between what was asked for and what supply has confirmed, each with an owner and a date.
 
 ## Supply that won't stretch, and won't swap
 
