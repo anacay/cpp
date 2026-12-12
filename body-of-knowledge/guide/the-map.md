@@ -1,7 +1,7 @@
 ---
 title: "The map: altitude and cadence"
 seoTitle: The infrastructure capacity planning map: cadence and altitude
-short: One picture that connects the high level to the low level over time. Every page in this guide sits somewhere on it.
+short: One picture that connects the high level to the low level over time, with commit points placed by lead time. Every page in this guide sits somewhere on it.
 kind: foundation
 order: 2
 cadence: all
