@@ -37,6 +37,8 @@
       "orcid": "0009-0001-7736-553X"
     },
     "paperDoi": "10.5281/zenodo.24757463",
+    "fictional": ["Kuantillion Cloud", "Velloran Labs", "Popcorn Pajamas"],
+    "$fictional": "The invented companies of the case studies. The Markdown twins and the llms files name them as fictional beside every section of a case or publication (R21 pass 17). Add a name here when a new case invents one.",
     "indexable": true,
     "$indexable": "false keeps search engines out (robots.txt, meta robots, X-Robots-Tag). Set true when you want the site found by search. Sharing the link works either way."
   },
