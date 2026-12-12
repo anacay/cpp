@@ -17,7 +17,7 @@ reviewers:
 
 *Case 4, from the other seat. The [case page](case-kuantillion-memory.md) sets out the situation. [CPP Publication 1](pub-short-for-everyone.md#7-the-labs-seat) gives the short version. The [strategy page](case-kuantillion-memory-practice.md) answers it from Kuantillion's side, and sketches [the lab's side of the contract](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract). This page sits inside the lab. Related: Section 6.5, Section 6.7, Section 11. Discussion: open a thread under Proposals.*
 
-*Provenance, dated 11 December 2026. Written in December 2026 from the seed paper and public sources. Velloran Labs is fictional. It is a composite, shaped on what several frontier labs announced, filed or were reported to do in 2025–26. Its numbers are invented and illustrative. Nothing here describes how any real lab plans, pays or allocates. It uses no confidential information. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
+*Provenance, dated 11 December 2026. Written from the seed paper and public sources. Velloran Labs is fictional. It is a composite, shaped on what several frontier labs announced, filed or were reported to do in 2025–26. Its numbers are invented and illustrative. Nothing here describes how any real lab plans, pays or allocates. It uses no confidential information. Anyone can develop it; its first author doesn't extend it after 13 December 2026.*
 
 ## How this page is organized
 
@@ -67,7 +67,7 @@ The contract counts accelerators. No part of Velloran's own plan does [argued]. 
 
 *In the table, goodput is the share of scheduled time that ends as saved progress. A host is the server that holds the chips. Flash, storage chips that keep data with the power off, comes in classes: cheap drives for space, and drives rated for heavy writing.*
 
-Keep the conversions as coefficients, with owners and versions (Section 5). Tokens per accelerator is one. Accelerator-days per run is another. Each drifts when the chip's memory changes [argued].
+Tokens per accelerator is one coefficient (Section 5). Accelerator-days per run is another. Each drifts when the chip's memory changes [argued].
 
 ### Plan on a range, by quarter
 
@@ -131,7 +131,7 @@ Velloran's commitments differ in what triggers them. List them in a commitment r
 | Capacity at a second cloud | By its own contract | The bridge, at short-term prices |
 | Customers' minimums to Velloran | By their contracts | Shorter than the supply, by the public record |
 
-[The public record above](#what-the-public-record-says-about-labs) shows the mismatch. A lab commits for years, to serve customers who can cut their use with little notice. One analyst's answer is customer minimums as long as the supply contracts (Tunguz, November 2026). The strategy page asks Kuantillion for the same match, one link up the chain ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)).
+[The public record above](#what-the-public-record-says-about-labs) shows the mismatch. One analyst's answer is customer minimums as long as the supply contracts (Tunguz, November 2026). The strategy page asks Kuantillion for the same match, one link up the chain ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)).
 
 ### 2027 at three fills
 
@@ -252,9 +252,9 @@ The published levers don't all pull the same way. Each result below is its autho
 
 Order the levers by what they spend, as the strategy page does for flash [argued]. First come the levers that save memory and cost little. Then come the ones that cost quality, each behind a test. The ones that spend memory to save compute go last, while memory on the chip is the short part. That order flips when the count of chips binds. A lever that halves compute frees whole accelerators, and each carries its memory. In the 70% row above, the count binds. So check which binds before you order the levers [argued].
 
-**Order them by date as well.** First check which binds, as above. When the count of chips binds, the levers that spend memory to save compute come first, and most are settings. Other settings land this quarter too: cache retention, context caps and checkpoint intervals. Quantization and cache compression land by mid-year, each behind a quality test. A distilled model, a smaller model trained to copy a larger one, lands later, and spends training accelerators first. A lab can overshoot too: a model family shaped for scarce memory, in the year memory comes back. The strategy page dates the levers and gives the tests ([engineering out of it, by quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter)) [argued].
+**Order them by date as well.** When the count of chips binds, the levers that spend memory to save compute come first, and most are settings. Other settings land this quarter too: cache retention, context caps and checkpoint intervals. Quantization and cache compression land by mid-year, each behind a quality test. A distilled model, a smaller model trained to copy a larger one, lands later, and spends training accelerators first. A lab can overshoot too: a model family shaped for scarce memory, in the year memory comes back. The strategy page dates the levers and gives the tests ([engineering out of it, by quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter)) [argued].
 
-Agree the degraded modes with product owners in advance, in stages ([degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose)). A public usage limit is a degradation mode too. One lab loosened its limits when new capacity arrived (Axios, May 2026).
+Agree the degraded modes with product owners in advance, in stages ([degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose)). A public usage limit is a degradation mode too.
 
 ### Research: the queue, and who decides
 
@@ -279,7 +279,7 @@ Flash, the storage that keeps data with the power off, comes here in a capacity 
 | Serving caches moved off the chip | Write | Less memory on the chip pushes more cache to flash |
 | Evaluation sets and results | Capacity | Small, but every delayed run repeats them |
 
-The second and third rows compound. Less memory on each chip sends more cache to flash. More failures bring closer checkpoints. Both land on the write class, the short one in Kuantillion's [flash ledger](case-kuantillion-memory-practice.md#kuantillions-flash-ledger-one-quarter). So ask for flash for each accelerator in writing, by class.
+The second and third rows compound. Both land on the write class, the short one in Kuantillion's [flash ledger](case-kuantillion-memory-practice.md#kuantillions-flash-ledger-one-quarter). So ask for flash for each accelerator in writing, by class.
 
 ## The contract, from the lab's side
 

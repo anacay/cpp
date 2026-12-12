@@ -19,7 +19,7 @@ This publication is about two kinds of chip inside every server. *Memory* is the
 
 Memory makers say memory will stay short through 2027 and 2028. One forecaster's base case has prices turning in early 2028. Flash and hard drives are tight beside it, by the makers' account. This publication plans for the makers' case, and says what to do if the forecasters are right.
 
-In most shortages a buyer can pay more. In this one, much of the supply is pledged for years: promised to named buyers under multi-year contracts. More money buys a better place in line, not more memory this year.
+In most shortages a buyer can pay more. In this one, much of the supply is pledged for years: promised to named buyers under multi-year contracts.
 
 **In one minute** [argued]:
 
@@ -28,11 +28,9 @@ In most shortages a buyer can pay more. In this one, much of the supply is pledg
 - Do first what pays in any market. Treat long agreements and far-off orders as bets, with exit dates.
 - If you lead, five decisions are yours to sign before the peak. Go to [the five decisions](#five-decisions).
 
-The [ten findings](#ten-findings) follow the figure.
-
 ![Two rows show one queue of six buyers and a fixed block of this year's memory supply, already pledged. Before you pay more, you wait in fifth place. After, you stand second and buyer C waits. The supply is the same size in both rows.](figures/case4-place-in-line.svg)
 
-*Schematic.* Paying more moves you up the line. The supply behind the line stays the same size this year.
+*Schematic.* The supply behind the line stays the same size this year.
 
 The publication follows one fictional cloud provider, Kuantillion Cloud, and its largest AI customer, Velloran Labs. Both are composites built on the public record of 2025–26.
 
@@ -51,7 +49,7 @@ Each finding is the practice's judgment [argued], except where it names a source
 9. **From the lab's seat, plan on the range, not the contract date.** A fill rate, the share of what was ordered that arrived on time, can mislead. On the whole contract it hides the fill on what is still to come. And a falling cost per token, the unit AI work is priced in, can mean the shortage is biting, not that anything improved.
 10. **Sort every move by regret.** Measuring, governing and reclaiming pay in any market. Long price floors in supply agreements are bets. So is hardware ordered for 2028 that adds a new memory tier: a cheaper, slower layer of memory beside the main memory. Size them like bets.
 
-Every judgment is marked [argued]. Tell the practice where it gets your fleet wrong.
+Tell the practice where it gets your fleet wrong.
 
 ## Who this is for
 
@@ -65,7 +63,7 @@ Every judgment is marked [argued]. Tell the practice where it gets your fleet wr
 
 *CPP Publication 1, version 1.0, locked 13 December 2026, from The Capacity Planning Practice (CPP). Open and non-commercial. Its facts come from the practice's seed paper, The Coefficient Is an Agreement, and public, dated sources. A bare "Section 5.3" points into that paper. Its judgments are marked [argued], meaning reasoned, not measured. Its worked numbers are invented and say so. It describes no company's internal practice. The author writes in a personal capacity, and the views are his own.*
 
-Each section links to the full case pages for the detail, the sources and the worked examples. The site's [glossary](/glossary/) defines the practice's terms, such as forum, fulfillment and shadow price.
+The site's [glossary](/glossary/) defines the practice's terms, such as forum, fulfillment and shadow price.
 
 **Read next:** the [case page](case-kuantillion-memory.md), about ten minutes. Then the [strategy page](case-kuantillion-memory-practice.md), about four hours, or [the lab's seat](case-kuantillion-memory-lab.md), about twenty-five minutes.
 
@@ -182,7 +180,7 @@ The practice's answer is a set of rules made before the shortage peaks [argued]:
 
 Order 1's figure is one quarter's. A customer turned away may sign elsewhere for years. None of the three is right in general. The forum logs each cost, a named executive chooses, and the choice is revisited next quarter [argued]. What goes wrong is choosing without the numbers. The full example is [on the strategy page](case-kuantillion-memory-practice.md#the-example-one-quarter-three-orders).
 
-**How the cut is made matters as much as the cut** [argued]. People commit to a decision they dislike when they believe the process was fair (Kim and Mauborgne, 1997). So brief every team the same way, give each ranking its reasons, and let a team appeal. Tell a team it lost before the log does. Report who lent and freed memory, by name. The strategy page has the rest, in [the people who carry it](case-kuantillion-memory-practice.md#the-people-who-carry-it).
+**How the cut is made matters as much as the cut** [argued]. People commit to a decision they dislike when they believe the process was fair (Kim and Mauborgne, 1997). So brief every team the same way, give each ranking its reasons, and let a team appeal. Tell a team it lost before the log does. Report who lent and freed memory, by name. See [the people who carry it](case-kuantillion-memory-practice.md#the-people-who-carry-it).
 
 ## 5. Degrade on purpose
 
@@ -198,8 +196,6 @@ In normal years graceful degradation is an emergency brake. In a memory shortage
 - **Watch it.** Track how much each service can give back, each week.
 - **Say who declares it.** The forum declares each stage. Past the internal service level, tell customers before they find out.
 
-See [degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose) for the stages and the order.
-
 ## 6. Flash: the same problems, harder
 
 *From [flash in 2027–28](case-kuantillion-memory-practice.md#flash-in-2027-28-the-same-problems-harder).*
@@ -209,7 +205,7 @@ Picture a customer in front of you, and a flash pool that reads zero. Nothing ab
 Flash is harder in 2027–28 for three reasons [argued]:
 
 1. **The memory plan now spends flash.** Each lever that moves cold memory down lands on flash. Each lever that shrinks a cache sends its misses there.
-2. **The record splits.** The forecast is about price and total bits. The makers' statements are about who holds the allocation. Both can be true in one quarter.
+2. **The record splits.** The forecast is about price and total bits. The makers' statements are about who holds the allocation.
 3. **Each lever falls just short.** Supply confirms 90%, not 60%. No single gap forces a decision. Together they leave a customer waiting.
 
 **Three budgets, two classes.** A drive has space, reads and writes, and endurance. The memory levers spend all three, and a pool can show free TB with no endurance left [argued]. So plan flash in at least two classes: a capacity class, cheap per TB and low in endurance, and a write class rated for churn. The memory levers mostly need the second.
@@ -276,7 +272,7 @@ At 70% the lab pays $1,440 million less, if billing follows acceptance, and its 
 
 The seed paper's claim that a [coefficient](/glossary/#term-coefficient), a planning ratio such as memory per chip, is an agreement (Section 5) applies here between a supplier and its largest customer.
 
-**Read the full version.** [The lab's seat](case-kuantillion-memory-lab.md) works this through chair by chair: the planner, the finance lead and the engineers.
+**Read the full version:** [the lab's seat](case-kuantillion-memory-lab.md).
 
 ## 8. If you are not the largest buyer
 
@@ -294,7 +290,7 @@ One thing runs the other way: your gap is small beside the market. If one missin
 
 ## 9. Decide under uncertainty
 
-The makers and the forecasters disagree about 2028. Weigh the dates and the scope [argued]. Micron spoke on 30 September, before the order cuts TrendForce dates to the fourth quarter. The forecast is a contract price; the makers describe supply against demand. A price can fall from a record while allocation stays pledged. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (seed paper, Section 6.5).
+The makers and the forecasters disagree about 2028. Weigh the dates and the scope [argued]. Micron spoke on 30 September, before the order cuts TrendForce dates to the fourth quarter. A price can fall from a record while allocation stays pledged. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (seed paper, Section 6.5).
 
 **Sort the moves by regret** if prices fall from late 2027 [argued]:
 
@@ -369,15 +365,13 @@ The full list is in [where we're unsure](case-kuantillion-memory-practice.md#whe
 
 ## How this was made
 
-This publication condenses Case 4 of The Capacity Planning Practice: the [case page](case-kuantillion-memory.md), and its two answer pages, [the strategy](case-kuantillion-memory-practice.md) and [the lab's seat](case-kuantillion-memory-lab.md). Those pages carry the full argument, every source, and the worked examples in detail. Where they differ from this summary, they govern; where they differ from the seed paper, the seed paper governs.
+This publication condenses Case 4 of The Capacity Planning Practice: the [case page](case-kuantillion-memory.md), and its two answer pages, [the strategy](case-kuantillion-memory-practice.md) and [the lab's seat](case-kuantillion-memory-lab.md). Where they differ from this summary, they govern; where they differ from the seed paper, the seed paper governs.
 
-Case 4 was written from the seed paper and public sources in December 2026. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
+No practitioner outside the practice has reviewed it yet.
 
 It was drafted with the help of AI tools, then checked apart from the drafting: facts against their sources, the arithmetic by running it again, and quotations at their sources. Any error that remains is the author's; the invitation below is how to report it.
 
 Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are rounded and adjusted for illustration, and the case makes no claim about how any real company plans or allocates.
-
-**Version.** 1.0, locked 13 December 2026: first publication.
 
 **On whose work this builds.** Hixson and Guliani's 2015 article and both editions of the SRE book, as the tribute at the top says. The seed paper's mechanisms. The capacity planning chapter of the SRE book's second edition and its fifteen authors. The teams who published the fleet studies cited here on memory offloading, pooling and reuse. And the reporters and analysts whose dated work makes a public record possible. The strategy page names them in full.
 
