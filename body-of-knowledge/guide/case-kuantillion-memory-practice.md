@@ -3,6 +3,8 @@ title: Kuantillion in a memory shortage: how the practice solves it
 seoTitle: Case 4: Kuantillion Cloud in a memory shortage, how capacity planning solves it
 short: A practitioner's answer to Case 4. How Kuantillion Cloud re-baselines, re-checks its safeguards, and runs five moves, thirteen tools and planned degradation to get more from the memory it already owns, and how it chooses between cloud customers and its own AI.
 description: The practice's answer to Case 4: Kuantillion Cloud through a two-year memory shortage, 2027–28, built on the public record of late 2026.
+version: 1.0
+locked: 2026-12-13
 kind: case
 order: 4.1
 cadence: annual, quarterly, monthly, weekly

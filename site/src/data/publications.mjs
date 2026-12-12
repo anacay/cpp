@@ -16,6 +16,7 @@ const PUBS = {
     cardAlt: 'CPP Publication 1, by Guillermo Martinez. Short for everyone: planning capacity through the memory shortage, 2027–28. When memory, flash and disk are short for every buyer, money buys a place in line, not supply. Ten findings for capacity planners, finance leads and engineers.',
     pdf: '/files/CPP_Publication_1_Short_for_everyone.pdf',
     version: '1.0',
+    locked: '2026-12-13',   // the day this version was locked, printed on the badge
     published: '2026-12-11',
     keywords: ['capacity planning', 'memory shortage', 'DRAM', 'HBM', 'flash', 'infrastructure', 'cloud', 'AI labs'],
     caseUrl: '/cases/kuantillion-memory/',

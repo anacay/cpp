@@ -425,6 +425,8 @@ blockquote.pull footer a { color: var(--ink-muted); }
 .ev--unmeasured { color: #9fd3e3; border: 1px dashed rgba(30, 147, 176, 0.8); }
 .seed-from { max-width: var(--measure); font-size: 0.9375rem; color: var(--ink-muted); margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--water-line); }
 .guide-body h2 { margin-top: 2.25rem; }
+/* R21 PR-03: guide prose keeps the reading measure; tables and figures stay wide. */
+.guide-body > p, .guide-body > ul, .guide-body > ol, .guide-body > blockquote { max-width: var(--measure); }
 /* R21 pass 16: Publication text keeps the reading measure on wide screens; tables and figures stay wide */
 .pub-body > p, .pub-body > ul, .pub-body > ol, .pub-body > blockquote { max-width: var(--measure); }
 

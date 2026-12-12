@@ -3,6 +3,8 @@ title: Case 4: Kuantillion Cloud in a memory shortage
 seoTitle: Case 4: Kuantillion Cloud in a memory shortage, an infrastructure capacity case
 short: The fictional hyperscaler of Case 3, a few months on. Memory stays short for every buyer through 2027–28, and money buys a place in line, not more memory. The situation in brief, with the practice's answer beside it.
 description: A fictional hyperscaler through a two-year memory shortage, 2027–28: an infrastructure capacity planning case built on the public record of late 2026.
+version: 1.0
+locked: 2026-12-13
 kind: case
 order: 4
 cadence: all

@@ -19,7 +19,7 @@ const pubs = guide().pages.filter((p) => p.kind === 'publication').sort((a, b) =
         return (
           <>
             <h2><a href={page.url}>{page.title}</a></h2>
-            <p class="muted">CPP Publication {m.number} · {m.month}</p>
+            <p class="muted">CPP Publication {m.number} · Version {m.version} · {new Date(`${m.locked}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
             <p>{page.short}</p>
           </>
         );

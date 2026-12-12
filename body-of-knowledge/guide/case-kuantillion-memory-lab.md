@@ -3,6 +3,8 @@ title: Kuantillion in a memory shortage: the lab's seat
 seoTitle: Case 4: a frontier AI lab in a memory shortage
 short: Case 4 from the customer's side. How Velloran Labs' capacity planner, finance lead and engineers plan 2027 on a contract whose deliveries depend on memory nobody can buy.
 description: Case 4 from a frontier AI lab's seat: capacity planning, finance and engineering through a memory shortage, on a cloud contract that delivers late.
+version: 1.0
+locked: 2026-12-13
 kind: case
 order: 4.2
 cadence: annual, quarterly, monthly, weekly

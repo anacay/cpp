@@ -84,6 +84,10 @@ function parse(file, src) {
     // a byline. Empty means no byline. Add a name only with that person's yes.
     author: list(fm.author),
     reviewers: list(fm.reviewers),
+    // Optional (R21): a locked version and its date, e.g. `version: 1.0` and
+    // `locked: 2026-12-13`. Shown in place of the "draft for review" tag.
+    version: fm.version || undefined,
+    locked: fm.locked || undefined,
     body: m[2],
   };
 }

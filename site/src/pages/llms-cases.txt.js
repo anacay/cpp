@@ -16,7 +16,8 @@ export function GET() {
     // R21 pass 17: how to cite the page, that its company is invented, and a
     // Source line with its own anchor under every section.
     const day = longDay(lastmodFor(p.url));
-    out.push(`Cite as: ${citeLine({ title: p.seoTitle ?? p.title, url: abs(p.url), author: 'Martinez, G.', date: day ?? undefined })}`);
+    if (p.version) out.push(`Version ${p.version}, locked ${p.locked}. Corrections go into the next version.`);
+    out.push(`Cite as: ${citeLine({ title: p.version ? `${p.seoTitle ?? p.title}, version ${p.version}` : (p.seoTitle ?? p.title), url: abs(p.url), author: 'Martinez, G.', date: (p.locked ? new Date(`${p.locked}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : day) ?? undefined })}`);
     if (fictionNote(p)) out.push(`Fictional: ${fictionNote(p)} Facts from the public record name their source or are marked Reported.`);
     out.push(llmsBody(p, abs));
   }
