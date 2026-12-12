@@ -1,4 +1,4 @@
-// Publications (R21): per-publication details that don't belong in the
+// Publications: per-publication details that don't belong in the
 // Markdown front matter. Keyed by the guide file name.
 //   number   the publication's number in the series
 //   month    when it was first published, as printed on the page

@@ -62,8 +62,8 @@ The contract counts accelerators. No part of Velloran's own plan does [argued]. 
 | The contract | Accelerators accepted, by site and quarter | What Kuantillion counts and bills |
 | Training | Accelerator-days of goodput, in one cluster | A run needs chips that sit together and make progress |
 | Serving | Tokens a second at a latency target | What users feel |
-| Memory | GB on each chip, and GB in each host | What the shortage changes without changing the count |
-| Flash | TB for each accelerator, by class | What a delivered host may lack ([flash in 2027–28](case-kuantillion-memory-practice.md#flash-in-2027-28-the-same-problems-harder)) |
+| Memory | GB (gigabytes) on each chip, and GB in each host | What the shortage changes without changing the count |
+| Flash | TB (terabytes) for each accelerator, by class | What a delivered host may lack ([flash in 2027–28](case-kuantillion-memory-practice.md#flash-in-2027-28-the-same-problems-harder)) |
 
 *In the table, goodput is the share of scheduled time that ends as saved progress. A host is the server that holds the chips. Flash, storage chips that keep data with the power off, comes in classes: cheap drives for space, and drives rated for heavy writing.*
 
@@ -94,7 +94,7 @@ Put each shortfall on a fulfillment ledger of Velloran's own, with an owner and 
 
 ### Set the run's date, and defend it
 
-A training run's date is a [declaration](/glossary/#term-declaration), not a forecast (Section 5.4): a signed commitment that firms up in stages and is scored against what happens. Its date rests on three numbers: the useful work it needs, the accelerators it gets, and its goodput. Goodput is the share of scheduled time that ends as saved progress [105].
+A training run's date is a [declaration](/glossary/#term-declaration), not a forecast (Section 5.4): a signed commitment that firms up in stages and is scored against what happens. Its date rests on three numbers: the useful work it needs, the accelerators it gets, and its goodput [105].
 
 For example, invented and illustrative. The next run needs 16.2 million accelerator-days of useful work. At a goodput of 0.9, that is 18 million scheduled. The run starts on 1 July 2027.
 

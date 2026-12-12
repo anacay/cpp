@@ -123,8 +123,8 @@ export const QUESTIONS = [
     q: 'When is a formal capacity planning process not worth it?',
     a: 'For small workloads, the SRE book’s 2026 capacity chapter says simple overprovisioning is often the best strategy. One way to decide: compare each supply layer’s lead time with how long a launch takes to firm up. Where supply is faster, react; where it is slower, that layer needs a commit point.',
     more: [['Scale it to the risk', '/guide/settings/#scale-it-to-the-risk']] },
-  // R21 pass 19: the memory shortage, in the words readers search with. Each
-  // answer says only what CPP Publication 1 says, and names its sources.
+  // The memory shortage, in the words readers search with. Each answer says
+  // only what CPP Publication 1 says.
   { id: 'does-paying-more-get-more-memory', group: 'shortage', tag: 'supply',
     q: 'In a memory shortage, does paying more get you more memory?',
     a: 'Mostly not this year, in the practice’s judgment. Much of the supply is pledged for years under long agreements. Paying more moves a buyer up the line; it doesn’t add supply. So the plan turns inward: measure, reclaim, and decide in the open who goes short.',

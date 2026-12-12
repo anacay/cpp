@@ -54,8 +54,8 @@ Tell the practice where it gets your fleet wrong.
 ## Who this is for
 
 - **Capacity planners** at cloud providers, AI labs, and any company that buys servers: the moves, the ledgers and the forum.
-- **Finance leads:** what a slipped tranche costs, where the prepayment sits, and why cost per token misleads in a shortfall. For a provider: what a price floor costs at the exit, when the shortage ends.
-- **Infrastructure and ML engineers:** which levers free memory, what each spends instead, and [what can land by which quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter).
+- **Finance leads:** what a slipped tranche, a batch of deliveries, costs, where the prepayment sits, and why cost per token misleads in a shortfall. For a provider: what a price floor costs at the exit, when the shortage ends.
+- **Infrastructure and machine-learning engineers:** which levers free memory, what each spends instead, and [what can land by which quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter).
 - **Service and product owners:** what you will be asked to give back, what you keep, and what stays off limits.
 - **Data center operations:** which levers need hands, and why drives are sanitized before memory is pulled. See [the work on the floor](case-kuantillion-memory-practice.md#the-work-on-the-floor).
 - **Leaders:** the [five decisions](#five-decisions) to sign before the shortage peaks.
@@ -65,7 +65,7 @@ Tell the practice where it gets your fleet wrong.
 
 The site's [glossary](/glossary/) defines the practice's terms, such as forum, fulfillment and shadow price.
 
-**Read next:** the [case page](case-kuantillion-memory.md), about ten minutes. Then the [strategy page](case-kuantillion-memory-practice.md), about four hours, or [the lab's seat](case-kuantillion-memory-lab.md), about twenty-five minutes.
+**Read next:** the [case page](case-kuantillion-memory.md), about ten minutes. Then the [strategy page](case-kuantillion-memory-practice.md), about four hours, or [the lab's seat](case-kuantillion-memory-lab.md), about thirty minutes.
 
 ## 1. What the public record says
 
@@ -114,7 +114,7 @@ Many planners have just lived through an accelerator shortage. This one behaves 
 
 Two points matter most. First, a memory shortage stalls services that never thought of themselves as memory-bound, because a server ships only when every part does. Second, much of the answer is already in the fleet. One study of memory pooling, sharing memory across servers, found "up to 25% of DRAM" stranded as cores fill (Li et al., 2023).
 
-The SRE book's second edition asks three questions of any supply: its fungibility, its lead time and its elasticity (Gordon, Kirby, Hixson et al., 2026). Fungibility is whether one unit can stand in for another. Lead time is how long an order takes to arrive. Elasticity is how fast supply grows when demand does. In this shortage memory's lead time is long, and it has little elasticity or fungibility where it matters. A module on a shelf helps only if it matches the spec the server was tested with. Only the fleet stretches fast [argued].
+The second edition of *Site Reliability Engineering*, the SRE book, asks three questions of any supply: its fungibility, its lead time and its elasticity (Gordon, Kirby, Hixson et al., 2026). Fungibility is whether one unit can stand in for another. Lead time is how long an order takes to arrive. Elasticity is how fast supply grows when demand does. In this shortage memory's lead time is long, and it has little elasticity or fungibility where it matters. A module on a shelf helps only if it matches the spec the server was tested with. Only the fleet stretches fast [argued].
 
 ## 3. The provider's answer: five moves
 
@@ -126,7 +126,7 @@ Then five moves [argued]:
 
 1. **Measure the memory you hold.** Service by service, at the peak that matters, not the average. Separate what a service holds, what it uses and what it could give back.
 2. **Govern the scarce dimension.** One forum and one fulfillment ledger, with an owner and a date for every gap. They are the seed paper's mechanisms 10 and 5. A fulfillment ledger lists every gap between what was asked for and what supply has confirmed, each with an owner and a date. Efficiency counts as supply.
-3. **Secure what supply you can.** Read every agreement as a liability as well as an asset: its floor, its band, its prepayment and its push-out rights. A floor here is the lowest price the agreement lets you pay. A band is a floor and a ceiling on price. A push-out right lets you delay a delivery. Count memory in retiring servers as supply, dated by the technician hours and drains it takes to pull it. A drain moves the work off a server before it is opened.
+3. **Secure what supply you can.** Read every agreement as a liability as well as an asset: its price floor, its band, its prepayment and its push-out rights. A band is a floor and a ceiling on price. A push-out right lets you delay a delivery. Count memory in retiring servers as supply, dated by the technician hours and drains it takes to pull it. A drain moves the work off a server before it is opened.
 4. **Free memory in the fleet.** Compress cold pages, the memory a program rarely touches. Offload them to flash, under a cap. Claw back unused grants, memory a team was given but doesn't use, onto a shelf for re-granting. Catch memory regressions, releases that use more memory, before they spend the supply.
 5. **Shape demand, and degrade on purpose.** Price memory-rich shapes toward their shadow price, and make lean shapes easy. A shape is the mix of processors and memory a customer rents. A shadow price is what one more GB is worth to the plan: the cost of the cheapest lever still needed to close the gap. Decide in advance what gives when memory can't be had.
 
@@ -136,7 +136,7 @@ Then five moves [argued]:
 
 | Lever | What it spends instead |
 |---|---|
-| Compress cold pages in memory | CPU; no flash, while the compressed pool is capped |
+| Compress cold pages in memory | Processor time (CPU); no flash, while the compressed pool is capped |
 | Offload cold memory to flash | Flash writes, and reads back at the service's priority |
 | Shrink a cache | A read on every new miss |
 | Move an AI cache to flash | The most flash endurance of any lever |
@@ -178,7 +178,7 @@ The practice's answer is a set of rules made before the shortage peaks [argued]:
 | Cloud growth first | Research falls to its floor, plus spare capacity | 30 PB of research: a later model |
 | Everyone bends | Serving uses its own levers; research waits partly | 5 PB of growth, 21 PB of research, 4 PB of serving |
 
-Order 1's figure is one quarter's. A customer turned away may sign elsewhere for years. None of the three is right in general. The forum logs each cost, a named executive chooses, and the choice is revisited next quarter [argued]. What goes wrong is choosing without the numbers. The full example is [on the strategy page](case-kuantillion-memory-practice.md#the-example-one-quarter-three-orders).
+The research-first figure is one quarter's. A customer turned away may sign elsewhere for years. None of the three is right in general. The forum logs each cost, a named executive chooses, and the choice is revisited next quarter [argued]. What goes wrong is choosing without the numbers. The full example is [on the strategy page](case-kuantillion-memory-practice.md#the-example-one-quarter-three-orders).
 
 **How the cut is made matters as much as the cut** [argued]. People commit to a decision they dislike when they believe the process was fair (Kim and Mauborgne, 1997). So brief every team the same way, give each ranking its reasons, and let a team appeal. Tell a team it lost before the log does. Report who lent and freed memory, by name. See [the people who carry it](case-kuantillion-memory-practice.md#the-people-who-carry-it).
 
@@ -226,7 +226,7 @@ The write class is short 18%; the capacity class under 4%. Four levers free 300 
 **The first hour** when flash reads zero [argued]:
 
 - Name the class, the site and the budget that is at zero.
-- Look down: stock above the spares floor, harvested drives close to clearing erasure and test, stranded flash in the same site, capacity out on loan.
+- Look down: stock above the spares floor (the least kept back as spares), harvested drives close to clearing erasure and test, stranded flash in the same site, capacity out on loan.
 - Pause new offload and cache-shrink rollouts into that pool.
 - Leave alone the rebuild floor (the space kept for rebuilding failed drives), the spares pool and redundancy for durable data.
 - Give the customer a true answer: a substitute now, a date, or a no.
@@ -290,7 +290,7 @@ One thing runs the other way: your gap is small beside the market. If one missin
 
 ## 9. Decide under uncertainty
 
-The makers and the forecasters disagree about 2028. Weigh the dates and the scope [argued]. Micron spoke on 30 September, before the order cuts TrendForce dates to the fourth quarter. A price can fall from a record while allocation stays pledged. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (seed paper, Section 6.5).
+The makers and the forecasters disagree about 2028. Weigh the dates and the scope [argued]. Micron spoke on 30 September, before the cuts in Chinese cloud providers' flash orders that TrendForce reported in November. A price can fall from a record while allocation stays pledged. That disagreement is the planning problem. A plan that is right only if the shortage lasts two years is a bet, and should be sized like one (seed paper, Section 6.5).
 
 **Sort the moves by regret** if prices fall from late 2027 [argued]:
 
@@ -304,7 +304,7 @@ The organic plan forecasts growth with no named project behind it: more users, m
 
 Start the first row at once. Size the last row as a bet. To size it, cost each price floor if prices halve, per agreement and per year. The strategy page lists [six finance questions for the exit](case-kuantillion-memory-practice.md#when-it-ends) [argued].
 
-**Can engineering get you out?** Partly, and on a date [argued]. Settings land this quarter. Releases land by mid-year. New tiers and server designs land in 2028. In the strategy page's worked year (invented), engineering frees 12 PB of the first quarter's 30 PB gap. By year end it has closed two-thirds. So in early 2027 you mostly operate through: the ranked list, bridges and planned degradation.
+**Can engineering get you out?** Partly, and on a date [argued]. Settings land this quarter. Releases land in the second and third quarters. New tiers and server designs land in 2028. In the strategy page's worked year (invented), engineering frees 12 PB of the first quarter's 30 PB gap. By year end it has closed two-thirds. So in early 2027 you mostly operate through: the ranked list, bridges and planned degradation.
 
 Engineering can also overshoot. A project started for the shortage can land after it, and leave hardware bought at the peak. Start a project only if it lands, and pays back, before the earliest dated turn. Otherwise size it as a bet, stage its spending, and write its unwind first. See [engineering out of it, by quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter).
 
