@@ -47,7 +47,7 @@ A key to the numbers. *Moves* 1–5 are the response. *Tools* 1–13 make effici
 
 The seed paper's worked example already turns on memory. "X's memory grows with stored data, not requests," the intake asked only about CPU, and the high-memory machines arrived a quarter after launch (Section 7). That was one service, one launch and one shape, short for a few months.
 
-This page asks a larger question. What if memory is short for every buyer at once, for two years? The scenario below is invented. The market it starts from is not.
+This page asks a larger question. Memory here means DRAM: the fast working space a server uses while it runs programs. It is wiped when the power goes off. It comes on small boards, called modules, that plug into the server. What if memory is short for every buyer at once, for two years? The scenario below is invented. The market it starts from is not.
 
 ## Why a memory shortage is different
 
@@ -55,17 +55,17 @@ This page asks a larger question. What if memory is short for every buyer at onc
 
 Most shortages a planner meets are local: one shape, one site, one quarter. A bridge, a temporary stand-in, covers them, and the order that fixes them is already placed. A market-wide memory shortage breaks five of the planner's usual assumptions at once.
 
-1. **Money stops being the lever.** Above the supplier's allocation, more money buys little: a thin spot market, at prices that move by the hour (Tom's Hardware, citing DigiTimes). The budget can be approved and the memory still not arrive. The question moves from "can we afford it?" to "who gets it?" [argued].
-2. **Memory is in every machine.** A server ships only when all its parts do. A memory shortage stalls services that never thought of themselves as memory-bound, including ones whose binding dimension is CPU [argued].
-3. **AI and general compute draw on the same fabs.** Each high-bandwidth memory (HBM) chip "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). AI demand pulls wafers away from ordinary server memory. Suppliers also serve AI customers first (EE Times). So the general fleet is short even where AI demand is not its own. Inside a provider that sells cloud and builds AI, the same contest repeats between its own demands, as providers have said on earnings calls ([what companies have said in public](#what-companies-have-said-in-public)).
-4. **It outlasts the plan.** Two years is longer than the annual plan and its commit points. The next order must be placed before the current plan is known to be right (Section 6.5).
-5. **Much of the answer is already installed.** Published studies of large fleets find memory stranded, idle or cold at scale. Pond measured "up to 25% of DRAM" stranded as cores fill [57]. Meta's offloading to compressed memory and flash saved "20-32% of the total memory" across its fleet (Weiner et al., 2022). This is what makes the shortage workable.
+1. **Money stops being the lever.** Each maker assigns every buyer a share of its output, called an allocation. Memory sells at two kinds of price. The contract price is agreed in advance for regular deliveries. The spot price is for whatever is for sale today. Above the supplier's allocation, more money buys little: a thin spot market, at prices that move by the hour (Tom's Hardware, citing DigiTimes). The budget can be approved and the memory still not arrive. The question moves from "can we afford it?" to "who gets it?" [argued].
+2. **Memory is in every machine.** A server ships only when all its parts do. A memory shortage stalls services that never thought of themselves as memory-bound, including ones whose binding dimension, the resource that runs out first, is CPU [argued].
+3. **AI and general compute draw on the same fabs.** Memory chips are cut from thin silicon discs, called wafers, in chip factories, called fabs. AI chips read from DRAM stacked in towers right beside them, called high-bandwidth memory (HBM). Each HBM chip "is made up of as many as 12 thinned-down DRAM chips" (IEEE Spectrum). AI demand pulls wafers away from ordinary server memory. Suppliers also serve AI customers first (EE Times). So the general fleet is short even where AI demand is not its own. Inside a provider that sells cloud and builds AI, the same contest repeats between its own demands, as providers have said on earnings calls ([what companies have said in public](#what-companies-have-said-in-public)).
+4. **It outlasts the plan.** Two years is longer than the annual plan and its [commit points](/glossary/#term-commit-point), the last dates each order can still be placed. The next order must be placed before the current plan is known to be right (Section 6.5).
+5. **Much of the answer is already installed.** Published studies of large fleets find memory stranded, idle or cold at scale. Stranded memory sits in a server whose processor cores are all taken, so no work can use it. Cold memory is held but rarely touched. Flash is a different kind of memory chip: it keeps data when the power is off. It is slower than DRAM, and far faster than spinning disks. The industry name for it is NAND. Pond measured "up to 25% of DRAM" stranded as cores fill [57]. Meta's offloading to compressed memory and flash saved "20-32% of the total memory" across its fleet (Weiner et al., 2022). This is what makes the shortage workable.
 
 **The problem, stated plainly.** For 2027–28, the planner's job is not to buy more memory. It is to grow the products that matter most on the memory already installed, plus a confirmed allocation. That includes choosing, in the open, between paying customers and the company's own AI. And it is to do that without leaving the fleet over-committed when the shortage ends [argued].
 
 ### Not a GPU shortage
 
-Many planners have just lived through a shortage of accelerators. It is tempting to treat this one the same way. It behaves differently, in eleven ways [argued, except where a source is named]:
+Many planners have just lived through a shortage of accelerators: chips built to do the heavy math for AI, of which GPUs are the best known. It is tempting to treat this one the same way. It behaves differently, in eleven ways [argued, except where a source is named]:
 
 | | An accelerator (GPU) shortage | A memory shortage |
 |---|---|---|
@@ -85,7 +85,7 @@ Many planners have just lived through a shortage of accelerators. It is tempting
 
 The two shortages are linked, and the link spreads the effects across the whole industry.
 
-**The mechanism.** An accelerator's own memory, its HBM, is stacked DRAM, as above. Reporting Micron's talk at Hot Chips in August 2026, Tom's Hardware put HBM at "roughly three times the wafer area of DDR5 for the same capacity." Asked whether newer generations narrow the gap, Micron's speaker said it is "definitely not getting better." So each GB of HBM uses the wafers of about three GB of ordinary memory [argued, from that figure].
+**The mechanism.** An accelerator's own memory, its HBM, is stacked DRAM, as above. Reporting Micron's talk at Hot Chips in August 2026, Tom's Hardware put HBM at "roughly three times the wafer area of DDR5 for the same capacity." Asked whether newer generations narrow the gap, Micron's speaker said it is "definitely not getting better." DDR5 is today's generation of ordinary server memory. So each GB of HBM uses the wafers of about three GB of ordinary memory [argued, from that figure].
 
 **The size.** In September 2026, a Samsung executive expected HBM to take nearly 30% of the industry's DRAM wafers in 2027. The share then was about 20% (Reuters, via TrendForce News). For example, if HBM takes 30% of the wafers at three to one, it yields about one-eighth of the GB. That arithmetic is this page's, and illustrative.
 
@@ -95,7 +95,7 @@ The two shortages are linked, and the link spreads the effects across the whole 
 
 **How it spreads.** Accelerator demand pulls wafers to HBM. Ordinary memory gets scarce and dear for everyone who buys it. The public record of 2026 shows each link:
 
-- **The accelerator makers themselves.** Early supplier plans gave one accelerator maker about 60% of the low-power memory it wanted for 2027. It halved the memory on each module (TrendForce, June 2026).
+- **The accelerator makers themselves.** Early supplier plans gave one accelerator maker about 60% of the low-power memory it wanted for 2027. Low-power memory is DRAM built to draw less power, first made for phones. It halved the memory on each module (TrendForce, June 2026).
 - **Cloud prices.** One European provider raised cloud server prices by 30 to 37% from April 2026, for existing customers too (Tom's Hardware, February 2026). Another said its memory cost had risen sixfold in a year. It warned of server rental rises of up to 87% (The Register, August 2026).
 - **Reserved accelerator capacity.** One large provider raised its price for reserved accelerator blocks by about 15% in January 2026, and about 20% in July. It said such prices are "updated periodically based on supply and demand" (Computing, June 2026). The link to HBM is the outlet's, not the provider's.
 - **AI servers.** Server makers reportedly sought up to 45% more for some AI systems already under contract, mainly for memory (Financial Times, via TrendForce News, November 2026).
@@ -127,15 +127,15 @@ These are reported facts and provider statements, each dated. They are the start
 - **One maker expects 2027 to be the worst year.** In July 2026, SK hynix's chief executive said: "We forecast that next year will be the worst year in the industry's history from the supply perspective." He added that demand would "remain higher than our supply capacity even beyond 2030" (as reported by Tom's Hardware).
 - **New fabs arrive slowly.** IEEE Spectrum lists new memory plants starting production from 2027 to 2028, and one not in full production until 2030. It quotes Intel's chief executive: "There's no relief until 2028."
 - **Prices rose fast.** Counterpoint Research reported DRAM prices up "80 to 90 percent" within the first quarter of 2026 (via IEEE Spectrum). In July, TrendForce had third-quarter contract prices up a further 15 to 18% (via Tom's Hardware). An October report put the fourth-quarter rise near 20%, and slowing (TrendForce News).
-- **Supply is sold forward.** EE Times reports that "Long-term supply agreements now cover a significant portion of industry output." An analyst it quotes said next year's new capacity "seems to be fully committed."
+- **Supply is sold forward.** Buyers sign long-term agreements: contracts to buy set amounts over years, often with a promise to pay even for less. EE Times reports that "Long-term supply agreements now cover a significant portion of industry output." An analyst it quotes said next year's new capacity "seems to be fully committed."
 - **Suppliers choose whom to serve.** In December 2025, Micron said it would leave its consumer business. Its reason: "to improve supply and support for our larger, strategic customers in faster-growing segments" (Micron statement, reported by The Register). EE Times reports that AI customers "will continue receiving preferential treatment as long as supply remains constrained."
 - **Buyers are already re-shaping.** TrendForce reported in August 2026 that several cloud providers are "evaluating lower HBM capacities for their next-gen in-house AI ASICs."
 - **The makers' newest statements still say short.** On 30 September 2026, Micron expected conditions "much tighter in calendar 2027 and 2028 than they were in 2026." It added: "we do not have line of sight to when supply and demand will return to balance" (Micron, prepared remarks).
 - **The newest forecast says the turn is in sight.** On 27 November 2026, TrendForce expected DRAM contract price rises "to narrow progressively throughout 2027." Its base case, for conventional DRAM, has "contract prices declining across all product categories beginning in 1Q28." It gives no bull case. Its bear case has prices starting to fall in the fourth quarter of 2027.
-- **The agreements are long and prepaid, and some are take-or-pay.** Newer agreements "increasingly run for three to five years," with price formulas or floors and prepayments. Some add take-or-pay terms, owed whether used or not (The Korea Herald, August 2026, citing a bank's analysis). Micron reported 26 such agreements and $32 billion of customer financial commitments, mostly cash deposits (Micron, prepared remarks).
-- **Memory now weighs on budgets.** One analyst firm put memory at "roughly 30% of total hyperscaler capex in calendar year 2026," up from about 8% in 2023 and 2024 (SemiAnalysis estimate, via Tom's Hardware).
+- **The agreements are long and prepaid, and some are take-or-pay.** Newer agreements "increasingly run for three to five years," with price formulas or floors and prepayments. Some add [take-or-pay](/glossary/#term-take-or-pay) terms, owed whether used or not (The Korea Herald, August 2026, citing a bank's analysis). Micron reported 26 such agreements and $32 billion of customer financial commitments, mostly cash deposits (Micron, prepared remarks).
+- **Memory now weighs on budgets.** One analyst firm put memory at "roughly 30% of total hyperscaler capex in calendar year 2026," up from about 8% in 2023 and 2024 (SemiAnalysis estimate, via Tom's Hardware). Capex is money spent on equipment; hyperscalers are the largest cloud providers.
 - **Smaller buyers are served last.** Server makers shortened how long a quote holds, and kept the right to re-price until shipment (The Register, February 2026).
-- **Flash may part ways with memory.** On 25 November 2026, TrendForce expected "DRAM supply to remain tight throughout 2027." For flash it expected the reverse: "NAND Flash supply is expected to grow significantly in 2027, reinforcing an oversupplied market." It said Chinese cloud providers "began scaling back their enterprise SSD procurement plans for 2027 in mid-4Q26." Some had also cut server DRAM orders outside their long agreements. That memory went straight back out: "North American CSPs quickly absorbed the resulting supply availability" (TrendForce, republished by I-Connect007). CSPs are cloud service providers.
+- **Flash may part ways with memory.** On 25 November 2026, TrendForce expected "DRAM supply to remain tight throughout 2027." For flash it expected the reverse: "NAND Flash supply is expected to grow significantly in 2027, reinforcing an oversupplied market." Flash reaches servers in SSDs (solid-state drives): storage drives built from flash chips. It said Chinese cloud providers "began scaling back their enterprise SSD procurement plans for 2027 in mid-4Q26." Some had also cut server DRAM orders outside their long agreements. That memory went straight back out: "North American CSPs quickly absorbed the resulting supply availability" (TrendForce, republished by I-Connect007). CSPs are cloud service providers.
 - **For flash, the makers and the forecaster disagree as well.** On 19 November 2026, TrendForce forecast flash contract prices falling from the first quarter of 2027. Micron had expected flash to "remain supply constrained in both years," 2027 and 2028 (prepared remarks, 30 September 2026). [Flash in 2027–28](#flash-in-2027-28-the-same-problems-harder) sets the two side by side.
 - **One consultancy's report was read as longer.** Summarizing a Deloitte report in August 2026, GamesBeat wrote that tightness "may persist until 2029 or even 2030," if the largest buyers keep buying.
 
@@ -149,6 +149,8 @@ The makers and the forecasters now disagree about 2028. Weigh the dates and the 
 | Pays less | Bridges, harvest and re-population. Stop each on its date |
 | A cost | Long agreements with floors, tier hardware ordered for 2028, capacity funded for 2029 |
 
+*Each of these is built later on the page. The fulfillment ledger lists every gap between what was asked for and what supply confirmed. Reclaim takes back memory a team holds but doesn't use; claw-back does it by a standing rule. A bridge keeps an old server past its retire date. Harvest pulls modules from retiring servers, and re-population puts them into others. The organic plan is growth with no named project behind it: more users, more data.*
+
 Start the first row at once. Size the last row as a bet. Engineering projects sit in all three rows, by their landing date: see [engineering out of it, by quarter](#engineering-out-of-it-by-quarter).
 
 One pattern in this record, and in the link above, matters most here. Buyers are re-shaping: less HBM per chip, smaller server modules, half the memory on a module. The seed paper calls that changing the ask instead of only cutting it (Section 6.1).
@@ -161,15 +163,15 @@ Kuantillion Cloud is the fictional hyperscaler of [Case 3](case-kuantillion-clou
 
 It is January 2027. Service X, Kuantillion's shared document store and the seed paper's worked example, plans its next growth step. Product A's data keeps growing, and X needs another 1.6 TB of memory by the second quarter. X ordered it in early 2026, under a long-term agreement. Three things have changed since the worked example:
 
-- **Lead time.** High-memory machines took two quarters to arrive. Now the cautious lead time is four.
-- **Allocation.** In January, supply confirms only 70% of X's order. The agreement has a price floor. It commits the maker to an allocation, not to a volume, and names no remedy for a short fill. The 70% and these terms are invented. Public reports in 2026 put some buyers' fill near 60%.
+- **Lead time.** High-memory machines took two quarters to arrive. Now the [cautious lead time](/glossary/#term-usual-and-cautious-lead-time), the slow case to plan on, is four.
+- **Allocation.** In January, supply confirms only 70% of X's order. The agreement has a price floor: a lowest price X pays, even if the market falls. It commits the maker to an allocation, not to a volume, and names no remedy for a short fill. The fill, or fill rate, is the share of an order that arrives by its due date. The 70% and these terms are invented. Public reports in 2026 put some buyers' fill near 60%.
 - **Price.** Memory costs twice what it did per GB. Cores cost the same. The doubling is invented, and mild beside 2026's reported rises.
 
 Flash is tight too, as it was in 2026, but less tight than memory. Power, buildings and cores are fine. So memory is the binding dimension, fleet-wide, and flash is the next one. Any lever that spends flash has a price. Hard drives are on allocation too, as they were in 2026. A lever that sends reads to disk has a price as well. The scenario keeps flash tight, to show the harder case. The newest public forecast has flash loosening in 2027 ([the public record](#what-the-public-record-says-as-of-december-2026)). If it does, offload to flash gets cheaper and moves earlier in the lever ladder. Price it again each quarter. [Flash in 2027–28](#flash-in-2027-28-the-same-problems-harder) works flash through on its own: its ledger, its levers and what the memory plan spends on it.
 
 ## What changes in the numbers
 
-**Memory's weight in the common unit doubles.** The seed paper's normalized machine unit (NMU) weights a core at 0.016 and a GB at 0.001 (Section 6.1). Re-weighted for the new price, a GB is 0.002 [argued].
+**Memory's weight in the common unit doubles.** The seed paper adds cores and memory into one common unit, weighted by price: the [normalized machine unit](/glossary/#term-nmu-normalized-machine-unit) (NMU). It weights a core at 0.016 and a GB at 0.001 (Section 6.1). Re-weighted for the new price, a GB is 0.002 [argued].
 
 | Machine | Old weight | New weight | Memory's share |
 |---|---|---|---|
@@ -178,11 +180,11 @@ Flash is tight too, as it was in 2026, but less tight than memory. Power, buildi
 
 The worked example's re-shaped ask, two standard and two high-memory machines, was 4.8 NMU. At the new weights it is 2 × 1.2 + 2 × 2.0 = 6.4. Nothing in the ask changed. Only the price of its binding dimension did.
 
-**The approval gap doubles.** In the worked example the forum (the body that owns the ranked list and the cut line) approved 4 NMU, and the cheapest fit was 4.8: a gap of 0.8. At the new weights, four standard machines are 4.8 and the fit is 6.4. The gap is 1.6 NMU. The seed paper said a higher memory weight "would only widen the gap" (Section 7). Here it doubles it.
+**The approval gap doubles.** In the worked example the [forum](/glossary/#term-forum) (the body that owns the ranked list of asks, and the [cut line](/glossary/#term-cut-line) that splits it into funded and unfunded) approved 4 NMU, and the cheapest fit was 4.8: a gap of 0.8. At the new weights, four standard machines are 4.8 and the fit is 6.4. The gap is 1.6 NMU. The seed paper said a higher memory weight "would only widen the gap" (Section 7). Here it doubles it.
 
 **The re-weighted unit is no longer normalized.** A standard machine is now 1.2, not 1. Leave it so while the shortage lasts: the drift is the signal. Re-base the unit once, when you re-weight it back down [argued].
 
-**The shadow price climbs further than the price.** The seed paper's point is that a scarce dimension can be "worth more than its cost share" (Section 6.1). Here little memory can be bought beyond the allocation, and only at spot prices. So its shadow price, what one more GB is worth to the plan, is set by the cheapest remaining way to free a GB, not by the price list [argued]. That makes efficiency, reuse and re-shaping the real supply. [Making efficiency the real supply](#making-efficiency-the-real-supply), after the five moves, turns that into practice.
+**The shadow price climbs further than the price.** The seed paper's point is that a scarce dimension can be "worth more than its cost share" (Section 6.1). Here little memory can be bought beyond the allocation, and only at spot prices. So its [shadow price](/glossary/#term-shadow-price), what one more GB is worth to the plan, is set by the cheapest remaining way to free a GB, not by the price list [argued]. That makes efficiency, reuse and re-shaping the real supply. [Making efficiency the real supply](#making-efficiency-the-real-supply), after the five moves, turns that into practice.
 
 **A lever ladder gives the shadow price a number.** List each way to free a GB, with its cost and its size. Sort by cost. The shadow price is the cost of the last lever you need to close the gap [argued]. For Service X, invented and illustrative:
 
@@ -193,7 +195,9 @@ The worked example's re-shaped ask, two standard and two high-memory machines, w
 | Defer a decommission (bridge) | 300 | $9 | Power, failures, floor space |
 | Buy on the spot market | as found | $30 a GB once; about $10 a year over three years | The price, if any is offered in a part you have qualified |
 
-X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB a year, not the spot price. Before compression lands, the bridge sets it at $9. The spot rung spreads its price over three years, a planning choice: the premium should pay back before prices fall [argued]. Over a six-year book life it would be $5 a year. Every dollar figure here is invented to show the method. A rung that offloads to flash would carry the flash it spends, at flash's own shadow price.
+*A part on offer counts only if it is qualified. Each server design is tested and approved with particular parts, its spec; that testing is qualification. Memory in another size, speed or maker may not fit your servers at all.*
+
+X's gap is 480 GB. Reclaim and compression free 580 GB, so the last lever X needs is compression. Its shadow price is $4 per GB a year, not the spot price. Before compression lands, the bridge sets it at $9. The spot rung spreads its price over three years, a planning choice: the premium should pay back before prices fall [argued]. Over a six-year book life, the years its cost is spread across in the accounts, it would be $5 a year. Every dollar figure here is invented to show the method. A rung that offloads to flash would carry the flash it spends, at flash's own shadow price.
 
 ![A staircase chart for Service X, cheapest lever first. Reclaim frees 180 GB at $1 per GB a year. Compression frees 400 GB at $4. A bridge frees 300 GB at $9. The spot market is $30 a GB once, about $10 a year. The gap of 480 GB falls inside the compression step, so the shadow price is $4. Illustrative.](figures/case4-lever-ladder.svg)
 
@@ -225,12 +229,12 @@ Demand has elasticity too. Inside a company, a higher price rations little while
 1. **Wafer.** HBM, server memory and low-power memory share wafers, but only the maker can swap between them.
 2. **Module.** Generation, type, density and speed tie a module to the platforms that take it. DDR4 doesn't fit a DDR5 server.
 3. **Installed.** A module serves the server it sits in. Memory in an accelerator host can't serve a general-purpose virtual machine ([rule 6](#ten-rules-for-the-trade-off)).
-4. **Granted.** A grant serves one service, in one region. Moving it takes a drain and a migration.
-5. **On the shelf.** Returned memory comes back in slivers. It serves only work that fits the units it can place ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
+4. **Granted.** A grant serves one service, in one region. Moving it takes a drain, emptying the machines of work first, and a migration.
+5. **On the shelf.** The shelf is installed memory that no team holds yet. Returned memory comes back to it in slivers. It serves only work that fits the units it can place ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
 
 **The same point, at fleet scale.** The second edition of the SRE book frames fungibility as placement, not just quantity. It is "about making that capacity available to the right consumer, in the right location, at the right time." It adds that "this is not a standard multidimensional bin-packing problem, because you can actively influence the size and shape of the bin and its contents." And: "When growth hits physical limits, you must solve demand shaping and supply shaping together." Its levers are "architecting services to tolerate constraints, time-shifting workloads, and improving network connectivity" (Gordon, Kirby, Hixson et al., 2026) [7].
 
-The chapter draws this as a grid of regions against resource families, with some cells stranded and others overloaded. Here is the same shape in this scenario. The fill figures are invented and illustrative:
+The chapter draws this as a grid of regions against resource families, with some cells stranded and others overloaded. Here is the same shape in this scenario. The fill figures, the share of each pool in use, are invented and illustrative:
 
 | Region | General CPU | Accelerators | High-memory machines |
 |---|---|---|---|
@@ -244,7 +248,7 @@ Read the grid by column, then by row [argued]:
 - **The memory column is hot everywhere.** No region can lend memory to another, so moving work between regions helps less than in a CPU crunch. Re-shaping, the first lever, matters more: move work off high-memory machines onto leaner ones ([move 4](#4-free-memory-in-the-fleet)).
 - **Stranded cells are memory in disguise.** R1's idle cores and R4's waiting accelerators are short of memory, not of themselves. Count them in the memory ledger, not as spare compute ([move 1](#1-measure-the-memory-you-hold)).
 - **Time-shifting still works within a region.** Batch that needs memory can wait for the overnight trough ([move 5](#5-shape-demand); [time zones are a pool too](#13-pool-quota-and-know-when-pooling-breaks)).
-- **Connectivity moves the stateless work.** A region with lower memory fill can take stateless work if the network is there. Stateful work like Service X moves slowly.
+- **Connectivity moves the stateless work.** A region with lower memory fill can take stateless work if the network is there. Stateless work keeps no data of its own between requests, so it can run anywhere. Stateful work like Service X moves slowly.
 
 Move 3 keeps fungibility on purpose. There is a catch. A shortage makes fungibility worth more, just when many memory-saving moves spend it. Re-packing onto fixed shapes, custom configurations and slower memory tiers all bind memory to one use. So price it: a lever that binds memory to one shape should free more than the flexibility it costs [argued].
 
@@ -271,8 +275,8 @@ The seed paper's advice comes from practice: "patching it line by line rarely co
 3. **Pick the date, and snapshot actuals.** The snapshot is move 1's memory ledger: installed, allocated, used at peak, cold and over-held, by service. That is the new baseline, not the annual plan.
 4. **Re-fit the curves from the snapshot.** Fit the trends to used memory, restated at the break (Section 5.3; [question the organic plan](#question-the-organic-plan)). Old fits stay on file, marked as superseded, so misses can still be traced.
 5. **Mark what can't move.** Orders past their commit point, signed price floors and long agreements are fixed inputs, not choices. List them first, with their dates (Section 6.5; mechanism 13). Note beside each any right to push it out (Section 6.2).
-6. **Work through the teams one by one.** Broker trades between teams holding excess and teams running short (Section 6.4). The utilization floor is the lowest use rate a team agreed to run at. It is not a demand floor, which guarantees memory (rule 1). Memory that keeps a team below it goes back to the shelf, under the landing rule (mechanism 8; [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
-7. **Restart the forecast,** from the new baseline, with every declaration refreshed (mechanism 12). Re-sign the utilization floors and the ratios that finance and product signed at the annual cycle (Section 10.2).
+6. **Work through the teams one by one.** Broker trades between teams holding excess and teams running short (Section 6.4). The utilization floor is the lowest use rate a team agreed to run at. It is not a demand floor, which guarantees memory (rule 1). Memory that keeps a team below it goes back to the shelf, under the [landing rule](/glossary/#term-landing-rule), the rule agreed in advance for where freed memory goes (mechanism 8; [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
+7. **Restart the forecast,** from the new baseline, with every [declaration](/glossary/#term-declaration), a team's signed statement of expected demand, refreshed (mechanism 12). Re-sign the utilization floors and the ratios that finance and product signed at the annual cycle (Section 10.2).
 
 Then make it routine. The seed paper suggests running it on a set cadence, or whenever the gap between plan and actual passes a threshold set in money (Section 5.2). In this scenario, re-baseline again when a signpost trips, and once more at the exit ([when it ends](#when-it-ends)) [argued].
 
@@ -339,6 +343,8 @@ You can't free memory you can't see. Before the shortage bites, build a **memory
 | On the shelf | Live and installed, but not granted to anyone | The working stock grants come from, defined in [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically) |
 | Out of service | Installed, but in turn-up (being brought into service) or repair | Supply on the way, not stock |
 
+*Allocated here means granted to a service inside the company, not the maker's allocation to the company. Reserved means memory held back on purpose, not a financial reserve.*
+
 Allocated minus used is over-held memory. It belongs on the unused line, with an owner (mechanism 4). Stranded memory is physical, so it keeps its own line in this ledger. Its cost sits on the pool's unused line [argued]. The seed paper's unallocated line is a cost term, not a physical one.
 
 The lines reconcile in two steps [argued]. First, installed memory splits four ways: allocated, reserved, on the shelf, and out of service for turn-up or repair. Second, allocated memory splits into used at peak and over-held. Cold memory is a part of used. Stranded memory can sit inside or outside a grant, so report it beside the totals, not in them. If the first sum doesn't equal installed memory, fix the ledger before any lever is booked.
@@ -355,7 +361,7 @@ The lines reconcile in two steps [argued]. First, installed memory splits four w
 
 Four rules make the baseline hold [argued]:
 
-1. **Use the peak, not the average.** A memory shortfall kills a process; it doesn't just slow it. So measure used memory at a high percentile over a full business cycle, with month-end and failover in it. Here that is p99 over the quarter ([which percentile](#which-percentile)).
+1. **Use the peak, not the average.** A memory shortfall kills a process; it doesn't just slow it. So measure used memory at a high percentile over a full business cycle, with month-end and failover in it. Here that is p99 over the quarter, the level only 1% of readings exceed ([which percentile](#which-percentile)).
 2. **Normalize by the driver.** Growth hides savings. Compare memory per unit of driver, not raw totals, or a lever that worked will look like it didn't.
 3. **Freeze it, and date it.** Every lever's landed GB is measured against the frozen baseline. Restate it only at a split, such as a hardware change or a change in how memory is measured (Section 5.3).
 4. **Say what "used" counts.** Resident memory, plus the file cache the service needs to perform, less the cache the kernel could drop without harm. Two teams with two definitions can't share a baseline [argued].
@@ -418,12 +424,12 @@ For a provider that sells cloud and builds AI, the hardest ranking is between th
 - **Forecast honestly to suppliers.** Suppliers that ration also score your forecasts. A buyer whose orders run high gets discounted [argued, after the seed paper's reading of the rationing game in Section 6.2]. They check, too. In January 2026 the three large makers were reported to ask buyers for their end customers and order volumes (Nikkei Asia, via TrendForce News). Answer from the ledger.
 - **Speak to each supplier with one voice.** Route every ask and escalation through supply chain, with the ranked list behind it. Teams that call a supplier directly bid against each other [argued].
 - **Move the commit points.** A longer cautious lead time moves each memory commit point earlier (Section 6.5). In this scenario it moves two quarters. Put every memory order and agreement date on the commit-point map (mechanism 13).
-- **Widen what you can accept.** Qualify more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued]. Write the substitutions down: which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
+- **Widen what you can accept.** Qualify, that is test and approve, more than one module size, supplier and server configuration, so supply can fill an order with what it has. Each qualification has its own lead time. Start before you need it [argued]. Write the substitutions down: which densities, speeds and suppliers each agreement accepts, and which machine shapes each workload class can run on (Section 6.2).
 - **Keep modules uncommitted until they're needed.** Memory in the parts cage serves any platform it is qualified on. Memory built into a server serves one.
 - **Chain, don't universalize.** If each workload can run on two shapes, and the pairs link into a chain, most of the benefit of total flexibility follows. "Limited flexibility (i.e., each plant builds only a few products), configured in the right way, yields most of the benefits of total flexibility," in Jordan and Graves' words [77]. The seed paper offers the read-across as an analogy, not a fleet result.
 - **Re-shape the server, not only the ask.** A lower memory-per-core ratio for new standard machines saves memory across the whole fleet. Keep a separate, smaller pool of high-memory machines for the work that needs them [argued].
-- **Check bandwidth before you remove modules.** Fewer modules per processor can cost more than capacity. One server maker measured 69% of full memory bandwidth with 8 of 12 channels filled (Lenovo Press, vendor, August 2025). Fewer, denser modules keep every channel filled, but dense modules may be the scarcest part [argued].
-- **Take supply early, in phases, for tolerant work.** The SRE book's second edition describes a phased way of delivering supply, used "to bring basic compute, power, and networking online months ahead of the traditional baseline schedule." That early capacity "carries a higher risk of localized instability or stockouts." A stockout is the moment a pool has no capacity left to hand out. The authors describe routing "workloads that are latency-tolerant or resilient to transient capacity shortfalls" to it (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory shortage, the reading is direct [argued]. A server that lands partly populated, waiting for its full memory, is early-phase supply. Give it to work tagged as tolerant ([move 4](#4-free-memory-in-the-fleet)), and not to anything with a floor. Two costs come with it. A server with empty channels has less memory bandwidth, as the bullet above shows. And filling it later takes a second drain and a second visit ([the work on the floor](#the-work-on-the-floor)). Book both before taking the early phase [argued].
+- **Check bandwidth before you remove modules.** Each processor reads memory through a fixed number of lanes, called channels. Fewer modules per processor can cost more than capacity. One server maker measured 69% of full memory bandwidth with 8 of 12 channels filled (Lenovo Press, vendor, August 2025). Fewer, denser modules keep every channel filled, but dense modules may be the scarcest part [argued].
+- **Take supply early, in phases, for tolerant work.** The SRE book's second edition describes a phased way of delivering supply, used "to bring basic compute, power, and networking online months ahead of the traditional baseline schedule." That early capacity "carries a higher risk of localized instability or stockouts." A stockout is the moment a pool has no capacity left to hand out. The authors describe routing "workloads that are latency-tolerant or resilient to transient capacity shortfalls" to it (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory shortage, the reading is direct [argued]. A server that lands partly populated, waiting for its full memory, is early-phase supply. Give it to work tagged as tolerant ([move 4](#4-free-memory-in-the-fleet)), and not to anything with a guaranteed floor. Two costs come with it. A server with empty channels has less memory bandwidth, as the bullet above shows. And filling it later takes a second drain and a second visit ([the work on the floor](#the-work-on-the-floor)). Book both before taking the early phase [argued].
 - **Count retiring servers as supply.** Memory in machines due to retire is the nearest stock. Either defer the retirement, as a dated bridge, or harvest the modules for reuse. [Second lives](note-second-lives.md) sets out the gates a harvested part must pass. [The work on the floor](#the-work-on-the-floor) covers the hands it takes.
 - **Read the agreement as a liability.** A long agreement turns a forecast into a liability (Section 6.2). Before signing, put nine terms in the commitment register (mechanism 11) [argued]:
 
@@ -495,7 +501,7 @@ Three rules make the tag useful [argued]:
 
 **For AI serving: shrink the working set.**
 - **Page the KV cache**, the memory a model uses to keep track of a conversation. vLLM reached "2-4×" throughput at the same latency by managing it like virtual memory (Kwon et al., 2023). Many serving stacks now do this by default, so check before you book it [argued]. [The lab's seat](case-kuantillion-memory-lab.md) sorts these levers by what they spend.
-- **Quantize the KV cache.** KIVI reported "2.6× less peak memory usage (including the model weight)" (Liu et al., 2024).
+- **Quantize the KV cache.** Quantizing stores each number in fewer bits, giving up a little precision for memory. KIVI reported "2.6× less peak memory usage (including the model weight)" (Liu et al., 2024).
 - **Quantize the weights.** GPTQ reduced weights to "3 or 4 bits per weight" with "negligible accuracy degradation" (Frantar et al., 2023). Accuracy must be checked per model and task.
 
 **Two memories are short, and they trade.**
@@ -508,17 +514,17 @@ An accelerator holds weights and cache in its own high-bandwidth memory. The ser
 - **Pick the smaller model where it passes.** Model choice is the largest memory dial in serving. A smaller or quantized model that passes the task's own quality test frees memory on every chip it runs on [argued].
 - **Separate training from serving.** Training holds memory for a job's whole run and can wait in a queue. Serving holds it per conversation and can't. When memory is short, the ranked list can delay training before it sheds serving [argued]. That holds for a run's start, and for experiments. A large run in flight stalls whole if part of it is preempted [argued].
 - **Give training its own memory line.** Training holds host memory for data loading and shuffling, beside the accelerator's own. Ask each large run for both figures at intake [argued].
-- **Price the checkpoint.** A run on preemptible memory loses its work since the last checkpoint. Set the checkpoint interval from the interruption rate, and count the redone work in the run's cost [argued].
+- **Price the checkpoint.** A run on preemptible memory, which can be taken back at short notice, loses its work since the last checkpoint, its last saved state. Set the checkpoint interval from the interruption rate, and count the redone work in the run's cost [argued].
 - **Expect more host memory per accelerator.** TrendForce expects processors per accelerator to move "from a traditional ratio of 1:4 or 1:8 to approximately 1:1" as agent workloads grow (TrendForce, July 2026). More processors in an accelerator host means more ordinary memory in it [argued].
 - **Know every tier a cache can land on.** One vendor names accelerator memory, "system RAM", "local SSDs" and shared storage. In 2026 it added "an Ethernet-attached flash tier optimized specifically for KV cache" (NVIDIA, vendor, March 2026). Every tier below the first spends host memory or flash. Both are short here.
 - **Price a dropped cache in accelerator time.** When accelerator memory runs out, "the system must discard KV cache and rerun prefill computation" (TrendForce, July 2026). So cache memory trades against compute. Put both sides in the retention rule [argued].
 
 Four rules keep these honest [argued]:
 
-1. **Book each lever as supply, in stages.** A lever planned isn't memory delivered. Book it by stage: candidate, qualified, rolling out, landed ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). The stages are this page's, after the seed paper's supply stages (Section 6.7). Score it promised against actual, like any supplier (Section 6.7 and Section 9.2, mechanism 11).
+1. **Book each lever as supply, in stages.** A lever planned isn't memory delivered. Book it by stage: candidate, qualified (measured in shadow, not a part approved for a server), rolling out, landed ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). The stages are this page's, after the seed paper's supply stages (Section 6.7). Score it promised against actual, like any supplier (Section 6.7 and Section 9.2, mechanism 11).
 2. **Record it and restate the coefficient when it lands.** Compression or tiering changes memory per GB stored. Log it in the discontinuity register (mechanism 6). Then "restate the coefficient series on the new basis" (Section 5.3). Otherwise next year's forecast counts the saving twice, or not at all. Reclaim is different. It changes supply, not the coefficient, so log it but don't restate for it (Section 5.3).
 3. **Pay the owner.** Freed memory lands where the landing rule says (mechanism 8). If the team that freed it sees nothing, the next lever doesn't get built.
-4. **Book the flash each lever spends.** Record its space, its reads and its endurance beside the GB it frees. Price them at flash's own shadow price ([flash in 2027–28](#flash-in-2027-28-the-same-problems-harder)).
+4. **Book the flash each lever spends.** Record its space, its reads and its endurance (flash wears out after enough writes) beside the GB it frees. Price them at flash's own shadow price ([flash in 2027–28](#flash-in-2027-28-the-same-problems-harder)).
 
 **Working if:** GB freed per lever, planned against landed, is reported monthly, and landed memory shows up in the allocation.
 
@@ -750,7 +756,7 @@ For example, Service X's compression lands 400 GB in the third quarter. Then a l
 
 ### 11. Re-set internal service levels, inside the public promise
 
-Most services promise more to each other than the company promises its customers. That gap is deliberate. The SRE book's advice: "Using a tighter internal SLO than the SLO advertised to users gives you room to respond to chronic problems" (Jones et al., 2016). A two-year shortage is a chronic problem. Some of that room can be spent for memory, without touching the public promise [argued].
+Most services promise more to each other than the company promises its customers. That gap is deliberate. The SRE book's advice: "Using a tighter internal SLO than the SLO advertised to users gives you room to respond to chronic problems" (Jones et al., 2016). An SLO (service level objective) is the target a service sets for its own reliability or speed. A two-year shortage is a chronic problem. Some of that room can be spent for memory, without touching the public promise [argued].
 
 Internal service levels hold memory in four ways:
 
@@ -1009,9 +1015,9 @@ Three published results set expectations:
 
 ### An attack in a crunch
 
-The same holds for security. A denial-of-service attack in a shortage lands on thinner headroom, and autoscaling can't buy memory that isn't there. A rented burst may sit in the row with no floor ([is renting insulation?](#is-renting-insulation)) [argued].
+The same holds for security. A denial-of-service attack in a shortage lands on thinner headroom, and autoscaling can't buy memory that isn't there. A rented burst may sit in the ranked list's row with no guaranteed floor ([is renting insulation?](#is-renting-insulation)) [argued].
 
-The scale is public. One large network provider mitigated 935 attacks above 1 Tbps in the first half of 2026, after "a +519% quarter-over-quarter surge." It notes that "A 100 Mbps attack is enough to overwhelm a server or website" (Cloudflare, provider's account, August 2026). Media, production and publishing drew the most of its mitigated web attack traffic. That is the streaming service's industry ([Case 2](#a-streaming-service-in-this-shortage-case-2)).
+The scale is public. One large network provider mitigated 935 attacks above 1 Tbps (a trillion bits a second) in the first half of 2026, after "a +519% quarter-over-quarter surge." It notes that "A 100 Mbps attack is enough to overwhelm a server or website" (Cloudflare, provider's account, August 2026). Media, production and publishing drew the most of its mitigated web attack traffic. That is the streaming service's industry ([Case 2](#a-streaming-service-in-this-shortage-case-2)).
 
 **Attacks spend memory, not only bandwidth** [argued]:
 
@@ -1036,9 +1042,9 @@ The levers make it worse. A cache trimmed to save memory has less to burn throug
 
 *Extends moves 2 and 4, and the safeguards: memory a service can give back on cue.*
 
-The SRE book's second edition gives the planning reason. The demand forecast is the "unconstrained capacity plan"; the plan of record is what supply allows. "If your supply PoR falls short of your unconstrained forecast," the chapter's layered demand model shows "which noncritical features to degrade or what traffic to shed" (Gordon, Kirby, Hixson et al., 2026) [7]. In this scenario, that gap is the memory gap.
+The SRE book's second edition gives the planning reason. The demand forecast is the "unconstrained capacity plan"; the plan of record (PoR) is what supply allows. "If your supply PoR falls short of your unconstrained forecast," the chapter's layered demand model shows "which noncritical features to degrade or what traffic to shed" (Gordon, Kirby, Hixson et al., 2026) [7]. In this scenario, that gap is the memory gap.
 
-In normal years, graceful degradation is an emergency brake. In a memory shortage, it is also supply. Memory a service can give back on cue is what covers a stockout, a lost region or an attack at the peak [argued]. This section treats it that way: planned, tested, booked and watched.
+Graceful degradation means a service runs on purpose with less, doing a smaller job instead of failing. In normal years, it is an emergency brake. In a memory shortage, it is also supply. Memory a service can give back on cue is what covers a stockout, a lost region or an attack at the peak [argued]. This section treats it that way: planned, tested, booked and watched.
 
 ### Who gives memory back first
 
@@ -1048,8 +1054,8 @@ Several parts of this page hold memory that can come back tonight. Rank them onc
 2. **Then the shelf.** Memory nobody holds ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
 3. **Then work that can be stopped.** Lower-priority work running on shelf memory, and loans whose terms allow recall on a recorded peak ([tool 7](#7-lend-memory-with-a-recall-date)).
 4. **Then borrowers in a quota pool,** the tolerant first, with notice ([tool 13](#13-pool-quota-and-know-when-pooling-breaks)).
-5. **Then the degradation stages,** Light, Region, Stress, counted at tested TB.
-6. **Never:** the floors of the top rows, durability, and security isolation.
+5. **Then the degradation stages,** Light, Region and Stress ([set out below](#three-stages-set-in-advance)), counted at tested TB: the memory a drill has shown each stage frees.
+6. **Never:** the floors of the top rows (the memory guaranteed to the highest-ranked work), durability, and security isolation.
 
 The slow sources are not on this list. Levers, bridges and purchases work in weeks. The forecast-error buffer isn't either: it covers a forecast that ran low, at the next grant, not a bad night.
 
@@ -1057,7 +1063,7 @@ The slow sources are not on this list. Levers, bridges and purchases work in wee
 
 The SRE book separates the two. "Load shedding drops some proportion of load by dropping traffic as the server approaches overload conditions." "Graceful degradation takes the concept of load shedding one step further by reducing the amount of work" each request needs (Ulrich, 2016).
 
-The chapter calls these "crumple zones," and asks for a "degradation profile." Its recipe: "calculate how much the service slows down, determine when users will actually notice, and establish whether the system goes completely dark or suffers catastrophic data loss" (Gordon, Kirby, Hixson et al., 2026) [7]. The table of memory modes below is a degradation profile in that sense. The idea has an academic name too: *brownout*, which dims optional content to keep the core of a cloud application up under load (Klein et al., 2014).
+The chapter calls these "crumple zones": parts of a service built to give way first, as a car's front crumples to protect the cabin. It asks for a "degradation profile." Its recipe: "calculate how much the service slows down, determine when users will actually notice, and establish whether the system goes completely dark or suffers catastrophic data loss" (Gordon, Kirby, Hixson et al., 2026) [7]. The table of memory modes below is a degradation profile in that sense. The idea has an academic name too: *brownout*, which dims optional content to keep the core of a cloud application up under load (Klein et al., 2014).
 
 For memory, the difference matters [argued]:
 
@@ -1075,7 +1081,7 @@ Ulrich's chapter also warns that "graceful degradation shouldn't trigger very of
 - **Build the knobs before the crisis.** In the chapter's Meet case, the team built playbooks "to degrade gracefully by reducing video or audio quality, or dropping video entirely, if demand exceeded supply." "Building these control knobs in advance allowed us to make reasoned compromises before a crisis forced our hand" (Gordon, Kirby, Hixson et al., 2026) [7]. Jennifer Mace's "generic mitigations," which the chapter cites, are the same habit for outages.
 - **Measure every shed.** The chapter: "Always measure when demand shaping occurs, as it forms a critical part of the feedback loop that helps your business assess the value of that shed work" (Gordon, Kirby, Hixson et al., 2026) [7].
 - **Measure goodput, not throughput.** AWS defines goodput as "the subset of the throughput that is handled without errors." It favors "the predictable provisioned workload over the unpredictable workload," and warns that "the act of shedding load isn't free" (Yanacek, 2019, provider's account).
-- **If you don't choose, the node does.** Under memory pressure, the Kubernetes kubelet evicts first the pods whose usage exceeds their requests, by priority. If the kernel runs out first, it kills by a score set from each pod's class. Best-effort pods score 1000; guaranteed pods score -997 (Kubernetes documentation).
+- **If you don't choose, the node does.** Kubernetes is a widely used system for running software in containers, grouped into pods. Each pod states the memory it requests. Under memory pressure, its agent on each machine, the kubelet, evicts first the pods whose usage exceeds their requests, by priority. If the kernel runs out first, it kills by a score set from each pod's class. Best-effort pods score 1000; guaranteed pods score -997 (Kubernetes documentation).
 
 ### Ways to degrade memory
 
@@ -1208,7 +1214,7 @@ The chapter's Meet case ran as "a month-long, high-touch incident response" (Gor
 
 *Extends moves 1 and 2: the growth nobody declares.*
 
-Most memory isn't granted through a declaration. It arrives on the organic path: a trend rolled forward, a standing growth rule, an automatic top-up, a default machine shape, a renewal at last year's grant plus growth. The seed paper takes its definition of organic growth from Hixson and Guliani [6]. The SRE book's second edition sorts demand three ways. *Organic* demand is "the natural increase in demand over time as a service gains and retains users or accumulates more data." *Planned inorganic* demand covers launches, promotions and known events. *Unplanned inorganic* demand covers surges nobody scheduled. Its answer for the last kind "relies on buffer capacity, automatic scaling and deployment, and demand shaping" (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory shortage, automatic scaling has little to draw on. Buffers and shaping carry the load [argued].
+Most memory isn't granted through a declaration, a named and dated ask that the forum reviews. It arrives on the organic path: a trend rolled forward, a standing growth rule, an automatic top-up, a default machine shape, a renewal at last year's grant plus growth. The seed paper takes its definition of organic growth from Hixson and Guliani [6]. The SRE book's second edition sorts demand three ways. *Organic* demand is "the natural increase in demand over time as a service gains and retains users or accumulates more data." *Planned inorganic* demand covers launches, promotions and known events. *Unplanned inorganic* demand covers surges nobody scheduled. Its answer for the last kind "relies on buffer capacity, automatic scaling and deployment, and demand shaping" (Gordon, Kirby, Hixson et al., 2026) [7]. In a memory shortage, automatic scaling has little to draw on. Buffers and shaping carry the load [argued].
 
 The seed paper aims its discipline at step changes. Organic demand goes to a statistical baseline: "smooth the organic baseline statistically, keep a register of discontinuities, and declare launches" (Section 5.3). A launch joins that baseline once its ramp is complete (Section 5.4). In a normal year, that is right. The organic path is cheap on purpose, and nobody reviews every trend line.
 
@@ -1224,7 +1230,7 @@ The SRE chapter's first decision applies here: "Is your service large enough, gr
 
 ### What to question
 
-**Forecast from use, not from grants.** Fit the organic trend to used memory at peak, normalized by the driver, from the move 1 baseline. Then add a stated buffer, sized and owned like any other (Section 6.3). A trend of grants is a trend of hoarding.
+**Forecast from use, not from grants.** Fit the organic trend to used memory at peak, normalized by the driver (the business measure memory grows with, such as users), from the move 1 baseline. Then add a stated buffer, sized and owned like any other (Section 6.3). A trend of grants is a trend of hoarding.
 
 **Restate the trend at the break.** Treat the shortage as a split. Restate the series from the frozen baseline, and let each landed lever lower it. Don't let a trend from 2025 extend into 2027.
 
@@ -1268,7 +1274,7 @@ It is the cheapest lever on the ladder: it costs a spreadsheet and a rule change
 
 *Extends move 1 and the organic review: how to fit the curve.*
 
-To forecast a service, understand it in terms of what it consumes. Find a metric such as daily active users or queries per second that tracks its resource use closely. Then forecast the organic part from past use, with statistical methods such as linear regression, Holt–Winters smoothing or ARIMA. This is the method the SRE book's second edition sets out (Gordon, Kirby, Hixson et al., 2026) [7]. The methods themselves are older: exponential smoothing with trend and season from Holt (1957) and Winters (1960), and ARIMA from Box and Jenkins (1970). Hyndman and Athanasopoulos teach all three [56].
+To forecast a service, understand it in terms of what it consumes. Find a metric such as daily active users or queries per second that tracks its resource use closely. Then forecast the organic part from past use, with statistical methods such as linear regression, Holt–Winters smoothing or ARIMA. This is the method the SRE book's second edition sets out (Gordon, Kirby, Hixson et al., 2026) [7]. The methods themselves are older: exponential smoothing with trend and season from Holt (1957) and Winters (1960), and ARIMA from Box and Jenkins (1970). Hyndman and Athanasopoulos teach all three [56]. Each is described in plain terms in [the table below](#what-the-methods-assume-and-how-each-fails-here).
 
 That advice holds for memory, with two twists. Memory follows a different driver from CPU. And in a shortage, the past stops describing the future at exactly the point you need it [argued].
 
@@ -1318,7 +1324,7 @@ Why the tail, not the average? Dean and Barroso showed that in large fleets, rar
 
 **Per instance and in total are different numbers.** Each instance's p99 sizes its own limit. The fleet total is smaller, because instances don't all peak together. Size the pool to the coincident peak, as the seed paper prices capacity (Section 5.2), and each instance's limit to its own.
 
-**For the forecast, the signed ratio picks the percentile.** The seed paper's example: "a 4 : 1 ratio covers the eighth of ten outcomes" (Section 10.2). Shortage costs four times idle, so buy to about the 80th percentile. In this shortage, running short costs more than ever, so the target percentile rises. Supply may not reach it. The distance between the target percentile and confirmed supply is the named gap (mechanism 11).
+**For the forecast, the signed ratio picks the percentile.** That is the [shortage-to-idle ratio](/glossary/#term-shortage-to-idle-ratio) finance and product sign in advance: what running short costs, against what idle capacity costs. The seed paper's example: "a 4 : 1 ratio covers the eighth of ten outcomes" (Section 10.2). Shortage costs four times idle, so buy to about the 80th percentile. In this shortage, running short costs more than ever, so the target percentile rises. Supply may not reach it. The distance between the target percentile and confirmed supply is the named gap (mechanism 11).
 
 For example, Service X's used memory over the first quarter of 2027, invented and illustrative:
 
@@ -1353,7 +1359,7 @@ In a shortage, forecast in three steps [argued]:
 2. **Decide the coefficient.** Memory per unit of driver is no longer a trend. It is what the team commits to ([tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to)), restated each time a lever lands (Section 5.3).
 3. **Add the parts back.** Memory = fixed + driver forecast × committed coefficient + per-flow memory + the cache the owner chose.
 
-The split also gives each error an owner. A miss in the driver belongs to the product. A miss in the coefficient belongs to the service. That is the seed paper's variance decomposition, volume against coefficient (Section 5).
+The split also gives each error an owner. A miss in the driver belongs to the product. A miss in the coefficient belongs to the service. That is the seed paper's variance decomposition, volume against coefficient (Section 5). Finance will know the shape as a volume-against-rate variance.
 
 ### A worked comparison
 
@@ -1447,11 +1453,11 @@ Being on the right side of a miss matters more than its size. The seed paper has
 
 *Part 2, continued: the physical work. Extends moves 3 and 4: the hands behind retiring servers, re-population and expanders.*
 
-Some levers are software. Others need people with carts, screwdrivers and test benches in the data center. A plan that books the hardware levers without the field work behind them will miss its dates [argued].
+Some levers are software. Others need people with carts, screwdrivers and test benches in the data center. Here *the floor* means the data-center floor, not the guaranteed minimums or price floors named elsewhere on this page. A plan that books the hardware levers without the field work behind them will miss its dates [argued].
 
 Everything in this section is this page's argument. The figures are invented and illustrative.
 
-[Case 3](case-kuantillion-cloud.md) works the same physical pipeline in depth for flash drives: pulling, testing, erasing, grading and shipping, with crews sized as a commit point. See its [reverse pipeline](case-kuantillion-cloud-practice.md#p7-run-the-reverse-pipeline-at-the-needed-rate) and the plan's [spares and pipeline first](case-kuantillion-cloud-plan.md#days-61-90-spares-and-the-pipeline-first). Most of it carries over to memory. Two things are lighter: ordinary memory keeps its contents only briefly once powered off, and it has no wear to grade. Non-volatile modules are the exception ([one visit, not two](#one-visit-not-two)).
+[Case 3](case-kuantillion-cloud.md) works the same physical pipeline in depth for flash drives: pulling, testing, erasing, grading and shipping, with crews sized as a commit point. See its [reverse pipeline](case-kuantillion-cloud-practice.md#p7-run-the-reverse-pipeline-at-the-needed-rate) and the plan's [spares and pipeline first](case-kuantillion-cloud-plan.md#days-61-90-spares-and-the-pipeline-first). Most of it carries over to memory. Two things are lighter: ordinary memory keeps its contents only briefly once powered off, and it has no wear to grade. Non-volatile modules, which keep data with the power off, are the exception ([one visit, not two](#one-visit-not-two)).
 
 ### Which levers need hands
 
@@ -1472,10 +1478,10 @@ The guide's turn-up gates apply to reworked servers too ([from delivered to live
 Three rates set how fast the floor delivers. The slowest one wins [argued]:
 
 1. **Hands.** Technician hours on shift.
-2. **Test positions.** Benches or racks where a reworked server can run its burn-in.
+2. **Test positions.** Benches or racks where a reworked server can run its burn-in, a long test run that shakes out early failures.
 3. **Drains.** How many machines a service can move its work off, or drain, at once. The service owner sets this from its failure domains, not the site.
 
-For example, suppose 2,000 servers each need two more modules in empty channels. Each needs about 30 minutes of hands-on work. With carts, tickets and walking, one technician finishes about 10 a shift. Four technicians on one shift finish 40 a day, so 2,000 servers take 50 working days, about a quarter. If the services can only release 25 machines a day, drains become the limit: 80 working days. The plan dates the GB to the drain rate, not to the hands. Each server also re-runs its memory test before it is live, so check the test positions too.
+For example, suppose 2,000 servers each need two more modules in empty channels, the unused slot sets wired to each processor. Each needs about 30 minutes of hands-on work. With carts, tickets and walking, one technician finishes about 10 a shift. Four technicians on one shift finish 40 a day, so 2,000 servers take 50 working days, about a quarter. If the services can only release 25 machines a day, drains become the limit: 80 working days. The plan dates the GB to the drain rate, not to the hands. Each server also re-runs its memory test before it is live, so check the test positions too.
 
 ### Plan the floor work like any supply
 
@@ -1490,12 +1496,12 @@ Memory is worth more in a shortage than it was. Treat harvested modules as inven
 
 - **Track each module by serial number,** from the server it left to the one it enters. A module with repeated or uncorrected errors leaves the stock: sell it as faulty or scrap it. It never becomes a spare [argued].
 - **Test before reuse.** Run each module through the same acceptance test as a new one. Field error rates are higher than lab figures suggest (Schroeder et al., 2009, above).
-- **Mix carefully.** Servers usually expect matched modules in each channel. One server maker says populated channels should hold "identical DIMMs," and that mixed capacities are "not recommended" (Lenovo Press, vendor, August 2025). So fill empty channels with modules that match the ones already there. Qualify every mix of size, speed and maker before it goes into service, and record which mixes are allowed.
+- **Mix carefully.** Servers usually expect matched memory modules, the small boards often called DIMMs, in each channel. One server maker says populated channels should hold "identical DIMMs," and that mixed capacities are "not recommended" (Lenovo Press, vendor, August 2025). So fill empty channels with modules that match the ones already there. Qualify every mix of size, speed and maker before it goes into service: test it in that server design until it is approved. Record which mixes are allowed.
 - **Store and ship safely.** Use antistatic packaging. Count the parts cage weekly, and reconcile it with the ledger.
 - **Keep the data chain intact.** Ordinary memory loses its contents when power is off, but the server's drives don't. It fades over seconds, not at once: memory chips "retain their contents for several seconds after power is lost," and longer when cold (Halderman et al., 2008). A harvest must not skip the steps that wipe or destroy drives on retirement. Memory waits at the rack until they are done ([one visit, not two](#one-visit-not-two)).
 - **Test the module in its new slot, not only on the bench.** One large field study found that "non-DRAM memory failures from the memory controller and memory channel cause the majority of errors" (Meza et al., 2015). A good module in a bad channel still fails.
 - **Don't assume old means worse.** The same study found that "more recent DRAM cell fabrication technologies (as indicated by chip density) have substantially higher failure rates." Older, less dense modules are not the weak ones by default. Measure each grade.
-- **Turn on page offlining for reused memory.** The study reports that it "can reduce memory error rate by 67%."
+- **Turn on page offlining for reused memory.** The operating system then stops using a small block of memory once it shows errors. The study reports that it "can reduce memory error rate by 67%."
 - **Check the support terms.** Harvested modules in a server under a maker's support contract may change what that contract covers. Ask before the first swap [argued].
 
 ### Who owns it
@@ -1508,15 +1514,15 @@ The seed paper's ledger gives the site team ownership of *live* (mechanism 5). S
 
 *Extends moves 3 and 4: a new home for memory the fleet is retiring.*
 
-In a long shortage, the largest stock of memory a fleet can add is the memory already leaving it. Retiring servers carry older modules, often DDR4, that won't fit the newest servers' slots. A memory expander changes that. It is a card or chip that sits on a newer server's CXL link and holds older modules behind it. The server sees them as a slower tier of memory [argued].
+In a long shortage, the largest stock of memory a fleet can add is the memory already leaving it. Retiring servers carry older modules, often DDR4, that won't fit the newest servers' slots. A memory expander changes that. It is a card or chip that sits on a newer server's CXL link, the standard way to attach extra memory over its expansion lanes, and holds older modules behind it. The server sees them as a slower tier of memory [argued].
 
 It matters more now because the older generation is ending ([above](#3-secure-what-supply-you-can)). New DDR4 is scarce, and new DDR5 is rationed. The modules in retiring servers are on hand.
 
 ### What the public record shows
 
-- **One operator built its own.** Meta published a design that moves DDR4 from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026, above). Each chip holds 128 GB, built from 32 GB modules recovered from retired machines. Each server carries two chips: 256 GB of tier beside 768 GB of local memory. The paper puts idle latency at about 250 ns on the tier, against about 130 ns locally. It also reports far less bandwidth on the tier, and about 50 W per server to run it. The paper also reports 29% lower average latency for one caching service, and 33% fewer job failures in the data warehouse.
+- **One operator built its own.** Meta published a design that moves DDR4 from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026, above). Each chip holds 128 GB, built from 32 GB modules recovered from retired machines. Each server carries two chips: 256 GB of tier beside 768 GB of local memory. The paper puts idle latency, the wait for one read on a quiet system, at about 250 nanoseconds (ns, billionths of a second) on the tier, against about 130 ns locally. It also reports far less bandwidth on the tier, and about 50 W per server to run it. The paper also reports 29% lower average latency for one caching service, and 33% fewer job failures in the data warehouse.
 - **A research design counted the carbon.** GreenSKU servers used "reused old DRAM via CXL, and reused old SSDs." The most carbon-efficient design "reduces emissions per core by 28%." Designed to meet applications' performance needs, the saving was 15%, and 8% of the cloud's net emissions after data-center overheads (Wang et al., 2024). The authors note challenges that "may prevent their adoption by cloud providers."
-- **Pooling showed the latency can be small.** Pond kept performance "within 1-5% of same-NUMA-node VM allocations," using machine learning to decide how much of each VM's memory can sit in the pool (Li et al., 2023).
+- **Pooling showed the latency can be small.** Pond kept performance "within 1-5% of same-NUMA-node VM allocations," using machine learning to decide how much of each VM's memory can sit in the pool (Li et al., 2023). In plain terms: nearly as fast as memory beside the virtual machine's own processor.
 - **Vendors sell it.** One controller maker says its expander "enables operators to recycle their DDR4 DIMMs from decommissioned general-purpose servers" (Marvell, vendor, July 2024). It supports "up to 12 DDR4 memory modules" per controller. A product marketing vice-president there called "the recycling of DDR4" CXL's "first and foremost important use case" (via Tom's Hardware, August 2026). The same report says he put the gain from inline compression at 2 to 2.5 times. That is a vendor claim, reported second-hand, not a measured result.
 - **Capable isn't the same as used.** Yole, as reported by Tom's Hardware, estimated two-thirds of servers shipped in early 2025 were CXL-capable. It put the share actually using CXL near zero, and about 13% by 2030.
 - **It is a host-side tool.** One analyst firm titled a 2024 report "CXL Is Dead In The AI Era." It argued that accelerators lacked CXL support, and that a chip's edge is better spent on faster links (SemiAnalysis, March 2024). The expander helps the server's own memory, not the accelerator's.
@@ -1536,9 +1542,9 @@ Three published details matter to whoever runs the tier.
 
 - **Keep the kernel off it.** In Meta's design the tier came up as movable memory on its own node, so the kernel's own allocations stay in fast memory (Gholkar et al., 2026).
 - **Let workloads opt out.** The same paper has workloads with strict latency needs opt out of the tier. Make that a setting per service, recorded with a reason.
-- **Control the I/O that offload creates.** Offload to flash turns memory pressure into device I/O, beside the service's own. Meta's I/O controller paper warns that control "must be aware of these interactions to avoid priority inversions" (Heo et al., 2022).
+- **Control the I/O that offload creates.** Offload to flash, moving cold pages out of memory onto flash drives, turns memory pressure into device I/O (reads and writes on the drive), beside the service's own. Meta's I/O controller paper warns that control "must be aware of these interactions to avoid priority inversions" (Heo et al., 2022).
 
-Compressed memory is still moving in the kernel. In October 2026, Meta engineers presented a design that "avoids swap entirely by keeping the compressed data in memory" (Tom's Hardware, reporting a conference talk). It wasn't in the kernel at that date. Treat it as a candidate, not a lever [argued].
+Compressed memory is still moving in the kernel. Swap is the space on a drive where the system parks pages pushed out of memory. In October 2026, Meta engineers presented a design that "avoids swap entirely by keeping the compressed data in memory" (Tom's Hardware, reporting a conference talk). It wasn't in the kernel at that date. Treat it as a candidate, not a lever [argued].
 
 **Size the tier to the cold share, and to a published ratio.** A slower tier frees fast memory only up to what can move onto it. The published design ran three parts fast memory to one part tier, and reported regressions at one to one. For example, if a host has 768 GB of fast memory and a 256 GB tier, the tier fills only when a quarter of its 1 TB is cold. A host whose cold share is 15% uses about 150 GB of the tier. The other 106 GB sits idle. The cold shares are invented; the sizes are the published design's [argued].
 
@@ -1558,7 +1564,7 @@ Schedule these reviews by size: the largest memory users first, one review per s
 
 ### The planner's arithmetic
 
-Invented and illustrative. A fleet retires 1,000 servers in 2027, each with eight 32 GB modules of DDR4. The 70% yield below is a cautious guess. It covers test failures, handling damage, error history and mixes not yet qualified. No operator publishes this yield [unmeasured].
+Invented and illustrative. A fleet retires 1,000 servers in 2027, each with eight 32 GB modules of DDR4. The 70% yield below, the share of harvested modules that pass testing, is a cautious guess. It covers test failures, handling damage, error history and mixes not yet qualified. No operator publishes this yield [unmeasured].
 
 | Step | Memory |
 |---|---|
@@ -1580,7 +1586,7 @@ Each step is a gate with its own rate, as on [the floor](#the-work-on-the-floor)
 1. **Harvest and test.** Pull, test and grade the modules (tool 6). Grade B goes to expanders.
 2. **Qualify the mix.** Each combination of controller, module and server platform needs qualifying. Do the most common module first.
 3. **Build and install.** Kit the cards, install them and update firmware.
-4. **Turn on tiering.** The operating system or hypervisor must place pages across tiers, as TPP does (Al Maruf et al., 2023, above).
+4. **Turn on tiering.** The operating system or hypervisor (the software that runs virtual machines) must place pages across tiers, as TPP does (Al Maruf et al., 2023, above).
 5. **Run in shadow, then live.** One service and one site first, with the risk table's guardrails. The tier counts as supply only when it is live.
 
 ### Decide it early
@@ -1596,10 +1602,10 @@ The risks are in the [risk table](#what-each-lever-risks) above: a card is a fai
 
 *Extends move 3: count retiring servers as supply.*
 
-[Case 3](case-kuantillion-cloud.md) is Kuantillion's own flash program: reusing flash drives from retiring servers. Its stance fits this case: capacity coming back out of service is "the paper's problem run backwards" ([its strategy](case-kuantillion-cloud-practice.md)). Eight of its moves carry over to memory. The readings below are this page's [argued].
+[Case 3](case-kuantillion-cloud.md) is Kuantillion's own flash program: reusing flash drives, the storage that keeps data with the power off, from retiring servers. Its stance fits this case: capacity coming back out of service is "the paper's problem run backwards" ([its strategy](case-kuantillion-cloud-practice.md)). Eight of its moves carry over to memory. The readings below are this page's [argued].
 
 1. **Find out what already exists.** Case 3's first test is whether a program already runs, before anyone designs one ([days 1–5](case-kuantillion-cloud-plan.md#days-1-5-does-a-program-already-exist)). Ask the same of memory. Someone may already reclaim, harvest or sell retired modules, under another name. Case 3 already records one: older memory going into AI servers since September 2026.
-2. **Read the agreements before you price freed memory.** Case 3's central fork is whether a reused part avoids a purchase or adds capacity ([what a reused drive is worth](case-kuantillion-cloud-practice.md#what-a-reused-drive-is-worth)). The memory agreements settle it. Under take-or-pay terms, freed memory doesn't cut spend; it adds capacity, so price it at the shadow price. Where volume can move, it avoids a purchase. Read the push-out terms too: "the right to push out is often worth more than the right to walk away" (Section 6.2).
+2. **Read the agreements before you price freed memory.** Case 3's central fork is whether a reused part avoids a purchase or adds capacity ([what a reused drive is worth](case-kuantillion-cloud-practice.md#what-a-reused-drive-is-worth)). The memory agreements settle it. Under take-or-pay terms, freed memory doesn't cut spend; it adds capacity, so price it at the shadow price. Where volume can move, it avoids a purchase. Read the push-out terms too, which let a buyer delay deliveries: "the right to push out is often worth more than the right to walk away" (Section 6.2).
 3. **Free memory where it binds.** Case 3 gives a reused part only its share of a short shape's value. A GB freed in a pool where cores bind fills nothing. So weight the efficiency pipeline toward the pools and sites where memory is the binding dimension, and count the rest lower.
 4. **Measure against selling, not against zero.** A harvested part can be sold, and in a shortage memory sells well. Case 3 measures a reused part's value as its margin over exit: what reuse is worth, minus the pipeline's cost, minus the resale given up. Check any resale or recycling contract for retired modules, and hold modules back while you decide ([days 1–5](case-kuantillion-cloud-plan.md#days-1-5-stand-up-the-program)).
 5. **Decide, for each retiring server: keep, redeploy whole, or harvest.** Case 3 makes this one decision with three answers ([P2](case-kuantillion-cloud-practice.md#p2-when-the-host-goes-keep-redeploy-whole-or-harvest)). It matters more for memory, because the bridge and the harvest compete for the same machine. Keeping a server as a bridge keeps its memory in service, but takes it out of the harvest. Price each choice at its avoidable carrying cost, not its book value.
@@ -1613,7 +1619,7 @@ For a smaller fleet, Case 3 also scales its plan down ([if your fleet is a thous
 
 *Extends move 3, when flash is short as well.*
 
-At Kuantillion, Case 3 and this case happen in the same fleet in the same year. The public record of 2026 already shows it: IDC tied both DRAM and NAND to AI demand. One driver moving two supplies is the seed paper's shared-driver case (Section 6.6). Flash was tight alongside memory ([above](#the-link-one-wafer-many-markets)). This section shows how the two programs look when they run side by side. All of it is this page's [argued], and the figures are invented and illustrative.
+At Kuantillion, Case 3 and this case happen in the same fleet in the same year. The public record of 2026 already shows it: IDC tied both DRAM (server memory) and NAND (the chips inside flash drives) to AI demand. One driver moving two supplies is the seed paper's shared-driver case (Section 6.6). Flash was tight alongside memory ([above](#the-link-one-wafer-many-markets)). This section shows how the two programs look when they run side by side. All of it is this page's [argued], and the figures are invented and illustrative.
 
 ### Four combinations
 
@@ -1646,7 +1652,7 @@ If two programs run separately, each opens a ticket and sends a technician. The 
 
 The retirement drains the server once. After that, the order of work matters more than the speed [argued]:
 
-1. **Sanitize the drives in place,** while the server is still racked and powered. The server needs its memory to run that step, so memory can't leave first. Include boot drives and any other part that holds data. Overwriting a large hard drive can take a day or more. Put that time on the retirement calendar [argued].
+1. **Sanitize the drives in place,** erasing their data beyond recovery, while the server is still racked and powered. The server needs its memory to run that step, so memory can't leave first. Include boot drives and any other part that holds data. Overwriting a large hard drive can take a day or more. Put that time on the retirement calendar [argued].
 2. **Verify and record the result** against each drive's serial number.
 3. **Power off, then pull both parts in one visit.**
 4. **Split the flows at the bench,** as below.
@@ -1688,14 +1694,14 @@ Order the work across both by value per technician hour, at each part's own shad
 Three places connect the programs directly:
 
 - **Offload to flash.** Moving cold memory to compressed memory or flash saves DRAM ([move 4](#4-free-memory-in-the-fleet)). In practice it spends flash that is also short. Count it as a trade, not a saving: GB of memory freed against TB of flash spent, each at its own shadow price.
-- **Harvested drives as offload devices.** A harvested drive could host an offload tier. Offload writes wear drives, so use only drives with high remaining endurance, one of Case 3's five dimensions, and watch wear.
+- **Harvested drives as offload devices.** A harvested drive could host an offload tier. Offload writes wear drives, since flash wears a little with every write. So use only drives with high remaining endurance, the writes a drive can still take before it wears out, and watch wear. Endurance is one of Case 3's five dimensions.
 - **The expander slot and the drive bay compete.** A new server's design fixes how many CXL slots and drive bays it has. Specify both when you order, as one commit point ([decide it early](#decide-it-early)).
 
 ### Spinning disk, the last step down
 
-Memory caches what flash holds, and flash caches what disk holds. Push data down one step and the step below takes the load. With flash tight too, more of that load lands on spinning disk [argued].
+Spinning disks are hard drives (HDDs): magnetic platters read by a moving arm, the cheapest storage per TB and the slowest. Memory caches what flash holds, and flash caches what disk holds. Push data down one step and the step below takes the load. With flash tight too, more of that load lands on spinning disk [argued].
 
-- **Disk runs out of reads, not space.** A drive serves a small, nearly fixed number of random reads a second, set by its arm and its spin [argued]. Capacity per drive keeps growing; reads per drive don't. One published file system says its blob storage requests are "typically small and bound by IOPS" (Pan et al., 2021). So a disk pool runs out of reads per second long before it runs out of TB.
+- **Disk runs out of reads, not space.** A drive serves a small, nearly fixed number of random reads a second, set by its arm and its spin [argued]. Engineers count these as IOPS, input/output operations per second. Capacity per drive keeps growing; reads per drive don't. One published file system says its blob storage requests are "typically small and bound by IOPS" (Pan et al., 2021). So a disk pool runs out of reads per second long before it runs out of TB.
 - **Smaller caches send more reads down.** Shrinking a memory cache lets more requests miss. Normally flash catches them. When flash is short, more reach the spindles.
 - **Cold starts hit hardest.** After a restart or a failover, caches are empty and every read goes down at once. A service that shrank its cache leans on disk hardest at exactly that moment.
 - **More spindles aren't free.** Buying disks only for their reads buys space you don't need. And drives were on allocation in 2026, and are now allocated into 2028 ([what the record says about flash](#what-the-record-says-about-flash)).
@@ -1713,7 +1719,7 @@ So disk reads per second are a scarce dimension with a priority order, like memo
 
 1. **Extra reads arrive at the priority of the service that caused them.** When a serving tier shrinks its cache, its misses land in the top class. They crowd out the lower classes first: batch slows, then rebuilds.
 2. **Grant disk reads like memory.** Each service holds a grant of reads per second at a priority. A service that frees memory by shrinking a cache declares the extra reads (mechanism 12). It gets them granted, rather than borrowing them silently from lower classes.
-3. **Protect a floor for background work.** Rebuilds and scrubbing protect data. Reserve them a share that serving reads can't take. Old drives kept longer fail more, so rebuilds rise just when that share is squeezed.
+3. **Protect a floor for background work.** Rebuilds, which recopy data after a drive fails, and scrubbing, which reads stored data to find errors, protect it. Reserve them a share that serving reads can't take. Old drives kept longer fail more, so rebuilds rise just when that share is squeezed.
 4. **Settle collisions at the cut line.** If the pool can't serve every granted read, the forum's ranked list decides which services keep their caches (mechanism 10). The lever ladder then carries a disk price as well as a flash price.
 5. **Measure by class.** Watch reads per second per TB at peak, queue time in each class, and rebuild time. A rising rebuild time is often the first sign that freed memory was paid for in disk.
 
@@ -1745,27 +1751,27 @@ Invented and illustrative, and a different set of retirements from the planner's
 
 *Extends all five moves to the second short part. This section covers flash only. Its judgments are this page's [argued], and every figure in an example is invented and illustrative.*
 
-[Case 3](case-kuantillion-cloud.md) stretched Kuantillion's older flash through 2026. This section follows flash into 2027–28, with memory short beside it. The problems are Case 3's. Three things make them harder [argued]:
+First the plain picture. Flash is the chip that keeps data when the power is off; the industry calls it NAND. Drives built from it are solid-state drives (SSDs): slower than memory, far faster than hard drives. [Case 3](case-kuantillion-cloud.md) stretched Kuantillion's older flash through 2026. This section follows flash into 2027–28, with memory short beside it. The problems are Case 3's. Three things make them harder [argued]:
 
 1. **The memory plan now spends flash.** Each lever that moves cold memory down lands on flash. Each lever that shrinks a cache sends its misses there.
 2. **The record splits.** One forecaster sees flash prices falling through 2027. The makers say they are sold out. The plan has to hold under both.
 3. **Each lever falls just short.** Supply confirms 90%, not 60%. No single gap forces a decision. Together they leave a customer waiting.
 
-Picture that customer in front of you, and a flash pool that reads zero. Nothing above you helps this quarter: the agreements are signed and the allocation is set. What is left is below you. It is the fleet, the contracts already held, and the levers not yet spent [argued].
+Picture that customer in front of you, and a flash pool that reads zero. Nothing above you helps this quarter: the agreements are signed and the allocation, each maker's share of output assigned to you, is set. What is left is below you. It is the fleet, the contracts already held, and the levers not yet spent [argued].
 
 ### What the record says about flash
 
 These add to [the public record](#what-the-public-record-says-as-of-december-2026) above. Each is dated, and they don't agree.
 
-- **The forecaster expects prices to fall.** On 19 November 2026, TrendForce forecast flash contract prices down "0–5% QoQ in 1Q27." It saw "all product categories entering a downward cycle from 2Q27." It expects bit supply to grow "somewhere between 25–30% YoY in 2027."
-- **One region's demand drives it.** TrendForce said Chinese providers cut 2027 enterprise drive orders "by an amount that exceeds the additional demand" from American ones. It added that "U.S.-based CSPs have recently raised their 2027 demand forecasts again."
+- **The forecaster expects prices to fall.** On 19 November 2026, TrendForce forecast flash contract prices, agreed in advance for regular deliveries, down "0–5% QoQ in 1Q27." It saw "all product categories entering a downward cycle from 2Q27." It expects bit supply, the total storage the makers produce, counted in bits, to grow "somewhere between 25–30% YoY in 2027." QoQ and YoY mean quarter over quarter and year over year.
+- **One region's demand drives it.** TrendForce said Chinese providers cut 2027 orders for enterprise drives, the flash drives data centers buy, "by an amount that exceeds the additional demand" from American ones. It added that "U.S.-based CSPs have recently raised their 2027 demand forecasts again." CSPs are cloud service providers.
 - **The makers say sold out.** On 30 September 2026, Micron expected flash to "remain supply constrained in both years," meaning 2027 and 2028. In November, another maker reported over half of 2028 under long agreements (Blocks & Files).
 - **Flash prices had begun to turn.** One storage vendor's price index showed flash drives down 5 to 15% by November 2026. It was the first real fall since mid-2025. Hard-drive prices on the same index were still rising (Blocks & Files, reporting the vendor).
 - **Lead times had not.** In October 2026, one distributor quoted 26 to 36 weeks or more for large enterprise flash drives. It reported supply allocated to the largest providers, and small boot drives running short (Fusion Worldwide, distributor's report).
 - **Disk is no way out.** In July 2026, one drive maker said "the vast majority of our nearline exabytes are now allocated into calendar 2028" (via Tom's Hardware). Nearline drives are the bulk hard drives that data centers buy.
 - **AI serving is a new buyer.** One flash maker expects cache storage for AI serving to reach about a third of AI data-center flash by 2030 (vendor forecast, via Blocks & Files). One accelerator vendor plans "petabytes of shared capacity per GPU pod" for it (NVIDIA, vendor, March 2026).
 
-**Read the two sides together** [argued]. They measure different things. On bits they nearly agree: Micron expected flash shipments up in the mid-20s percent a year, and TrendForce has supply up 25–30%. They differ on demand. The forecast is about price and total bits. The makers' statements are about who holds the allocation. Both can be true in one quarter: cheap flash on the spot market, and none in the drive you qualified.
+**Read the two sides together** [argued]. They measure different things. On bits they nearly agree: Micron expected flash shipments up in the mid-20s percent a year, and TrendForce has supply up 25–30%. They differ on demand. The forecast is about price and total bits. The makers' statements are about who holds the allocation. Both can be true in one quarter: cheap flash on the spot market, where whatever is for sale today is sold, and none in the drive you qualified. What is in someone's inventory is not your spec. Each server design is tested and approved with particular drives; that testing is called qualification. A drive of another size, speed, firmware or maker is supply only once it passes too.
 
 | | Looser, by this record | Tighter, by this record |
 |---|---|---|
@@ -1778,7 +1784,7 @@ Kuantillion sits in the right-hand column on every row. A falling price list may
 
 ### Three budgets, not one
 
-Case 3 gives a drive five dimensions: capacity, performance, remaining endurance, fit and condition history. The memory levers spend three of them, and each needs its own line [argued]. The seed paper already splits two: "storage capacity *and* access rate (IOPS), which are separate resources" (Section 6.1).
+Case 3 gives a drive five dimensions: capacity, performance, remaining endurance (the writes its flash can still take before it wears out), fit and condition history. The memory levers spend three of them, and each needs its own line [argued]. The seed paper already splits two: "storage capacity *and* access rate (IOPS), which are separate resources" (Section 6.1).
 
 | Budget | Unit | What spends it in a memory shortage |
 |---|---|---|
@@ -1786,13 +1792,13 @@ Case 3 gives a drive five dimensions: capacity, performance, remaining endurance
 | Reads and writes | Operations a second, by priority class | Misses from smaller caches, pages read back, caches reloaded after a restart |
 | Endurance | Drive writes, against the rating | Offload writes, cache churn, flash caches in front of disk |
 
-A pool can show free TB and have no endurance left to spend. Published numbers show how the three differ:
+A pool can show free TB and have no endurance left to spend. Endurance is rated in drive writes a day: one means writing the drive's whole capacity once a day, every day of its rated life. Published numbers show how the three differ:
 
 - **Offload is gentle only when capped.** Meta's offload paper found about 1 MB a second of swap writes safe for its drives (Weiner et al., 2022). For example, 1 MB a second is 86.4 GB a day. On a 2 TB drive that is about 0.04 drive writes a day. The cap protects the drive, and it limits how fast memory can move down.
 - **The step down is steep.** The same paper puts a read from compressed memory at about 40 microseconds, at the 90th percentile. Its drives ranged from 470 microseconds to 9.3 milliseconds.
-- **Cache tiers for AI serving write hard.** One vendor-sponsored test measured "roughly 3.2 drive writes per day per drive" on a mirrored array. That was above the drive's rating of 3 (StorageReview, sponsored by Solidigm, July 2026).
+- **Cache tiers for AI serving write hard.** One vendor-sponsored test measured "roughly 3.2 drive writes per day per drive" on a mirrored array, which keeps every block on two drives. That was above the drive's rating of 3 (StorageReview, sponsored by Solidigm, July 2026).
 - **A worn cache drive costs compute, not data.** The same test notes: "The cache is disposable by design, and the failure mode of a worn drive is recompute, not data loss."
-- **Capacity drives can't take that load.** Case 3 records large QLC drives rated near 0.6 drive writes a day ([its scenario S7](case-kuantillion-cloud-full.md#s7-low-endurance-flash-meets-write-heavy-work)). QLC stores four bits in a cell, and TLC three.
+- **Capacity drives can't take that load.** Flash stores bits in tiny cells. Drives that pack four bits into each cell, called QLC, are cheap per TB but wear fast. Case 3 records large QLC drives rated near 0.6 drive writes a day ([its scenario S7](case-kuantillion-cloud-full.md#s7-low-endurance-flash-meets-write-heavy-work)). TLC drives store three bits a cell, and wear more slowly.
 
 So plan flash in at least two classes [argued]. The *capacity class* is cheap per TB and low in endurance. The *write class* is rated for churn. The memory levers mostly need the second. If flash eases, Case 3 expects large capacity drives to get cheaper first ([its two futures](case-kuantillion-cloud-full.md#8-two-futures-and-the-signposts-between-them)).
 
@@ -1815,7 +1821,7 @@ Two cautions for whoever turns these on [argued]. First, the kernel's compressed
 
 ### Kuantillion's flash ledger, one quarter
 
-Invented and illustrative, in PB, and not sized to any fleet. It is the second quarter of 2027. The annual plan set flash demand before the memory response began. The order of 4,100 PB was placed against that plan of 3,900. The extra 200 PB is a stated buffer, named as such to the suppliers.
+Invented and illustrative, in PB (petabytes; one PB is 1,000 TB), and not sized to any fleet. It is the second quarter of 2027. The annual plan set flash demand before the memory response began. The order of 4,100 PB was placed against that plan of 3,900. The extra 200 PB is a stated buffer, named as such to the suppliers.
 
 | Line | Capacity class | Write class | Total |
 |---|---|---|---|
@@ -1849,7 +1855,7 @@ Four things to read in it [argued]:
 
 ### The levers, each just short
 
-The lever ladder works for flash as it does for memory ([what changes in the numbers](#what-changes-in-the-numbers)). Here it is for the write class, short 340 PB. Invented and illustrative:
+The lever ladder works for flash as it does for memory ([what changes in the numbers](#what-changes-in-the-numbers)). Here it is for the write class, short 340 PB. Mirroring keeps two copies of each block; striping spreads one copy across drives. Invented and illustrative:
 
 | Lever | PB freed | Cost per TB freed, per year (illustrative) | What it spends |
 |---|---|---|---|
@@ -1872,13 +1878,13 @@ The first four free 50 + 120 + 60 + 70 = 300 PB. The class is short 340. So 40 P
 
 ### Endurance is a stock you spend
 
-A drive's rated writes are a stock, like fuel. Case 3 cites a field study in which most drives used under 1% of it a year. So wear rarely binds. The memory levers change that for the drives they land on [argued].
+Flash cells wear a little with each write. So a drive's rated writes are a stock, like fuel. Case 3 cites a field study in which most drives used under 1% of it a year. So wear rarely binds. The memory levers change that for the drives they land on [argued].
 
 For example, invented and illustrative: a drive is rated for five years at one drive write a day. A cache tier writes it three times a day. It wears out in 5 ÷ 3 years, which is 20 months. So line F's 240 PB needs replacing at 240 × 3 ÷ 5 = 144 PB a year, not 240 ÷ 5 = 48. The extra 96 PB a year is demand that no forecast in TB will show.
 
-- **Give every lever an endurance budget.** State the writes a lever may spend per drive per day. Meter the writes that reach the flash, not the writes the host sent. A drive's own housekeeping adds to them; drive makers call the ratio write amplification [argued].
+- **Give every lever an endurance budget.** State the writes a lever may spend per drive per day. Meter the writes that reach the flash, not the writes the host sent. Inside the drive, housekeeping moves data around to free space, and that adds writes the host never sent. Writes reaching the flash, divided by writes the host sent, is called write amplification [argued].
 - **Put write-heavy work on drives built for it.** Case 3 notes older write-intensive drives rated at 10 to 17 drive writes a day. Some of its harvest suits offload better than a new capacity drive does.
-- **Tell finance the two clocks differ.** A drive on a six-year schedule that wears out in 20 months leaves 52 of 72 months on the books. Ask how write-heavy tiers should be depreciated. That is a question for accountants, not a ruling [argued].
+- **Tell finance the two clocks differ.** A drive whose cost is spread over six years in the accounts, but which wears out in 20 months, leaves 52 of 72 months on the books. Ask how write-heavy tiers should be depreciated. That is a question for accountants, not a ruling [argued].
 - **Feed it back to Case 3.** Its wear sub-decision asks how hard to run a drive in its first life ([P2a](case-kuantillion-cloud-practice.md#p2a-the-wear-sub-decision)). The memory levers are now the hardest users. Report endurance used by lever at the same review.
 
 ### The first hour, the first week, the first quarter
@@ -1929,9 +1935,9 @@ Move 3's rules hold for flash. Five things differ [argued]:
 
 1. **Buy by class.** An agreement for bits is not an agreement for endurance. Write the class, the capacity point and the form factor into each line.
 2. **Write the substitutions in.** Say which class can stand in for which, and at what ratio. A capacity drive can replace a write drive only for work that writes little.
-3. **Qualification is the lead time.** For hard drives, large providers "usually qualify them for six to 12 months" (Tom's Hardware, July 2026). Case 3 records drive qualification as slow, at a cost nobody publishes. A cheap drive you haven't qualified is two quarters away.
-4. **Keep a second source warm.** Qualify it before you need it, and buy a little from it each quarter. A token share earns a token allocation, so size the share to the cover you want. A rushed qualification skips burn-in, and Case 3's firmware faults struck at fixed ages.
-5. **Read the floor twice.** If prices fall in 2027, a flash floor binds before a memory floor does.
+3. **Qualification is the lead time.** Qualifying means testing a drive model in your own servers until it is approved for them. For hard drives, large providers "usually qualify them for six to 12 months" (Tom's Hardware, July 2026). Case 3 records drive qualification as slow, at a cost nobody publishes. A cheap drive you haven't qualified is two quarters away.
+4. **Keep a second source warm.** A second source is another maker approved for the same part. Qualify it before you need it, and buy a little from it each quarter. A token share earns a token allocation, so size the share to the cover you want. A rushed qualification skips burn-in, and Case 3's firmware faults struck at fixed ages.
+5. **Read the floor twice.** Many long agreements set a price floor, a minimum paid even when the market falls. If prices fall in 2027, a flash floor binds before a memory floor does.
 
 Smaller buyers are signing too. In August 2026, one GPU cloud announced a multi-year agreement for priority access to enterprise drives (StorageReview). Priority is a place in line, not a delivery date.
 
@@ -1970,7 +1976,7 @@ Some memory levers and flash levers undo each other [argued]:
 
 Order the levers by what they spend [argued]:
 
-1. **Spend what isn't short.** CPU is available. Compress in memory before you offload. Compress and erasure-code on flash before you buy.
+1. **Spend what isn't short.** CPU is available. Compress in memory before you offload. Compress and erasure-code on flash before you buy. Erasure coding protects data with computed spare pieces instead of full copies.
 2. **Spend the looser class.** Space on capacity drives comes before anything on write drives.
 3. **Spend reads, by class.** Grant them, and keep the rebuild floor.
 4. **Spend endurance last, and capped.** Writes on the write class are the scarcest thing in both plans.
@@ -2011,7 +2017,7 @@ Kuantillion sells cloud and also builds AI, so it faces the shortage twice. Outs
 
 ### Who competes
 
-At least four kinds of demand draw on the same allocation [argued, illustrative grouping]:
+At least four kinds of demand draw on the same allocation: the share of the memory makers' output assigned to Kuantillion [argued, illustrative grouping]:
 
 | Demand | What it brings | How firm it is | How it can bend |
 |---|---|---|---|
@@ -2039,18 +2045,18 @@ None publishes the mechanism: who decides, on what data, and how often (Section 
 
 ### Ten rules for the trade-off
 
-1. **One ranked list, with floors.** For example, if two pools have two planners, each pads against the other. The company can then bid against itself at its own suppliers. Set a floor for each kind of demand in the annual plan. Rank everything above the floors on one list, in one forum (mechanism 10). If confirmed supply falls below the floors, re-date contract deliveries first. Then a named executive re-sets the floors, on the record [argued].
-2. **Price internal demand at what it displaces.** For example, if an internal team pays cost while cloud customers pay the market price, memory looks cheaper inside than it is. Charge internal demand the shadow price (Section 4; [three prices](concept-three-prices.md)). While levers can still close the gap, that is the last lever's cost. Once they can't, it is the revenue displaced, less any cost that goes away with the sale. The seed paper credits Hirshleifer's rule of pricing internal transfers at marginal cost [36]. This is a planning price. Tax and accounting transfer prices do a different job [argued].
+1. **One ranked list, with floors.** For example, if two pools have two planners, each pads against the other. The company can then bid against itself at its own suppliers. Set a floor for each kind of demand in the annual plan: the least it gets, whatever else happens. Rank everything above the floors on one list, in one forum (mechanism 10), the standing meeting that owns that list. If confirmed supply falls below the floors, re-date contract deliveries first. Then a named executive re-sets the floors, on the record [argued].
+2. **Price internal demand at what it displaces.** For example, if an internal team pays cost while cloud customers pay the market price, memory looks cheaper inside than it is. Charge internal demand the shadow price, what one more GB is worth to the plan (Section 4; [three prices](concept-three-prices.md)). While levers, the ways to free memory already in the fleet, can still close the gap, that is the last lever's cost. Once they can't, it is the revenue displaced, less any cost that goes away with the sale. The seed paper credits Hirshleifer's rule of pricing internal transfers at marginal cost [36]. This is a planning price. Tax and accounting transfer prices do a different job [argued].
 3. **State the cost of the order.** Every order forgoes something. Write down what, in revenue or in time, before choosing. Then the choice is a decision, not a default ([buying accelerator capacity](buying-accelerators.md#who-gets-scarce-accelerators)) [argued].
 4. **Sell only what supply has committed.** An external commitment is a contract; an internal one is an agreement. Sell firm only what supply has answered with a dated commit. The rest is *uncommitted* (Section 6.1; [planning capacity you sell](selling-capacity.md)).
-5. **Let the flexible demand bend first, with a date.** Training can wait in a queue; a customer's running service can't. Give research a preemptible class that fills idle memory. In Borg, "every user has infinite quota at priority zero" [17]. Research then gets every spare GB without displacing a contract. But a queue with no date is a cut. Give each deferred run a start date and a shortfall tolerance (Section 6.7) [argued].
-6. **Decide twice: at the order and at the build.** The order to the memory maker fixes the total, and the split between HBM and ordinary memory. That is the commit point (mechanism 13). Ordinary modules stay interchangeable until they are built into a server. After that, memory in an accelerator host can't serve a general-purpose virtual machine. So the split between shapes is made at the build order, not at delivery [argued].
+5. **Let the flexible demand bend first, with a date.** Training can wait in a queue; a customer's running service can't. Give research a preemptible class that fills idle memory: work that can be stopped whenever paying work needs the memory back. In Borg, "every user has infinite quota at priority zero" [17]. Research then gets every spare GB without displacing a contract. But a queue with no date is a cut. Give each deferred run a start date and a shortfall tolerance (Section 6.7) [argued].
+6. **Decide twice: at the order and at the build.** The order to the memory maker fixes the total, and the split between HBM (the memory stacked beside AI chips) and ordinary memory. That is the commit point (mechanism 13): the last date that order can still be placed, so the last day the split can change. Ordinary modules stay interchangeable until they are built into a server. After that, memory in an accelerator host, a server built around AI chips, can't serve a general-purpose virtual machine. So the split between shapes is made at the build order, not at delivery [argued].
 7. **Buy for the company, not for each side.** The same suppliers make high-bandwidth memory for accelerators and ordinary memory for servers. One negotiation trades one against the other. One driver, AI demand, moves both, so plan them together (Section 6.6). Rules 6 and 7 assume chips Kuantillion designs. Where an accelerator is bought complete, its maker buys the HBM [argued].
-8. **Tie the revenue guide to the allocation.** Revenue from capacity is capacity times price. So a revenue guide is a capacity statement, as one provider says in public. Finance and planning work from one allocation table. For example, if the forum moves 10 PB from cloud growth to research, the guide moves with it [argued]. Tell investors the constraint by name, and give the guide as a range that follows confirmed supply. Customers and investors should hear the same facts ([leading through it](#leading-through-it-decisions-in-order)) [argued].
+8. **Tie the revenue guide to the allocation.** Revenue from capacity is capacity times price. So a revenue guide is a capacity statement, as one provider says in public. Finance and planning work from one allocation table. For example, if the forum moves 10 PB (petabytes; a PB is a million GB) from cloud growth to research, the guide moves with it [argued]. Tell investors the constraint by name, and give the guide as a range that follows confirmed supply. Customers and investors should hear the same facts ([leading through it](#leading-through-it-decisions-in-order)) [argued].
 9. **Count AI demand on both sides.** Some cloud customers are AI companies. Their asks and the company's own AI asks follow one driver, so they rise together (Section 6.6). Don't plan on one being low when the other is high [argued].
-10. **Rent outside only as a dated bridge.** A provider short of its own capacity can rent another's; one has said so in public. Kuantillion already does: Case 3 records third-party compute from the third quarter of 2026. It costs margin, and it draws on the same short market. Give it an end date and an owner (Section 6.4) [argued].
+10. **Rent outside only as a dated bridge.** A provider short of its own capacity can rent another's; one has said so in public. Kuantillion already does: Case 3 records third-party compute from the third quarter of 2026. It costs margin, and it draws on the same short market. Like any bridge, a stopgap held until real supply lands, give it an end date and an owner (Section 6.4) [argued].
 
-The forum logs every override. Only a named executive overrides the cut line, "logged with the displaced claim" (Section 9.2). Revisit the order each quarter, against the exit signposts. The right order in a shortage is rarely the right order after it [argued].
+The forum logs every override. Only a named executive overrides the cut line, the point on the ranked list below which asks go unfunded, "logged with the displaced claim" (Section 9.2). Revisit the order each quarter, against the exit signposts. The right order in a shortage is rarely the right order after it [argued].
 
 ### How customers adjust, and the strain it puts on the provider
 
@@ -2067,7 +2073,9 @@ Customers don't sit still in a shortage. Each one adjusts to protect itself. Eac
 | Re-shape to leaner machines, or compress | Memory got dear | Relief. This one helps |
 | Leave, or arrive from a rival's shortage | The other side looked better | Revenue swings, and demand nobody forecast |
 
-The seed paper names the root pattern. Padded asks are "a rational response to expected rationing," and they get amplified up the chain: the rationing game, "one of the four causes of the bullwhip effect" (Section 6.2). The bullwhip effect is Lee, Padmanabhan and Whang's [67]. When supply loosens, the padding comes off, and orders "drop as sharply."
+*In the table:* an instance is a rented virtual server, and a family is a line of instance sizes with the same memory per core. On-demand is rented by the hour with no hold. A reservation or commitment pays ahead for capacity held for you; the protected row is that held demand, served before anything is ranked.
+
+The seed paper names the root pattern. Padded asks are "a rational response to expected rationing," and they get amplified up the chain: the rationing game, "one of the four causes of the bullwhip effect" (Section 6.2). The bullwhip effect is Lee, Padmanabhan and Whang's [67]: small swings in end demand grow into large swings in orders further up the chain. When supply loosens, the padding comes off, and orders "drop as sharply."
 
 **What the provider can do** [argued]:
 
@@ -2089,7 +2097,7 @@ Customers feel all of this first through the provider's APIs. [APIs in a shortag
 
 The table above lists eight moves. Underneath them is one game, played at three levels: between product areas, between customers and a provider, and between buyers and makers. At each level, one player's safe move makes the shortage worse for all [argued].
 
-**Holding is the safe move.** For example, invented: product areas A and B each hold 100 GB they won't use this quarter.
+**Holding is the safe move.** For example, invented: product areas A and B each hold 100 GB they won't use this quarter. Memory released goes to the shelf, a shared pool teams draw on at their peaks ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
 
 | | B releases | B holds |
 |---|---|---|
@@ -2105,8 +2113,8 @@ Not all of it is calculation. In one supply-chain experiment, about a fifth of p
 1. **Make release safe.** A right of recall changes the top-right cell: A releases, and is still covered at its peak ([tool 7](#7-lend-memory-with-a-recall-date), [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)). It works only while every recall is honored. One refused recall teaches the fleet to hold again.
 2. **Let the game repeat, in the open.** Cooperation can last when players expect to meet again and can see each other's moves (Axelrod and Hamilton, 1981). The forum's log of releases, recalls and claw-backs is that record. Ostrom's design principles for durable commons include monitoring, and sanctions that start small [97]. The claw-back's kept quarter is a small first sanction.
 3. **Don't let the size of the ask set the share.** Rules that reward bigger orders get bigger orders [A5]. The same paper finds rules that draw honest orders. It also finds they can leave every party worse off: "truth-telling is not a universally desirable goal" [A5]. A rule built on history has a game of its own. When a supplier allocates on past sales, buyers sell more in slack times to earn allocation later (Cachon and Lariviere, 1999). So measure history at peak use, over a window that closed before the rule was announced.
-4. **Don't ratchet.** If memory a team frees this year lowers its grant next year, its best move is to hide the next lever. Economists call this the ratchet effect: good results now buy a harder target later (Weitzman, 1980). Tool 3's kept half is one counter. Add a second: carry the kept half across the annual plan, so a restated coefficient doesn't erase the reward.
-5. **Make a signal cost something.** A forecast that is free to inflate tells its reader little. Makers know it: they were reported to ask buyers for end customers and order volumes ([move 3](#3-secure-what-supply-you-can)). Prepayments and take-or-pay terms do the same job: they cost the buyer if the demand isn't real. Inside a company, the equivalents are a stage's evidence (Section 5.4), a coefficient commitment (tool 4) and the bridge premium charged to a late ask (Section 6.4).
+4. **Don't ratchet.** If memory a team frees this year lowers its grant next year, its best move is to hide the next lever. Economists call this the ratchet effect: good results now buy a harder target later (Weitzman, 1980). Tool 3's kept half is one counter. Add a second: carry the kept half across the annual plan, so a restated coefficient (the team's memory per unit of work) doesn't erase the reward.
+5. **Make a signal cost something.** A forecast that is free to inflate tells its reader little. Makers know it: they were reported to ask buyers for end customers and order volumes ([move 3](#3-secure-what-supply-you-can)). Prepayments and take-or-pay terms, owed for the agreed amount whether taken or not, do the same job: they cost the buyer if the demand isn't real. Inside a company, the equivalents are a stage's evidence (Section 5.4), a coefficient commitment (tool 4) and the bridge premium charged to a late ask (Section 6.4).
 
 **Price, queue or auction.** Three ways to ration, and where each fits [argued]:
 
@@ -2122,7 +2130,7 @@ The published markets are plain about their limits. The 2009 market saw some use
 
 For sharing above a floor, one published rule has the property a planner wants. Under dominant resource fairness, "a user cannot increase her allocation by lying about her requirements" (Ghodsi et al., 2011). It was built for cluster jobs across several resources, not for stateful memory held for quarters. Treat it as a candidate for the sharing rule above a floor, and test it in shadow [argued].
 
-**So, for this shortage** [argued]: rank with floors, and post the shadow price to inform and to reward. Try a market only on the fungible slice. That slice is shelf memory inside its grace window, and the preemptible class.
+**So, for this shortage** [argued]: rank with floors, and post the shadow price to inform and to reward. Try a market only on the fungible slice: memory any team can use as well as another. That slice is shelf memory inside its grace window, and the preemptible class.
 
 **The same game, outside** [argued]:
 
@@ -2174,7 +2182,7 @@ Before choosing, the executive asks for one page with three things on it [argued
 
 [The lab's seat](case-kuantillion-memory-lab.md) goes further, on its own page. It covers the planner's delivery range, the finance lead's 2027, and the engineers' levers.
 
-**What Velloran holds.** A firm contract, inside Kuantillion's protected row: 15 PB of the 40 above. That row protects server memory confirmed for one quarter. It doesn't protect HBM, or hosts that slipped from earlier quarters [argued]. A firm contract is not a firm date. Each accelerator arrives with its HBM already stacked on it, and each host needs DRAM of its own. When memory is short, the delivery slips, even though the contract holds.
+**What Velloran holds.** A firm contract, inside Kuantillion's protected row, the contracted demand served in full before anything is ranked: 15 PB of the 40 above. That row protects server memory confirmed for one quarter. It doesn't protect HBM, or hosts that slipped from earlier quarters [argued]. A firm contract is not a firm date. Each accelerator arrives with its HBM already stacked on it, and each host, the server the accelerators sit in, needs DRAM (ordinary server memory) of its own. When memory is short, the delivery slips, even though the contract holds.
 
 **What Velloran needs memory for.** Three things, with different tolerances:
 
@@ -2184,13 +2192,15 @@ Before choosing, the executive asks for one page with three things on it [argued
 | Serving the chat product | HBM for weights and the KV cache; host DRAM when the cache spills | Shorter context, smaller batches, a smaller or quantized model ([degrade on purpose](#degrade-on-purpose)) |
 | Research and evaluation | Whatever is left | It can run on spare capacity, preemptibly |
 
+*In the table:* weights are the model's learned numbers. The KV cache is the working memory a model keeps for each conversation in flight. A quantized model stores its numbers at lower precision, so it takes less memory.
+
 Each of the three needs flash as well: checkpoints, data and cache tiers ([who runs out first](#who-runs-out-first)).
 
 Research is drawn small here. One estimate puts a lab's final training runs near a tenth of its research compute. Experiments take most of the rest (Epoch AI, March 2026). So read "training" as the run and the experiments that feed it.
 
 **Five things the lab's planner does differently in a shortage:**
 
-1. **Plan on the delivery range, not the contract date.** Ask Kuantillion for deliveries by quarter with a fill rate, the way Kuantillion's own forum plans its supply ([longer lead times](#longer-lead-times-wider-errors)). A training run scheduled on the contract date is a bet.
+1. **Plan on the delivery range, not the contract date.** Ask Kuantillion for deliveries by quarter with a fill rate (the share of what was ordered that arrives by its due date), the way Kuantillion's own forum plans its supply ([longer lead times](#longer-lead-times-wider-errors)). A training run scheduled on the contract date is a bet.
 2. **Split the asks by firmness.** Serving is firm. The training run is a commitment with a date. Experiments can be preempted, above a floor. Tell the supplier which is which. A lab that asks for everything as firm gets cut in the supplier's ranking with no say in what goes ([rule 1](#ten-rules-for-the-trade-off)).
 3. **Free your own memory first.** The same levers work on the lab's side: KV cache compression, smaller context windows, quantized serving models, longer checkpoint intervals priced against the interruption rate ([move 4](#4-free-memory-in-the-fleet)).
 4. **Spread the risk, and count its cost.** Renting from more than one cloud hedges one supplier's slip. Every move between clouds costs engineering time and data transfer, and some contracts reward concentration. Capacity bought late costs more. One analyst read a lab's blended accelerator-hour as rising from about $3.10 to $5.65 (Tunguz, November 2026, analyst's estimate). A supply agreement with a memory maker, as one lab signed in 2026, buys a place in line but no machines (The Next Web, June 2026) ([buying accelerators](buying-accelerators.md)).
@@ -2229,22 +2239,22 @@ The run times assume training time scales with accelerators, which a real run ma
 
 *Where you sit, if you buy after the largest.*
 
-Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The SRE chapter's examples come from a hyperscaler. It says its principles "apply across all deployment environments (on-premises, hybrid, cloud, or hyperscaler), and you'll need to translate them to fit your specific scale" (Gordon, Kirby, Hixson et al., 2026) [7]. This section is that translation, for a memory shortage. The five moves still hold. Ten things change [argued].
+Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through a server maker or a distributor, after the largest customers are served. The SRE chapter's examples come from a hyperscaler, one of the few largest cloud providers. It says its principles "apply across all deployment environments (on-premises, hybrid, cloud, or hyperscaler), and you'll need to translate them to fit your specific scale" (Gordon, Kirby, Hixson et al., 2026) [7]. This section is that translation, for a memory shortage. The five moves still hold. Ten things change [argued].
 
-1. **Your allocation is someone else's remainder.** Long agreements are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing. If it won't say, ask whether memory is assigned to your order, and for a ship date for each line [argued]. Ask which part holds up any late line. In late 2026 one distributor reported small boot drives running short ([what the record says about flash](#what-the-record-says-about-flash)).
+1. **Your allocation is someone else's remainder.** Long agreements, contracts to buy set amounts over years, are reported to go mainly to the largest cloud providers (TrendForce News, April 2026). Ask your server maker what allocation it holds, and what share is yours in writing. If it won't say, ask whether memory is assigned to your order, and for a ship date for each line [argued]. Ask which part holds up any late line. In late 2026 one distributor reported small boot drives running short ([what the record says about flash](#what-the-record-says-about-flash)).
 2. **A quote is not a price.** One server maker cut quote validity from 30 days to 14, and kept the right to adjust prices until shipment (The Register, February 2026). Treat an unshipped order as *uncommitted*: approved, but not yet answered by supply (Section 6.1). Budget a range, not a number.
-3. **Flexibility is your currency.** You can't offer volume. You can offer a firm forecast, early orders and a list of substitutes you accept: densities, speeds, suppliers, even a different server (Section 6.2 and Section 9.3). Each one makes you easier to fill. So does a forecast record that held. Makers were reported to check buyers' real demand in 2026 (Nikkei Asia, via TrendForce News). A buyer that orders what it uses is easier to believe [argued]. Do the same for drives: accept any model on your server maker's qualified list, by class ([three budgets](#three-budgets-not-one)) [argued].
-4. **The fleet you own matters more.** Keep equipment longer, and plan it as a dated bridge. Size its spare modules before you extend it: the older generation is near its end at two makers ([move 3](#3-secure-what-supply-you-can)) [argued]. Buy used or refurbished memory only through the gates in [Second lives](note-second-lives.md). One analyst's advice to owners was to stockpile, keep equipment longer or buy used (TechTarget, March 2026).
-5. **A contract is not a price either.** Server makers reportedly sought up to 45% more for some AI systems already under contract (Financial Times, via TrendForce News, November 2026). One server maker told investors it uses "shorter quote commitment cycles" (ITPro, May 2026). Read the re-pricing clause before you sign, and record it in the commitment register (mechanism 11).
+3. **Flexibility is your currency.** You can't offer volume. You can offer a firm forecast, early orders and a list of substitutes you accept: densities (GB per module), speeds, suppliers, even a different server (Section 6.2 and Section 9.3). Each one makes you easier to fill. So does a forecast record that held. Makers were reported to check buyers' real demand in 2026 (Nikkei Asia, via TrendForce News). A buyer that orders what it uses is easier to believe [argued]. Do the same for drives: accept any model on your server maker's qualified list, the parts it has tested and approved in that server, by class ([three budgets](#three-budgets-not-one)) [argued].
+4. **The fleet you own matters more.** Keep equipment longer, and plan it as a dated bridge. Size its spare modules, the plug-in memory boards kept for repairs, before you extend it: the older generation is near its end at two makers ([move 3](#3-secure-what-supply-you-can)) [argued]. Buy used or refurbished memory only through the gates in [Second lives](note-second-lives.md). One analyst's advice to owners was to stockpile, keep equipment longer or buy used (TechTarget, March 2026).
+5. **A contract is not a price either.** Server makers reportedly sought up to 45% more for some AI systems already under contract (Financial Times, via TrendForce News, November 2026). One server maker told investors it uses "shorter quote commitment cycles" (ITPro, May 2026). Read the re-pricing clause before you sign, and record it in the commitment register (mechanism 11), the list of every supply promise and its terms.
 6. **Budget the whole stack.** Memory moves the price of network gear, storage arrays and drives too. Re-quote every line of a build, not only the servers [argued].
 7. **Size memory to the workload, not to the catalog.** One processor maker's advice is that "memory sizing should be workload-specific, not procurement-policy driven" (AMD, vendor, July 2026). A standard configuration for every server over-buys the short part. Measure first, as in move 1 [argued].
-8. **Your retired servers are worth more than they were.** One IT asset disposal company reported average server resale values that "climbed 328% at legacy Cascade facilities and 417% at Sage operations" in 2025 (Sage, via Resource Recycling, January 2026). Read your disposal contract before the next retirement. If live servers of the same generation have empty channels, fill them first [argued].
+8. **Your retired servers are worth more than they were.** One IT asset disposal company reported average server resale values that "climbed 328% at legacy Cascade facilities and 417% at Sage operations" in 2025 (Sage, via Resource Recycling, January 2026). Read your disposal contract before the next retirement. If live servers of the same generation have empty memory channels, with no module in them, fill them first [argued].
 9. **Test what you buy used.** Reports in 2026 described counterfeit consumer modules with "empty plastic chips" (Tom's Hardware, May 2026). That report covered consumer parts, not server ones. The gates in [Second lives](note-second-lives.md) apply either way: fit, platform, test.
 10. **Don't plan on supply that others release.** In late 2026, when some buyers cut memory orders outside their long agreements, "North American CSPs quickly absorbed the resulting supply availability" (TrendForce, November 2026). Released supply goes to the largest buyers first.
 
-**Scale the moves down** [argued]. Keep the memory ledger, even as a spreadsheet, and the dated baseline. Keep re-shaping, the memory gate on releases (tool 10), one tested degradation, and your supplier's dates on a commit-point map. One named decider can stand in for the forum. Skip the shelf's windows, the pooling knobs and the internal market until the simpler steps are running. The seed paper's advice for smaller settings applies: "Stop at the step where the next one costs more than it saves" (Section 12). [Settings](settings.md) explains how much of the discipline a setting needs.
+**Scale the moves down** [argued]. Keep the memory ledger, even as a spreadsheet: what each service holds and uses at peak. Keep the dated baseline. Keep re-shaping, the memory gate on releases (tool 10), one tested degradation, and your supplier's dates on a commit-point map. One named decider can stand in for the forum. Skip the shelf's windows, the pooling knobs and the internal market until the simpler steps are running. The seed paper's advice for smaller settings applies: "Stop at the step where the next one costs more than it saves" (Section 12). [Settings](settings.md) explains how much of the discipline a setting needs.
 
-**If one short part strands the rest,** price it at what it strands. For example, invented: a host with eight accelerators waits on its memory. That memory is worth the accelerators' idle revenue, not its spot quote. At a small buyer's volumes, the spot market can be the cheapest lever, where it was the dearest for Service X ([the lever ladder](#what-changes-in-the-numbers)). Test what arrives ([Second lives](note-second-lives.md)) [argued].
+**If one short part strands the rest,** price it at what it strands. For example, invented: a host with eight accelerators waits on its memory. That memory is worth the accelerators' idle revenue, not its spot quote, the price for whatever is for sale today. At a small buyer's volumes, the spot market can be the cheapest lever, where it was the dearest for Service X ([the lever ladder](#what-changes-in-the-numbers)). Test what arrives ([Second lives](note-second-lives.md)) [argued].
 
 **If you rent instead of own,** the shortage arrives as a price rise, a quota or a stockout. One European provider raised prices for existing customers by up to 37% (Tom's Hardware, February 2026). Reserved cloud capacity has a lead time too. One provider takes future-dated reservations "between 5 and 120 days in advance," and may decline them [109]. It recommends asking "at least 56 days (8 weeks) in advance" [109]. Put that date on your commit-point map: the last day you can ask and still be served in time ([commit points](concept-commit-points.md)). Reserve the peak you measured, not a padded one: idle reservations cost money, and your provider can see them. A discount or spend commitment is a price term. Check whether it reserves any capacity. Managed databases and caches run on the same short shapes, so list them beside your instances [argued]. Three sections go further: [is renting insulation?](#is-renting-insulation), [how customers adjust](#how-customers-adjust-and-the-strain-it-puts-on-the-provider) and the customer's column in [APIs in a shortage](#apis-in-a-shortage).
 
@@ -2260,14 +2270,14 @@ Most readers aren't. A smaller cloud, a GPU cloud or an enterprise buys through 
 
 *Where you sit, worked through: a large buyer that rents most of its computing and owns its edge.*
 
-[Case 2](case-popcorn-pajamas.md) describes Popcorn Pajamas, a fictional streaming service built from public figures. Its plan already strains under a flash shock. This section asks what a memory shortage adds, and how each of its teams would change course. The case's figures are its own, rounded for illustration. Everything else here is this page's argument [argued].
+[Case 2](case-popcorn-pajamas.md) describes Popcorn Pajamas, a fictional streaming service built from public figures. Its plan already strains under a flash shock. Flash is the memory chips in solid-state drives, which keep data when the power is off. This section asks what a memory shortage adds, and how each of its teams would change course. The case's figures are its own, rounded for illustration. Everything else here is this page's argument [argued].
 
 ### What the case already says
 
 Four facts from the case set the stage ([the full case](case-popcorn-pajamas-full.md)):
 
-- **Three estates on three clocks.** Caching appliances live four to six years inside partner networks. A cloud fleet scales in minutes. A production estate follows shooting calendars.
-- **The request path runs in the cloud.** Every playback start passes through it, and "both public peak failures broke here." The case's P4 says the same of headroom.
+- **Three estates on three clocks.** Caching appliances, servers that keep popular video close to viewers, live four to six years inside partner networks. A cloud fleet scales in minutes. A production estate follows shooting calendars.
+- **The request path runs in the cloud.** Every playback start passes through it, and "both public peak failures broke here." The case's problem P4 says the same of headroom.
 - **The cloud already runs short.** Teams have hit shortfalls of about 10,000 instances of one family in one region, covered by fallback families. Services are pre-scaled before known events, in one case from 25 to 300 instances.
 - **Memory was already moving.** The case records a 64 GB server module going from about $450 to over $900 between late 2025 and early 2026.
 
@@ -2276,7 +2286,7 @@ Four facts from the case set the stage ([the full case](case-popcorn-pajamas-ful
 Case 2's shock hit flash, a part the appliances need. A memory shortage reaches the service from three directions at once.
 
 1. **Through its cloud bill and its cloud stock.** The provider's own shortage shows up as memory-rich instance families that are scarce, repriced or both. Cloud prices rose in 2026 ([above](#the-link-one-wafer-many-markets)). The fallback families that saved the 10,000-instance shortfall may carry less memory per core.
-2. **On the request path, at the peak.** Manifests and playback starts run on caches and stores in the cloud. Those caches are capacity caches, in the SRE book's sense ([what each lever risks](#what-each-lever-risks)). A live event is the worst time to find a cache was trimmed.
+2. **On the request path, at the peak.** Manifests and playback starts run on caches and stores in the cloud. Those caches are capacity caches, in the SRE book's sense: the service can't carry its load without them ([what each lever risks](#what-each-lever-risks)). A live event is the worst time to find a cache was trimmed.
 3. **In every new appliance.** Each box carries memory as well as flash. The case's bill of materials rose about 2.7 times, driven by flash. It does not break out the box's memory.
 
 Region failover makes the second point sharper. The case computes about +33% load on each surviving region when one of four is lost. That headroom is memory too. In a shortage it is the first thing a team is tempted to give back.
@@ -2287,7 +2297,7 @@ Partly. Renting shields the base and exposes the peaks [argued]. The SRE book's 
 
 **Where renting shields it:**
 - **The provider carries the inventory risk.** Popcorn Pajamas signs no allocation with memory makers, holds no price floors, and owns no memory bought at the peak.
-- **It can move.** Its stateless work can switch families, sizes or regions in hours. Stateful work, and data tied to a region, move slowly. An owner waits out a lead time of four quarters.
+- **It can move.** Its stateless work, which keeps no data of its own between requests, can switch families, sizes or regions in hours. Stateful work, and data tied to a region, move slowly. An owner waits out a lead time of four quarters.
 - **Its appliances are flash-bound.** Memory adds to each box's cost, but doesn't set its design.
 
 **Where renting exposes it:**
@@ -2321,7 +2331,7 @@ The case's planning team recommends; other teams buy, install and host. Each of 
 
 ### One number to watch: the games breakeven
 
-The case puts owned game servers ahead of cloud above about 15–20% average utilization. Its point estimate, on inputs the case marks as speculated, is $0.07 per slice-hour owned at full use, against about $0.42 in the cloud, or about 17%.
+The case puts owned game servers ahead of cloud above about 15–20% average utilization. Its point estimate, on inputs the case marks as speculated, is $0.07 per slice-hour (one share of a game server's GPU, for one hour) owned at full use, against about $0.42 in the cloud, or about 17%.
 
 Memory moves that line. For example, if memory makes the owned server 20% dearer and cloud prices don't move, owned costs about $0.084 per slice-hour. The breakeven rises to about 20% (0.084 ÷ 0.42). If cloud GPU prices rise by the same share, the line doesn't move at all. The 20% is invented; the method is the point.
 
@@ -2339,7 +2349,7 @@ The case's [practice page](case-popcorn-pajamas-practice.md) ends with seven pla
 
 *Where you sit, seen through the interface: what customers see, and what providers sell.*
 
-Customers meet a shortage through APIs before any planner calls them. Nearly every mechanism in this page has an API face: a floor is a reservation, the preemptible class is interruptible capacity, a named gap is a capacity error. This section maps them, from the providers' own public documents, quoted for their terms only. The mapping and the advice are this page's [argued].
+Customers meet a shortage through APIs, the interfaces their programs call to rent servers and send requests, before any planner calls them. Nearly every mechanism in this page has an API face: a floor is a reservation, the preemptible class is interruptible capacity, a named gap is a capacity error. This section maps them, from the providers' own public documents, quoted for their terms only. The mapping and the advice are this page's [argued].
 
 ### Two planes
 
@@ -2354,7 +2364,7 @@ Quota is permission. Capacity is hardware. For more on stockouts, the SRE book's
 - **Google Cloud** returns codes such as `ZONE_RESOURCE_POOL_EXHAUSTED` when a zone lacks the hardware. It says more quota won't fix them. Some errors list other zones to try (Google Cloud documentation).
 - **Azure** returns `AllocationFailed`: "We do not have sufficient capacity for the requested VM size in this region." It adds a warning: "When an allocation has a large number of restrictions, there's a higher chance of failing to find free resources since the available resource pool is smaller" (Microsoft documentation).
 
-So a granted quota is an *uncommitted* approval, in the seed paper's sense (Section 6.1). The memory-rich shapes fail first in this scenario. And every constraint a customer adds narrows the pool: fungibility spent on the customer's side ([supply that won't swap](#supply-that-wont-stretch-and-wont-swap)).
+So a granted quota is an *uncommitted* approval, in the seed paper's sense (Section 6.1). The memory-rich shapes fail first in this scenario. And every constraint a customer adds narrows the pool: fungibility (the freedom to take any equivalent machine) spent on the customer's side ([supply that won't swap](#supply-that-wont-stretch-and-wont-swap)).
 
 ### What providers sell, and what it becomes in a shortage
 
@@ -2412,18 +2422,18 @@ In this scenario, expect three moves from inference providers [argued]:
 
 *Part 4 of 5: running it.*
 
-A dashboard for the forum, while the shortage lasts [argued]. Fifteen lines, in five groups:
+A dashboard for the forum, the weekly meeting that owns the ranked list of who gets memory, while the shortage lasts [argued]. Fifteen lines, in five groups:
 
 *Supply*
-1. **The memory gap,** by shape, site and quarter, from the fulfillment ledger.
+1. **The memory gap,** by shape, site and quarter, from the fulfillment ledger: each ask against what supply has confirmed.
 2. **Allocation confirmed against ordered,** by supplier and quarter, with the commit points due in the next month.
 3. **Late servers, by blocking part,** so memory shows up by name.
 
 *The fleet*
 
-4. **Utilization against the baseline,** with over-held, stranded and cold memory as shares of installed.
-5. **Memory's shadow price,** and its weight in the common unit.
-6. **Flash and disk headroom.** Free flash by class and pool, with confirmed deliveries beside it. Endurance used by lever, against its budget. Disk reads per second per TB at peak, by priority class, with rebuild time.
+4. **Utilization against the baseline,** with over-held, stranded and cold memory as shares of installed. Over-held is granted beyond peak use; stranded can't be used because the server ran out of something else; cold is held but rarely touched.
+5. **Memory's shadow price,** what one more GB is worth to the plan, and its weight in the common unit (the NMU, which prices a machine's cores and memory together).
+6. **Flash and disk headroom.** Free flash by class and pool, with confirmed deliveries beside it. Endurance used by lever, against its budget: flash wears out after so many writes. Disk reads per second per TB at peak, by priority class, with rebuild time.
 
 *Efficiency as supply*
 
@@ -2434,7 +2444,7 @@ A dashboard for the forum, while the shortage lasts [argued]. Fifteen lines, in 
 *The floor*
 
 10. **The field plan,** servers reworked per week against plan, and its slowest rate.
-11. **The joint harvest,** GB of memory and TB of flash recovered per technician hour, side by side.
+11. **The joint harvest,** GB of memory and TB of flash recovered from retiring servers per technician hour, side by side.
 12. **Open bridges and spares.** Each bridge with its retire date and its penalty. Spare modules and drives against their floors, with repair time.
 
 *Demand and risk*
@@ -2486,9 +2496,9 @@ Why a program, and not an incident? The chapter's Meet case ran for a month as a
 | Monthly | Supply's commits and gaps, levers landed, readiness reviews due | Supply, planning and service owners |
 | Quarterly | The supply review, the order, the bets and the exit triggers | The named executive, with the forum |
 
-**One dated plan, and its critical path.** Each ledger on this page tracks one thing. The plan joins them by date. A U.S. government guide to schedules defines the critical path as "the path of longest duration through the sequence of activities" (GAO, 2015). A slip on that path moves the end date. A slip elsewhere uses up float first.
+**One dated plan, and its critical path.** Each ledger on this page tracks one thing. The plan joins them by date. A U.S. government guide to schedules defines the critical path as "the path of longest duration through the sequence of activities" (GAO, 2015). A slip on that path moves the end date. A slip elsewhere uses up float, the slack before the end date moves, first.
 
-Service X has one [argued]. Its bridge retires only after compression has held through a quarter-end peak ([the example](#the-example-through-2027)). Compression waits on a shadow scan over a full business cycle. The bridge's rack position may be promised to arriving hardware ([what each lever risks](#what-each-lever-risks)). So the chain runs: scan, qualify, roll out, hold one peak, retire the bridge, free the position. For example, if the scan starts four weeks late, compression can miss the quarter-end peak. The next such peak is a quarter away. So four weeks lost early can cost three months of bridge. The four weeks are invented. X's reclaim has float, and this chain has none.
+Service X, the page's worked example of a shared document store, has one [argued]. Its bridge retires only after compression has held through a quarter-end peak ([the example](#the-example-through-2027)). Compression waits on a shadow scan, run to observe without acting, over a full business cycle. The bridge's rack position may be promised to arriving hardware ([what each lever risks](#what-each-lever-risks)). So the chain runs: scan, qualify, roll out, hold one peak, retire the bridge, free the position. For example, if the scan starts four weeks late, compression can miss the quarter-end peak. The next such peak is a quarter away. So four weeks lost early can cost three months of bridge. The four weeks are invented. X's reclaim has float, and this chain has none.
 
 Four hand-offs slip most often [argued]:
 
@@ -2550,14 +2560,14 @@ Two things no line shows: whether teams believe the list, and how tired the foru
 - **Freed memory paid for in endurance.** Offload and cache tiers write the same drives every day. The pool shows free TB until a cohort wears out together.
 - **Flash planned in TB only.** The ledger balances, and the class that takes writes is at zero.
 - **A price forecast read as a delivery.** Flash is said to be getting cheaper, so nobody confirms the allocation. The cheap drive isn't a qualified one.
-- **A second source started on the day it was needed.** Qualification takes two quarters, so the gap lasts two quarters.
+- **A second source started on the day it was needed.** Qualification, testing a new supplier's part in your servers, takes two quarters, so the gap lasts two quarters.
 - **Two harvest programs.** Memory and drive programs each send a crew to the same server. Twice the tickets and visits, and the second crew finds the rack empty.
 - **A trend nobody owns.** The forum fights over every declared launch, while renewals and top-ups roll last year's grants forward untouched. The organic path quietly takes the supply.
 - **A claw-back that teaches hoarding.** The sweep takes memory and gives nothing back at the next peak. Teams learn to touch memory to keep it.
 - **A ratchet on the reward.** A team frees memory, and next year's grant falls by the same amount. Its next lever stays in a drawer.
 - **A price with soft budgets.** Memory is priced, budgets are topped up on request, and the largest organization outbids the rest.
 - **A regression that eats a lever.** A release adds a few percent per unit of work, at the next peak, after a lever has landed. The pipeline says the memory was freed; the fleet says otherwise.
-- **A tier sized to the harvest.** Expanders are built for every module that passed its test. Half the hosts have too little cold memory to fill them.
+- **A tier sized to the harvest.** Memory expander cards are built for every module that passed its test. Half the hosts have too little cold memory to fill them.
 - **Memory pulled before the drives are clean.** The urgent part leaves first, and the server can no longer run its own sanitization.
 - **Counting a lever twice.** Freed memory booked as supply and also left in the old coefficient inflates both plans.
 - **Bridges that never retire.** Old machines kept "for a quarter" are still running in 2029, failing more often each year.
@@ -2582,7 +2592,7 @@ Two things no line shows: whether teams believe the list, and how tired the foru
 
 Three public cases, and what a planner can take from each. The readings are this page's [argued].
 
-- **Memory, 2017 to 2019.** The last long memory boom ended fast. Gartner forecast that the average DRAM price would fall 42.1% in 2019, as supply overshot and cloud demand paused (The Register, July 2019). *The lesson:* the fall is steeper than the forecast made at the top. Sign the price floor with that in view.
+- **Memory, 2017 to 2019.** The last long memory boom ended fast. Gartner forecast that the average DRAM (server and PC memory) price would fall 42.1% in 2019, as supply overshot and cloud demand paused (The Register, July 2019). *The lesson:* the fall is steeper than the forecast made at the top. Sign the price floor with that in view.
 - **Chips, 2021 to 2022.** The U.S. Commerce Department found buyers' median inventory of scarce chips had "fallen from 40 days in 2019 to less than 5 days in 2021." It named the bottleneck: "wafer production capacity." *The lesson:* when the constraint is fab capacity, no buyer's urgency creates supply. Orders placed twice only hide real demand (Section 6.2).
 - **Hard drives, 2011.** Floods in Thailand, which then assembled "about 40 percent of the world's hard drives," cut supply for months. A year later, one consultant said prices "have not dropped to preflood levels since" (IEEE Spectrum, November 2012). One study measured price rises of "as much as 38%" (Nikolsko-Rzhevskyy et al., 2023). *The lesson:* production recovers before prices do. Plan the exit on the price you pay, not on the news of new supply.
 
@@ -2606,8 +2616,8 @@ So sort engineering by when it lands, before you sort it by how much it frees [a
 
 Nothing new gets built in three months. What lands is a setting, on a system that already has the switch [argued]. A setting is still a lever. Lend the GB it frees with a recall date until it has held through one full peak. Grant it firm only afterwards ([the rule for back-out](#what-each-lever-risks)). Four examples, the riskiest at the peak first:
 
-- **Sizes and limits.** Reclaim and claw-back are settings ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)). Kubernetes made in-place resize stable in December 2025, so a limit can change without a restart. When a memory limit falls, the kubelet makes "a best-effort attempt to prevent oom-kills" (Kubernetes documentation). Best effort is not a guarantee. A limit set too low fails as out-of-memory kills at the next peak.
-- **Runtime targets.** A garbage-collected runtime holds headroom by design. Go's guide says: "doubling GOGC will double heap memory overheads and roughly halve GC CPU cost, and vice versa" (Go documentation). A lower target buys memory with CPU, which isn't short here. Set it too low, and a program can stall in "constant GC cycles." That shows as latency, not as kills, so watch collector time beside kills.
+- **Sizes and limits.** Reclaim and claw-back are settings ([tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)). Kubernetes made in-place resize stable in December 2025, so a limit can change without a restart. When a memory limit falls, the kubelet, Kubernetes' agent on each server, makes "a best-effort attempt to prevent oom-kills" (Kubernetes documentation). Best effort is not a guarantee. A limit set too low fails as out-of-memory kills at the next peak.
+- **Runtime targets.** A garbage-collected runtime, one that frees unused memory in periodic sweeps, holds headroom by design. Go's guide, on its memory target (GOGC), says: "doubling GOGC will double heap memory overheads and roughly halve GC CPU cost, and vice versa" (Go documentation). A lower target buys memory with CPU, which isn't short here. Set it too low, and a program can stall in "constant GC cycles." That shows as latency, not as kills, so watch collector time beside kills.
 - **Cold-page compression, where the kernel already has it.** Cap the pool first ([where the memory plan lands on flash](#where-the-memory-plan-lands-on-flash)).
 - **Product and serving dials.** A time-to-live, a retention period, a replica count, a context cap, or a quantized variant that already passed its tests ([move 5](#5-shape-demand)).
 
@@ -2615,18 +2625,18 @@ Nothing new gets built in three months. What lands is a setting, on a system tha
 
 These levers arrive as a release, through the regression gate ([tool 10](#10-catch-memory-regressions-before-they-spend-the-supply)). A release has a train and a freeze. Put each lever's train date on the program plan, and count back from the peak it must hold through [argued].
 
-- **Allocators.** Google redesigned its allocator and measured "a 3.4% reduction in RAM usage for the entire fleet" (Zhou et al., 2024). An earlier change reduced RAM use by 2.4% across eight applications (Hunter et al., 2021). Both took years to build. Adopting a released allocator takes a release [argued].
+- **Allocators,** the code that hands out memory inside a program. Google redesigned its allocator and measured "a 3.4% reduction in RAM usage for the entire fleet" (Zhou et al., 2024). An earlier change reduced RAM use by 2.4% across eight applications (Hunter et al., 2021). Both took years to build. Adopting a released allocator takes a release [argued].
 - **Runtimes.** Java 25 made compact object headers a product feature. In one setting, a benchmark used "22% less heap space and 8% less CPU time" (OpenJDK, JEP 519). That is a benchmark, not a fleet. Measure your own.
 - **Offload under a cap, and automatic sizing** (move 4; [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically)).
 - **KV-cache compression.** One research system cut the cache's size "by 3.5-4.3x" for storing and sending it (Liu, Li et al., 2024) [Preprint]. Quality is tested per task.
 - **Training memory.** Recomputing activations cut one network's memory "from 48G to 7G," for "30 percent additional running time" (Chen et al., 2016) [Preprint]. Splitting optimizer state across accelerators is a second such lever (Rajbhandari et al., 2019) [Preprint]. Many training stacks already use both. Check before you book either [argued].
-- **Orders not yet built.** TrendForce reported that providers and server makers "reduced RDIMM capacities for server configurations during the first half of 2026." So a configuration can change inside two quarters. A new design can't [argued].
+- **Orders not yet built.** TrendForce reported that providers and server makers "reduced RDIMM capacities for server configurations during the first half of 2026." RDIMMs are standard server memory modules. So a configuration can change inside two quarters. A new design can't [argued].
 
 ### The fourth quarter and after: hardware and designs
 
-- **A CXL tier.** By one estimate, almost no servers used CXL in early 2025 ([reusing old memory](#reusing-old-memory-behind-a-new-interface)). In 2026, engineers at one provider described adoption in phases: expansion first, then small pools, then selective sharing (Berger et al., 2026). A tier started in January 2027 is a 2028 tier [argued].
+- **A CXL tier:** extra memory on cards attached over a newer link, CXL, slower than the server's own. By one estimate, almost no servers used CXL in early 2025 ([reusing old memory](#reusing-old-memory-behind-a-new-interface)). In 2026, engineers at one provider described adoption in phases: expansion first, then small pools, then selective sharing (Berger et al., 2026). A tier started in January 2027 is a 2028 tier [argued].
 - **Low-power memory in servers.** One processor maker plans to support it in a server chip "available in 2027." It says the memory's error handling "may initially constrain" where it fits (AMD, vendor, April 2026). It comes from the same wafers. It moves the shortage; it doesn't leave it [argued].
-- **A smaller AI model, by distillation.** One early result cut a model's size "by 40%, while retaining 97%" of its measured ability (Sanh et al., 2019) [Preprint]. Distilling spends training accelerators now, to save serving memory later.
+- **A smaller AI model, by distillation:** training a small model to copy a large one. One early result cut a model's size "by 40%, while retaining 97%" of its measured ability (Sanh et al., 2019) [Preprint]. Distilling spends training accelerators now, to save serving memory later.
 - **Re-architecture.** Moving a store from memory to flash, or changing a data format, is a year's work and often one-way [argued].
 
 ### How far it gets Kuantillion
@@ -2652,7 +2662,7 @@ Read it five ways [argued]:
 - **In the first quarter you operate through.** Engineering frees 12 of the 30 PB. The ranked list, the bridges and the degradation stages carry the other 18.
 - **The rate peaks in the third quarter.** Engineering frees 12, 22, 25 and then 21 PB a quarter, against 30 PB of new gap each time.
 - **It closes two-thirds, not all.** By year end it has freed 80 PB, 8% of the installed base, against 120.
-- **The last additions are the exposed ones.** Seven of the fourth quarter's 21 PB lean on flash and new hardware. Those land into the forecaster's bear case.
+- **The last additions are the exposed ones.** Seven of the fourth quarter's 21 PB lean on flash and new hardware. Those land into the forecaster's bear case, in which prices start to fall in late 2027.
 - **A smaller gap moves the answer.** For example, if the gap halves from the third quarter, the year's gap is 90 PB. The same 80 PB nearly closes it, and the fourth quarter's additions are the overshoot.
 
 ![Columns for the four quarters of 2027, in PB, cumulative. The gap grows 30, 60, 90, 120. Engineering has freed 12, 34, 59 and 80. Left to rank, bridge or degrade: 18, 26, 31 and 40. A band names what can land: settings first, releases in the middle quarters, hardware and designs from the fourth. A dashed line marks the forecaster's bear case before the fourth quarter. Illustrative.](figures/case4-engineering-by-quarter.svg)
@@ -2689,7 +2699,7 @@ Split every lever's cost in two: what it costs to build, and what it costs to ru
 - **The keep test.** Run cost only. The build cost is spent.
 - **The regret.** Build cost not earned back before prices fall.
 
-For example, take Service X's ladder, per GB freed, per year. Build costs are spread over three years. The $1, $4 and $9 are the ladder's. The split into build and run is invented. So are the tier's $6 and the $18 below. For example, if new memory falls to $18 a GB, that is $3 a year over a six-year book life.
+For example, take Service X's ladder, per GB freed, per year. Build costs are spread over three years. The $1, $4 and $9 are the ladder's. The split into build and run is invented. So are the tier's $6 and the $18 below. For example, if new memory falls to $18 a GB, that is $3 a year over a six-year book life, the years its cost is depreciated over.
 
 | Lever | Build | Run | Start it? | If prices fall from late 2027 |
 |---|---|---|---|---|
@@ -2702,14 +2712,14 @@ At fleet scale the regret has a size. For example, a 20 PB tier at $4 a GB is $8
 
 **The engineers can be the overshoot too** [argued]. A team pulled off product work for two quarters is a cost, even if every GB lands. Count it in the build column, at what the product work was worth ([tool 8](#8-fund-efficiency-work-from-the-price-it-beats)). Two things limit it. Most mid-year levers belong to platform teams, and land once for many services. And each passes the keep test, so the work still pays if prices fall. A lever that holds a product team past the turn date is a bet.
 
-**Capability or crutch** [argued]. A capability helps the fleet measure or move memory in any market: the ledger, automatic sizing, the regression gate, pressure signals, quality tests for quantized models, a tested rollback. A crutch exists only because memory is dear: a bridge, a harvested tier, a cache cut below its knee, a degradation stage held for a quarter. Build capabilities to last. Build crutches with a removal date.
+**Capability or crutch** [argued]. A capability helps the fleet measure or move memory in any market: the ledger, automatic sizing, the regression gate, pressure signals, quality tests for quantized models, a tested rollback. A crutch exists only because memory is dear: a bridge, a harvested tier, a cache cut below its knee, the size below which misses climb steeply, a degradation stage held for a quarter. Build capabilities to last. Build crutches with a removal date.
 
 ### Rules: start, stop, unwind
 
 **When to start** [argued]:
 
 1. **Date the landing honestly.** Use the date the lever is landed, not rolling out ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). Add one full peak, for the back-out rule.
-2. **Set the turn date from the signposts** ([when it ends](#when-it-ends)). With none tripped, use the earliest dated forecast. Today that is the bear case: the fourth quarter of 2027. When contract price rises stop, or spot falls below contract, set the turn two quarters out.
+2. **Set the turn date from the signposts** ([when it ends](#when-it-ends)). With none tripped, use the earliest dated forecast. Today that is the bear case: the fourth quarter of 2027. When contract prices (agreed ahead for regular deliveries) stop rising, or spot prices (for whatever is on sale today) fall below them, set the turn two quarters out.
 3. **Two quarters clear of the turn: start.** Build plus run must be below the shadow price. For Service X that is $9 until compression lands, and $4 after.
 4. **Closer than that, or after: start only on the second price.** Build plus run must be below what new memory will cost per GB a year, over its book life. Otherwise it is a bet.
 5. **Stage a bet's spending.** Fund design and qualification first. Order hardware at its commit point, not before (mechanism 13).
@@ -2722,7 +2732,7 @@ The rule cuts both ways. If the makers are right, and memory stays short through
 2. A lever fails the keep test: its run cost is above what new memory costs per GB a year.
 3. The landing date slips past the turn.
 4. The lever lands under half its promise for two quarters (tool 1).
-5. It causes out-of-memory kills, or burns a service's error budget.
+5. It causes out-of-memory kills, or burns a service's error budget, the unreliability it is allowed in a period.
 6. The part it spends reaches zero: a flash class, a spares pool, technician hours.
 
 **Write the unwind at the start** [argued]. One page per project, signed before any spending:
@@ -2757,7 +2767,7 @@ Operating through and engineering out are different work. Operating through is t
 
 Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 
-- **Watch the agreements, not just the price.** A floor price outlives the shortage that justified it. Know each agreement's term and release clauses before you sign it (Section 6.2).
+- **Watch the agreements, not just the price.** A price floor, the lowest price a long agreement lets you pay, outlives the shortage that justified it. It is not a floor on the ranked list. Know each agreement's term and release clauses before you sign it (Section 6.2).
 - **Keep the efficiency that passes the keep test.** A lever whose running cost beats the new price stays on. That covers reclaim, sizing and compression. A hardware tier may not pass ([two tests](#two-tests-start-and-keep)). Keep the coefficient restated.
 - **Retire the bridges on their dates.** The deferred machines go first.
 - **Unwind the incentives on notice.** Say in advance when the GB budget, the standing price and the credits end. A reward that vanishes without notice teaches teams to hold through the next shortage [argued].
@@ -2784,10 +2794,10 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 **Six finance questions for the exit** [argued]:
 
 1. **What do the price floors cost if prices halve?** Compute it per agreement, per year, from the commitment register (mechanism 11). Report it beside the shortage cost it insured against.
-2. **Who carries memory bought at the peak?** Machines bought in 2027 carry 2027 memory prices for their whole useful life. Decide before the fall whether rates follow book cost or replacement cost. Otherwise teams will avoid the dear machines.
-3. **When does the GB budget retire?** The GB allocation exists because money stopped working. Retire it when the supply plan shows no gap for two quarters, so it doesn't become a second budget.
+2. **Who carries memory bought at the peak?** Machines bought in 2027 carry 2027 memory prices for their whole useful life. Decide before the fall whether the internal rates charged to teams follow book cost or replacement cost. Otherwise teams will avoid the dear machines.
+3. **When does the GB budget retire?** The GB allocation, a budget held in GB instead of dollars, exists because money stopped working: with supply rationed, more budget bought no more memory. Retire it when the supply plan shows no gap for two quarters, so it doesn't become a second budget.
 4. **How fast does peak-price memory reach the margin?** One provider told investors that "rising memory prices would impact capital expenditures." The effect on margins would "build more gradually," over six years of depreciation (Microsoft, January 2026). So memory bought in 2027 is still on the books in 2033. Show that schedule beside the plan.
-5. **What is harvested memory worth to the plan?** A retired server's modules are usually fully depreciated, and worth a lot. Resale values rose sharply in 2025 ([if you are not the largest buyer](#if-you-are-not-the-largest-buyer), item 8). For planning, value the parts cage at what it would sell for, or reuse will look free. The books follow their own rule: under IFRS, "Inventories are measured at the lower of cost and net realisable value" (IAS 2). Keep the two figures apart, and agree with finance which one the reuse case is judged on [argued].
+5. **What is harvested memory worth to the plan?** A retired server's modules are usually fully depreciated, and worth a lot. Resale values rose sharply in 2025 ([if you are not the largest buyer](#if-you-are-not-the-largest-buyer), item 8). For planning, value the parts cage, the stock of harvested parts, at what it would sell for, or reuse will look free. The books follow their own rule: under IFRS, "Inventories are measured at the lower of cost and net realisable value" (IAS 2). Keep the two figures apart, and agree with finance which one the reuse case is judged on [argued].
 6. **When does a price floor reach the accounts?** A take-or-pay floor can end up costing more than the memory is worth to the business. Accounting rules may then treat the contract as onerous: under IFRS, "an onerous contract gives rise to a provision" (IAS 37). US GAAP has no general rule of that kind, and works topic by topic (KPMG, accounting firm's guide, 2020). Ask finance at signing how the test would run under your framework. Don't wait for the quarter prices fall. This is a question for accountants, not a ruling [argued].
 
 ## Leading through it: decisions in order
@@ -2815,7 +2825,7 @@ The [dashboard](#what-to-watch-each-week) has fifteen lines, and five are yours.
 
 - **Read each as promised against delivered.** Supply confirmed against ordered. Efficiency landed against planned. Give-back tested against declared. A level tells you little. The ratio and its trend tell you whom to believe.
 - **Read the rate beside the total.** In the worked year, which is invented, engineering frees 80 PB. The gap still grows: 30 PB of new gap each quarter, against at most 25 freed ([how far it gets Kuantillion](#how-far-it-gets-kuantillion)).
-- **Ask what would improve the number while things got worse.** Utilization falls when customers hoard. A lab's cost per token falls when research stops. A flash pool shows free TB with no endurance left.
+- **Ask what would improve the number while things got worse.** Utilization falls when customers hoard. A lab's cost per token (a token is a small piece of text a model reads or writes) falls when research stops. A flash pool shows free TB with no endurance left.
 - **Ask two times of every floor.** How long would supply take to restore it? How long can the product run below it? Supply-chain research calls the first the time to recovery (MIT News, May 2014).
 - **Ask for facts, assumptions and asks, labeled.** The seed paper warns that a review that mixes them "becomes a status update" (Section 10.4).
 
@@ -2889,9 +2899,9 @@ This section has three parts. First, what public work already shows. Second, the
 
 Ten shifts, each with a published example. The results are each author's own, on their fleets.
 
-1. **From a quarterly plan to a continuous one.** Meta's RAS, as published in 2021, used a solver that "continuously optimizes server-to-reservation assignments," across "millions of servers." It re-planned "every few tens of minutes," with "close to 94% of servers" allocated as guaranteed capacity (Newell et al., 2021). The seed paper's heading says "A common unit prices; it doesn't clear" (Section 6.1). A solver can clear, inside floors, ranks and reserves people set. A learning layer can speed it up: one design beat a plain solver "by over 15%" and ran about 100 times faster [Preprint] (Chen et al., 2023).
+1. **From a quarterly plan to a continuous one.** Meta's RAS, as published in 2021, used a solver that "continuously optimizes server-to-reservation assignments," across "millions of servers." It re-planned "every few tens of minutes," with "close to 94% of servers" allocated as guaranteed capacity (Newell et al., 2021). The seed paper's heading says "A common unit prices; it doesn't clear" (Section 6.1). A solver can clear, matching every grant to real servers, inside floors, ranks and reserves people set. A learning layer can speed it up: one design beat a plain solver "by over 15%" and ran about 100 times faster [Preprint] (Chen et al., 2023).
 2. **From sizing by request to sizing by prediction.** In one fleet, automatically sized jobs carried half the slack of manually sized ones: 23% against 46% (Rzadca et al., 2020, above). Microsoft's Coach predicted how each virtual machine's use rises and falls through the day. It let a platform "host up to ~26% more VMs" with "minimal performance degradation" (Reidys et al., 2025).
-3. **From campaigns to control loops.** Meta's TMO watched how much work stalled for lack of memory, and offloaded only while stalls stayed low (Weiner et al., 2022, above). Set the stall budget once per service, and the loop finds the GB every day.
+3. **From campaigns to control loops.** Meta's TMO, a system that moves cold memory to cheaper tiers, watched how much work stalled for lack of memory, and offloaded only while stalls stayed low (Weiner et al., 2022, above). Set the stall budget once per service, and the loop finds the GB every day.
 4. **From reports to explanations.** A Microsoft research team built a tool that lets people ask an optimizer what-if questions in plain text. It answers "what-if scenarios" quantitatively, and was shown "on a real server placement scenario within Microsoft's cloud supply chain" [Preprint] (Li, Mellou et al., 2023).
 5. **From hand-tuned heuristics to searched ones.** Google DeepMind reported that its AlphaEvolve agent found "a simple yet remarkably effective heuristic" for Borg's scheduling. In production it "continuously recovers, on average, 0.7% of Google's worldwide compute resources" (Google DeepMind, provider's account, May 2025). Packing is where memory gets stranded, so a better packing rule is supply.
 6. **From a few forecasts to all of them.** Pretrained forecasting models now give usable forecasts for series they were never trained on. Chronos reported "comparable and occasionally superior zero-shot performance on new datasets" (Ansari et al., 2024). Every service's memory coefficient can have a first forecast. Planners review the exceptions.
@@ -2904,7 +2914,7 @@ Ten shifts, each with a published example. The results are each author's own, on
 
 The published work covers pieces. The practice's contribution is to join them to the mechanisms above, with people kept at the decisions that matter. Eight designs follow. Each is this page's proposal, untested as a whole [argued].
 
-**A. The agentic intake.** An agent drafts the intake with whoever asks for memory. It fills in the driver forecast, pre-filled by a pretrained model, and the memory coefficient. It proposes a re-shaped ask by tier (tool 5), prices it at the shadow price, and files it with the cost of each order. A person approves.
+**A. The agentic intake.** An agent drafts the intake with whoever asks for memory. It fills in the driver forecast (the business measure memory follows, such as users), pre-filled by a pretrained model, and the memory coefficient. It proposes a re-shaped ask by tier (tool 5), prices it at the shadow price, and files it with the cost of each order. A person approves.
 *Needs first:* the memory ledger and a coefficient per service (move 1).
 
 **B. The self-clearing shelf.** Predictions size each holder's need every day. The claw-back rule and memory loans run on those predictions (tools 7 and 9). A solver grants from the shelf in ranked-list order, inside the floors. The forum sees only exceptions: any grant above a set size, any override, and any shelf memory waiting more than a set number of days.
@@ -2960,7 +2970,7 @@ Automation runs the rules faster. It doesn't choose them [argued].
 
 - **The rules stay with people.** Floors, ranking classes, the shortage rule and the landing rule are agreed in advance, by the people with the decision rights (Section 9.2). The solver executes them. It never sets them.
 - **A model's number is still an agreement.** A predicted peak or coefficient moves someone's plan. It needs an owner who accepts it, like any coefficient ([principles](principles.md)).
-- **Mistakes spread faster.** The SRE book's second edition: "While rules-based automation can be trusted to deliver predictable and repeatable results, agents can behave in surprising ways" (Gordon, Kirby, Hixson et al., 2026) [7]. An automated claw-back that is wrong is wrong everywhere at once. Roll out in shadow first, one service and one site at a time, with a switch to turn it off. The far-memory and TPP papers did the same.
+- **Mistakes spread faster.** The SRE book's second edition: "While rules-based automation can be trusted to deliver predictable and repeatable results, agents can behave in surprising ways" (Gordon, Kirby, Hixson et al., 2026) [7]. An automated claw-back that is wrong is wrong everywhere at once. Roll out in shadow first, one service and one site at a time, with a switch to turn it off. The far-memory and TPP (memory tiering) papers did the same.
 - **Every move is logged with its reason.** The decision log records what the algorithm did and why, and every human override (mechanism 10).
 - **Bad data gets worse faster.** An optimizer trusts the ledger. Build the ledger and the baseline first (move 1), then automate.
 - **The tools use memory too.** Models that serve planners run on the same short fleet. They are small next to the savings, but count them.
