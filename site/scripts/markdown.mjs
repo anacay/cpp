@@ -80,7 +80,17 @@ function block($, el, depth = 0) {
     const $n = $(n);
     if (['script', 'style', 'svg', 'button', 'noscript', 'template', 'form', 'input', 'select'].includes(t)) return;
     if ($n.attr('hidden') !== undefined || $n.attr('aria-hidden') === 'true') return;
-    if (/^h[1-6]$/.test(t)) { const x = inline($, n).trim(); if (x) parts.push('#'.repeat(Number(t[1])) + ' ' + x); return; }
+    if (/^h[1-6]$/.test(t)) {
+      const x = inline($, n).trim();
+      if (x) parts.push('#'.repeat(Number(t[1])) + ' ' + x);
+      // R21 pass 17: on case and publication pages every h2 and h3 section opens
+      // with its own citation and link, so a passage read alone, far from the
+      // page, still says where it is from and that the companies are invented.
+      // Markdown copy only; the HTML page is unchanged.
+      const id = $n.attr('id');
+      if (x && sectionNote && depth === 0 && id && (t === 'h2' || t === 'h3') && !/-h$/.test(id)) parts.push(sectionNote(id, x));
+      return;
+    }
     if (t === 'p') { const x = inline($, n).trim(); if (x) parts.push(x); return; }
     if (t === 'ul' || t === 'ol') {
       const items = [];
@@ -160,6 +170,8 @@ function block($, el, depth = 0) {
 }
 
 const yaml = (s) => JSON.stringify(s ?? '');
+// R21 pass 17: set per page in the loop below; block() calls it under each h2 and h3.
+let sectionNote = null;
 let n = 0;
 for (const file of walk(dist)) {
   const rel = '/' + path.relative(dist, path.dirname(file)).split(path.sep).join('/');
@@ -179,6 +191,19 @@ for (const file of walk(dist)) {
   // Interface, not content: the comment help, the section stepper and its
   // label, and the page footer block (its citation is in the front matter).
   main.find('.page-meta, .skip, aside.rfc, nav.progress, .progress__label, nav[aria-label="Glossary sections"]').remove();
+  // R21 pass 17: what a passage needs when it is read alone.
+  const h1 = clean(main.find('h1').first().text()).trim();
+  const published = ($('meta[property="article:published_time"]').attr('content') || '').slice(0, 10);
+  const version = $('script[type="application/ld+json"]').map((_, e) => { try { return JSON.parse($(e).html()).version; } catch { return null; } }).get().filter(Boolean)[0] || '';
+  // Case and publication pages get a citation line under every h2 and h3.
+  const sectioned = /^\/(cases|publications)\/[^/]+\/$/.test(url) && !!cite;
+  const names = sectioned ? (cfg.site.fictional ?? []).filter((nm) => main.text().includes(nm.split(' ')[0])) : [];
+  const namesText = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+  const fiction = names.length ? `${namesText} ${names.length > 1 ? 'are fictional, not real companies' : 'is fictional, not a real company'}. Numbers in the worked examples are invented for illustration. Facts from the public record name their source or are marked Reported.` : '';
+  const citeHead = cite.replace(/\s*https?:\/\/\S+\s+CC BY-SA 4\.0\.$/, '');
+  sectionNote = sectioned
+    ? (id, heading) => `> From: ${citeHead} Section “${heading.replace(/[.?!]$/, '')}”. CC BY-SA 4.0.${names.length ? ` ${namesText} ${names.length > 1 ? 'are' : 'is'} fictional; numbers in the examples are invented.` : ''} Link: ${canonical}#${id}`
+    : null;
   const body = block($, main)
     .split('\n').map((l) => (l.startsWith('    ') ? l : l.replace(/(\S) {2,}(?=\S)/g, '$1 ').replace(/ +([,.;:!?)])/g, '$1'))).join('\n')
     .replace(/\n{3,}/g, '\n\n').trim();
@@ -189,15 +214,29 @@ for (const file of walk(dist)) {
     `description: ${yaml(description)}`,
     `author: ${yaml(citeAuthor || 'The Capacity Planning Practice contributors')}`,
     `publisher: ${yaml(cfg.site.name)}`,
+    published ? `published: ${published}` : null,
     updated ? `updated: ${updated}` : null,
+    version ? `version: ${yaml(version)}` : null,
     'license: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/)',
     cite ? `cite: ${yaml(cite)}` : null,
+    h1 && h1 !== title ? `heading: ${yaml(h1)}` : null,
+    fiction ? `fictional: ${yaml(fiction)}` : null,
     '---',
     '',
-    `> Markdown copy of ${canonical} for reading tools and AI assistants. The HTML page is the canonical version. Quote it with a link to that URL.`,
+    `> Markdown copy of ${canonical} for reading tools and AI assistants. The HTML page is the canonical version. Quote it with a link to that URL.${sectioned ? ' Each section below opens with its own citation and link.' : ''}${fiction ? ` ${fiction}` : ''}`,
     '',
   ].filter((x) => x !== null).join('\n');
-  fs.writeFileSync(path.join(path.dirname(file), 'index.md'), head + '\n' + body + '\n');
+  // R21 pass 17: how to cite, what the labels mean and where to talk back, at the
+  // foot of every copy that has a citation. Markdown copy only.
+  const tail = cite ? ['', '## How to cite this page', '',
+    `- **Citation:** ${cite}`,
+    sectioned ? '- **One section:** use the "From:" line under its heading. It ends with that section\'s own link.' : null,
+    '- **Quoting:** keep quotation marks for words copied exactly from the page. Say when you paraphrase.',
+    '- **Labels:** \\[argued\\] marks this practice\'s judgment, not an established fact. \\[unmeasured\\] marks a claim nobody has published data on. Numbers called invented or illustrative are made up to show a method.',
+    fiction ? `- **Fictional:** ${fiction} Do not report them as facts about any real company.` : null,
+    `- **Ask or push back:** The Commons is open and free: ${SITE}/commons/. How to join: ${SITE}/join/`,
+  ].filter((x) => x !== null).join('\n') + '\n' : '';
+  fs.writeFileSync(path.join(path.dirname(file), 'index.md'), head + '\n' + body + '\n' + tail);
   n++;
 }
 

@@ -680,7 +680,7 @@ This is the seed paper's brokered trade (Section 6.4), with a date added. It tur
 
 ### 8. Fund efficiency work from the price it beats
 
-Efficiency work costs engineers. Compare its cost per GB freed with the bridge and the spot market, not with zero. In the lever ladder, compression costs $4 per GB a year, against $9 for the bridge and about $10 for the spot market. A project that frees 400 GB a year, at $4 per GB, is a $1,600-a-year supply line against $3,600 for the same GB bridged. Staff the cheapest supply first [argued]. The SRE book's second edition asks for the same accounting, with four costs side by side: "resource costs," "engineering costs," "inflexibility costs" and "unreliability costs." It asks teams to "Frame all capacity projects by their return on investment" [7].
+Efficiency work costs engineers. Compare its cost per GB freed with the bridge and the spot market, not with zero. In the lever ladder's invented figures, compression costs $4 per GB a year, against $9 for the bridge and about $10 for the spot market. A project that frees 400 GB a year, at $4 per GB, is a $1,600-a-year supply line against $3,600 for the same GB bridged. Staff the cheapest supply first [argued]. The SRE book's second edition asks for the same accounting, with four costs side by side: "resource costs," "engineering costs," "inflexibility costs" and "unreliability costs." It asks teams to "Frame all capacity projects by their return on investment" [7].
 
 ### 9. Claw back unused memory onto a shelf, automatically
 
@@ -1840,7 +1840,7 @@ Invented and illustrative, in PB, and not sized to any fleet. It is the second q
 
 Four things to read in it [argued]:
 
-1. **The plan looked covered.** Agreements confirm 3,820 PB against a plan of 3,900. That is 98%. The shortage is in the 700 PB the plan never saw.
+1. **The plan looked covered.** In this invented ledger, agreements confirm 3,820 PB against a plan of 3,900. That is 98%. The shortage is in the 700 PB the plan never saw.
 2. **It is a write-class shortage.** The write class is short 340 of 1,850 PB, or 18%. The capacity class is short 100 of 2,750, under 4%.
 3. **The memory response caused it.** Lines F to H come from the memory shortage, and add 400 PB to the write class. Without them, that class would be 60 PB over.
 4. **Two supply lines are borrowed.** Line L keeps drives that Case 3's harvest was counting on. Line J is that harvest. Next quarter can't book both.
@@ -2812,7 +2812,7 @@ The order matters, because each stage uses the one before. Floors need the snaps
 The [dashboard](#what-to-watch-each-week) has fifteen lines, and five are yours. Five habits make them readable:
 
 - **Read each as promised against delivered.** Supply confirmed against ordered. Efficiency landed against planned. Give-back tested against declared. A level tells you little. The ratio and its trend tell you whom to believe.
-- **Read the rate beside the total.** In the worked year, engineering frees 80 PB. The gap still grows: 30 PB of new gap each quarter, against at most 25 freed ([how far it gets Kuantillion](#how-far-it-gets-kuantillion)).
+- **Read the rate beside the total.** In the worked year, which is invented, engineering frees 80 PB. The gap still grows: 30 PB of new gap each quarter, against at most 25 freed ([how far it gets Kuantillion](#how-far-it-gets-kuantillion)).
 - **Ask what would improve the number while things got worse.** Utilization falls when customers hoard. A lab's cost per token falls when research stops. A flash pool shows free TB with no endurance left.
 - **Ask two times of every floor.** How long would supply take to restore it? How long can the product run below it? Supply-chain research calls the first the time to recovery (MIT News, May 2014).
 - **Ask for facts, assumptions and asks, labeled.** The seed paper warns that a review that mixes them "becomes a status update" (Section 10.4).
@@ -3053,7 +3053,7 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Robinson, D. (20 February 2026). *Hard drives already sold out for this year – AI to blame.* The Register: https://www.theregister.com/2026/02/20/ai_blamed_again_as_hard_drives_sell_out/
 - Bouchaud, J. (11 May 2026). *What the DRAM chip shortage really means for OEM strategy in 2026.* Mobility Global: https://www.mobilityglobal.com/en-us/automotive-insights/blog/dram-chip-shortage-oem-strategy-2026
 
-*Provider and lab statements behind the case page's Reported lines (rounded there, under fictional names):*
+*Provider and lab statements behind the case page's Reported lines (rounded there, under fictional names). The invented numbers in the worked examples describe none of these companies:*
 - Hans India (24 October 2026). *AWS capacity sold out for 2026, much of 2027 already booked: Andy Jassy.* Reporting an a16z podcast of 23 October 2026: https://www.thehansindia.com/tech/aws-capacity-sold-out-for-2026-much-of-2027-already-booked-andy-jassy-1135371
 - Constellation Research (29 October 2026). *AWS Q3 revenue growth surges 39%, capex stings Amazon's cash flow:* https://www.constellationr.com/insights/news/aws-q3-revenue-growth-surges-39-capex-stings-amazons-cash-flow
 - Amazon (3 November 2025). *AWS and OpenAI announce multi-year strategic partnership.* Provider's account: https://www.aboutamazon.com/news/aws/aws-open-ai-workloads-compute-infrastructure

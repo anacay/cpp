@@ -8,7 +8,10 @@
 // the size.
 import { load, glossary } from '../lib/paper.mjs';
 import { TERM_PAGES } from '../data/term-pages.mjs';
-import { guide } from '../lib/guide.mjs';
+import { guide, llmsBody, fictionNote } from '../lib/guide.mjs';
+import { citeLine } from '../lib/cite.mjs';
+import { lastmodFor, longDay } from '../lib/lastmod.mjs';
+import { pubMeta } from '../data/publications.mjs';
 import { PRACTICE_TERMS } from '../data/practice-glossary.mjs';
 import { ENTITY, ENTITY_MORE, DEFINITION, SCOPE_Q, SCOPE_A } from '../data/entity.mjs';
 import { stream, NDA_LINE, threadUrl } from '../data/room.mjs';
@@ -43,9 +46,14 @@ export function GET() {
     if (p.short) out.push(`*${p.short}*`);
     // Relative links and figures in the guide's Markdown point at repo files;
     // keep the words and drop the targets.
-    out.push(String(p.body).replace(/^#\s.*\n/m, '').replace(/^(#+)\s/gm, '#$1 ')
-      .replace(/!\[([^\]]*)\]\((?!https?:)[^)]*\)/g, '[Figure: $1]')
-      .replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, '$1').trim());
+    // R21 pass 17: a publication states its fiction, and every guide section
+    // carries a Source line with its own anchor.
+    if (p.kind === 'publication') {
+      const m = pubMeta(p.file);
+      out.push(`Cite as: ${citeLine({ title: `${p.title}. CPP Publication ${m.number}, version ${m.version}`, url: abs(p.url), author: 'Martinez, G.', date: longDay(lastmodFor(p.url)) ?? undefined })}`);
+    }
+    if (fictionNote(p)) out.push(`Fictional: ${fictionNote(p)} Facts from the public record name their source.`);
+    out.push(llmsBody(p, abs));
   }
   out.push('---', '# Part 3. Practice terms', `The seed paper's own terms are in Part 1 and at ${abs('/glossary/')}.`);
   for (const t of PRACTICE_TERMS) out.push(`- **${t.term}**: ${t.def}`);

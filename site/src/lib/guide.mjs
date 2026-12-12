@@ -211,4 +211,34 @@ export function neighboursOf(p) {
   return { prev: pages[i - 1] ?? null, next: pages[i + 1] ?? null };
 }
 
+// R21 pass 17: what the llms files put under each h2 and h3 of a guide page, so a
+// passage read alone has its own link and, for a case, says the company is invented.
+export function fictionNote(p) {
+  if (!['case', 'publication'].includes(p.kind)) return '';
+  const n = (load().config.site.fictional ?? []).filter((nm) => p.body.includes(nm.split(' ')[0]));
+  if (!n.length) return '';
+  const who = n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : n[0];
+  return `${who} ${n.length > 1 ? 'are fictional, not real companies' : 'is fictional, not a real company'}; numbers in the examples are invented.`;
+}
+// A guide page's Markdown for the llms files: the title line dropped, headings
+// one level down, relative links and figures reduced to their words, and a
+// "Source:" line with the section's own anchor under every h2 and h3. The
+// anchors are read from the rendered page, so they are the ids that exist.
+export function llmsBody(p, abs) {
+  const ids = [...renderGuide(p).html.matchAll(/<h[23] id="([^"]+)"/g)].map((m) => m[1]);
+  const note = fictionNote(p);
+  let i = 0, fence = false;
+  const lines = String(p.body).replace(/^#\s.*\n/m, '').split('\n').map((l) => {
+    if (/^\s*(```|~~~)/.test(l)) fence = !fence;
+    if (fence || !/^#+\s/.test(l)) return l;
+    if (!/^#{2,3}\s/.test(l)) return `#${l}`;
+    const id = ids[i++];
+    return `#${l.replace(/\s*\{#[a-z0-9][a-z0-9-]*\}\s*$/, '')}\n\nSource: ${abs(p.url)}#${id}${note ? `\n\n(${note})` : ''}`;
+  });
+  if (i !== ids.length) throw new Error(`guide/${p.file}: ${i} h2 and h3 headings in the Markdown, ${ids.length} on the page`);
+  return lines.join('\n')
+    .replace(/!\[([^\]]*)\]\((?!https?:)[^)]*\)/g, '[Figure: $1]')
+    .replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, '$1').trim();
+}
+
 export { esc };

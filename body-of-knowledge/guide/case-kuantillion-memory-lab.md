@@ -185,7 +185,7 @@ For example, invented and illustrative. Suppose memory is 30% of an accelerator'
 
 "Why are we paying for capacity we don't have?" Answer it line by line [argued]:
 
-| What the board sees | At 70%, in this example | The true line |
+| What the board sees | At 70%, in this invented example | The true line |
 |---|---|---|
 | A contract worth tens of billions | $6,060 million paid, against $7,500 million planned | Velloran pays on acceptance, so it paid $1,440 million less |
 | A prepayment | $160 million not yet earned back | Paid for, not received. Ask what secures it |

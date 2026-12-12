@@ -123,7 +123,7 @@ Before the moves, two steps [argued]. **Re-baseline the plan:** restart from a d
 Then five moves [argued]:
 
 1. **Measure the memory you hold.** Service by service, at the peak that matters, not the average. Separate what a service holds, what it uses and what it could give back.
-2. **Govern the scarce dimension.** One forum and one fulfillment ledger, with an owner and a date for every gap. They are the seed paper's mechanisms 10 and 5. Efficiency counts as supply.
+2. **Govern the scarce dimension.** One forum and one fulfillment ledger, with an owner and a date for every gap. They are the seed paper's mechanisms 10 and 5. A fulfillment ledger lists every gap between what was asked for and what supply has confirmed, each with an owner and a date. Efficiency counts as supply.
 3. **Secure what supply you can.** Read every agreement as a liability as well as an asset: its floor, its band, its prepayment and its push-out rights. A band is a floor and a ceiling on price. A push-out right lets you delay a delivery. Count memory in retiring servers as supply, dated by the technician hours and drains it takes to pull it.
 4. **Free memory in the fleet.** Compress cold pages, offload under a cap, claw back unused grants onto a shelf, and catch memory regressions before they spend the supply.
 5. **Shape demand, and degrade on purpose.** Price memory-rich shapes toward their shadow price, and make lean shapes easy. A shadow price is what one more GB is worth to the plan: the cost of the cheapest lever still needed to close the gap. Decide in advance what gives when memory can't be had.
@@ -168,7 +168,7 @@ The practice's answer is a set of rules made before the shortage peaks [argued]:
 
 **A worked quarter** (invented and illustrative, and not sized to any fleet). Kuantillion's suppliers confirm 100 PB of new server memory. Its four kinds of demand ask for 130 PB: contracts 40, AI serving 30, research 35 and cloud growth 25. Their floors are 40, 20, 5 and 0, which is 65 PB. The forum ranks the other 35. Cloud revenue is put at an invented $40 million per PB per quarter.
 
-| Order | Who bends | What it forgoes |
+| Order | Who bends | What it forgoes (invented figures) |
 |---|---|---|
 | Research first | Cloud growth gets nothing above its floor | 25 PB of cloud growth, about $1 billion a quarter; 5 PB of research |
 | Cloud growth first | Research falls to its floor, plus spare capacity | 30 PB of research: a later model |
