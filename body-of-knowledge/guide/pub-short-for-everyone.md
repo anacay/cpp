@@ -373,7 +373,7 @@ This publication condenses Case 4 of The Capacity Planning Practice: the [case p
 
 Case 4 was written from the seed paper and public sources in December 2026. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
 
-It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. A thirteenth wove in four layers: the people under pressure, the market and its game, running it as a program, and the executive's order of decisions. A fourteenth added the figures. A fifteenth re-checked the arithmetic, and a sample of quotations at their sources.
+It was drafted with the help of AI tools, then checked apart from the drafting: facts against their sources, the arithmetic by running it again, and quotations at their sources. Any error that remains is the author's; the invitation below is how to report it.
 
 Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are rounded and adjusted for illustration, and the case makes no claim about how any real company plans or allocates.
 
