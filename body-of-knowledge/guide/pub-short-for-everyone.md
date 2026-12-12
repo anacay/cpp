@@ -182,7 +182,7 @@ Order 1's figure is one quarter's. A customer turned away may sign elsewhere for
 
 *From [degrade on purpose](case-kuantillion-memory-practice.md#degrade-on-purpose).*
 
-The SRE book's second edition gives the planning reason. When the supply plan of record falls short of the unconstrained forecast, the layering shows "which noncritical features to degrade or what traffic to shed" (Gordon, Kirby, Hixson et al., 2026).
+The SRE book's second edition gives the planning reason. The chapter models demand in layers, from product metrics down to infrastructure use. When supply falls short of the unconstrained forecast, that layering shows the trade-offs: "which noncritical features to degrade or what traffic to shed" (Gordon, Kirby, Hixson et al., 2026).
 
 In normal years graceful degradation is an emergency brake. In a memory shortage it is also supply [argued]. Memory a service can give back on cue covers a stockout, a lost region or an attack at the peak. So:
 

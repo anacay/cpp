@@ -493,7 +493,7 @@ Three rules make the tag useful [argued]:
 
 **For AI serving: shrink the working set.**
 - **Page the KV cache**, the memory a model uses to keep track of a conversation. vLLM reached "2-4×" throughput at the same latency by managing it like virtual memory (Kwon et al., 2023). Many serving stacks now do this by default, so check before you book it [argued]. [The lab's seat](case-kuantillion-memory-lab.md) sorts these levers by what they spend.
-- **Quantize the KV cache.** KIVI reported "2.6× less peak memory (including model weight)" (Liu et al., 2024).
+- **Quantize the KV cache.** KIVI reported "2.6× less peak memory usage (including the model weight)" (Liu et al., 2024).
 - **Quantize the weights.** GPTQ reduced weights to "3 or 4 bits per weight" with "negligible accuracy degradation" (Frantar et al., 2023). Accuracy must be checked per model and task.
 
 **Two memories are short, and they trade.**
@@ -1034,7 +1034,7 @@ The levers make it worse. A cache trimmed to save memory has less to burn throug
 
 *Extends moves 2 and 4, and the safeguards: memory a service can give back on cue.*
 
-The SRE book's second edition gives the planning reason. The demand forecast is the "unconstrained capacity plan"; the plan of record is what supply allows. "If your supply PoR falls short of your unconstrained forecast," the layering shows "which noncritical features to degrade or what traffic to shed" (Gordon, Kirby, Hixson et al., 2026) [7]. In this scenario, that gap is the memory gap.
+The SRE book's second edition gives the planning reason. The demand forecast is the "unconstrained capacity plan"; the plan of record is what supply allows. "If your supply PoR falls short of your unconstrained forecast," the chapter's layered demand model shows "which noncritical features to degrade or what traffic to shed" (Gordon, Kirby, Hixson et al., 2026) [7]. In this scenario, that gap is the memory gap.
 
 In normal years, graceful degradation is an emergency brake. In a memory shortage, it is also supply. Memory a service can give back on cue is what covers a stockout, a lost region or an attack at the peak [argued]. This section treats it that way: planned, tested, booked and watched.
 
@@ -1067,7 +1067,7 @@ Ulrich's chapter also warns that "graceful degradation shouldn't trigger very of
 ### What the public record shows
 
 - **Feature knobs at Meta.** Meta's Defcon, as published in 2023, let product teams "define feature knobs that represent degradation capabilities." In overload, operators could "gradually disable less-critical features in order to reduce resource demand." It used four levels; level 4 is normal, with all knobs off. Target savings were 5%, 10% and 20% of a product's demand, from small load spikes to rare emergencies such as global outages. The authors found "5–20% of savings to be a sweet spot" (Meza et al., 2023).
-- **Measured savings fall short of targets.** In Defcon's region-drain tests at the 10% level, measured savings were "3.2% for Feed, 2% for TAO, 8% for Memcache, and 6% for Graph Search" (Meza et al., 2023). Those are resource savings in general, not memory alone.
+- **Measured savings were small, and differed by product.** In a region-drain test with level-2 knobs on, measured savings were "3.2% for Feed, 2% for TAO, 8% for Memcache, and 6% for Graph Search" (Meza et al., 2023). The paper reads these as each product's own level-2 target, not as a shortfall. Those are resource savings in general, not memory alone.
 - **It was tested on a schedule.** "We execute a Defcon service test on 100% of users quarterly." Each team also tests at limited scale "at least once every three months" (Meza et al., 2023).
 - **Shed the speculative first.** Netflix described splitting playback requests into those a user starts and pre-fetches made while browsing. Pre-fetches "only get excess capacity." Under injected faults, "user-initiated requests maintain a 100% availability and only prefetch requests are throttled" (Mendiratta et al., 2024, provider's account).
 - **Build the knobs before the crisis.** In the chapter's Meet case, the team built playbooks "to degrade gracefully by reducing video or audio quality, or dropping video entirely, if demand exceeded supply." "Building these control knobs in advance allowed us to make reasoned compromises before a crisis forced our hand" [7]. Jennifer Mace's "generic mitigations," which the chapter cites, are the same habit for outages.
@@ -1119,7 +1119,7 @@ The numbers are illustrative. One product holds 400 TB of memory. Its targets ar
 
 Cumulatively, Light declares 20 TB and tests at 17 (pre-fetch gave 9, analytics 8). Region declares 40 and tests at 31 (the cache gave 10 of 15, context 4 of 5). The Stress row is untested, so it counts as nothing.
 
-Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count only what has been proven ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). Defcon's own tests landed below target too.
+Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count only what has been proven ([tool 1](#1-keep-an-efficiency-pipeline-weighted-by-stage)). Defcon reports what its tests measured, product by product.
 
 ![Three rising steps: Light, with a target of 5% of a product's memory; Region, 10%; and Stress, 20%, each with its trigger. Below, one product holding 400 TB declares 20, 40 and 80 TB by stage. It tests at 17 and 31 TB, and the Stress stage is not yet tested. Illustrative.](figures/case4-degrade-stages.svg)
 
@@ -1161,7 +1161,7 @@ Seven published findings follow, each from another setting. None studied capacit
 
 ### Four tests of a fair cut
 
-Health systems ration care in public view, and one framework from that field travels well. Daniels's "accountability for reasonableness" asks four things of any limit: public reasons, relevant reasons, a way to appeal, and enforcement (Daniels, 2000). Applied to the forum [argued]:
+Health systems ration care in public view, and one framework from that field travels well. Daniels's "accountability for reasonableness" asks four things of any limit: public reasons, relevant reasons, a way to appeal, and enforcement (Daniels, 2000; Daniels and Sabin, 2008). Applied to the forum [argued]:
 
 1. **The reasons are public.** Each ranking sits in the log with its reason and what it displaced (rule 3).
 2. **The reasons are ones a loser can accept.** Rank by class and stated cost, never by who asked. The re-shaping review judges the ask, not the team (tool 5).
@@ -1488,7 +1488,7 @@ Memory is worth more in a shortage than it was. Treat harvested modules as inven
 
 - **Track each module by serial number,** from the server it left to the one it enters. A module with repeated or uncorrected errors leaves the stock: sell it as faulty or scrap it. It never becomes a spare [argued].
 - **Test before reuse.** Run each module through the same acceptance test as a new one. Field error rates are higher than lab figures suggest (Schroeder et al., 2009, above).
-- **Mix carefully.** Servers usually expect matched modules in each channel. Qualify every mix of size, speed and maker before it goes into service, and record which mixes are allowed.
+- **Mix carefully.** Servers usually expect matched modules in each channel. One server maker says populated channels should hold "identical DIMMs," and that mixed capacities are "not recommended" (Lenovo Press, vendor, August 2025). So fill empty channels with modules that match the ones already there. Qualify every mix of size, speed and maker before it goes into service, and record which mixes are allowed.
 - **Store and ship safely.** Use antistatic packaging. Count the parts cage weekly, and reconcile it with the ledger.
 - **Keep the data chain intact.** Ordinary memory loses its contents when power is off, but the server's drives don't. It fades over seconds, not at once: memory chips "retain their contents for several seconds after power is lost," and longer when cold (Halderman et al., 2008). A harvest must not skip the steps that wipe or destroy drives on retirement. Memory waits at the rack until they are done ([one visit, not two](#one-visit-not-two)).
 - **Test the module in its new slot, not only on the bench.** One large field study found that "non-DRAM memory failures from the memory controller and memory channel cause the majority of errors" (Meza et al., 2015). A good module in a bad channel still fails.
@@ -1512,7 +1512,7 @@ It matters more now because the older generation is ending ([above](#3-secure-wh
 
 ### What the public record shows
 
-- **One operator built its own.** Meta published a design that moves DDR4 from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026, above). Each chip holds 128 GB, built from 32 GB modules recovered from retired machines. Each server carries two chips: 256 GB of tier beside 768 GB of local memory. The paper puts idle latency at about 250 ns on the tier, against about 130 ns locally. It also reports far less bandwidth on the tier, and about 50 W per server to run it. Tom's Hardware's summary adds 29% lower average latency for one caching service and 33% fewer job failures in the data warehouse.
+- **One operator built its own.** Meta published a design that moves DDR4 from retired servers into new ones over CXL. It reported "up to a 25% reduction in server count for disaggregated ML inference" (Gholkar et al., 2026, above). Each chip holds 128 GB, built from 32 GB modules recovered from retired machines. Each server carries two chips: 256 GB of tier beside 768 GB of local memory. The paper puts idle latency at about 250 ns on the tier, against about 130 ns locally. It also reports far less bandwidth on the tier, and about 50 W per server to run it. The paper also reports 29% lower average latency for one caching service, and 33% fewer job failures in the data warehouse.
 - **A research design counted the carbon.** GreenSKU servers used "reused old DRAM via CXL, and reused old SSDs." The most carbon-efficient design "reduces emissions per core by 28%." Designed to meet applications' performance needs, the saving was 15%, and 8% of the cloud's net emissions after data-center overheads (Wang et al., 2024). The authors note challenges that "may prevent their adoption by cloud providers."
 - **Pooling showed the latency can be small.** Pond kept performance "within 1-5% of same-NUMA-node VM allocations," using machine learning to decide how much of each VM's memory can sit in the pool (Li et al., 2023).
 - **Vendors sell it.** One controller maker says its expander "enables operators to recycle their DDR4 DIMMs from decommissioned general-purpose servers" (Marvell, vendor, July 2024). It supports "up to 12 DDR4 memory modules" per controller. A product marketing vice-president there called "the recycling of DDR4" CXL's "first and foremost important use case" (via Tom's Hardware, August 2026). The same report says he put the gain from inline compression at 2 to 2.5 times. That is a vendor claim, reported second-hand, not a measured result.
@@ -1768,7 +1768,7 @@ These add to [the public record](#what-the-public-record-says-as-of-december-202
 | | Looser, by this record | Tighter, by this record |
 |---|---|---|
 | **Buyer** | Chinese providers; PC and phone makers | The largest American providers |
-| **Channel** | Spot prices, down about 20% in two weeks of November 2026 (TechSpot, citing TrendForce) | Output under long agreements |
+| **Channel** | Spot prices, down about 20% in two weeks of November 2026 (as reported by TechSpot) | Output under long agreements |
 | **Product** | Consumer drives | Large enterprise drives; small boot drives |
 | **The tier below** | None | Hard drives, allocated into 2028 |
 
@@ -2786,7 +2786,7 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 3. **When does the GB budget retire?** The GB allocation exists because money stopped working. Retire it when the supply plan shows no gap for two quarters, so it doesn't become a second budget.
 4. **How fast does peak-price memory reach the margin?** One provider told investors that "rising memory prices would impact capital expenditures." The effect on margins would "build more gradually," over six years of depreciation (Microsoft, January 2026). So memory bought in 2027 is still on the books in 2033. Show that schedule beside the plan.
 5. **What is harvested memory worth to the plan?** A retired server's modules are usually fully depreciated, and worth a lot. Resale values rose sharply in 2025 ([if you are not the largest buyer](#if-you-are-not-the-largest-buyer), item 8). For planning, value the parts cage at what it would sell for, or reuse will look free. The books follow their own rule: under IFRS, "Inventories are measured at the lower of cost and net realisable value" (IAS 2). Keep the two figures apart, and agree with finance which one the reuse case is judged on [argued].
-6. **When does a price floor reach the accounts?** A take-or-pay floor can end up costing more than the memory is worth to the business. Accounting rules may then treat the contract as onerous: under IFRS, "an onerous contract gives rise to a provision" (IAS 37). Ask finance at signing how that test would run. Don't wait for the quarter prices fall. This is a question for accountants, not a ruling [argued].
+6. **When does a price floor reach the accounts?** A take-or-pay floor can end up costing more than the memory is worth to the business. Accounting rules may then treat the contract as onerous: under IFRS, "an onerous contract gives rise to a provision" (IAS 37). US GAAP has no general rule of that kind, and works topic by topic (KPMG, accounting firm's guide, 2020). Ask finance at signing how the test would run under your framework. Don't wait for the quarter prices fall. This is a question for accountants, not a ruling [argued].
 
 ## Leading through it: decisions in order
 
@@ -2979,7 +2979,7 @@ Open questions, each an invitation. To take one up, open a discussion; the [join
 8. **How do harvested modules behave in a second life?** The published CXL design reports no error rates for its reused modules. Case 3 asks the same of drives. [unmeasured]
 9. **What does a smaller cache cost in disk?** No public study links memory freed by shrinking caches to the read load it adds below. [unmeasured]
 10. **How independent are a pool's tenants in a shortage?** The published pooling savings come from normal years. Nobody has published how the peak of sums moves when one driver lifts many services at once. [unmeasured]
-11. **How much memory do degradation knobs really free?** Defcon's published savings are for resources in general, and came in below target. No public study measures memory freed by feature knobs alone. [unmeasured]
+11. **How much memory do degradation knobs really free?** Defcon's published savings are for resources in general, at 2 to 8% by product. No public study measures memory freed by feature knobs alone. [unmeasured]
 12. **What do memory levers cost in drive life?** One fleet published a safe write rate for offload. Nobody has published wear by lever, or failure rates for drives stretched past plan under those writes. [unmeasured]
 13. **Which flash is short when flash is called oversupplied?** Forecasts give prices and total bits. None publishes availability by class, capacity point and buyer. [unmeasured]
 14. **Can a customer direct its own memory into a provider's builds?** One lab holds a supply agreement with a memory maker. No public source shows that memory assigned to a cloud's servers. [unmeasured]
@@ -3157,13 +3157,14 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - CERT/CC (3 April 2024). *HTTP/2 CONTINUATION frames can be utilized for DoS attacks.* Vulnerability Note VU#421644: https://kb.cert.org/vuls/id/421644
 - Halderman, J. A., Schoen, S. D., Heninger, N., et al. (2008). *Lest we remember: cold boot attacks on encryption keys.* USENIX Security '08: https://www.usenix.org/legacy/event/sec08/tech/full_papers/halderman/halderman_html/
 - IFRS Foundation. *IAS 2 Inventories* and *IAS 37 Provisions, contingent liabilities and contingent assets.* Standard summaries: https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/ and https://www.ifrs.org/issued-standards/list-of-standards/ias-37-provisions-contingent-liabilities-and-contingent-assets/
+- KPMG (28 August 2020). *Do you have an onerous contract?* Accounting firm's guide, comparing IFRS with US GAAP: https://kpmg.com/us/en/articles/2023/do-you-have-onerous-contract.html
 
 *Leading through it:*
 - U.S. Securities and Exchange Commission, Division of Corporation Finance (May 2022). *Sample letter to companies regarding disclosures pertaining to Russia's invasion of Ukraine and related supply chain issues.* Staff guidance: https://www.sec.gov/rules-regulations/staff-guidance/disclosure-guidance/sample-letter-companies-regarding-disclosures
 - Vaughan-Johnston, T. I., Guyer, J. J., Lawrence, K. L., & Fabrigar, L. R. (2025). *Disclosure and identification information increase the benefits of stealing thunder.* Social Influence, 20(1), author copy: https://orca.cardiff.ac.uk/174975/1/Disclosure%20and%20identification%20information%20increase%20the%20benefits%20of%20stealing%20thunder.pdf
 - Shirouzu, N. (9 March 2021). *How Toyota thrives when the chips are down.* Reuters, republished by Nippon.com: https://www.nippon.com/en/news/reu20210309KBN2B1004/
 - Bezos, J. (2016). *2015 letter to shareholders.* Amazon.com, exhibit filed with the SEC: https://www.sec.gov/Archives/edgar/data/1018724/000119312516530910/d168744dex991.htm
-- MIT News (2 May 2014). Report on a risk exposure index for supply chains, built on time to recovery: https://news.mit.edu/2014/mit-professor-risk-exposure-index-used-un-disaster-risk-reduction
+- MIT News (2 May 2014). *MIT Professor David Simchi-Levi's Risk Exposure Index (REI) used by the UN Office for Disaster Risk Reduction.* From the MIT Forum for Supply Chain Innovation; the index is built on time to recovery: https://news.mit.edu/2014/mit-professor-risk-exposure-index-used-un-disaster-risk-reduction
 
 *Disk, flash and I/O:*
 - Pan, S., et al. (2021). *Facebook's Tectonic filesystem: Efficiency from exascale.* FAST '21: https://usenix.org/conference/fast21/presentation/pan
@@ -3173,7 +3174,7 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 
 *Flash in 2027–28:*
 - TrendForce (19 November 2026). *NAND Flash prices set to decline in 2027 as Chinese CSP order cuts outweigh North American demand growth.* https://www.trendforce.com/presscenter/news/20261119-13314.html
-- Kundu, K. (19 November 2026). Report that flash spot prices fell about 20% in two weeks. TechSpot, citing TrendForce: https://techspot.com/news/114630-nand-flash-prices-fell-20-last-two-weeks.html
+- Kundu, K. (19 November 2026). Report that flash spot prices fell about 20% in two weeks, with no source named for that figure. TechSpot, citing a bank's study via Korean press for wafer prices, and TrendForce for the forecast: https://techspot.com/news/114630-nand-flash-prices-fell-20-last-two-weeks.html
 - Mellor, C. (20 November 2026). *Flash prices start to fall.* Blocks & Files, reporting a storage vendor's price index: https://www.blocksandfiles.com/flash/2026/11/20/flash-prices-start-to-fall/5311258
 - Mellor, C. (2 November 2026). *Kioxia's SSD revenues explode.* Blocks & Files: https://www.blocksandfiles.com/flash/2026/11/02/kioxias-ssd-revenues-explode/5306907
 - Mellor, C. (30 October 2026). *Sandisk's flash revenue rocket accelerates some more.* Blocks & Files, with the vendor's forecast: https://www.blocksandfiles.com/flash/2026/10/30/sandisks-flash-revenue-rocket-accelerates-some-more/5306734
@@ -3276,7 +3277,7 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Shneidman, J., Ng, C., Parkes, D. C., AuYoung, A., Snoeren, A. C., Vahdat, A., & Chun, B. (2005). *Why markets could (but don't currently) solve resource allocation problems in systems.* HotOS X: https://www.usenix.org/legacy/events/hotos05/final_papers/full_papers/shneidman/shneidman_html/index.html
 - Sterman, J. D., & Dogan, G. (2015). *"I'm not hoarding, I'm just stocking up before the hoarders get here": behavioral causes of phantom ordering in supply chains.* Journal of Operations Management 39–40:6–22: https://doi.org/10.1016/j.jom.2015.07.002
 - TrendForce News (30 January 2026). Report that three memory makers ask buyers to disclose end customers and order volumes. Citing Nikkei Asia: https://www.trendforce.com/news/2026/01/30/news-samsung-sk-hynix-and-micron-reportedly-rein-in-orders-to-curb-hoarding-as-supply-tightness-persists/
-- Laird, J. (2 December 2025). *Memory crisis and sky-high DRAM prices could run past 2028.* PC Gamer, reporting Samsung's investor call: https://www.pcgamer.com/hardware/memory/memory-crisis-and-sky-high-dram-prices-could-run-past-2028-as-samsung-and-sk-hynix-opt-to-minimize-the-risk-of-oversupply
+- Laird, J. (2 December 2025). *Memory crisis and sky-high DRAM prices could run past 2028 as Samsung and SK Hynix opt to 'minimize the risk of oversupply'.* PC Gamer, reporting Samsung's investor call: https://www.pcgamer.com/hardware/memory/memory-crisis-and-sky-high-dram-prices-could-run-past-2028-as-samsung-and-sk-hynix-opt-to-minimize-the-risk-of-oversupply
 - Alphabet (23 July 2024). *Second quarter 2024 earnings call.* Provider statement, quoted for its terms only: https://abc.xyz/2024-q2-earnings-call/
 
 *People under pressure (studies from other settings):*
@@ -3288,6 +3289,7 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 - Kim, W. C., & Mauborgne, R. (1997; reprinted January 2003). *Fair process: managing in the knowledge economy.* Harvard Business Review: https://hbr.org/2003/01/fair-process-managing-in-the-knowledge-economy
 - Edmondson, A. (1999). *Psychological safety and learning behavior in work teams.* Administrative Science Quarterly 44(2):350–383: https://doi.org/10.2307/2666999
 - Daniels, N. (2000). *Accountability for reasonableness.* BMJ 321(7272):1300–1301: https://www.bmj.com/content/321/7272/1300
+- Daniels, N., & Sabin, J. E. (2008). *Accountability for reasonableness: an update.* BMJ 337:a1850: https://www.bmj.com/content/337/bmj.a1850
 - Rosen, S., & Tesser, A. (1970). *On reluctance to communicate undesirable information: the MUM effect.* Sociometry 33(3):253–263: https://doi.org/10.2307/2786156
 
 Their application to capacity planning is argued, not measured.
