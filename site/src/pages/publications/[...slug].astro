@@ -56,6 +56,8 @@ const dates = guideDates(page.file);
         <li><a href="#cite">Cite it</a></li>
       </ul>
     </div>
+    {meta.provenance && <p class="pub-provenance"><strong>From the public record.</strong> {meta.provenance}</p>}
+    {meta.tribute && <aside class="pub-tribute" aria-label="A tribute"><p><strong>A tribute.</strong> <Fragment set:html={meta.tribute} /></p></aside>}
     {toc.length > 2 && (
       <details class="toc pub-toc"><summary id="toc-h">Contents</summary>
         <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
@@ -79,6 +81,10 @@ const dates = guideDates(page.file);
 </Base>
 
 <style>
+  .pub-provenance { margin: 1.25rem 0 0.75rem; max-width: var(--measure); font-size: 0.9375rem; color: var(--ink-muted); }
+  .pub-tribute { margin: 0 0 1.25rem; max-width: var(--measure); padding: 0.75rem 1rem; border-left: 3px solid var(--gold); background: color-mix(in srgb, var(--gold) 7%, transparent); font-size: 0.9375rem; }
+  .pub-tribute p { margin: 0; }
+  .pub-tribute :global(.pub-tribute__sig) { display: block; margin-top: 0.4rem; font-style: italic; color: var(--ink-muted); }
   .pub-badge { display: inline-block; margin: 0.25rem 0 0.75rem; padding: 0.2rem 0.55rem; border-radius: var(--radius); background: var(--gold); color: var(--water-deep); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
   .pub-standfirst { font-size: 1.125rem; }
   .pub-actions { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; padding: 0; margin: 0.5rem 0 1.5rem; font-size: 0.9375rem; color: var(--ink-muted); }

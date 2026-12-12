@@ -371,7 +371,7 @@ Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are 
 
 **Version.** 1.0, locked 13 December 2026: first publication.
 
-**On whose work this builds.** The seed paper's mechanisms. The capacity planning chapter of the SRE book's second edition and its fifteen authors. The teams who published the fleet studies cited here on memory offloading, pooling and reuse. And the reporters and analysts whose dated work makes a public record possible. The strategy page names them in full.
+**On whose work this builds.** Hixson and Guliani's 2015 article and both editions of the SRE book, as the tribute at the top says. The seed paper's mechanisms. The capacity planning chapter of the SRE book's second edition and its fifteen authors. The teams who published the fleet studies cited here on memory offloading, pooling and reuse. And the reporters and analysts whose dated work makes a public record possible. The strategy page names them in full.
 
 **Challenge it.** Every judgment past the paper is marked [argued]. Challenge a number, add a source, or tell the practice where it gets your fleet wrong. Corrections go through a thread in The Commons. After 13 December 2026 its first author doesn't extend it; another editor handles changes.
 
@@ -381,6 +381,8 @@ Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are 
 - Martinez, G. (2026). *The Coefficient Is an Agreement*, v7.9.1. The Capacity Planning Practice. DOI: https://doi.org/10.5281/zenodo.24757463
 
 *Capacity planning and fleet studies:*
+- Hixson, D., & Guliani, K. (2015). Capacity planning. *USENIX ;login:*, 40(1), February 2015: https://www.usenix.org/publications/login/feb15/capacity-planning
+- Beyer, B., Jones, C., Petoff, J., & Murphy, N. R. (eds.) (2016). *Site Reliability Engineering: How Google Runs Production Systems.* O'Reilly Media: https://sre.google/sre-book/table-of-contents/
 - Gordon, A., Kirby, C., Hixson, D., Ephemera, D., Szczerba, F., McCarthy, J., Poskaitis, K., Soda, N., Whitaker, R., Schaevitz, S., Ventuleth, S., Yan, S., Melo, T., & Voß, T., with Quinito, C. (2026). *Capacity planning.* Chapter 15 in Beyer, B., Jones, C., Leng, C., Huska, D., Petoff, J., & Murphy, N. R. (eds.), Site Reliability Engineering, 2nd ed. O'Reilly Media. ISBN 9798341607675: https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch15.html
   - Quoted briefly, in quotation marks and credited where used, for commentary and teaching. Copyright stays with its holders. Its authors, editors and publisher did not review or endorse this publication.
 - Weiner, J., et al. (2022). *TMO: Transparent memory offloading in datacenters.* ASPLOS '22: https://www.pdl.cmu.edu/PDL-FTP/NVM/tmo_asplos22_abs.shtml

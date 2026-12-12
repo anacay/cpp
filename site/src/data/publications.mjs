@@ -17,6 +17,9 @@ const PUBS = {
     pdf: '/files/CPP_Publication_1_Short_for_everyone.pdf',
     version: '1.0',
     locked: '2026-12-13',   // the day this version was locked, printed on the badge
+    // Shown just before the contents: where the facts come from, and a tribute.
+    provenance: 'Every fact here is drawn from the public record as of 12 December 2026: company filings and earnings calls, published research and books, and press and analyst reports, each linked in the sources. Kuantillion Cloud and Velloran Labs are fictional composites, and their numbers are invented to show the method. Judgments are the practice’s own, marked [argued].',
+    tribute: 'David Hixson and Kavita Guliani’s article <i>Capacity Planning</i>, in USENIX <i>;login:</i> (2015), and the first <i>Site Reliability Engineering</i> book (2016) are what drew me into capacity planning. The capacity planning chapter of the book’s second edition (2026), by Andy Gordon, Chris Kirby, David Hixson and their co-authors, gave the craft its fullest public account. This publication, and the practice it belongs to, stand on all three; each is listed in the sources. Thank you. <span class="pub-tribute__sig">Guillermo Martinez</span>',
     published: '2026-12-11',
     keywords: ['capacity planning', 'memory shortage', 'DRAM', 'HBM', 'flash', 'infrastructure', 'cloud', 'AI labs'],
     caseUrl: '/cases/kuantillion-memory/',
