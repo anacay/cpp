@@ -22,17 +22,19 @@ const prev = casePages[ci - 1] ?? null, next = casePages[ci + 1] ?? null;
 const c = load().config.community;
 const ctx = load();
 // The title a post about this page starts with, e.g. "Case: …".
+// A locked case (R21) shows its version and lock date in place of the draft tag.
+const lockedDay = page.locked ? new Date(`${page.locked}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : null;
 const postName = `Case: ${page.title.replace(/^Case \d+:\s*/, '').replace(/:\s*/, ', ')}`;
 ---
-<Base seoTitle={page.seoTitle} title={page.title} description={page.description} nav="cases" commentable={{ name: postName }} article={guideDates(page.file) ? { published: guideDates(page.file).first, modified: guideDates(page.file).last } : undefined} ld={[{ "@context": "https://schema.org", "@type": "TechArticle", headline: page.title, description: page.description || page.short, url: new URL(page.url, "https://cpp.anacay.org").href, mainEntityOfPage: new URL(page.url, "https://cpp.anacay.org").href, inLanguage: "en", license: "https://creativecommons.org/licenses/by-sa/4.0/", image: "https://cpp.anacay.org/og/card-r14.jpg", author: { "@type": "Person", "@id": "https://cpp.anacay.org/#founder", name: "Guillermo Martinez" }, ...(guideDates(page.file) ? { datePublished: guideDates(page.file).first, dateModified: guideDates(page.file).last } : {}), isPartOf: { "@id": "https://cpp.anacay.org/#website" }, publisher: { "@id": "https://cpp.anacay.org/#practice" } }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...[["Case studies", "/cases/"]], [page.title, page.url]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: new URL(u, "https://cpp.anacay.org").href })) }]}>
+<Base seoTitle={page.seoTitle} title={page.title} citeDate={lockedDay ?? undefined} citeTitle={page.version ? `${page.seoTitle ?? page.title}, version ${page.version}` : undefined} description={page.description} nav="cases" commentable={{ name: postName }} meta={[['citation_title', page.seoTitle ?? page.title], ['citation_author', 'Martinez, Guillermo'], ...(guideDates(page.file) ? [['citation_publication_date', guideDates(page.file).first.slice(0, 10).replaceAll('-', '/')]] : []), ['citation_technical_report_institution', 'The Capacity Planning Practice']]} article={guideDates(page.file) ? { published: guideDates(page.file).first, modified: guideDates(page.file).last } : undefined} ld={[{ "@context": "https://schema.org", "@type": "TechArticle", headline: page.title, alternativeHeadline: page.seoTitle, genre: "Fictional case study", ...(page.version ? { version: page.version } : {}), disambiguatingDescription: "A fictional case study. The company in it is invented, not a real company, and the numbers in its worked examples are illustrative.", description: page.description || page.short, url: new URL(page.url, "https://cpp.anacay.org").href, mainEntityOfPage: new URL(page.url, "https://cpp.anacay.org").href, inLanguage: "en", license: "https://creativecommons.org/licenses/by-sa/4.0/", image: "https://cpp.anacay.org/og/card-r14.jpg", author: { "@type": "Person", "@id": "https://cpp.anacay.org/#founder", name: "Guillermo Martinez" }, ...(guideDates(page.file) ? { datePublished: guideDates(page.file).first, dateModified: guideDates(page.file).last } : {}), isPartOf: { "@id": "https://cpp.anacay.org/#website" }, publisher: { "@id": "https://cpp.anacay.org/#practice" } }, { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [...[["Case studies", "/cases/"]], [page.title, page.url]].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: new URL(u, "https://cpp.anacay.org").href })) }]}>
   <div class="wrap wrap--reading">
     <div class="page-head">
       <p class="crumbs"><a href="/cases/">Case studies</a></p>
-      <p class="draft-tag">Guide · draft for review</p>
+      <p class="draft-tag">{page.version ? <>Case study · Version {page.version} · <time datetime={page.locked}>{lockedDay}</time></> : 'Guide · draft for review'}</p>
       <h1>{page.title}</h1>
       <p class="in-short guide-short"><em set:html={renderInline(page.short, ctx.targets)} /></p>
     </div>
-    <CaseBar page={page} />
+    <CaseBar page={page} toc={toc.length > 2} />
     {toc.length > 2 && (
       <nav class="toc" aria-labelledby="toc-h"><h2 id="toc-h">On this page</h2><ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol></nav>
     )}
@@ -43,7 +45,7 @@ const postName = `Case: ${page.title.replace(/^Case \d+:\s*/, '').replace(/:\s*/
       <p class="seed-from">Drawn from the seed paper: {seeds.map((s, i) => <>{i > 0 && ', '}{s.url ? <a href={s.url}>{s.label}</a> : s.label}</>)}.</p>
     )}
     <ChangedBecause path={page.url} />
-    <HelpBuild file={`body-of-knowledge/guide/${page.file}`} name={`Guide: ${page.title}`} what="This page is a draft of the guide to the body of knowledge." talk="Talk about this case" postTitle={`${postName} — `} />
+    <HelpBuild file={`body-of-knowledge/guide/${page.file}`} name={`Guide: ${page.title}`} what={page.version ? `This case is version ${page.version}, locked on ${lockedDay}. Corrections go into the next version.` : "This page is a draft of the guide to the body of knowledge."} talk="Talk about this case" postTitle={`${postName} — `} />
     <nav class="pager" aria-label="Reading order">
       {prev && <a class="prev" href={prev.url} rel="prev"><span class="dir">Previous</span><span class="sr-only">:&nbsp;</span><span class="t">{prev.title}</span></a>}
       {next && <a class="next" href={next.url} rel="next"><span class="dir">Next</span><span class="sr-only">:&nbsp;</span><span class="t">{next.title}</span></a>}

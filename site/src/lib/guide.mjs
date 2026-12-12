@@ -31,6 +31,7 @@ export const KINDS = {
   foundation: { label: 'Foundations', order: 0 },
   case: { label: 'Case studies', order: 4 },
   note: { label: 'Emerging topics', order: 5 },
+  publication: { label: 'Publications', order: 6 },
   stage: { label: 'Through the cycle', order: 1 },
   across: { label: 'Across the cycle', order: 2 },
   concept: { label: 'Concepts', order: 3 },
@@ -43,6 +44,7 @@ export function urlFor(file) {
   const stem = file.replace(/\.md$/, '');
   if (stem.startsWith('case-')) return `/cases/${stem.slice(5)}/`;
   if (stem.startsWith('note-')) return `/notes/${stem.slice(5)}/`;
+  if (stem.startsWith('pub-')) return `/publications/${stem.slice(4)}/`;
   if (stem.startsWith('stage-')) return `/guide/${stem.slice(6)}/`;
   if (stem.startsWith('concept-')) return `/guide/concepts/${stem.slice(8)}/`;
   return `/guide/${stem}/`;
@@ -82,6 +84,10 @@ function parse(file, src) {
     // a byline. Empty means no byline. Add a name only with that person's yes.
     author: list(fm.author),
     reviewers: list(fm.reviewers),
+    // Optional (R21): a locked version and its date, e.g. `version: 1.0` and
+    // `locked: 2026-12-13`. Shown in place of the "draft for review" tag.
+    version: fm.version || undefined,
+    locked: fm.locked || undefined,
     body: m[2],
   };
 }
@@ -207,6 +213,49 @@ export function neighboursOf(p) {
   const { pages } = guide();
   const i = pages.indexOf(p);
   return { prev: pages[i - 1] ?? null, next: pages[i + 1] ?? null };
+}
+
+// R21 pass 17: what the llms files put under each h2 and h3 of a guide page, so a
+// passage read alone has its own link and, for a case, says the company is invented.
+export function fictionNote(p) {
+  if (!['case', 'publication'].includes(p.kind)) return '';
+  const n = (load().config.site.fictional ?? []).filter((nm) => p.body.includes(nm.split(' ')[0]));
+  if (!n.length) return '';
+  const who = n.length > 1 ? `${n.slice(0, -1).join(', ')} and ${n.at(-1)}` : n[0];
+  return `${who} ${n.length > 1 ? 'are fictional, not real companies' : 'is fictional, not a real company'}; numbers in the examples are invented.`;
+}
+// A guide page's Markdown for the llms files: the title line dropped, headings
+// one level down, relative links and figures reduced to their words, and a
+// "Source:" line with the section's own anchor under every h2 and h3. The
+// anchors are read from the rendered page, so they are the ids that exist.
+export function llmsBody(p, abs) {
+  const ids = [...renderGuide(p).html.matchAll(/<h[23] id="([^"]+)"/g)].map((m) => m[1]);
+  const note = fictionNote(p);
+  let i = 0, fence = false;
+  const lines = String(p.body).replace(/^#\s.*\n/m, '').split('\n').map((l) => {
+    if (/^\s*(```|~~~)/.test(l)) fence = !fence;
+    if (fence || !/^#+\s/.test(l)) return l;
+    if (!/^#{2,3}\s/.test(l)) return `#${l}`;
+    const id = ids[i++];
+    return `#${l.replace(/\s*\{#[a-z0-9][a-z0-9-]*\}\s*$/, '')}\n\nSource: ${abs(p.url)}#${id}${note ? `\n\n(${note})` : ''}`;
+  });
+  if (i !== ids.length) throw new Error(`guide/${p.file}: ${i} h2 and h3 headings in the Markdown, ${ids.length} on the page`);
+  // R21 pass 19: repeat a short source line before each table and after about
+  // 350 words in a long section, so a chunk cut from its middle still carries it.
+  let src = null, words = 0, prev = '';
+  const paras = [];
+  for (const para of lines.join('\n').split(/\n{2,}/)) {
+    const m = para.match(/^Source: (\S+)$/);
+    if (m) { src = m[1]; words = 0; paras.push(para); prev = para; continue; }
+    const w = para.split(/\s+/).length;
+    if (src && words > 0 && !/^#+\s/.test(para) && !prev.startsWith('(Continued') && (para.startsWith('|') || words + w > 350)) {
+      paras.push(`(Continued from ${src}${note ? `. ${note}` : ''})`); words = 0;
+    }
+    paras.push(para); prev = para; words += w;
+  }
+  return paras.join('\n\n')
+    .replace(/!\[([^\]]*)\]\((?!https?:)[^)]*\)/g, '[Figure: $1]')
+    .replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, '$1').trim();
 }
 
 export { esc };

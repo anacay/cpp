@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 690" width="100%" role="img" aria-labelledby="t d" data-canvas="page" preserveAspectRatio="xMidYMid meet" style="max-width:100%;height:auto;display:block" font-family="Calibri, 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<title id="t">One wafer, many markets</title>
+<desc id="d">A wafer disc split 30 to 70: accelerator memory, HBM, was expected to take nearly 30% of the industry's DRAM wafers in 2027. HBM takes roughly three times the wafer area for the same capacity. So a bar of the GB made shows HBM at about one-eighth and ordinary memory at seven-eighths. Below, the markets the squeeze spreads to: accelerator makers, cloud prices, AI servers, network and storage gear, PCs and phones, cars, smaller buyers, and flash and disk through the same demand. A closing line: every accelerator server also needs ordinary memory in its host, so AI demand can delay its own servers. The one-eighth is illustrative arithmetic.</desc>
+<defs></defs>
+<rect x="0" y="0" width="600" height="690" fill="#FFFFFF"/>
+<rect x="24" y="22" width="4" height="26" fill="#C9A227"/>
+<text x="38" y="43" font-size="22" fill="#0A2231" font-family="Cambria, 'Hoefler Text', 'Iowan Old Style', Georgia, 'Times New Roman', serif">One wafer, many markets</text>
+<text x="24" y="68" font-size="15" fill="#16394E">Why an accelerator boom makes ordinary server memory short.</text>
+<circle cx="104" cy="204" r="74" fill="#1E93B0" stroke="#0A2231" stroke-width="1.5" fill-opacity="0.22"/>
+<path d="M104 204 L104 130 A74 74 0 0 1 174.4 226.9 Z" fill="#B08B1A" stroke="#0A2231" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="134" y="182" font-size="16" fill="#FFFFFF" text-anchor="middle" font-weight="700">30%</text>
+<text x="82" y="234" font-size="16" fill="#0A2231" text-anchor="middle" font-weight="700">70%</text>
+<text x="104" y="120" font-size="14" fill="#16394E" text-anchor="middle">DRAM wafers, 2027</text>
+<text x="206" y="138" font-size="15" fill="#0A2231" font-weight="700">An accelerator’s own memory (HBM)</text>
+<text x="206" y="158" font-size="15" fill="#0A2231">was expected to take nearly 30% of</text>
+<text x="206" y="178" font-size="15" fill="#0A2231">the industry’s DRAM wafers in 2027.</text>
+<text x="206" y="212" font-size="15" fill="#0A2231">HBM takes “roughly three times the</text>
+<text x="206" y="232" font-size="15" fill="#0A2231">wafer area” for the same capacity.</text>
+<text x="206" y="266" font-size="15" fill="#0A2231" font-weight="700">So for the same wafers:</text>
+<rect x="40" y="318" width="65" height="36" fill="#B08B1A" stroke="#0A2231" stroke-width="1.5"/>
+<rect x="105" y="318" width="455" height="36" fill="#1E93B0" fill-opacity="0.22" stroke="#0A2231" stroke-width="1.5"/>
+<rect x="105" y="318" width="455" height="36" fill="none" stroke="#0A2231" stroke-width="1.5"/>
+<text x="72.5" y="342" font-size="17" fill="#FFFFFF" text-anchor="middle" font-weight="700">1/8</text>
+<text x="119" y="341" font-size="15" fill="#0A2231" font-weight="700">7/8 of the GB: ordinary memory, for every other buyer</text>
+<text x="40" y="308" font-size="14" fill="#16394E">GB made</text>
+<text x="40" y="374" font-size="14.5" fill="#0A2231">HBM: about one-eighth of the GB, from 30% of the wafers</text>
+<text x="24" y="412" font-size="14" fill="#0A2231" font-weight="700" letter-spacing="0.8">HOW IT SPREADS</text>
+<text x="156" y="412" font-size="15" fill="#16394E">Ordinary memory gets scarce and dear for:</text>
+<rect x="24" y="428" width="168.2" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="108.1" y="448" font-size="15" fill="#0A2231" text-anchor="middle">Accelerator makers</text>
+<rect x="202.2" y="428" width="120.8" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="262.6" y="448" font-size="15" fill="#0A2231" text-anchor="middle">Cloud prices</text>
+<rect x="333" y="428" width="105" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="385.5" y="448" font-size="15" fill="#0A2231" text-anchor="middle">AI servers</text>
+<rect x="24" y="466" width="215.6" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="131.8" y="486" font-size="15" fill="#0A2231" text-anchor="middle">Network and storage gear</text>
+<rect x="249.6" y="466" width="136.6" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="317.9" y="486" font-size="15" fill="#0A2231" text-anchor="middle">PCs and phones</text>
+<rect x="24" y="504" width="57.6" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="52.8" y="524" font-size="15" fill="#0A2231" text-anchor="middle">Cars</text>
+<rect x="91.6" y="504" width="136.6" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="159.9" y="524" font-size="15" fill="#0A2231" text-anchor="middle">Smaller buyers</text>
+<rect x="238.2" y="504" width="239.3" height="30" fill="#FFFFFF" rx="15" stroke="#0A2231" stroke-width="1.25"/>
+<text x="357.9" y="524" font-size="15" fill="#0A2231" text-anchor="middle">Flash and disk: same demand</text>
+<rect x="24" y="552" width="552" height="58" fill="#C9A227" rx="3" fill-opacity="0.16"/>
+<rect x="24" y="552" width="4" height="58" fill="#C9A227"/>
+<text x="40" y="576" font-size="16" fill="#0A2231" font-weight="700">The loop: every accelerator server also needs ordinary memory</text>
+<text x="40" y="597" font-size="16" fill="#0A2231" font-weight="700">in its host. AI demand can delay its own servers.</text>
+<line x1="24" y1="637" x2="576" y2="637" stroke="#C9D3DA" stroke-width="1" stroke-linecap="butt"/>
+<rect x="24" y="645" width="112" height="19" fill="#FFFFFF" rx="9.5" stroke="#0A2231" stroke-width="1.25"/>
+<text x="80" y="659" font-size="12.5" fill="#0A2231" text-anchor="middle" font-weight="700" letter-spacing="0.6">ILLUSTRATIVE</text>
+<text x="146" y="659" font-size="13.5" fill="#16394E">The 1/8 is this page’s arithmetic. 30%: a Samsung executive, Sep 2026</text>
+<text x="24" y="676" font-size="13.5" fill="#16394E">(Reuters, via TrendForce News). Three times: Tom’s Hardware, reporting Micron, Aug 2026.</text>
+</svg>

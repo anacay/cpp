@@ -6,8 +6,8 @@
 // Below the bar: the page's byline, from its frontmatter (author, reviewers).
 import { guide } from '../lib/guide.mjs';
 import Byline from './Byline.astro';
-interface Props { page: any }
-const { page } = Astro.props;
+interface Props { page: any; toc?: boolean }
+const { page, toc = false } = Astro.props;
 const g = guide();
 const cases = g.pages.filter((p) => p.kind === 'case');
 const n = Math.floor(page.order);
@@ -17,12 +17,14 @@ const family = cases.filter((p) => Math.floor(p.order) === n).sort((a, b) => a.o
 const TAGLINES: Record<string, string> = {
   'case-popcorn-pajamas.md': 'A streaming service’s whole capacity problem, from public information.',
   'case-kuantillion-cloud.md': 'Reusing older SSDs during a flash shortage.',
+  'case-kuantillion-memory.md': 'Getting more from the memory it owns through a two-year memory shortage.',
 };
 const name = door ? door.title.replace(/^[^:]+:\s*/, '') : page.title.split(':')[0];
 const label = (p) => {
   if (p === door) return 'In brief';
   if (/-full\.md$/.test(p.file)) return 'Full case';
   if (/-plan\.md$/.test(p.file)) return 'Plan';
+  if (/-lab\.md$/.test(p.file)) return 'Lab’s seat';
   if (/-practice\.md$/.test(p.file)) return /solves/.test(p.title) ? 'Strategy' : 'Practice';
   return p.title.replace(/^[^:]+:\s*/, '');
 };
@@ -31,9 +33,10 @@ const tag = door ? TAGLINES[door.file] : undefined;
 ---
 {door && family.length > 1 && (
   <nav class="casebar" aria-label={`Case ${n}, ${name}: pages`}>
-    <p class="casebar__id"><strong>Case {n} · {name}</strong><span class="casebar__here"> · {here}</span>{tag && <><span class="sr-only">:&nbsp;</span><span class="casebar__tag">{tag}</span></>}</p>
+    <p class="casebar__id"><strong>Case {n} · {name}</strong><span class="casebar__here"> · {here}</span>{tag && <><span class="sr-only">:&nbsp;</span><span class="casebar__tag">{tag}</span></>}{" "}<span class="casebar__site">A fictional case from <a href="/what-is-capacity-planning/">The Capacity Planning Practice</a>.</span></p>
     <ul class="casebar__links">
       {family.map((p) => <li><a href={p.url} aria-current={p === page ? 'page' : undefined}>{label(p)}</a></li>)}
+      {toc && <li><a href="#toc-h">Contents</a></li>}
     </ul>
   </nav>
 )}

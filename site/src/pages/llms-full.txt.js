@@ -8,7 +8,10 @@
 // the size.
 import { load, glossary } from '../lib/paper.mjs';
 import { TERM_PAGES } from '../data/term-pages.mjs';
-import { guide } from '../lib/guide.mjs';
+import { guide, llmsBody, fictionNote } from '../lib/guide.mjs';
+import { citeLine } from '../lib/cite.mjs';
+import { lastmodFor, longDay } from '../lib/lastmod.mjs';
+import { pubMeta } from '../data/publications.mjs';
 import { PRACTICE_TERMS } from '../data/practice-glossary.mjs';
 import { ENTITY, ENTITY_MORE, DEFINITION, SCOPE_Q, SCOPE_A } from '../data/entity.mjs';
 import { stream, NDA_LINE, threadUrl } from '../data/room.mjs';
@@ -37,15 +40,21 @@ export function GET() {
     if (b.type === 'text') { if (b.markdown) out.push(b.markdown); }
     else out.push(`[${b.figure.label}${b.figure.page ? `, page ${b.figure.page}` : ''}. Image description: ${b.figure.alt}]\n\n${b.figure.caption}`);
   }
-  out.push('---', '# Part 2. The guide (draft for review)', `The fictional case studies are in a separate file: ${abs('/llms-cases.txt')}.`);
+  out.push('---', '# Part 2. The guide (draft for review) and the publications (versioned)', `The guide's pages are a working draft. Each publication is a locked, numbered version, and says so. The fictional case studies are in a separate file: ${abs('/llms-cases.txt')}.`);
   for (const p of guide().pages.filter((x) => x.kind !== 'case')) {
     out.push(`## ${p.title}`, `Source: ${abs(p.url)}`);
     if (p.short) out.push(`*${p.short}*`);
     // Relative links and figures in the guide's Markdown point at repo files;
     // keep the words and drop the targets.
-    out.push(String(p.body).replace(/^#\s.*\n/m, '').replace(/^(#+)\s/gm, '#$1 ')
-      .replace(/!\[([^\]]*)\]\((?!https?:)[^)]*\)/g, '[Figure: $1]')
-      .replace(/\[([^\]]+)\]\((?!https?:)[^)]*\)/g, '$1').trim());
+    // R21 pass 17: a publication states its fiction, and every guide section
+    // carries a Source line with its own anchor.
+    if (p.kind === 'publication') {
+      const m = pubMeta(p.file);
+      out.push(`Version ${m.version}, locked ${m.locked}. Corrections go into the next version.`);
+      out.push(`Cite as: ${citeLine({ title: `${p.title}. CPP Publication ${m.number}, version ${m.version}`, url: abs(p.url), author: 'Martinez, G.', date: new Date(`${m.locked}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) })}`);
+    }
+    if (fictionNote(p)) out.push(`Fictional: ${fictionNote(p)} Facts from the public record name their source.`);
+    out.push(llmsBody(p, abs));
   }
   out.push('---', '# Part 3. Practice terms', `The seed paper's own terms are in Part 1 and at ${abs('/glossary/')}.`);
   for (const t of PRACTICE_TERMS) out.push(`- **${t.term}**: ${t.def}`);

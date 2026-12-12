@@ -93,6 +93,7 @@ const PATH_TAGS = [
   ['/cases/popcorn-pajamas', 'cost'],
   ['/notes/buildings-at-ai-density/', 'power'],
   ['/notes/second-lives/', 'supply'],
+  ['/cases/kuantillion-memory', 'supply'],
   ['/paper/4-three-prices-three-questions/', 'cost'],
   ['/paper/11-what-changes-in-the-ai-era/', 'gpu'],
   ['/public-record/', 'supply'],

@@ -43,6 +43,7 @@ const OWN_SOURCES = [
   [(u) => u === '/body-of-knowledge/', ['src/pages/body-of-knowledge.astro', 'src/data', '../body-of-knowledge/guide']],
   [(u) => u === '/notes/', ['src/pages/notes/index.astro', '../body-of-knowledge/guide']],
   [(u) => u === '/cases/', ['src/pages/cases/index.astro', '../body-of-knowledge/guide']],
+  [(u) => u === '/publications/', ['src/pages/publications/index.astro', '../body-of-knowledge/guide']],
 ];
 // Everything else: the site and the body of knowledge, not the whole repository.
 const SITE_SOURCES = ['.', '../body-of-knowledge'];

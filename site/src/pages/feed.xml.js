@@ -31,12 +31,12 @@ export function GET() {
     });
   }
   for (const p of guide().pages) {
-    if (p.kind !== 'case' && p.kind !== 'note' && p.kind !== 'across') continue;
+    if (p.kind !== 'case' && p.kind !== 'note' && p.kind !== 'across' && p.kind !== 'publication') continue;
     if (p.kind === 'case' && !Number.isInteger(p.order)) continue; // door pages only
     const g = guideDates(p.file);
     if (!g) continue;
     items.push({
-      title: p.kind === 'case' ? `New case study: ${p.title.replace(/^Case \d+:\s*/, '')}` : p.kind === 'note' ? `New working note: ${p.title}` : `New guide page: ${p.title}`,
+      title: p.kind === 'publication' ? `New publication: ${p.title}` : p.kind === 'case' ? `New case study: ${p.title.replace(/^Case \d+:\s*/, '')}` : p.kind === 'note' ? `New working note: ${p.title}` : `New guide page: ${p.title}`,
       link: new URL(p.url, site.url).href,
       guid: new URL(p.url, site.url).href,
       date: new Date(g.first),

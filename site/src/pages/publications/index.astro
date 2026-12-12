@@ -1,0 +1,31 @@
+---
+// Publications: the practice's own reports. Each condenses work already on the
+// site into one read meant for sharing.
+import Base from '../../layouts/Base.astro';
+import { guide } from '../../lib/guide.mjs';
+import { pubMeta } from '../../data/publications.mjs';
+const pubs = guide().pages.filter((p) => p.kind === 'publication').sort((a, b) => a.order - b.order);
+---
+<Base title="Publications" description="The Capacity Planning Practice's publications: open, non-commercial reports for infrastructure capacity planners, built from public sources." nav="publications">
+  <div class="wrap wrap--reading">
+    <div class="page-head">
+      <h1>Publications</h1>
+      <p class="in-short guide-short"><em>The practice's own reports, each one read meant for sharing.</em></p>
+    </div>
+    <article class="prose reading-wrap">
+      <p>A publication condenses work already on the site into a single read: the findings first, then the reasoning, then what to do. It links back to the cases and guide pages it draws on, which carry every source and worked example. Publications are open, non-commercial and licensed CC BY-SA 4.0.</p>
+      {pubs.map((page) => {
+        const m = pubMeta(page.file);
+        return (
+          <>
+            <h2><a href={page.url}>{page.title}</a></h2>
+            <p class="muted">CPP Publication {m.number} · Version {m.version} · {new Date(`${m.locked}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</p>
+            <p>{page.short}</p>
+          </>
+        );
+      })}
+      <h2>Propose one</h2>
+      <p>A publication starts as a case, a guide page or a working note that has survived argument. To propose one, open a thread in <a href="/commons/">The Commons</a>.</p>
+    </article>
+  </div>
+</Base>

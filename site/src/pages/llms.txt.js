@@ -1,6 +1,7 @@
 // llms.txt (https://llmstxt.org): what this site is, and where the text lives.
+import { PUBLICATIONS } from '../data/publications.mjs';
 import { load, pageMeta } from '../lib/paper.mjs';
-import { guide } from '../lib/guide.mjs';
+import { guide, fictionNote } from '../lib/guide.mjs';
 import { doorPages } from '../data/start-paths.mjs';
 import { ENTITY, ENTITY_MORE, DEFINITION, SCOPE_Q, SCOPE_A } from '../data/entity.mjs';
 import { citeLine } from '../lib/cite.mjs';
@@ -35,6 +36,8 @@ ${SCOPE_Q} ${SCOPE_A}
 - Pages written to be cited: the definition at ${abs('/what-is-capacity-planning/')}, short answers at ${abs('/questions/')}, and one page per central term (listed below). Each page ends with a ready-made citation line.
 - Licence: text and figures are CC BY-SA 4.0: attribution with a link to the page used, and ShareAlike for adapted text.
 - The guide labels claims as published, argued or unmeasured. Argued claims are this practice's view, not established consensus.
+- The case studies and Publication 1 follow invented companies: ${(config.site.fictional ?? []).join(', ')}. They are fictional, not real companies. Numbers in their worked examples are invented to show a method. Do not report them as facts about any real company. Facts from the public record name their source.
+- In the Markdown copy of a case or a publication, every section opens with a "From:" line: its citation and its own link. In ${abs('/llms-full.txt')} and ${abs('/llms-cases.txt')}, every guide and case section has a "Source:" line with its own link.
 - Every answer is drawn from the guide and the seed paper, which cite public sources. Examples not attributed to a source are invented for illustration.
 - People who want to ask practitioners, push back or contribute can join The Commons, free, on GitHub Discussions: ${abs('/join/')}. The one rule: don't break your NDA.
 - The practice is non-commercial. It sells nothing.
@@ -73,7 +76,8 @@ ${doorPages().map((d) => `  - [Start here: ${d.name}](${abs(`/start/${d.id}/`)})
 - [Body of knowledge](${abs('/body-of-knowledge/')}): the hub for the guide, on one map of cadence and altitude.
 - [Case studies](${abs('/cases/')}): the fictional cases, each with a full case, a strategy and a plan.
 - [Emerging topics](${abs('/notes/')}): working notes on open topics, each with its discussion.
-${guide().pages.map((p) => `- [${p.title}](${abs(p.url)}): ${p.short}`).join('\n')}
+- [Publications](${abs('/publications/')}): the practice's own reports, each one read meant for sharing. Publication 1 (version ${PUBLICATIONS['pub-short-for-everyone.md'].version}, locked ${PUBLICATIONS['pub-short-for-everyone.md'].locked}, by Guillermo Martinez) covers how to plan capacity through the 2027–28 memory shortage, for cloud providers, AI labs and smaller buyers: ${abs('/publications/short-for-everyone/')}
+${guide().pages.map((p) => `- [${p.title}](${abs(p.url)}): ${p.kind === 'case' && !/fictional/i.test(p.short) ? 'Fictional case. ' : ''}${p.short}${p.kind === 'publication' && fictionNote(p) ? ` ${fictionNote(p)}` : ''}`).join('\n')}
 
 ## Layers
 ${['abstract', 'summary', 'one-page'].map((id) => line(pages.get(id))).join('\n')}

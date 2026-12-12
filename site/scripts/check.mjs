@@ -531,6 +531,13 @@ const pageText = ($, drop = '') => {
   const guideN = [...docs.keys()].filter((u) => u.startsWith('/guide/')).length;
   if (perFile['llms-full.txt'] < guideN) c.fails.push(`llms-full.txt: only ${perFile['llms-full.txt']} Source lines for ${guideN} guide pages`);
   if (perFile['llms-cases.txt'] < 1) c.fails.push('llms-cases.txt: no Source lines');
+  // Publications (R21): each declared PDF is published, and links to the live site, not a local server.
+  const pubData = fs.readFileSync(path.join(root, 'src/data/publications.mjs'), 'utf8');
+  for (const m of pubData.matchAll(/pdf:\s*'([^']+)'/g)) {
+    const f = path.join(dist, m[1]);
+    if (!fs.existsSync(f)) { c.fails.push(`publication PDF missing from dist: ${m[1]}`); continue; }
+    if (fs.readFileSync(f).includes('localhost')) c.fails.push(`publication PDF links to localhost: ${m[1]}`);
+  }
   // Every on-site link in llms.txt points at a page or a published file.
   let llmsLinks = 0;
   for (const m of (read('llms.txt') ?? '').matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) {
