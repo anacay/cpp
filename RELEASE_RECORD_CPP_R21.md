@@ -4,9 +4,9 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 
 | | |
 |---|---|
-| Date | (fill in at deploy) |
+| Date | 12 December 2026 |
 | Worker | `cpp-anacay` |
-| Live version | (fill in at deploy), from merge commit (fill in) |
+| Live version | `0c87074f-741a-4655-bd20-ec3fafc66d80`, deployed 2026-12-12 20:24 UTC from merge commit `c7a7b89` |
 | Previous version | R20, `ede9c122-cf3f-41d5-b60b-596c4da27fb3` |
 | Rollback | `npx wrangler versions deploy ede9c122-cf3f-41d5-b60b-596c4da27fb3@100%` |
 
@@ -23,7 +23,7 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 - **Step 4, terminology runway and front, 12 December 2026:** Publication 1 now opens, before its contents, with a line saying every fact is from the public record as of 12 December 2026, and a tribute to Hixson and Guliani (2015) and both SRE books, now in its sources. A twentieth pass, at the founder's request, had five reviewers read every page as a new planner and a finance partner. They added 243 on-ramps: the plain idea first, then the name, then the acronym (memory before DRAM, flash before NAND). They built up "what is in inventory is not your spec", told apart the several meanings of "floor", and defined finance and engineering terms that mean different things to each. No facts, numbers or quotations changed.
 - **Step 4, kept internal and trimmed, 12 December 2026:** Publication 1's account of the review rounds became one sentence: it was drafted with the help of AI tools and checked apart from the drafting, and remaining errors are the author's. A twenty-first pass cut what doesn't serve the reader: process notes, meta-commentary, repetition and trivia. That was 66 cuts and about 1,000 words. Transparency, credit, labels, facts, numbers and quotations stayed.
 - **Step 4, nothing left open, 12 December 2026:** the last held citation items were confirmed at independent sources and needed no change: Rosen and Tesser's pages, Kim and Mauborgne's 1997 issue, Staw et al.'s pages, the FT and Nikkei claims, Rogers and Blenko, the Reuters date, and three venues. A last sweep fixed 20 loose ends from the day's edits. They were dangling references after cuts, HBM's placement, two duplicate definitions, units and acronyms at first use, and one reading time. The optional sold-forward sentence and its now-unused source were cut.
-- **Step 5:** founder approval of Case 4 — (fill in date when given).
+- **Step 5:** founder approval of Case 4 — 12 December 2026.
 
 ## New authored content (from the seed paper and public sources)
 - **/cases/kuantillion-memory/: Case 4, Kuantillion Cloud in a memory shortage (new case page).** The situation, with sources labeled; the answer in brief; why it is hard; exercises, including one from the lab's seat and one on flash. The answer in brief has nine items; the ninth gives flash its own ledger.
@@ -58,4 +58,10 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
 
 ## Checks
 - **Before deploy (cloud session, branch `r21`):** 110 HTML pages, all checks passed; phone width 390 and desktop 1280 with no horizontal scroll and no console errors.
-- **Results:** (fill in: build on `r21` and on `main` after merge; live checks; IndexNow.)
+- **Results:**
+  - Build on `r21` and again on `main` after the merge: 110 HTML pages, all checks passed; 793 source links (362 full, 431 cases); clean working tree.
+  - Built pages: the practice page has "Who gives memory back first" (1); /guide/weekly/ and /guide/buying-accelerators/ link Case 4 (1 each); sitemap.xml and llms.txt list Case 4 pages (3 each).
+  - Live, after deploy: all nine live checks matched, plain and cache-busted (`?cb=`): practice page phrase (1), /guide/weekly/ link (1), sitemap.xml (3), llms.txt (3), no X-Robots-Tag header, /cases/kuantillion-memory-lab/ 200, /publications/short-for-everyone/ 200, the Publication 1 PDF 200, the og image in the publication page's head (1).
+  - First deploy at about 12:20 failed five live checks because the anacay.org edge cache served stale R20 copies (a cached 404 on the publication page); rolled back to R20 at once, purged the zone cache, redeployed the same version at 12:24, all checks passed. Future releases: purge the cache before the live checks.
+  - IndexNow: HTTP 200, 106 URLs sent, after the redeploy (a first ping, 101 URLs, went out during the failed deploy).
+  - Step 0 (Cloudflare bot settings), checked 12 December 2026: Bot Fight Mode off, AI Labyrinth off, no crawler blocked.
