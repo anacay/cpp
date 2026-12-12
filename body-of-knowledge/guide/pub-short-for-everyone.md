@@ -369,7 +369,7 @@ It went through nine rounds of review by AI models, each working apart from the 
 
 Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are rounded and adjusted for illustration, and the case makes no claim about how any real company plans or allocates.
 
-**Version.** 1.0, December 2026: first publication.
+**Version.** 1.0, locked 13 December 2026: first publication.
 
 **On whose work this builds.** The seed paper's mechanisms. The capacity planning chapter of the SRE book's second edition and its fifteen authors. The teams who published the fleet studies cited here on memory offloading, pooling and reuse. And the reporters and analysts whose dated work makes a public record possible. The strategy page names them in full.
 
@@ -381,7 +381,8 @@ Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are 
 - Martinez, G. (2026). *The Coefficient Is an Agreement*, v7.9.1. The Capacity Planning Practice. DOI: https://doi.org/10.5281/zenodo.24757463
 
 *Capacity planning and fleet studies:*
-- Gordon, A., Kirby, C., Hixson, D., Ephemera, D., Szczerba, F., McCarthy, J., Poskaitis, K., Soda, N., Whitaker, R., Schaevitz, S., Ventuleth, S., Yan, S., Melo, T., & Voß, T., with Quinito, C. (2026). *Capacity planning.* Chapter 15 in Beyer, B., Jones, C., Leng, C., Huska, D., Petoff, J., & Murphy, N. R. (eds.), Site Reliability Engineering, 2nd ed. O'Reilly: https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch15.html
+- Gordon, A., Kirby, C., Hixson, D., Ephemera, D., Szczerba, F., McCarthy, J., Poskaitis, K., Soda, N., Whitaker, R., Schaevitz, S., Ventuleth, S., Yan, S., Melo, T., & Voß, T., with Quinito, C. (2026). *Capacity planning.* Chapter 15 in Beyer, B., Jones, C., Leng, C., Huska, D., Petoff, J., & Murphy, N. R. (eds.), Site Reliability Engineering, 2nd ed. O'Reilly Media. ISBN 9798341607675: https://www.oreilly.com/library/view/site-reliability-engineering/9798341607675/ch15.html
+  - Quoted briefly, in quotation marks and credited where used, for commentary and teaching. Copyright stays with its holders. Its authors, editors and publisher did not review or endorse this publication.
 - Weiner, J., et al. (2022). *TMO: Transparent memory offloading in datacenters.* ASPLOS '22: https://www.pdl.cmu.edu/PDL-FTP/NVM/tmo_asplos22_abs.shtml
 - Li, H., et al. (2023). *Pond: CXL-based memory pooling systems for cloud platforms.* ASPLOS '23: https://arxiv.org/abs/2203.00241
 
