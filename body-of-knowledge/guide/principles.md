@@ -1,7 +1,7 @@
 ---
 title: "Principles"
 seoTitle: Principles of infrastructure capacity planning
-short: A few ideas that hold across the whole map. Each one can be tested, and each one says how well it's supported.
+short: Seven ideas that hold across the whole map, from "a coefficient is an agreement" to "say what's unmeasured", each with how well it's supported.
 kind: foundation
 order: 0
 cadence: all

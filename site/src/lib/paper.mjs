@@ -407,6 +407,10 @@ const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const DESC_OVERRIDE = {
   appA: 'Appendix A of The Coefficient Is an Agreement: a worksheet that walks one declaration through the commit-point method, layer by layer.',
   appB: 'Appendix B of The Coefficient Is an Agreement: what public sources say about supply lead times, contracts and firmness, layer by layer.',
+  s2: 'Section 2: why cost drivers exist. A shared service doesn’t cause its own load; its callers do, so the cost signal has to reach the teams that create demand.',
+  s9: 'Section 9: a cadence that turns uncertainty into commitment, and thirteen mechanisms, each an artifact with an owner, that keep the agreement true.',
+  s13: 'Section 13: where the paper’s approach breaks, and what hasn’t been measured in public, as far as I can find. Read it before you rely on the method.',
+  s14: 'Section 14: a minimum viable discipline. Six roles, the promises each one keeps, and the smallest version of the practice a team can start with.',
   s5: 'One coefficient forecasts the service’s load and prices the caller’s growth, so it needs an owner, versions and restating at breaks.',
 };
 
@@ -429,14 +433,14 @@ export function pageMeta(p) {
         description: DESC_OVERRIDE[`app${p.letter}`] ?? `${p.heading}, from ${manifest.title}. ${firstSentence(p.blocks.find((b) => b.markdown && !b.starts_heading && !/^#/.test(b.markdown.trim()))?.markdown ?? firstText)}`.replace(/\*\*/g, ''),
       };
     case 'terms':
-      return { title: p.heading, short: 'Terms', label: p.heading, description: `The short glossary that follows Section 14 of ${manifest.title}.` };
+      return { title: p.heading, short: 'Terms', label: p.heading, description: `The short glossary that follows Section 14 of ${manifest.title}: the key terms the paper uses, gathered in one place for quick reference.` };
     default: {
       const heading = p.blocks.find((b) => b.starts_heading && b.heading_level === 2)?.heading;
       const map = {
-        abstract: { title: 'Abstract', description: firstSentence(firstText) },
+        abstract: { title: 'Abstract', description: `${firstSentence(firstText)} The abstract of the seed paper.` },
         summary: { title: 'Executive summary', description: `The executive summary of ${manifest.title}: the problem, two claims and a method, and what to do on Monday.` },
         'one-page': { title: 'One page', description: `${manifest.title} on one page: the problem, two claims, the method for one launch, and five questions for your own planning.` },
-        references: { title: 'References', description: `The full reference list for ${manifest.title}, with links to the public sources.` },
+        references: { title: 'References', description: `The full reference list for ${manifest.title}, with links to the public sources it draws on, including the sources added in version 7.9.` },
       };
       const m = map[p.id] ?? { title: heading ?? p.id, description: '' };
       return { short: m.title, label: m.title, ...m };

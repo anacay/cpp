@@ -1,7 +1,7 @@
 ---
 title: Limits: where this breaks
 seoTitle: Limits of infrastructure capacity planning methods
-short: Where the discipline stops working, what nobody has measured in public, and what the guide itself only argues.
+short: Where the discipline stops working, what nobody has measured in public, and what the guide itself only argues. Read this before you rely on anything here.
 kind: across
 order: 23
 cadence: all

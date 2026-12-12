@@ -1,7 +1,7 @@
 ---
 title: Buildings at AI density
 seoTitle: Data centre buildings at AI density: infrastructure planning
-short: The shell used to be fungible, and half the discipline quietly leaned on that. The first emerging-topics working note.
+short: The shell used to be fungible, and half the discipline quietly leaned on that. The first emerging-topics working note, and where we are still unsure.
 kind: note
 order: 4
 cadence: annual

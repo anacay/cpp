@@ -2,7 +2,7 @@
 title: Demand and declarations
 seoTitle: Infrastructure demand forecasting for step changes
 short: Demand forecasting for step changes. How launch demand enters a plan as a declaration that firms up in five stages, and how you score it.
-description: How launch demand enters a plan as a declaration that firms up in stages, and how declarations are scored.
+description: How launch demand enters a plan as a declaration that firms up in stages, how declarations are scored, where they sit on the map, and what goes wrong.
 kind: concept
 order: 30
 cadence: annual, quarterly, monthly, weekly, post-launch

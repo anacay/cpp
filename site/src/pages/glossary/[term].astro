@@ -42,7 +42,7 @@ const ld = [
     { '@type': 'ListItem', position: 2, name: term.term, item: url } ] },
 ];
 ---
-<Base cite={false} seoTitle={`${name} in infrastructure capacity planning`} title={name} description={page.plain} ld={ld} nav="glossary">
+<Base cite={false} seoTitle={`${name} in infrastructure capacity planning`} title={name} description={page.plain.length < 120 ? `${page.plain} With an example and related terms.` : page.plain} ld={ld} nav="glossary">
   <div class="wrap wrap--reading">
     <div class="page-head reading">
       <p class="crumbs"><a href="/glossary/">Glossary</a> <span aria-hidden="true">›</span> {term.term}</p>
