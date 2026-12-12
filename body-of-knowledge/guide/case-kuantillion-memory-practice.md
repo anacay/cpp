@@ -455,7 +455,7 @@ One maker's agreements were reported as "a pricing band that has a floor and a c
 - **Peg each agreement to signed demand.** Tie every memory order to the declarations it serves (Section 6.4). When one launch slips, its memory can be handed to another that day.
 - **Report late servers by the part that held them.** A server ships only when every part does. Add a blocking-part field to each late delivery, so memory shows up by name (mechanism 11) [argued].
 - **Don't strand the other parts.** For example, if memory covers 70% of an order, the processors and boards for the rest wait in a warehouse. Push them out to match the memory you are confirmed for, inside each order's cancel window (Section 6.2). Don't release a part that is short itself, such as drives. Redirect it [argued].
-- **Confirm flash and disk before a lever spends them.** Both are sold forward. One flash maker reportedly locked over a third of its next year's output in long agreements, the longest running "up to five years" (TrendForce News, May 2026). One drive maker had agreements "for calendar year '27 and one of them for calendar year '28" (The Register, February 2026). By July, another drive maker had "the vast majority of our nearline exabytes" allocated into 2028 (via Tom's Hardware). TrendForce had reported drive lead times "over 52 weeks" in September 2025. So an offload tier or a larger disk pool needs its own confirmed allocation. Put both on the commit-point map (mechanism 13). Confirm flash by class, not only in TB ([three budgets](#three-budgets-not-one)).
+- **Confirm flash and disk before a lever spends them.** Both are sold forward. One flash maker reportedly locked over a third of its next year's output in long agreements, the longest running "up to five years" (TrendForce News, May 2026). One drive maker had agreements "for calendar year '27 and one of them for calendar year '28" (The Register, February 2026). By July, another drive maker had "the vast majority of our nearline exabytes" allocated into 2028 (via Tom's Hardware). So an offload tier or a larger disk pool needs its own confirmed allocation. Put both on the commit-point map (mechanism 13). Confirm flash by class, not only in TB ([three budgets](#three-budgets-not-one)).
 
 **Working if:** confirmed allocation is known per quarter, every gap has a date and an owner, and no order is placed after its commit point.
 
@@ -3177,7 +3177,6 @@ Where this page adds something, it says so with [argued]. Where it doesn't, the 
 *Disk, flash and I/O:*
 - Pan, S., et al. (2021). *Facebook's Tectonic filesystem: Efficiency from exascale.* FAST '21: https://usenix.org/conference/fast21/presentation/pan
 - Heo, T., et al. (2022). *IOCost: Block IO control for containers in datacenters.* ASPLOS '22; the quoted line is from the authors' IEEE Micro Top Picks summary: https://tangchq74.github.io/IOCost_IEEE_TopPicks_23.pdf
-- TrendForce (15 September 2025). *Soaring inference AI demand triggers severe nearline HDD shortages.* https://www.trendforce.com/presscenter/news/20250915-12714.html
 - TrendForce News (5 May 2026). *SanDisk long-term deals gain scale.* Citing the earnings call and Korean press: https://www.trendforce.com/news/2026/05/05/news-sandisk-long-term-deals-gain-scale-over-one-third-of-fy27-bits-reportedly-locked-50-in-sight-hbf-advances/
 
 *Flash in 2027–28:*
