@@ -24,7 +24,9 @@ In most shortages a buyer can pay more. In this one, much of the supply is pledg
 - If memory stays short, paying more moves you up the line. It doesn't add supply this year.
 - So the plan turns inward: measure, reclaim, and decide in the open who goes short.
 - Do first what pays in any market. Treat long agreements and far-off orders as bets, with exit dates.
-- If you lead, five decisions are yours to sign before the peak. They close [section 10](#10-what-to-do-first).
+- If you lead, five decisions are yours to sign before the peak. Go to [the five decisions](#five-decisions).
+
+The [ten findings](#ten-findings) follow the figure.
 
 ![Two rows show one queue of six buyers and a fixed block of this year's memory supply, already pledged. Before you pay more, you wait in fifth place. After, you stand second and buyer C waits. The supply is the same size in both rows.](figures/case4-place-in-line.svg)
 
@@ -32,7 +34,9 @@ In most shortages a buyer can pay more. In this one, much of the supply is pledg
 
 The publication follows one fictional cloud provider, Kuantillion Cloud, and its largest AI customer, Velloran Labs. Both are composites built on the public record of 2025–26.
 
-**Ten findings** [argued, except where a source is named]:
+### Ten findings
+
+Each finding is the practice's judgment [argued], except where it names a source.
 
 1. **Money moves share, not supply.** In 2026, customers reportedly offered to fund a memory maker's production lines. One source said available capacity was "essentially zero right now" (Tom's Hardware, citing Reuters, May 2026). Paying more reorders the queue; it doesn't lengthen it.
 2. **Much of the answer is already installed.** Published fleet studies find memory stranded, idle or cold at scale. One offloading system saved "20-32% of the total memory" across millions of servers (Weiner et al., 2022). Those are one operator's numbers; measure your own.
@@ -49,17 +53,19 @@ Every judgment is marked [argued]. Tell the practice where it gets your fleet wr
 
 ## Who this is for
 
-*CPP Publication 1, version 1.0, December 2026, from The Capacity Planning Practice (CPP). Open and non-commercial. Its facts come from the practice's seed paper, The Coefficient Is an Agreement, and public, dated sources. A bare "Section 5.3" points into that paper. Its judgments are marked [argued], meaning reasoned, not measured. Its worked numbers are invented and say so. It describes no company's internal practice. The author writes in a personal capacity, and the views are his own.*
-
 - **Capacity planners** at cloud providers, AI labs, and any company that buys servers: the moves, the ledgers and the forum.
 - **Finance leads:** what a slipped tranche costs, where the prepayment sits, and why cost per token misleads in a shortfall. For a provider: what a price floor costs at the exit.
 - **Infrastructure and ML engineers:** which levers free memory, what each spends instead, and [what can land by which quarter](case-kuantillion-memory-practice.md#engineering-out-of-it-by-quarter).
 - **Service and product owners:** what you will be asked to give back, what you keep, and what stays off limits.
 - **Data center operations:** which levers need hands, and why drives are sanitized before memory is pulled. See [the work on the floor](case-kuantillion-memory-practice.md#the-work-on-the-floor).
-- **Leaders:** the [five decisions](#10-what-to-do-first) to sign before the shortage peaks.
+- **Leaders:** the [five decisions](#five-decisions) to sign before the shortage peaks.
 - **Smaller buyers,** who buy after the largest or rent their capacity: [section 8](#8-if-you-are-not-the-largest-buyer).
 
-Each section links to the full case pages for the detail, the sources and the worked examples. Read next: the [case page](case-kuantillion-memory.md), about ten minutes. Then the [strategy page](case-kuantillion-memory-practice.md), about four hours, or [the lab's seat](case-kuantillion-memory-lab.md), about twenty-five minutes.
+*CPP Publication 1, version 1.0, December 2026, from The Capacity Planning Practice (CPP). Open and non-commercial. Its facts come from the practice's seed paper, The Coefficient Is an Agreement, and public, dated sources. A bare "Section 5.3" points into that paper. Its judgments are marked [argued], meaning reasoned, not measured. Its worked numbers are invented and say so. It describes no company's internal practice. The author writes in a personal capacity, and the views are his own.*
+
+Each section links to the full case pages for the detail, the sources and the worked examples. The site's [glossary](/glossary/) defines the practice's terms, such as forum, fulfillment and shadow price.
+
+**Read next:** the [case page](case-kuantillion-memory.md), about ten minutes. Then the [strategy page](case-kuantillion-memory-practice.md), about four hours, or [the lab's seat](case-kuantillion-memory-lab.md), about twenty-five minutes.
 
 ## 1. What the public record says
 
@@ -112,12 +118,12 @@ The SRE book's second edition asks three questions of any supply: its fungibilit
 
 *From [the strategy page](case-kuantillion-memory-practice.md#the-response-in-five-moves).*
 
-Before the moves, two steps [argued]. **Re-baseline the plan:** restart from a dated snapshot of what is installed, used and confirmed, and re-fit the curves to used memory (seed paper, Section 5.3). **Re-check the safeguards:** every reserve, buffer and spare pool needs an owner and a size before anyone reaches for it. Reads kept back for rebuilding failed drives, and redundancy for durable data, are not supply.
+Before the moves, two steps [argued]. **Re-baseline the plan:** restart from a dated snapshot of what is installed, used and confirmed, and re-fit the curves to used memory (seed paper, Section 5.3). **Re-check the safeguards:** every reserve, buffer and spare pool needs an owner and a size before anyone reaches for it. Read capacity kept back for rebuilding failed drives, and redundancy for durable data, are not supply.
 
 Then five moves [argued]:
 
 1. **Measure the memory you hold.** Service by service, at the peak that matters, not the average. Separate what a service holds, what it uses and what it could give back.
-2. **Govern the scarce dimension.** One forum and one fulfillment ledger, with an owner and a date for every gap (the seed paper's mechanisms 5 and 10). Efficiency counts as supply.
+2. **Govern the scarce dimension.** One forum and one fulfillment ledger, with an owner and a date for every gap. They are the seed paper's mechanisms 10 and 5. Efficiency counts as supply.
 3. **Secure what supply you can.** Read every agreement as a liability as well as an asset: its floor, its band, its prepayment and its push-out rights. A band is a floor and a ceiling on price. A push-out right lets you delay a delivery. Count memory in retiring servers as supply, dated by the technician hours and drains it takes to pull it.
 4. **Free memory in the fleet.** Compress cold pages, offload under a cap, claw back unused grants onto a shelf, and catch memory regressions before they spend the supply.
 5. **Shape demand, and degrade on purpose.** Price memory-rich shapes toward their shadow price, and make lean shapes easy. A shadow price is what one more GB is worth to the plan: the cost of the cheapest lever still needed to close the gap. Decide in advance what gives when memory can't be had.
@@ -227,7 +233,7 @@ The write class is short 18%; the capacity class under 4%. Four levers free 300 
 
 *From [the lab's seat](case-kuantillion-memory-lab.md).*
 
-Velloran Labs holds a multi-year contract for hundreds of thousands of accelerators. Each arrives with its memory already stacked on it, and each host needs memory and flash of its own. When memory is short, delivery slips, even though the contract holds [argued].
+Velloran Labs is this publication's fictional AI lab. It holds a multi-year contract for hundreds of thousands of accelerators. Each arrives with its memory already stacked on it, and each host needs memory and flash of its own. When memory is short, delivery slips, even though the contract holds [argued].
 
 **The planner: plan on the range.** A fill rate on the whole contract hides the fill on what is still due. In the worked example (invented), the lab runs 240,000 accelerators and is due 160,000 more by mid-2027. At 70% of the 400,000 total, only 40,000 of those arrive. That is 25% of the tranche still due. Ask for each quarter as a range with odds, by cluster, with memory per chip and flash by class [argued].
 
@@ -263,6 +269,8 @@ At 70% the lab pays $1,440 million less, if billing follows acceptance, and its 
 | The forecast | The lab's forecast goes to planning only, behind a wall |
 
 The seed paper's claim that a coefficient is an agreement (Section 5) applies here between a supplier and its largest customer.
+
+**Read the full version.** [The lab's seat](case-kuantillion-memory-lab.md) works this through chair by chair: the planner, the finance lead and the engineers.
 
 ## 8. If you are not the largest buyer
 
@@ -328,7 +336,7 @@ Engineering can also overshoot. A project started for the shortage can land afte
 
 **If you buy after the largest, or rent:** ask your supplier for a ship date for each order line. List the substitutes you accept. Reserve your measured peaks before the provider's window closes.
 
-**Five decisions for a leader to sign before the peak:**
+### Five decisions for a leader to sign before the peak {#five-decisions}
 
 1. The floor for each kind of demand, and the order above the floors.
 2. The named executive who may override the list, on the record.
@@ -349,11 +357,15 @@ The practice marks what it doesn't know [argued]:
 
 The full list is in [where we're unsure](case-kuantillion-memory-practice.md#where-were-unsure). Each is an open question for the practice's discussions.
 
+**Read next:** the [case page](case-kuantillion-memory.md), about ten minutes. It adds the scenario, the evidence labels and the exercises.
+
 ## How this was made
 
 This publication condenses Case 4 of The Capacity Planning Practice: the [case page](case-kuantillion-memory.md), and its two answer pages, [the strategy](case-kuantillion-memory-practice.md) and [the lab's seat](case-kuantillion-memory-lab.md). Those pages carry the full argument, every source, and the worked examples in detail. Where they differ from this summary, they govern; where they differ from the seed paper, the seed paper governs.
 
-Case 4 was written from the seed paper and public sources in December 2026. It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. A thirteenth wove in four layers: the people under pressure, the market and its game, running it as a program, and the executive's order of decisions. A fourteenth added the figures. A fifteenth re-checked the arithmetic, and a sample of quotations at their sources. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
+Case 4 was written from the seed paper and public sources in December 2026. No practitioner outside the practice has reviewed it yet. That is what the invitation below is for.
+
+It went through nine rounds of review by AI models, each working apart from the drafting, for facts, sources and arithmetic. This publication had a tenth. An eleventh pass read all four pages in order, with AI readers in eleven seats. A twelfth asked how to engineer out of the shortage, quarter by quarter. A thirteenth wove in four layers: the people under pressure, the market and its game, running it as a program, and the executive's order of decisions. A fourteenth added the figures. A fifteenth re-checked the arithmetic, and a sample of quotations at their sources.
 
 Kuantillion Cloud and Velloran Labs are fictional composites. Their figures are rounded and adjusted for illustration, and the case makes no claim about how any real company plans or allocates.
 

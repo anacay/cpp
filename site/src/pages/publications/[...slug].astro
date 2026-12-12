@@ -68,6 +68,11 @@ const dates = guideDates(page.file);
     <section class="pub-foot" aria-labelledby="pub-foot-h">
       <h2 id="pub-foot-h">Share it, challenge it</h2>
       <p>This publication is open and non-commercial, licensed CC BY-SA 4.0. Share the link freely. To challenge a number or add a source, open a thread in <a href="/commons/">The Commons</a>, or read the full <a href={meta.caseUrl}>case it condenses</a>.</p>
+      <ul class="pub-actions" aria-label="Share and download">
+        {pdfOk && <li><a href={meta.pdf} download>Download the PDF</a></li>}
+        <li><a href={share.linkedin} rel="noopener" target="_blank">Share on LinkedIn</a></li>
+        <li><a href={share.email}>Share by email</a></li>
+      </ul>
       <p id="cite" class="muted">The citation below gives the author, title, version, date and link in one line.</p>
     </section>
   </div>
@@ -78,6 +83,14 @@ const dates = guideDates(page.file);
   .pub-standfirst { font-size: 1.125rem; }
   .pub-actions { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; padding: 0; margin: 0.5rem 0 1.5rem; font-size: 0.9375rem; color: var(--ink-muted); }
   .pub-actions li { margin: 0; }
+  /* R21 pass 16: touch targets of at least 44px for the action links, the contents toggle and the breadcrumb */
+  @media (pointer: coarse) {
+    .pub-actions { row-gap: 0; }
+    .pub-actions li { padding-block: 0.6rem; }
+    .pub-actions a { display: inline-block; padding-block: 0.6rem; margin-block: -0.6rem; }
+    .pub-toc summary { padding-block: 0.75rem; }
+    .pub-head .crumbs a { display: inline-block; padding-block: 0.5rem; }
+  }
   .pub-foot { margin: 2.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--water-line); }
   .pub-toc summary { cursor: pointer; font: 600 0.8125rem var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-muted); }
   .pub-toc[open] summary { margin-bottom: 0.5rem; }

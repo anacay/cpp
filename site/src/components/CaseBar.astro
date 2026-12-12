@@ -6,8 +6,8 @@
 // Below the bar: the page's byline, from its frontmatter (author, reviewers).
 import { guide } from '../lib/guide.mjs';
 import Byline from './Byline.astro';
-interface Props { page: any }
-const { page } = Astro.props;
+interface Props { page: any; toc?: boolean }
+const { page, toc = false } = Astro.props;
 const g = guide();
 const cases = g.pages.filter((p) => p.kind === 'case');
 const n = Math.floor(page.order);
@@ -33,9 +33,10 @@ const tag = door ? TAGLINES[door.file] : undefined;
 ---
 {door && family.length > 1 && (
   <nav class="casebar" aria-label={`Case ${n}, ${name}: pages`}>
-    <p class="casebar__id"><strong>Case {n} · {name}</strong><span class="casebar__here"> · {here}</span>{tag && <><span class="sr-only">:&nbsp;</span><span class="casebar__tag">{tag}</span></>}</p>
+    <p class="casebar__id"><strong>Case {n} · {name}</strong><span class="casebar__here"> · {here}</span>{tag && <><span class="sr-only">:&nbsp;</span><span class="casebar__tag">{tag}</span></>}{" "}<span class="casebar__site">A fictional case from <a href="/what-is-capacity-planning/">The Capacity Planning Practice</a>.</span></p>
     <ul class="casebar__links">
       {family.map((p) => <li><a href={p.url} aria-current={p === page ? 'page' : undefined}>{label(p)}</a></li>)}
+      {toc && <li><a href="#toc-h">Contents</a></li>}
     </ul>
   </nav>
 )}

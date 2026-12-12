@@ -17,11 +17,11 @@ reviewers:
 
 This is the practice's third problem-space case, and its second with a full answer beside it. It follows the company of Case 3 into the next shortage. The case sets out the problem and prescribes nothing. A companion page then works the problem through the practice's body of knowledge, and names where that body of knowledge runs out.
 
-If you arrived from [Publication 1](pub-short-for-everyone.md), you have the situation and the spine. Go to "What's in the case" and the exercises.
+If you arrived from [Publication 1](pub-short-for-everyone.md), you have the public record and the spine. The January 2027 scenario, at the end of [the situation](#the-situation), is new. Then go to [what's in the case](#whats-in-the-case) and [the exercises](#how-to-use-it).
 
 **If you lead, the through-line** [argued]. The case asks you one question at each stage. In the first week: have you called it, and named who decides? In the first month: are the floors and the order signed? In the first quarter: is every long agreement sized as a bet? Each quarter after: does the revenue guide still match the allocation? At the end: were the exit triggers written before prices turned? The strategy page answers each in [leading through it](case-kuantillion-memory-practice.md#leading-through-it-decisions-in-order).
 
-Each line below carries a label saying how it would be known: reported, inferred, speculated, or a fact about the wider industry. Speculation names a falsifier, the event that would prove it wrong ([case rules](cases.md#problem-space-cases)). If you came from [CPP Publication 1](pub-short-for-everyone.md), the scenario, the labels and the exercises are what is new here.
+Each line below carries a label saying how it would be known: reported, inferred, speculated, or a fact about the wider industry. Speculation names a falsifier, the event that would prove it wrong ([case rules](cases.md#problem-space-cases)).
 
 ## The situation
 
@@ -52,7 +52,7 @@ The case has two seats. Kuantillion's capacity planner must decide who goes shor
 
 ## The answer, in brief
 
-The [strategy](case-kuantillion-memory-practice.md) works the problem through the practice's body of knowledge. Its spine [argued]:
+The [strategy](case-kuantillion-memory-practice.md) works the problem through the practice's body of knowledge. Steps 2 to 6 below are its five moves. Its spine [argued]:
 
 1. **Re-baseline the plan, then re-check its safeguards.** The annual plan's curves are locked to a world that ended. Restart from a dated snapshot, and name an owner and a size for every reserve before anyone reaches for it. See [re-baseline](case-kuantillion-memory-practice.md#first-re-baseline-the-plan) and [the safeguards](case-kuantillion-memory-practice.md#then-re-check-the-safeguards).
 2. **Measure the memory you hold,** service by service, at the peak that matters. See [move 1](case-kuantillion-memory-practice.md#1-measure-the-memory-you-hold).
@@ -90,7 +90,7 @@ The [strategy page](case-kuantillion-memory-practice.md) is long, in five parts:
 ## How to use it
 
 - **Pick the part closest to your work.** Ask how your organization would decide it before you read the answer.
-- **If you lead,** start with the [five decisions](pub-short-for-everyone.md#10-what-to-do-first), then the [ten rules](case-kuantillion-memory-practice.md#ten-rules-for-the-trade-off).
+- **If you lead,** start with the [five decisions](pub-short-for-everyone.md#five-decisions), then the [ten rules](case-kuantillion-memory-practice.md#ten-rules-for-the-trade-off).
 - **Read the answer critically.** Every judgment that goes past the paper is marked [argued]. Challenge the ones you'd do differently.
 - **Join the discussion.** Challenge a number, add a source, or tell us where the case gets your fleet wrong.
 - **Try an exercise at your level.**

@@ -19,21 +19,21 @@ reviewers:
 
 ## How this page is organized
 
-This page runs in five parts, and it is long: about four hours end to end. Read it in order if you can, and come back to any part on its own after. For a first pass, read [the scenario](#the-scenario), [what changes in the numbers](#what-changes-in-the-numbers), [the five moves](#the-response-in-five-moves) and [the example, through 2027](#the-example-through-2027).
+This page runs in five parts, and it is long: about four hours end to end. If you lead and have five minutes, go straight to [Leading through it](#leading-through-it-decisions-in-order). Otherwise read it in order if you can, and come back to any part on its own after. For a first pass of about 45 minutes, read [the scenario](#the-scenario), [what changes in the numbers](#what-changes-in-the-numbers), [the five moves](#the-response-in-five-moves) and [the example, through 2027](#the-example-through-2027). The four aren't adjacent, so come back to this list between them.
 
-1. **The problem.** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
-2. **The response.** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Then the people who carry it: trust, fairness and pace. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together. Then flash in 2027–28, on its own.
-3. **Where you sit.** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract; [the lab's seat](case-kuantillion-memory-lab.md) has its own page. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
-4. **Running it.** What to watch each week, how to run the response as a program, and what goes wrong.
-5. **Looking ahead.** What earlier shortages taught, what engineering can land by quarter, and how this one ends. Then the decisions in order, for a leader, and what AI and automation can change.
+1. **[The problem.](#why-a-memory-shortage-is-different)** Why a memory shortage is different, including from a GPU shortage; the public record; the scenario; what changes in the numbers; and supply that won't stretch or swap.
+2. **[The response.](#the-response-in-five-moves)** Re-baselining the plan and re-checking its safeguards, the five moves, and making efficiency the real supply. Traffic dissected by class sits under move 5; a 30-day calendar follows the tools. Service X through 2027, what each lever risks, an attack in a crunch, and degrading on purpose. Then the people who carry it: trust, fairness and pace. Questioning the organic plan, and forecasting organic memory from its driver. The work on the floor, and reusing old memory behind a new interface. What carries over from Case 3, and how the two shortages run together. Then flash in 2027–28, on its own.
+3. **[Where you sit.](#inside-kuantillion-cloud-customers-and-ai-competing-for-the-same-memory)** Inside Kuantillion, which sells cloud and builds AI. Velloran Labs' side of the contract; [the lab's seat](case-kuantillion-memory-lab.md) has its own page. If you are not the largest buyer. Then a streaming service from Case 2, and APIs in a shortage, on both sides of the interface.
+4. **[Running it.](#what-to-watch-each-week)** What to watch each week, how to run the response as a program, and what goes wrong.
+5. **[Looking ahead.](#what-earlier-shortages-taught)** What earlier shortages taught, what engineering can land by quarter, and how this one ends. Then the decisions in order, for a leader, and what AI and automation can change.
 
 **If you read for the money,** five places carry it. They are [what changes in the numbers](#what-changes-in-the-numbers), the agreement table in [move 3](#3-secure-what-supply-you-can), [tool 8](#8-fund-efficiency-work-from-the-price-it-beats), [one quarter, three orders](#the-example-one-quarter-three-orders) and the finance questions in [when it ends](#when-it-ends).
 
 **If you lead,** six sections carry your decisions [argued]. They are [the safeguards](#then-re-check-the-safeguards), [move 2](#2-govern-the-scarce-dimension), [the ten rules](#ten-rules-for-the-trade-off), [the three orders](#the-example-one-quarter-three-orders), [degrade on purpose](#degrade-on-purpose) and [when it ends](#when-it-ends). The rest is for the teams who run them. [Leading through it](#leading-through-it-decisions-in-order), near the end, puts those decisions in order. It says what to ask for at each stage, and what to tell the board, customers and investors. It also says where to stay out.
 
-**If you own a service or a product,** six places hold what you'll be asked for. They are [move 4](#4-free-memory-in-the-fleet), tool 3, [tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to), [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically), [what each lever risks](#what-each-lever-risks) and [degrade on purpose](#degrade-on-purpose).
+**If you own a service or a product,** six places hold what you'll be asked for. They are [move 4](#4-free-memory-in-the-fleet), [tool 3](#3-post-a-standing-price-for-freed-memory), [tool 4](#4-approve-growth-at-the-coefficient-a-team-commits-to), [tool 9](#9-claw-back-unused-memory-onto-a-shelf-automatically), [what each lever risks](#what-each-lever-risks) and [degrade on purpose](#degrade-on-purpose).
 
-**If you run a plan,** start at [what changes in the numbers](#what-changes-in-the-numbers) and the [re-baseline](#first-re-baseline-the-plan). Then read moves 1 to 3, tools 1, 3 and 9, [the three orders](#the-example-one-quarter-three-orders) and [the dashboard](#what-to-watch-each-week).
+**If you run a plan,** start at [what changes in the numbers](#what-changes-in-the-numbers) and the [re-baseline](#first-re-baseline-the-plan). Then read [moves 1 to 3](#1-measure-the-memory-you-hold), tools [1](#1-keep-an-efficiency-pipeline-weighted-by-stage), [3](#3-post-a-standing-price-for-freed-memory) and [9](#9-claw-back-unused-memory-onto-a-shelf-automatically), [the three orders](#the-example-one-quarter-three-orders) and [the dashboard](#what-to-watch-each-week).
 
 **If you work in supply or procurement,** four sections carry most of it: [move 3](#3-secure-what-supply-you-can), [flash supply](#supply-agreements-second-sources-and-qualification), [where the seats collide](#the-other-seat-velloran-labs-side-of-the-contract) and [when it ends](#when-it-ends).
 
@@ -963,7 +963,7 @@ Invented and illustrative. Service X enters 2027 with 6 TB of installed memory a
 
 ## What each lever risks
 
-*Extends moves 2 and 4: what each lever spends besides memory.*
+*Extends [moves 2 and 4](#the-response-in-five-moves): what each lever spends besides memory.*
 
 Every lever spends something that isn't memory. Know what, and how to back out, before you book the GB [argued]. The published figures are each author's own.
 
@@ -1141,7 +1141,7 @@ Book 31 TB of contingency, not 80 [argued]. Like the efficiency pipeline, count 
 
 ## The people who carry it
 
-*Extends moves 1 and 2, the tools and the stages: how the response lands on the people asked to run it.*
+*Extends [moves 1 and 2](#the-response-in-five-moves), [the tools](#making-efficiency-the-real-supply) and [the stages](#degrade-on-purpose): how the response lands on the people asked to run it.*
 
 Every move so far asks someone to do something that feels unsafe. Report memory you over-hold. Lend what you may need. Accept a lower rank. Whether people do it turns less on the rule than on how the rule is run [argued]. The seed paper calls this "the room around the math" (Section 10).
 
@@ -2083,7 +2083,7 @@ Customers feel all of this first through the provider's APIs. [APIs in a shortag
 
 ### The game underneath: prices, queues and honest asks
 
-*Extends rules 1 and 2, tools 3, 7 and 9, and design G. The published results are their authors' own. The reading for a memory shortage is this page's [argued].*
+*Extends [rules 1 and 2](#ten-rules-for-the-trade-off), [tools 3, 7 and 9](#making-efficiency-the-real-supply), and [design G](#the-practices-own-designs-built-on-top). The published results are their authors' own. The reading for a memory shortage is this page's [argued].*
 
 The table above lists eight moves. Underneath them is one game, played at three levels: between product areas, between customers and a provider, and between buyers and makers. At each level, one player's safe move makes the shortage worse for all [argued].
 
@@ -2418,21 +2418,25 @@ A dashboard for the forum, while the shortage lasts [argued]. Fifteen lines, in 
 3. **Late servers, by blocking part,** so memory shows up by name.
 
 *The fleet*
+
 4. **Utilization against the baseline,** with over-held, stranded and cold memory as shares of installed.
 5. **Memory's shadow price,** and its weight in the common unit.
 6. **Flash and disk headroom.** Free flash by class and pool, with confirmed deliveries beside it. Endurance used by lever, against its budget. Disk reads per second per TB at peak, by priority class, with rebuild time.
 
 *Efficiency as supply*
-7. **GB freed by lever,** planned against landed, less the regressions that shipped (tool 10).
+
+7. **GB freed by lever,** planned against landed, less the regressions that shipped ([tool 10](#10-catch-memory-regressions-before-they-spend-the-supply)).
 8. **The efficiency pipeline,** GB by stage, weighted and landed.
 9. **The shelf and the quota pool,** GB in, GB out and days waiting, by shape and site; the pooling ratio, TB lent out and hours of stockout ([tool 13](#13-pool-quota-and-know-when-pooling-breaks)).
 
 *The floor*
+
 10. **The field plan,** servers reworked per week against plan, and its slowest rate.
 11. **The joint harvest,** GB of memory and TB of flash recovered per technician hour, side by side.
 12. **Open bridges and spares.** Each bridge with its retire date and its penalty. Spare modules and drives against their floors, with repair time.
 
 *Demand and risk*
+
 13. **The split by kind of demand,** against its floors, with each override and what it cost.
 14. **How customers are adjusting.** Reservation conversions, the idle share of reserved capacity, capacity errors, interruption rates, overload errors, the retry ratio, and requests moving between regions.
 15. **Safeguards and degradation.** Every open draw on a safeguard, with its restore date. The degradation stage in force, and for how long. Tested contingency by stage, and forecast error at the ordering lead time.
@@ -2788,7 +2792,7 @@ Shortages end, and this one will too. Plan the exit before it arrives [argued]:
 
 *For the executive who sponsors the response. This section adds no mechanism. It puts the page's decisions in order.*
 
-Everything here is this page's reading [argued]. It builds on the [five decisions](pub-short-for-everyone.md#10-what-to-do-first) in Publication 1, and doesn't repeat them. The seed paper gives the brief: "Executives need one page of decisions" (Section 10.4).
+Everything here is this page's reading [argued]. It builds on the [five decisions](pub-short-for-everyone.md#five-decisions) in Publication 1, and doesn't repeat them. The seed paper gives the brief: "Executives need one page of decisions" (Section 10.4).
 
 ### Six stages, and what to ask for at each
 

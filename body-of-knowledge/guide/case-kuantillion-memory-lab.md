@@ -86,7 +86,7 @@ The range should carry four more things [argued]:
 - **How sure.** Ask for each quarter as a range with odds. Kuantillion's own forum reads its suppliers that way ([longer lead times](case-kuantillion-memory-practice.md#longer-lead-times-wider-errors)).
 - **Why.** Ask which part held each late tranche: chip memory, host memory, flash, power or network. Kuantillion's own plan reports late servers by blocking part ([move 3](case-kuantillion-memory-practice.md#3-secure-what-supply-you-can)).
 
-Put each shortfall on a fulfillment ledger of Velloran's own, with an owner and a date (mechanism 5).
+Put each shortfall on a fulfillment ledger of Velloran's own, with an owner and a date (mechanism 5). The numbered mechanisms on this page are the seed paper's thirteen (Section 9.2).
 
 ### Set the run's date, and defend it
 
@@ -127,7 +127,7 @@ Velloran's commitments differ in what triggers them. List them in a commitment r
 | Capacity at a second cloud | By its own contract | The bridge, at short-term prices |
 | Customers' minimums to Velloran | By their contracts | Shorter than the supply, by the public record |
 
-The public record above shows the mismatch. A lab commits for years, to serve customers who can cut their use with little notice. One analyst's answer is customer minimums as long as the supply contracts (Tunguz, November 2026). The strategy page asks Kuantillion for the same match, one link up the chain ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)).
+[The public record above](#what-the-public-record-says-about-labs) shows the mismatch. A lab commits for years, to serve customers who can cut their use with little notice. One analyst's answer is customer minimums as long as the supply contracts (Tunguz, November 2026). The strategy page asks Kuantillion for the same match, one link up the chain ([where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract)).
 
 ### 2027 at three fills
 
@@ -366,6 +366,8 @@ It runs out in five places:
 - **A slip heard from someone else.** The lab learns of a delay from a third party, not from its supplier's planner. It discounts every later range.
 
 **Working if:** the run has a dated range and a record. Every commitment has a trigger in the register. No lever is booked before a test says what it spends.
+
+**Read next.** [Where the seats collide](case-kuantillion-memory-practice.md#the-other-seat-velloran-labs-side-of-the-contract) gives the provider's side of the same contract. [CPP Publication 1](pub-short-for-everyone.md) is the short version of the whole case, to pass on.
 
 ## Where this comes from
 
