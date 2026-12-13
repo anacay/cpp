@@ -66,3 +66,4 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
   - IndexNow: HTTP 200, 106 URLs sent, after the redeploy (a first ping, 101 URLs, went out during the failed deploy).
   - Step 0 (Cloudflare bot settings), checked 12 December 2026: Bot Fight Mode off, AI Labyrinth off, no crawler blocked.
 - R21.1, 12 December 2026: meta descriptions lengthened on 27 pages; live version a3203c06-4422-4737-bcbb-439fdfa6af0f, merge 2c699fa
+- R21.2, 13 December 2026: Support and Governance describe Anacay as a holding company; live version d52c14b7-117b-4906-9f6c-f435310c7c62
