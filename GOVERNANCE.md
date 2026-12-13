@@ -68,7 +68,7 @@ Everyone has one. The rule is to say so, and to step back when it matters.
 
 **Editors.** Editors list their employer, or at least their sector, in `EDITORS.md`, and keep it current. An editor who proposed a change doesn't call consensus on it. While the founder is the only editor, the single-editor rules in [HOW_IT_GROWS.md](HOW_IT_GROWS.md) apply.
 
-**The steward and the host.** The steward works in the field, so he has an interest too. He steps back from any editorial or consensus call that touches his employer's interests, and hands it to an independent editor where there is one. Anacay is an advisory company, and capacity planning is one of the things it advises on. That's why it doesn't decide content, doesn't promote its services here, and doesn't hold editor seats.
+**The steward and the host.** The steward works in the field, so he has an interest too. He steps back from any editorial or consensus call that touches his employer's interests, and hands it to an independent editor where there is one. Anacay is a holding company, and it doesn't sell capacity planning work. Even so, it doesn't decide content, doesn't promote anything here, and doesn't hold editor seats.
 
 ## The path to a community-run body
 
