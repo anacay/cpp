@@ -67,3 +67,4 @@ A new case, Case 4: Kuantillion Cloud in a memory shortage. The fictional hypers
   - Step 0 (Cloudflare bot settings), checked 12 December 2026: Bot Fight Mode off, AI Labyrinth off, no crawler blocked.
 - R21.1, 12 December 2026: meta descriptions lengthened on 27 pages; live version a3203c06-4422-4737-bcbb-439fdfa6af0f, merge 2c699fa
 - R21.2, 13 December 2026: Support and Governance describe Anacay as a holding company; live version d52c14b7-117b-4906-9f6c-f435310c7c62
+- Evidence record sealed 16 December 2026: pack 2918dad4…f802, supplement 1fd51efe…dab8; tags cpp-r5…cpp-r21-2 pushed (R9 untagged: no version recorded).
